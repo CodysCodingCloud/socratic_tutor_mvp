@@ -5,18 +5,8 @@ import glob
 from pymongo import MongoClient, ASCENDING,database
 from dotenv import load_dotenv
 load_dotenv()
-MONGO_ROOT_USER= os.environ.get("MONGO_URI", "root")
-MONGO_ROOT_PASSWORD= os.environ.get("MONGO_URI", "password")
-MONGO_HOST= os.environ.get("MONGO_URI", "localhost")
-MONGO_PORT= int(os.environ.get("MONGO_URI", "27017"))
-ENV = os.environ.get("MONGO_URI", "DEV")
-def get_mongo_uri():
-    # mongodb://root:password@localhost:27017/
-    url_builder = f"mongodb://{MONGO_ROOT_USER}:{MONGO_ROOT_PASSWORD}@{MONGO_HOST}/"
-    if ENV=="PRODUCTION":
-        url_builder+="?retryWrites=true&w=majority"
-    return os.environ.get("MONGO_URI", url_builder)
-MONGO_URI=get_mongo_uri()
+from env_setup import *
+
 csv_path="common_cores_w_descriptions.csv"
 json_glob_pattern="./mathcamps_data/*.conv.json"
 
@@ -412,60 +402,6 @@ def init_databases():
     cc_db.common_core_questions.create_index([("standardCode", ASCENDING)])
     print(" -> Validation boundaries and lookup optimization indexes established successfully.")
     init_data(app_db,cc_db)
-
-def check_data():
-    print("checking data")
-    # Connect using root privileges to bypass administrative filters
-    mongo_uri = MONGO_URI
-    client = MongoClient(mongo_uri)
-    
-    # 1. Fetch all system database names present on the server disk
-    try:
-        db_names = client.list_database_names()
-    except Exception as e:
-        print(f"Connection Error: {e}")
-        return
-
-    # 2. Iterate through each database found
-    for db_name in db_names:
-        # Skip internal system management databases to keep output clean
-        if db_name in ["admin", "config", "local"]:
-            print(f"\nDatabase: {db_name} (Internal MongoDB System Database - Skipping)")
-            continue
-            
-        print(f"\nDatabase: {db_name}")
-        db_handle = client[db_name]
-        
-        try:
-            col_names = db_handle.list_collection_names()
-        except Exception as e:
-            print(f"Failed to read collections for {db_name}: {e}")
-            continue
-
-        if not col_names:
-            print("  (Empty database - No active collections found)")
-            continue
-
-        for col_name in col_names:
-            if col_name.startswith("system."):
-                continue
-                
-            try:
-                count = db_handle[col_name].count_documents({})
-                print(f"Collection: '{col_name}' {count} documents")
-                
-                if count > 0:
-                    sample = db_handle[col_name].find_one()
-                    if sample and "_id" in sample:
-                        sample["_id"] = str(sample["_id"])
-                    
-                    sample_str = str(sample)
-                    if len(sample_str) > 120:
-                        sample_str = sample_str[:120] + "..."
-                        
-                    print(f"     Sample: {sample_str}")
-            except Exception as e:
-                print(f"Collection: '{col_name}' Error reading data count: {e}")
 if __name__ == "__main__":
     init_databases()
     # check_data()
