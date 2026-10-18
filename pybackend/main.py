@@ -1,10 +1,20 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from agent import Agent
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from server import Server
 
 app = FastAPI(title="Socratic Tutor Server")
+app.add_middleware(
+    CORSMiddleware,
+    # So the browser won't reject requests by the vite dev server
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 server = Server()
 
 
