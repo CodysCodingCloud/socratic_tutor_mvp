@@ -6,8 +6,10 @@ services:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: password
     volumes:
-      - mongo_data:/data/db
+      - tutor_mongo_data:/data/db
     ports:
       - "27017:27017"
     # starts up on computer restart for prod use only
     # restart: always
+volumes:
+  tutor_mongo_data:
