@@ -17,7 +17,8 @@ def get_mongo_uri():
         url_builder+="?retryWrites=true&w=majority"
     return os.environ.get("MONGO_URI", url_builder)
 MONGO_URI=get_mongo_uri()
-
+csv_path="common_cores_w_descriptions.csv"
+json_glob_pattern="./mathcamps_data/*.conv.json"
 
 user_validator = {
     "$jsonSchema": {
@@ -220,7 +221,7 @@ cc_questions_validator = {
     }
 }
 
-def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=False):
+def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
     if os.path.exists(csv_path):
         if flatter_ver:
             print(f"\nProcessing CSV metadata definitions: {csv_path}...")
@@ -228,7 +229,6 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
             with open(csv_path, mode="r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
-                    # Transform CSV headers to validate correctly against camelCase properties
                     doc = {
                         "gradeLevel": row.get("Grade Level"),
                         "domainId": row.get("Domain ID"),
@@ -238,13 +238,12 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
                         "standardCode": row.get("Standard ID"),
                         "standardLearningObjectiveText": row.get("Standard Learning Objective Text")
                     }
-                    if doc["standardCode"]:  # Avoid blank data rows
+                    if doc["standardCode"]:  
                         info_docs.append(doc)
 
             if info_docs:
                 cc_db.common_core_info.insert_many(info_docs)
-                print(
-                    f" -> Successfully loaded {len(info_docs)} structural standards benchmarks.")
+                print(f" -> Successfully loaded {len(info_docs)} structural standards benchmarks.")
 
         else:
             print(f"\nProcessing CSV metadata definitions and nesting by Grade Tree: {csv_path}...")
@@ -252,6 +251,7 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
             with open(csv_path, mode="r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
+                    # ⚠️ FIXED: Ensuring keys match the exact capitalization of your CSV data
                     grade = row.get("Grade Level")
                     domain_id = row.get("Domain ID")
                     domain_name = row.get("Domain Name")
@@ -283,7 +283,6 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
                         "standardLearningObjectiveText": objective_text
                     })
 
-            #
             final_documents = []
             for grade, domains_dict in tree.items():
                 formatted_domains = []
@@ -304,7 +303,6 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
                         "clusters": formatted_clusters
                     })
 
-                # Assemble the root grade container document
                 grade_doc = {
                     "gradeLevel": str(grade),
                     "domains": formatted_domains
@@ -315,10 +313,9 @@ def init_data_cc(cc_db:database.Database,csv_path="standards.csv", flatter_ver=F
                 cc_db.common_core_info.insert_many(final_documents)
                 print(f" -> Successfully consolidated curriculum data into {len(final_documents)} grade-level tree documents.")
     else:
-        print(
-            f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
+        print(f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
 
-def init_data_questions(cc_db:database.Database,json_glob_pattern="./mathcamps_data/*.conv.json"):
+def init_data_questions(cc_db:database.Database,json_glob_pattern=json_glob_pattern):
     json_files = glob.glob(json_glob_pattern)
     if json_files:
         print(
@@ -405,8 +402,10 @@ def init_databases():
     cc_db.drop_collection("common_core_questions")
 
     cc_db.create_collection("common_core_info", validator=cc_info_validator)
+    # cc_db.common_core_info.create_index(
+    #     [("standardCode", ASCENDING)], unique=True)
     cc_db.common_core_info.create_index(
-        [("standardCode", ASCENDING)], unique=True)
+        [("gradeLevel", ASCENDING)], unique=True)
 
     cc_db.create_collection("common_core_questions",
                             validator=cc_questions_validator)
@@ -468,5 +467,5 @@ def check_data():
             except Exception as e:
                 print(f"Collection: '{col_name}' Error reading data count: {e}")
 if __name__ == "__main__":
-    # check_data()
     init_databases()
+    # check_data()

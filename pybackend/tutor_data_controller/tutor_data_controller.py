@@ -1,0 +1,137 @@
+import os
+import bcrypt  # pip install bcrypt
+import os
+from pymongo import MongoClient, ASCENDING, database
+from dotenv import load_dotenv
+from pymongo import MongoClient
+from typing import List, Union
+load_dotenv()
+MONGO_ROOT_USER = os.environ.get("MONGO_URI", "root")
+MONGO_ROOT_PASSWORD = os.environ.get("MONGO_URI", "password")
+MONGO_HOST = os.environ.get("MONGO_URI", "localhost")
+MONGO_PORT = int(os.environ.get("MONGO_URI", "27017"))
+ENV = os.environ.get("MONGO_URI", "DEV")
+
+
+def get_mongo_uri():
+    # mongodb://root:password@localhost:27017/
+    url_builder = f"mongodb://{MONGO_ROOT_USER}:{MONGO_ROOT_PASSWORD}@{MONGO_HOST}/"
+    if ENV == "PRODUCTION":
+        url_builder += "?retryWrites=true&w=majority"
+    return os.environ.get("MONGO_URI", url_builder)
+
+
+MONGO_URI = get_mongo_uri()
+
+
+class TutorDataController:
+    def __init__(self, uri: str = None):
+        """
+        Initializes the MongoDB client connections for both databases.
+        Reads from an environment variable by default for security.
+        """
+        self.mongo_uri = uri or MONGO_URI
+        self.client = MongoClient(self.mongo_uri)
+        self.app_db = self.client["app_db"]
+        self.cc_db = self.client["common_core"]
+
+    def sign_in(self, email: str, plain_password: str) -> dict | None:
+        """
+        Authenticates a user by matching email and password hash.
+        If successful, it fetches and returns the user's profile and session context.
+        """
+        credential_record = self.app_db["credentials"].find_one(
+            {"email": email})
+        # Email not found
+        if not credential_record:
+            return None
+        password_bytes = plain_password.encode('utf-8')
+        hash_bytes = credential_record["passwordHash"].encode('utf-8')
+        # Password mismatch
+        if not bcrypt.checkpw(password_bytes, hash_bytes):
+            return None
+        user_profile = self.get_user_profile(credential_record["userId"])
+
+        return {
+            "userId": str(credential_record["userId"]),
+            "email": email,
+            "profile": user_profile
+        }
+
+    def get_user_profile(self, user_id) -> dict | None:
+        """
+        Retrieves a user's core application profile. 
+        Guarantees sensitive internal credential details are never leaked.
+        """
+        return self.app_db["users"].find_one({"_id": user_id}, {"_id": 0})
+
+    def get_cc_data(self) -> dict | None:
+        """
+        Retrieves all common core curriculum information across all grade levels 
+        and subjects simultaneously from the database.
+        """
+        # Fetch every grade-level tree document, excluding the internal MongoDB _id
+        cursor = self.cc_db["common_core_info"].find({}, {"_id": 0})
+        return list(cursor)
+
+    def get_question(self,
+                     grade: Union[str, List[str]],
+                     domain: Union[str, List[str]] = None,
+                     cluster: Union[str, List[str]] = None,
+                     standard_num: Union[str, List[str]] = None,
+                     question_sub_num_id: int = None,
+                     question_order: int = None,
+                     get_follow_up: bool = False) -> dict | None:
+        """
+        Retrieves a specific question using direct field queries.
+        Supports single strings, lists of allowed values, or None (any allowed).
+        Performs an efficient server-side random sample if exact identifiers are missing.
+        """
+        match_filter = {}
+
+        # Helper function to convert single values or lists into an MongoDB query
+        def build_field_query(value):
+            if value is None:
+                return None
+            if isinstance(value, list):
+                # Match any value in the array
+                return {"$in": [str(v) for v in value]}
+            return str(value)  # Direct single value match
+
+        # 1. Apply Curriculum Parameters
+        grade_query = build_field_query(grade)
+        if grade_query:
+            match_filter["grade"] = grade_query
+
+        domain_query = build_field_query(domain)
+        if domain_query:
+            match_filter["domain"] = domain_query
+
+        cluster_query = build_field_query(cluster)
+        if cluster_query:
+            match_filter["cluster"] = cluster_query
+
+        std_num_query = build_field_query(standard_num)
+        if std_num_query:
+            match_filter["standard_num"] = std_num_query
+
+        if question_sub_num_id is not None:
+            match_filter["question_sub_num_id"] = int(question_sub_num_id)
+
+        if question_order is not None:
+            match_filter["question_order"] = int(question_order)
+
+        match_filter["is_followup"] = bool(get_follow_up)
+
+        pipeline = [{"$match": match_filter}]
+
+        if question_sub_num_id is None and question_order is None:
+            pipeline.append({"$sample": {"size": 1}})
+
+        # Strip out the internal database ID for clean application consumption
+        pipeline.append({"$project": {"_id": 0}})
+
+        # 6. Execute against the collection
+        result = list(self.cc_db["common_core_questions"].aggregate(pipeline))
+
+        return result[0] if result else None
