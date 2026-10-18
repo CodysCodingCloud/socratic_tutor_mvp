@@ -1,11 +1,10 @@
--- primary list of topucs
 CREATE TABLE common_core_topics (
     topic_id SERIAL PRIMARY KEY,
     grade VARCHAR(50) NOT NULL,
     topic_name VARCHAR(255) NOT NULL,
     identifier VARCHAR(100) UNIQUE NOT NULL
 );
--- topics with descriptions
+
 CREATE TABLE common_core_descriptions (
     description_id SERIAL PRIMARY KEY,
     identifier VARCHAR(100) REFERENCES common_core_topics(identifier) ON DELETE CASCADE,
@@ -18,7 +17,6 @@ CREATE TABLE common_core_descriptions (
     standard_learning_objective_text TEXT NOT NULL
 );
 
--- cc question database
 CREATE TABLE common_core_math_questions (
     id VARCHAR(100) PRIMARY KEY,                        
     standard VARCHAR(50) NOT NULL,                      
