@@ -1,595 +1,325 @@
+"""MathCAMPS converter v2: exact arithmetic, equations, systems, precision metadata.
+
+Install: pip install pandas sympy
+Usage: python mathcamps_converter_v2.py input.json --out-prefix mathcamps_v2
+Input must be trusted: SymPy's parse_expr is not a sandbox.
 """
-MathCAMPS data conversion and validation pipeline.
-
-Dependencies:
-    pip install pandas sympy
-
-Security:
-    SymPy's parse_expr evaluates Python-like expressions internally. Only use this
-    module with trusted MathCAMPS symbolic expressions, not arbitrary user input.
-"""
-
 from __future__ import annotations
-
+import argparse
+import ast
 import json
+import math
 import re
-from typing import Any, Iterable
-
+from decimal import Decimal
+from typing import Any
 import pandas as pd
 import sympy as sp
-from sympy.parsing.sympy_parser import (
-    convert_xor,
-    parse_expr,
-    rationalize,
-    standard_transformations,
-)
+from sympy.parsing.sympy_parser import parse_expr, standard_transformations, convert_xor
 
-TRANSFORMATIONS = standard_transformations + (convert_xor, rationalize)
-
-ANSWER_TYPES = {"integer", "decimal", "fraction", "string", "unknown"}
-TYPE_MARKERS = {"integer", "decimal", "fraction", "string"}
+TRANSFORMATIONS = standard_transformations + (convert_xor,)
+IDENT = re.compile(r'^[A-Za-z_]\w*$')
+NUMBER = re.compile(r'(?<![\w.])(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?')
+ANSWERS = {'integer','decimal','fraction','string','unknown'}
 
 
-# ---------------------------------------------------------------------------
-# Input normalization
-# ---------------------------------------------------------------------------
-
-def flatten_mathcamps(data: Any) -> list[dict[str, Any]]:
-    """
-    Flatten MathCAMPS records into one list of problem dictionaries.
-
-    Accepts:
-      * a flat list of dictionaries;
-      * a nested list/tuple of groups of dictionaries;
-      * a pandas DataFrame.
-    """
-    if isinstance(data, pd.DataFrame):
-        return data.to_dict(orient="records")
-
-    if not isinstance(data, (list, tuple)):
-        raise TypeError("Input must be a DataFrame, list, or tuple.")
-
-    flattened: list[dict[str, Any]] = []
-
-    def visit(item: Any) -> None:
-        if isinstance(item, dict):
-            flattened.append(item)
-        elif isinstance(item, (list, tuple)):
-            for child in item:
-                visit(child)
-        elif item is None:
-            return
-        else:
-            raise TypeError(
-                f"Expected a problem dictionary or nested list, got {type(item).__name__}."
-            )
-
-    visit(data)
-    return flattened
+def flatten_mathcamps(data):
+    if isinstance(data, pd.DataFrame): return data.to_dict(orient='records')
+    if isinstance(data, dict): return [data]
+    if not isinstance(data, (list,tuple)): raise TypeError('Expected records or nested lists')
+    out=[]
+    for item in data: out.extend(flatten_mathcamps(item)) if item is not None else None
+    return out
 
 
-# ---------------------------------------------------------------------------
-# Symbolic-structure parsing and SymPy evaluation
-# ---------------------------------------------------------------------------
-
-def convert_mathcamps_to_json(raw_struct_str: Any) -> dict[str, Any]:
-    """
-    Convert a MathCAMPS symbolic-structure string into a JSON-compatible object.
-
-    Question entries may be variable names (['a']) or full expressions
-    (['a + b']). Expressions are preserved for evaluation by SymPy.
-    """
-    if raw_struct_str is None or (
-        isinstance(raw_struct_str, float) and pd.isna(raw_struct_str)
-    ):
-        raise ValueError("Symbolic structure is empty.")
-
-    if not isinstance(raw_struct_str, str):
-        raw_struct_str = str(raw_struct_str)
-
-    variables: list[dict[str, str]] = []
-    for match in re.finditer(
-        r"\[\[\s*var\s+([A-Za-z_]\w*)\s*=\s*(.*?)\s*\]\]",
-        raw_struct_str,
-        flags=re.DOTALL,
-    ):
-        name = match.group(1).strip()
-        expression = match.group(2).strip()
-        if not expression:
-            raise ValueError(f"Variable {name!r} has an empty expression.")
-        variables.append({"name": name, "expression": expression})
-
-    question_matches = list(re.finditer(
-        r"\[\[\s*question\s+([A-Za-z_]\w*)\s*=\s*\[(.*?)\]\s*\]\]",
-        raw_struct_str,
-        flags=re.DOTALL,
-    ))
-    if not question_matches:
-        raise ValueError("No [[question ...]] directive was found.")
-
-    question_match = question_matches[-1]
-    target = question_match.group(1).strip()
-    dependency_text = question_match.group(2).strip()
-
-    # Preserve each quoted expression in full, including operators and spaces.
-    dependencies = re.findall(r"['\"]([^'\"]*)['\"]", dependency_text)
-    if not dependencies and dependency_text:
-        raise ValueError(
-            f"Could not parse question expression(s) from {dependency_text!r}."
-        )
-    dependencies = [item.strip() for item in dependencies if item.strip()]
-
-    return {
-        "variables": variables,
-        "question": {"target": target, "depends_on": dependencies},
-    }
-
-
-def _evaluate_expression(expression: str, environment: dict[str, Any]) -> Any:
-    """Evaluate one trusted expression with prior variables available by name."""
-    if not isinstance(expression, str) or not expression.strip():
-        raise ValueError("Cannot evaluate an empty expression.")
-
-    result = parse_expr(
-        expression,
-        local_dict=dict(environment),
-        transformations=TRANSFORMATIONS,
-        evaluate=True,
-    )
-
-    # Numeric/symbolic expressions must be fully resolved before being accepted.
-    if isinstance(result, sp.Basic) and result.free_symbols:
-        unresolved = ", ".join(sorted(str(symbol) for symbol in result.free_symbols))
-        raise ValueError(f"Expression contains unresolved symbols: {unresolved}")
-
-    return sp.simplify(result) if isinstance(result, sp.Basic) else result
-
-
-def evaluate_json_struct(json_data: Any) -> dict[str, Any]:
-    """
-    Evaluate a parsed symbolic structure.
-
-    Each question dependency is evaluated as an expression against previously
-    evaluated variables. For example, ['a + b'] evaluates a + b rather than
-    looking for a variable literally named 'a + b'.
-    """
-    if isinstance(json_data, str):
-        data = json.loads(json_data)
+def parse_question_id(identifier, standard=None):
+    identifier=str(identifier).strip()
+    if standard and identifier.startswith(str(standard)+'-'):
+        prefix=str(standard); suffix=identifier[len(prefix)+1:]
     else:
-        data = json_data
-
-    if not isinstance(data, dict):
-        raise TypeError("Parsed symbolic structure must be a dictionary.")
-
-    environment: dict[str, Any] = {}
-    for variable in data.get("variables", []):
-        name = variable["name"]
-        if name in environment:
-            raise ValueError(f"Duplicate variable name: {name!r}")
-        environment[name] = _evaluate_expression(variable["expression"], environment)
-
-    question = data.get("question")
-    if not isinstance(question, dict):
-        raise ValueError("Symbolic structure is missing its question object.")
-
-    target = question.get("target")
-    dependencies = question.get("depends_on", [])
-    if not target:
-        raise ValueError("Question target is missing.")
-    if not dependencies:
-        raise ValueError("Question has no expressions to evaluate.")
-
-    evaluated_expressions: dict[str, Any] = {}
-    for expression in dependencies:
-        evaluated_expressions[expression] = _evaluate_expression(expression, environment)
-
-    if len(dependencies) == 1:
-        return {target: evaluated_expressions[dependencies[0]]}
-
-    return {target: evaluated_expressions}
+        bits=identifier.rsplit('-',2)
+        if len(bits)!=3: raise ValueError(f'Invalid id: {identifier}')
+        prefix=bits[0];suffix='-'.join(bits[1:])
+    m=re.fullmatch(r'(?:(integer|decimal|fraction|string)-)?(\d+)-(\d+)',suffix,re.I)
+    if not m: raise ValueError(f'Invalid id suffix: {identifier}')
+    parts=prefix.split('.')
+    if len(parts)<4: raise ValueError(f'Invalid standard: {prefix}')
+    return dict(grade=parts[0],domain=parts[1],cluster=parts[2],standard_num='.'.join(parts[3:]),
+                standard_full=prefix,question_sub_num_id=int(m[2]),question_order=int(m[3]),
+                answer_type_hint=m[1].lower() if m[1] else None)
 
 
-def _single_computed_value(evaluated: dict[str, Any]) -> Any:
-    """Extract a scalar answer when the question has exactly one dependency."""
-    if len(evaluated) != 1:
-        raise ValueError("Expected exactly one question target.")
-    value = next(iter(evaluated.values()))
-    if isinstance(value, dict):
-        raise ValueError("Question has multiple dependencies; no single answer can be inferred.")
-    return value
+def infer_answer_type(answer, id_type_hint=None, explicit_answer_type=None):
+    if explicit_answer_type is not None and str(explicit_answer_type).strip().lower() in ANSWERS:
+        return str(explicit_answer_type).strip().lower(),'explicit'
+    if id_type_hint in ANSWERS and id_type_hint != 'unknown': return id_type_hint,'id_suffix'
+    if answer is None: return 'unknown','inferred'
+    s=str(answer).strip()
+    if re.fullmatch(r'[+-]?\d+/\d+',s): return 'fraction','inferred'
+    if re.fullmatch(r'[+-]?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?',s): return 'decimal','inferred'
+    if re.fullmatch(r'[+-]?\d+',s): return 'integer','inferred'
+    return 'string','inferred'
 
 
-# ---------------------------------------------------------------------------
-# ID parsing and answer-type inference
-# ---------------------------------------------------------------------------
+def convert_mathcamps_to_json(raw_struct_str):
+    if not isinstance(raw_struct_str,str) or not raw_struct_str.strip(): raise ValueError('Empty symbolic structure')
+    variables=[]; equations=[]
+    directives=re.findall(r'\[\[\s*(var|question)\s+(.*?)(?=\]\](?:\s|$))\]\]',raw_struct_str,flags=re.S|re.I)
+    if not directives: raise ValueError('No directives found')
+    question=None
+    for kind,body in directives:
+        if kind.lower()=='var':
+            if '=' not in body: raise ValueError(f'Invalid var directive: {body}')
+            lhs,rhs=(x.strip() for x in body.split('=',1))
+            if not lhs or not rhs: raise ValueError(f'Invalid var directive: {body}')
+            if IDENT.fullmatch(lhs): variables.append({'name':lhs,'expression':rhs})
+            else: equations.append({'lhs':lhs,'rhs':rhs})
+        else:
+            m=re.fullmatch(r'\s*([A-Za-z_]\w*)\s*=\s*(\[.*\])\s*',body,re.S)
+            if not m: raise ValueError(f'Invalid question: {body}')
+            deps=ast.literal_eval(m[2])
+            if not isinstance(deps,list) or not all(isinstance(x,str) for x in deps):
+                raise ValueError('Question dependencies must be a list of strings')
+            question={'target':m[1],'depends_on':deps}
+    if question is None: raise ValueError('Missing question directive')
+    # A variable name on the left can also represent an equation, e.g. [[var x = x+2]].
+    return {'variables':variables,'equations':equations,'question':question}
 
-def parse_question_id(identifier: Any, standard: Any = None) -> dict[str, Any]:
+
+def _clean_decimal_token(token, max_sig=12):
+    """Remove obvious binary-float tails, only if extremely close to short decimal.
+    Does not truncate genuine high-precision inputs with no identifiable tail.
     """
-    Parse IDs such as:
-        6.EE.A.1-1-0
-        7.NS.A.3-decimal-0-1
-        7.NS.A.3-fraction-0-0
-
-    The standard column is preferred to identify the standard prefix. The
-    trailing numeric fields are interpreted as question_sub_num_id and
-    question_order. An optional type marker can occur before those fields.
-    """
-    if identifier is None or pd.isna(identifier):
-        raise ValueError("Question ID is missing.")
-
-    identifier = str(identifier).strip()
-    standard_text = (
-        str(standard).strip()
-        if standard is not None and not pd.isna(standard)
-        else None
-    )
-
-    suffix: str | None = None
-    if standard_text and identifier.startswith(standard_text + "-"):
-        suffix = identifier[len(standard_text) + 1:]
-
-    if suffix is None:
-        # Fallback: split from the right, preserving the standard portion.
-        parts = identifier.rsplit("-", 2)
-        if len(parts) != 3:
-            raise ValueError(f"Question ID does not match expected format: {identifier!r}")
-        prefix, sub_id, order = parts
-        suffix = f"{sub_id}-{order}"
-        if standard_text is None:
-            standard_text = prefix
-
-    suffix_match = re.fullmatch(
-        r"(?:(?P<type_hint>integer|decimal|fraction|string)-)?"
-        r"(?P<sub_id>\d+)-(?P<order>\d+)",
-        suffix,
-        flags=re.IGNORECASE,
-    )
-    if not suffix_match:
-        raise ValueError(
-            f"Question ID suffix must be [type-]sub_id-order: {identifier!r}"
-        )
-
-    if not standard_text:
-        raise ValueError(f"Could not determine standard from ID {identifier!r}")
-
-    standard_parts = standard_text.split(".")
-    if len(standard_parts) < 4:
-        raise ValueError(f"Standard does not match expected grade.domain.cluster.number format: {standard_text!r}")
-
-    return {
-        "grade": standard_parts[0],
-        "domain": standard_parts[1],
-        "cluster": standard_parts[2],
-        "standard_num": ".".join(standard_parts[3:]),
-        "standard_full": standard_text,
-        "question_sub_num_id": int(suffix_match.group("sub_id")),
-        "question_order": int(suffix_match.group("order")),
-        "answer_type_hint": (
-            suffix_match.group("type_hint").lower()
-            if suffix_match.group("type_hint")
-            else None
-        ),
-    }
+    digits=len(re.sub('[^0-9]','',token.split('e')[0].split('E')[0]).lstrip('0'))
+    if digits<14: return token,False
+    original=Decimal(token)
+    for places in range(4,max_sig+1):
+        rounded=round(original, places)
+        if rounded!=original and abs(rounded-original) <= Decimal('2e-14')*max(abs(original),Decimal(1)):
+            return format(rounded,'f'),True
+    return token,False
 
 
-def infer_answer_type(
-    answer: Any,
-    id_type_hint: Any = None,
-    explicit_answer_type: Any = None,
-) -> tuple[str, str]:
-    """
-    Infer answer type using this precedence:
-      1. explicit answer_type field;
-      2. type marker in the ID;
-      3. answer's textual representation;
-      4. unknown.
-    """
-    if explicit_answer_type is not None and not pd.isna(explicit_answer_type):
-        explicit = str(explicit_answer_type).strip().lower()
-        if explicit not in ANSWER_TYPES:
-            raise ValueError(f"Unsupported explicit answer_type: {explicit!r}")
-        return explicit, "explicit"
-
-    if id_type_hint is not None and not pd.isna(id_type_hint):
-        hint = str(id_type_hint).strip().lower()
-        if hint in TYPE_MARKERS:
-            return hint, "id_suffix"
-
-    if answer is None or (isinstance(answer, float) and pd.isna(answer)):
-        return "unknown", "inferred"
-
-    text = str(answer).strip()
-    if not text:
-        return "unknown", "inferred"
-    if re.fullmatch(r"[+-]?\d+/\d+", text):
-        return "fraction", "inferred"
-    if re.fullmatch(r"[+-]?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?", text):
-        return "decimal", "inferred"
-    if re.fullmatch(r"[+-]?\d+", text):
-        return "integer", "inferred"
-    return "string", "inferred"
+def _exactify(expr, cleanup=True):
+    changes=[]
+    def repl(m):
+        token=m.group(0)
+        revised,changed=_clean_decimal_token(token) if cleanup else (token,False)
+        if changed: changes.append({'original':token,'normalized':revised})
+        return f'Rational("{revised}")'
+    return NUMBER.sub(repl,expr),changes
 
 
-# ---------------------------------------------------------------------------
-# Answer normalization and verification
-# ---------------------------------------------------------------------------
-
-def normalize_sympy_answer(value: Any, answer_type: str) -> str | None:
-    """
-    Serialize a computed value for storage.
-
-    The exact SymPy result should be retained in memory for comparisons.
-    This function only creates a database-friendly representation.
-    """
-    if value is None:
-        return None
-
-    answer_type = str(answer_type).lower()
-    if answer_type not in ANSWER_TYPES:
-        raise ValueError(f"Unsupported answer type: {answer_type!r}")
-
-    if answer_type == "string":
-        return str(value)
-
-    if not isinstance(value, sp.Basic):
-        if answer_type == "unknown":
-            return str(value)
-        raise ValueError(f"Expected a SymPy value for answer type {answer_type!r}.")
-
-    value = sp.simplify(value)
-
-    if answer_type == "integer":
-        if value.is_integer is not True:
-            raise ValueError(f"Computed value {value} is not an integer.")
-        return str(value)
-
-    if answer_type == "fraction":
-        if value.is_Rational is not True:
-            raise ValueError(f"Computed value {value} is not rational.")
-        return f"{value.p}/{value.q}"
-
-    if answer_type == "decimal":
-        if value.is_number is not True:
-            raise ValueError(f"Computed value {value} is not numeric.")
-        return str(sp.N(value, 15))
-
-    if answer_type == "unknown":
-        if value.is_Rational:
-            return str(value.p) if value.q == 1 else f"{value.p}/{value.q}"
-        return str(value)
-
-    return str(value)
+def _parse(expr,env=None,cleanup=True):
+    formatted,changes=_exactify(str(expr),cleanup)
+    local={'Rational':sp.Rational,'sqrt':sp.sqrt,'Abs':sp.Abs,'pi':sp.pi,'E':sp.E}
+    if env: local.update(env)
+    value=parse_expr(formatted,local_dict=local,transformations=TRANSFORMATIONS,evaluate=True)
+    return value,changes
 
 
-def verify_sympy_answer(
-    original_answer: Any,
-    computed_answer: Any,
-    answer_type: str,
-) -> tuple[str, str]:
-    """
-    Compare the source answer with a computed SymPy answer.
+def _serialize_scalar(x):
+    x=sp.simplify(x)
+    return str(x) if x.is_Rational is not True else (str(x.p) if x.q==1 else f'{x.p}/{x.q}')
 
-    Returns (status, detail), where status is one of:
-      pass, fail, not_evaluated, error
-    """
-    if original_answer is None or (
-        isinstance(original_answer, float) and pd.isna(original_answer)
-    ):
-        return "not_evaluated", "Source answer is missing."
+# count=5
+def evaluate_json_struct(data, *, return_metadata=False, positive_only=False , is_real=False):
+    if isinstance(data,str): data=json.loads(data)
+    env={}; equations=[]; normalization=[]
+    variables=data.get('variables',[]); deps=data['question']['depends_on']; target=data['question']['target']
+    # Identify unknowns from question expressions, excluding assigned values.
+    assignments=[]
+    for v in variables:
+        name=v['name']; expr=v['expression']
+        value,changes=_parse(expr,env); normalization.extend(changes)
+        if value.free_symbols: equations.append(sp.Eq(sp.Symbol(name),value,evaluate=False))
+        else:
+            env[name]=sp.simplify(value)
+        assignments.append(name)
+    for eq in data.get('equations',[]):
+        lhs,ch1=_parse(eq['lhs'],env); rhs,ch2=_parse(eq['rhs'],env)
+        normalization.extend(ch1+ch2)
+        equations.append(sp.Eq(lhs,rhs,evaluate=False))
+    # An assigned name that occurs on the right can be an unknown in an equation.
+    # For legacy equations encoded as [[var 16 = ...]], parsing already made an equation.
+    if equations:
+        query_symbols=[]
+        for d in deps:
+            expr,_=_parse(d,env)
+            query_symbols.extend(sorted(expr.free_symbols,key=str))
+        unknowns=list(dict.fromkeys(query_symbols))
+        if not unknowns: raise ValueError('Equation question has no unknown symbols')
+        # global count
+        # if count>0:
+        #     print(data, '\n\n')
+        #     count = count-1
+        if is_real:
+            symbol_mapping = {
+                sym: sp.Symbol(sym.name, real=True) 
+                for sym in unknowns
+            }
+            equations = [eq.subs(symbol_mapping) for eq in equations]
+            unknowns = [symbol_mapping[sym] for sym in unknowns]
+            # print("real")
+        solutions=sp.solve(equations,unknowns,dict=True)
+        if not solutions: raise ValueError('No solution to equation(s)')
+        if positive_only:
+            solutions=[s for s in solutions if all(sp.ask(sp.Q.positive(s.get(u))) is True for u in unknowns)]
+        if len(solutions)!=1 or any(u not in solutions[0] for u in unknowns):
+            raise ValueError(f'Ambiguous solutions: {solutions}; add constraints to select one')
+        solution=solutions[0]
+        values={d:sp.simplify(_parse(d,{**env,**{str(k):v for k,v in solution.items()}})[0]) for d in deps}
+    else:
+        values={}
+        for d in deps:
+            val,changes=_parse(d,env); normalization.extend(changes)
+            if val.free_symbols: raise ValueError(f'Unresolved symbols: {val.free_symbols}')
+            values[d]=sp.simplify(val)
+    result=values[deps[0]] if len(deps)==1 else values
+    output={target:result}
+    return (output,{'normalized_decimal_literals':normalization,'equation_count':len(equations)}) if return_metadata else output
 
-    answer_type = str(answer_type or "unknown").lower()
-    expected_text = str(original_answer).strip()
 
-    if answer_type == "string":
-        if isinstance(computed_answer, str):
-            actual_text = computed_answer.strip()
-            if expected_text == actual_text:
-                return "pass", "String answers match."
-            return "fail", f"Expected {expected_text!r}; computed {actual_text!r}."
-        return "not_evaluated", "String answer cannot be verified against a non-string computed result."
-
-    if isinstance(computed_answer, dict):
-        return "not_evaluated", "Multiple dependencies produced a mapping rather than one answer."
-
+def _as_mapping(text):
     try:
-        expected = parse_expr(
-            expected_text,
-            transformations=TRANSFORMATIONS,
-            evaluate=True,
-        )
-        if not isinstance(expected, sp.Basic):
-            return "not_evaluated", "Source answer did not parse as a SymPy expression."
+        node=ast.parse(str(text).strip(),mode='eval').body
+        if not isinstance(node,ast.Dict): return None
+        out={}
+        for key,value in zip(node.keys,node.values):
+            if isinstance(key,ast.Name): name=key.id
+            elif isinstance(key,ast.Constant): name=str(key.value)
+            else: return None
+            out[name]=sp.sympify(ast.unparse(value),rational=True)
+        return out
+    except (SyntaxError,ValueError,TypeError,SympifyError): return None
 
-        # Enforce answer-type constraints on the source answer as well as the result.
-        if answer_type == "integer":
-            if expected.is_integer is not True:
-                return "fail", f"Source answer {expected_text!r} is not an integer."
-            if not isinstance(computed_answer, sp.Basic) or computed_answer.is_integer is not True:
-                return "fail", f"Computed result {computed_answer!s} is not an integer."
-        elif answer_type == "fraction":
-            if expected.is_Rational is not True:
-                return "fail", f"Source answer {expected_text!r} is not rational."
-            if not isinstance(computed_answer, sp.Basic) or computed_answer.is_Rational is not True:
-                return "fail", f"Computed result {computed_answer!s} is not rational."
-        elif answer_type == "decimal":
-            if expected.is_number is not True:
-                return "fail", f"Source answer {expected_text!r} is not numeric."
-            if not isinstance(computed_answer, sp.Basic) or computed_answer.is_number is not True:
-                return "fail", f"Computed result {computed_answer!s} is not numeric."
-
-        difference = sp.simplify(expected - computed_answer)
-        if difference == 0 or difference.is_zero is True:
-            return "pass", f"Source answer and computed result are equivalent ({expected} = {computed_answer})."
-        if difference.is_zero is False:
-            return "fail", f"Source answer is {expected}; computed result is {computed_answer}."
-        return "not_evaluated", f"SymPy could not establish equality: {expected} versus {computed_answer}."
-
-    except Exception as exc:
-        return "error", f"Could not verify answer: {type(exc).__name__}: {exc}"
+# Alias for compatibility with environments that do not expose SympifyError at module scope.
+SympifyError=sp.SympifyError
 
 
-# ---------------------------------------------------------------------------
-# Full conversion pipeline
-# ---------------------------------------------------------------------------
+def _sig_decimal(x,sig):
+    if sp.simplify(x)==0: return '0'
+    d=Decimal(str(sp.N(x,max(30,sig+10))))
+    power=d.adjusted()-sig+1
+    quant=Decimal(1).scaleb(power)
+    return format(d.quantize(quant).normalize(),'f')
 
-def convert_mathcamps_to_new(input_data: Any) -> pd.DataFrame:
-    """
-    Convert nested or flat MathCAMPS records into a normalized DataFrame.
 
-    Expected source columns include:
-        id, standard, symbolic-struct, new symbolic struct, answer, tag
+def _decimal_tolerance(expected, sig):
+    magnitude=abs(float(expected))
+    power=math.floor(math.log10(magnitude)) if magnitude else 0
+    return sp.Rational(1,2)*sp.Pow(10,power-sig+1)
 
-    The parser uses 'new symbolic struct' first and falls back to
-    'symbolic-struct'. Existing source fields are retained.
-    """
-    records = flatten_mathcamps(input_data)
-    if not records:
-        return pd.DataFrame()
 
-    output_rows: list[dict[str, Any]] = []
+def _verify(source,computed,answer_type, sig, allowed):
+    if source is None or str(source).strip()=='': return 'not_evaluated','Missing source answer','missing'
+    if isinstance(computed,dict):
+        expected=_as_mapping(source)
+        if expected is None: return 'not_evaluated','Source answer is not a readable variable-value mapping','unparsed_mapping'
+        if set(expected)!=set(computed): return 'fail','Solution variables differ','exact'
+        good=all(sp.simplify(expected[k]-computed[k])==0 for k in expected)
+        return ('pass' if good else 'fail'),f'System comparison: expected {expected}; computed {computed}','exact'
+    if answer_type=='string': return 'not_evaluated','Non-numeric string answer','unparsed_string'
+    try: expected=_parse(str(source),cleanup=False)[0]
+    except Exception as exc: return 'error',f'Answer parse failed: {exc}','error'
+    if expected.free_symbols: return 'not_evaluated','Non-numeric expected answer','symbolic'
+    diff=sp.simplify(expected-computed)
+    if diff==0: return 'pass','Exact mathematical equality','exact'
+    # Exact fractional evaluation permitted regardless of declared decimal output.
+    if answer_type=='decimal' and 'fraction' in allowed and '/' in str(source):
+        return 'fail',f'Fractions are permitted but {expected} != {computed}','exact_fraction'
+    if answer_type=='decimal':
+        # Compare to the precision of the provided decimal, capped at configured max.
+        supplied=len(re.sub('[^0-9]','',str(source).split('.')[1].split('e')[0].split('E')[0]).rstrip('0')) if '.' in str(source) else sig
+        effective=min(sig,max(1,supplied))
+        tol=_decimal_tolerance(expected,effective)
+        if abs(diff)<=tol:
+            return 'pass',f'Decimal agrees within {effective} significant digits; absolute difference {abs(diff)}','decimal_precision'
+        return 'fail',f'Decimal mismatch: source {expected}, computed {computed}, difference {abs(diff)} > tolerance {tol}','decimal_precision'
+    return 'fail',f'Exact mismatch: source {expected}, computed {computed}','exact'
 
-    for source in records:
-        row = dict(source)
-        identifier = row.get("id")
-        standard = row.get("standard")
 
-        parsed_id = parse_question_id(identifier, standard)
-        row.update(parsed_id)
+def _accepted_types(row, inferred):
+    allowed=row.get('accepted_answer_types')
+    if isinstance(allowed,str):
+        try: allowed=json.loads(allowed)
+        except json.JSONDecodeError: allowed=[x.strip() for x in allowed.split(',')]
+    if not allowed or not isinstance(allowed,list): allowed=[inferred]
+    if row.get('allow_fraction_answer') is True and 'fraction' not in allowed: allowed.append('fraction')
+    return allowed
 
-        answer_type, answer_type_source = infer_answer_type(
-            answer=row.get("answer"),
-            id_type_hint=parsed_id.get("answer_type_hint"),
-            explicit_answer_type=row.get("answer_type"),
-        )
-        row["answer_type"] = answer_type
-        row["answer_type_source"] = answer_type_source
-        row["is_followup"] = parsed_id["question_order"] != 0
 
-        # Follow-up parent heuristic: same ID prefix and sub-ID, with order 0.
-        if row["is_followup"]:
-            marker = parsed_id.get("answer_type_hint")
-            parent_suffix = (
-                f"{marker}-" if marker else ""
-            ) + f"{parsed_id['question_sub_num_id']}-0"
-            row["parent_id"] = f"{parsed_id['standard_full']}-{parent_suffix}"
-        else:
-            row["parent_id"] = None
-
-        raw_structure = row.get("new symbolic struct")
-        if raw_structure is None or (
-            isinstance(raw_structure, float) and pd.isna(raw_structure)
-        ):
-            raw_structure = row.get("symbolic-struct")
-
-        row["symbolic_struct_source"] = raw_structure
-        row["parsed_symbolic_struct"] = None
-        row["computed_answer_sympy"] = None
-        row["computed_answer"] = None
-        row["answer_verification_status"] = "not_evaluated"
-        row["answer_verification_detail"] = ""
-
+def convert_mathcamps_to_new(input_data, *, max_significant_digits=6, positive_roots_for_context=True):
+    if not isinstance(max_significant_digits,int) or max_significant_digits<1: raise ValueError('max_significant_digits must be a positive integer')
+    rows=[]
+    for source in flatten_mathcamps(input_data):
+        row=dict(source)
+        row.update(parse_question_id(row['id'],row.get('standard')))
+        kind,origin=infer_answer_type(row.get('answer'),row['answer_type_hint'],row.get('answer_type'))
+        row.update(answer_type=kind,answer_type_source=origin)
+        row['is_followup']=row['question_order']!=0
+        marker=f"{row['answer_type_hint']}-" if row['answer_type_hint'] else ''
+        row['parent_id']=(f"{row['standard_full']}-{marker}{row['question_sub_num_id']}-0" if row['is_followup'] else None)
+        raw=row.get('new symbolic struct') or row.get('symbolic-struct')
+        row.update(symbolic_struct_source=raw,parsed_symbolic_struct=None,parsed_symbolic_struct_json=None,
+                   computed_answer_sympy=None,computed_answer=None,computed_answer_fraction=None,
+                   answer_verification_status='not_evaluated',answer_verification_detail='',
+                   answer_verification_method=None,decimal_precision_applied=False,
+                   max_significant_digits=max_significant_digits if kind=='decimal' else None,
+                   normalized_decimal_literals=[],equation_count=0)
+        allowed=_accepted_types(row,kind); row['accepted_answer_types']=allowed
         try:
-            parsed = convert_mathcamps_to_json(raw_structure)
-            row["parsed_symbolic_struct"] = parsed
-
-            evaluated = evaluate_json_struct(parsed)
-            computed = _single_computed_value(evaluated)
-            row["computed_answer_sympy"] = str(computed)
-            row["computed_answer"] = normalize_sympy_answer(computed, answer_type)
-
-            status, detail = verify_sympy_answer(
-                original_answer=row.get("answer"),
-                computed_answer=computed,
-                answer_type=answer_type,
-            )
-            row["answer_verification_status"] = status
-            row["answer_verification_detail"] = detail
-
+            parsed=convert_mathcamps_to_json(raw)
+            row['parsed_symbolic_struct']=parsed
+            row['parsed_symbolic_struct_json']=json.dumps(parsed,ensure_ascii=False)
+            # Only use contextual positivity for roots where the statement explicitly indicates a length.
+            positive=positive_roots_for_context and bool(re.search(r'\b(length|side|distance|width|height)\b',str(row.get('statement','')),re.I))
+            # check if real
+            is_real = row.get('accepted_answer_types') in [["integer"], ["number"], "integer", "number"]
+            evaluated,metadata=evaluate_json_struct(parsed,return_metadata=True,positive_only=positive,is_real=is_real)
+            row.update(metadata)
+            computed=next(iter(evaluated.values()))
+            if isinstance(computed,dict):
+                row['computed_answer_sympy']=str(computed)
+                row['computed_answer']=str({k:_serialize_scalar(v) for k,v in computed.items()})
+            else:
+                row['computed_answer_sympy']=_serialize_scalar(computed)
+                row['computed_answer_fraction']=_serialize_scalar(computed) if computed.is_Rational else None
+                if kind=='decimal':
+                    if 'fraction' in allowed and row.get('prefer_exact_fraction') is True and computed.is_Rational:
+                        row['computed_answer']=_serialize_scalar(computed)
+                    else:
+                        row['computed_answer']=_sig_decimal(computed,max_significant_digits)
+                        row['decimal_precision_applied']=True
+                else:
+                    row['computed_answer']=_serialize_scalar(computed)
+            status,detail,method=_verify(row.get('answer'),computed,kind,max_significant_digits,allowed)
+            row.update(answer_verification_status=status,answer_verification_detail=detail,answer_verification_method=method)
         except Exception as exc:
-            row["answer_verification_status"] = "error"
-            row["answer_verification_detail"] = (
-                f"{type(exc).__name__}: {exc}"
-            )
-
-        # Store parsed structure as JSON text for easier SQL insertion/export.
-        if isinstance(row["parsed_symbolic_struct"], dict):
-            row["parsed_symbolic_struct_json"] = json.dumps(
-                row["parsed_symbolic_struct"],
-                ensure_ascii=False,
-            )
-        else:
-            row["parsed_symbolic_struct_json"] = None
-
-        output_rows.append(row)
-
-    return pd.DataFrame(output_rows)
+            row.update(answer_verification_status='error',answer_verification_detail=f'{type(exc).__name__}: {exc}')
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
-def validation_summary(converted_df: pd.DataFrame) -> pd.DataFrame:
-    """Return counts of answer-verification outcomes."""
-    if converted_df.empty or "answer_verification_status" not in converted_df:
-        return pd.DataFrame(columns=["answer_verification_status", "count"])
-
-    return (
-        converted_df["answer_verification_status"]
-        .value_counts(dropna=False)
-        .rename_axis("answer_verification_status")
-        .reset_index(name="count")
-    )
+def validation_summary(df):
+    return df['answer_verification_status'].value_counts().rename_axis('answer_verification_status').reset_index(name='count')
 
 
-def export_converted_data(
-    converted_df: pd.DataFrame,
-    csv_path: str = "mathcamps_converted.csv",
-    json_path: str = "mathcamps_converted.json",
-) -> None:
-    """
-    Export the converted data.
-
-    CSV is convenient for staging/import. JSON preserves nested parsed objects
-    more naturally; the parsed_symbolic_struct_json column is also included.
-    """
-    export_df = converted_df.copy()
-
-    # Keep the DataFrame exportable even when source rows contain SymPy objects.
-    if "computed_answer_sympy" in export_df:
-        export_df["computed_answer_sympy"] = export_df["computed_answer_sympy"].map(
-            lambda value: str(value) if value is not None else None
-        )
-    if "parsed_symbolic_struct" in export_df:
-        export_df["parsed_symbolic_struct"] = export_df[
-            "parsed_symbolic_struct"
-        ].map(
-            lambda value: json.dumps(value, ensure_ascii=False)
-            if isinstance(value, (dict, list))
-            else value
-        )
-
-    export_df.to_csv(csv_path, index=False)
-    export_df.to_json(json_path, orient="records", indent=2, force_ascii=False)
+def export_converted_data(df,csv_path='mathcamps_converted.csv',json_path='mathcamps_converted.json'):
+    out=df.copy()
+    for col in out.columns:
+        out[col]=out[col].map(lambda x:json.dumps(x,ensure_ascii=False) if isinstance(x,(dict,list)) else x)
+    out.to_csv(csv_path,index=False)
+    with open(json_path,'w',encoding='utf-8') as f:
+        json.dump([{k:(None if (v is None or (isinstance(v,float) and pd.isna(v))) else v) for k,v in record.items()} for record in df.to_dict(orient='records')],f,indent=2,ensure_ascii=False,default=str)
 
 
-# ---------------------------------------------------------------------------
-# Example usage
-# ---------------------------------------------------------------------------
-
-if __name__ == "__main__":
-    # Import your sampledata variable or load it from a JSON file:
-    #
-    # with open("mathcamps_raw.json", "r", encoding="utf-8") as f:
-    #     sampledata = json.load(f)
-    #
-    # converted = convert_mathcamps_to_new(sampledata)
-    # print(validation_summary(converted).to_string(index=False))
-    # print(converted[[
-    #     "id", "answer_type", "is_followup", "parent_id",
-    #     "answer", "computed_answer", "answer_verification_status",
-    #     "answer_verification_detail",
-    # ]].to_string(index=False))
-    # export_converted_data(converted)
-    #
-    # Set sampledata to your loaded nested list before running this file.
-    print(
-        "MathCAMPS conversion module loaded. Import convert_mathcamps_to_new() "
-        "and pass it your nested sampledata list."
-    )
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('input_json')
+    ap.add_argument('--out-prefix',default='mathcamps_converted_v2')
+    ap.add_argument('--max-significant-digits',type=int,default=6)
+    args=ap.parse_args()
+    with open(args.input_json,encoding='utf-8') as f: data=json.load(f)
+    result=convert_mathcamps_to_new(data,max_significant_digits=args.max_significant_digits)
+    export_converted_data(result,args.out_prefix+'.csv',args.out_prefix+'.json')
+    print(validation_summary(result).to_string(index=False))

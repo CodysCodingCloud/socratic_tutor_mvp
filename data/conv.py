@@ -18,6 +18,7 @@ from mathcamps_converter import (
     validation_summary,
     export_converted_data,
 )
+sp.core.cache.clear_cache()
 TRANSFORMATIONS = standard_transformations + (convert_xor, rationalize)
 ANSWER_TYPES = {"integer", "decimal", "fraction", "string", "unknown"}
 TYPE_MARKERS = {"integer", "decimal", "fraction", "string"}
