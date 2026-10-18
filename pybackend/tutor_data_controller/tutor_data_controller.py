@@ -4,7 +4,10 @@ import os
 from pymongo import MongoClient, ASCENDING, database
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from pymongo.errors import DuplicateKeyError
+from bson import ObjectId
 from typing import List, Union
+
 load_dotenv()
 MONGO_ROOT_USER = os.environ.get("MONGO_URI", "root")
 MONGO_ROOT_PASSWORD = os.environ.get("MONGO_URI", "password")
@@ -35,33 +38,69 @@ class TutorDataController:
         self.app_db = self.client["app_db"]
         self.cc_db = self.client["common_core"]
 
+        # Use a unique index to prevent race condition when registering emails
+        self.app_db["credentials"].create_index([("email", ASCENDING)], unique=True, name="unique_email")
+
     def sign_in(self, email: str, plain_password: str) -> dict | None:
         """
         Authenticates a user by matching email and password hash.
         If successful, it fetches and returns the user's profile and session context.
         """
-        credential_record = self.app_db["credentials"].find_one(
-            {"email": email})
+        credential_record = self.get_user_by_email(email)
+
         # Email not found
         if not credential_record:
             return None
+
         password_bytes = plain_password.encode('utf-8')
         hash_bytes = credential_record["passwordHash"].encode('utf-8')
+
         # Password mismatch
         if not bcrypt.checkpw(password_bytes, hash_bytes):
             return None
-        user_profile = self.get_user_profile(credential_record["userId"])
 
+        user_profile = self.get_user_profile(credential_record["userId"])
         return {
             "userId": str(credential_record["userId"]),
             "email": email,
             "profile": user_profile
         }
 
+    def sign_up(self, first_name: str, last_name: str, email: str, password: str, grade_level: int) -> str | None:
+        if self.get_user_by_email(email) is not None:
+            # User already exists!
+            return None
+
+        password_bytes = password.encode('utf-8')
+        salt = bcrypt.gensalt()
+        hashed_password = bcrypt.hashpw(password_bytes, salt)
+
+        user_id = ObjectId()
+
+        try:
+            self.app_db["credentials"].insert_one({
+                "email": email,
+                "passwordHash": hashed_password.decode('utf-8'),
+                "userId": user_id,
+            })
+        except DuplicateKeyError:
+            return None
+
+        self.app_db["users"].insert_one({
+            "_id": user_id,
+            "first_name": first_name,
+            "last_name": last_name,
+            "grade_level": grade_level,
+        })
+        return str(user_id)
+
+    def get_user_by_email(self, email: str) -> dict | None:
+        return self.app_db["credentials"].find_one({"email": email})
+    
+
     def get_user_profile(self, user_id) -> dict | None:
         """
-        Retrieves a user's core application profile. 
-        Guarantees sensitive internal credential details are never leaked.
+        Retrieves a user's profile from the db. 
         """
         return self.app_db["users"].find_one({"_id": user_id}, {"_id": 0})
 

@@ -3,5 +3,5 @@ from .tutor_data_controller import (
 )
 
 __all__ = [
-    TutorDataController
+    "TutorDataController"
 ]

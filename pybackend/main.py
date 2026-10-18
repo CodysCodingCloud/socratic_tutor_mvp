@@ -1,29 +1,12 @@
-from fastapi import FastAPI
-from pydantic import BaseModel, EmailStr
+from fastapi import FastAPI, HTTPException
 
-app = FastAPI(title="Backend API Skeleton")
+from agent import Agent
+from request_types import LoginRequest, RegisterRequest, SendMessageRequest
+from server import Server
 
+app = FastAPI(title="Socratic Tutor Server")
+server = Server()
 
-# --- Request / Response Models ---
-
-class SendMessageRequest(BaseModel):
-    message: str
-
-
-class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str
-
-
-class RegisterRequest(BaseModel):
-    first_name: str
-    last_name: str
-    email: EmailStr
-    password: str
-    grade_level: str | int
-
-
-# --- Routes ---
 
 @app.post("/send_message")
 async def send_message(payload: SendMessageRequest):
@@ -39,22 +22,23 @@ async def fetch_response():
 
 @app.post("/login")
 async def login(payload: LoginRequest):
-    # TODO: Implement authentication logic
-    return {"status": "success", "email": payload.email, "token": "placeholder_token"}
+    user = server.login(payload)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    return {"user": user, "token": "placeholder_token"}
 
 
-@app.post("/register")
+@app.post("/register", status_code=201)
 async def register(payload: RegisterRequest):
-    # TODO: Implement user registration logic
-    return {
-        "status": "success",
-        "user": {
-            "first_name": payload.first_name,
-            "last_name": payload.last_name,
-            "email": payload.email,
-            "grade_level": payload.grade_level,
-        },
-    }
+    user_id = server.register(payload)
+    if user_id is None:
+        raise HTTPException(
+            status_code=409,
+            detail="An account with this email already exists",
+        )
+
+    return {"user": user_id}
 
 
 if __name__ == "__main__":
