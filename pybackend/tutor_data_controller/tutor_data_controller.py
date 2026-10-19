@@ -1,10 +1,8 @@
 import os
 import bcrypt  # pip install bcrypt
-import os
 from datetime import datetime, timezone
-from pymongo import MongoClient, ASCENDING, database
+from pymongo import MongoClient, ASCENDING
 from dotenv import load_dotenv
-from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError
 from bson import ObjectId
 from bson.errors import InvalidId
@@ -41,7 +39,9 @@ class TutorDataController:
         self.cc_db = self.client["common_core"]
 
         # Use a unique index to prevent race condition when registering emails
-        self.app_db["credentials"].create_index([("email", ASCENDING)], unique=True, name="unique_email")
+        self.app_db["credentials"].create_index(
+            [("email", ASCENDING)], unique=True, name="unique_email"
+        )
 
     def sign_in(self, email: str, plain_password: str) -> dict | None:
         """
@@ -54,8 +54,8 @@ class TutorDataController:
         if not credential_record:
             return None
 
-        password_bytes = plain_password.encode('utf-8')
-        hash_bytes = credential_record["passwordHash"].encode('utf-8')
+        password_bytes = plain_password.encode("utf-8")
+        hash_bytes = credential_record["passwordHash"].encode("utf-8")
 
         # Password mismatch
         if not bcrypt.checkpw(password_bytes, hash_bytes):
@@ -65,44 +65,54 @@ class TutorDataController:
         return {
             "userId": str(credential_record["userId"]),
             "email": email,
-            "profile": user_profile
+            "profile": user_profile,
         }
 
-    def sign_up(self, first_name: str, last_name: str, email: str, password: str, grade_level: int) -> str | None:
+    def sign_up(
+        self,
+        first_name: str,
+        last_name: str,
+        email: str,
+        password: str,
+        grade_level: int,
+    ) -> str | None:
         if self.get_user_by_email(email) is not None:
             # User already exists!
             return None
 
-        password_bytes = password.encode('utf-8')
+        password_bytes = password.encode("utf-8")
         salt = bcrypt.gensalt()
         hashed_password = bcrypt.hashpw(password_bytes, salt)
 
         user_id = ObjectId()
 
         try:
-            self.app_db["credentials"].insert_one({
-                "email": email,
-                "passwordHash": hashed_password.decode('utf-8'),
-                "userId": user_id,
-            })
+            self.app_db["credentials"].insert_one(
+                {
+                    "email": email,
+                    "passwordHash": hashed_password.decode("utf-8"),
+                    "userId": user_id,
+                }
+            )
         except DuplicateKeyError:
             return None
 
-        self.app_db["users"].insert_one({
-            "_id": user_id,
-            "first_name": first_name,
-            "last_name": last_name,
-            "grade_level": grade_level,
-        })
+        self.app_db["users"].insert_one(
+            {
+                "_id": user_id,
+                "first_name": first_name,
+                "last_name": last_name,
+                "grade_level": grade_level,
+            }
+        )
         return str(user_id)
 
     def get_user_by_email(self, email: str) -> dict | None:
         return self.app_db["credentials"].find_one({"email": email})
-    
 
     def get_user_profile(self, user_id) -> dict | None:
         """
-        Retrieves a user's profile from the db. 
+        Retrieves a user's profile from the db.
         """
         return self.app_db["users"].find_one({"_id": user_id}, {"_id": 0})
 
@@ -124,14 +134,16 @@ class TutorDataController:
 
         conversation_id = ObjectId()
         now = datetime.now(timezone.utc)
-        self.app_db["conversations"].insert_one({
-            "_id": conversation_id,
-            "userId": user_object_id,
-            "messages": [],
-            "createdAt": now,
-            "updatedAt": now,
-            "version": 0,
-        })
+        self.app_db["conversations"].insert_one(
+            {
+                "_id": conversation_id,
+                "userId": user_object_id,
+                "messages": [],
+                "createdAt": now,
+                "updatedAt": now,
+                "version": 0,
+            }
+        )
         return str(conversation_id)
 
     def get_conversation(self, conversation_id: str, user_id: str) -> dict | None:
@@ -141,10 +153,25 @@ class TutorDataController:
         if conversation_object_id is None or user_object_id is None:
             return None
 
-        return self.app_db["conversations"].find_one({
-            "_id": conversation_object_id,
-            "userId": user_object_id,
-        })
+        return self.app_db["conversations"].find_one(
+            {
+                "_id": conversation_object_id,
+                "userId": user_object_id,
+            }
+        )
+
+    def list_conversations(self, user_id: str) -> list[str]:
+        """Return the ids of all conversations that belong to the user."""
+        user_object_id = self._to_object_id(user_id)
+        if user_object_id is None:
+            return []
+
+        cursor = (
+            self.app_db["conversations"]
+            .find({"userId": user_object_id}, {"_id": 1})
+            .sort("updatedAt", -1)
+        )
+        return [str(document["_id"]) for document in cursor]
 
     def save_messages(
         self,
@@ -173,21 +200,23 @@ class TutorDataController:
 
     def get_cc_data(self) -> dict | None:
         """
-        Retrieves all common core curriculum information across all grade levels 
+        Retrieves all common core curriculum information across all grade levels
         and subjects simultaneously from the database.
         """
         # Fetch every grade-level tree document, excluding the internal MongoDB _id
         cursor = self.cc_db["common_core_info"].find({}, {"_id": 0})
         return list(cursor)
 
-    def get_question(self,
-                     grade: Union[str, List[str]],
-                     domain: Union[str, List[str]] = None,
-                     cluster: Union[str, List[str]] = None,
-                     standard_num: Union[str, List[str]] = None,
-                     question_sub_num_id: int = None,
-                     question_order: int = None,
-                     get_follow_up: bool = False) -> dict | None:
+    def get_question(
+        self,
+        grade: Union[str, List[str]],
+        domain: Union[str, List[str]] = None,
+        cluster: Union[str, List[str]] = None,
+        standard_num: Union[str, List[str]] = None,
+        question_sub_num_id: int = None,
+        question_order: int = None,
+        get_follow_up: bool = False,
+    ) -> dict | None:
         """
         Retrieves a specific question using direct field queries.
         Supports single strings, lists of allowed values, or None (any allowed).

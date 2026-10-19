@@ -70,19 +70,25 @@ class Server:
             "grade_level": payload.grade_level,
         }
 
+    def create_conversation(self, user_id: str) -> str:
+        """Create a new conversation and return its id."""
+        return self.controller.create_conversation(user_id)
+
+    def list_conversations(self, user_id: str) -> list[str]:
+        """Return the ids of all conversations that belong to the user."""
+        return self.controller.list_conversations(user_id)
+
     async def send_message(
         self,
         user_id: str,
         payload: SendMessageRequest,
     ) -> dict:
         """Run one tutor turn and save the new messages."""
-        if payload.conversationId is None:
-            conversation_id = self.controller.create_conversation(user_id)
-        else:
-            conversation_id = payload.conversationId
+        conversation_id = payload.conversationId
 
-        # One lock per conversation. This blocks two turns for the same
-        # conversation from changing the same message list at the same time.
+        # For now, locks are used to prevent a conversation from getting requests at the same time
+        # TODO: this doesn't prevent syncing problems (e.g. client A sends message while client B is still on the old state,
+        # and so client B sending a message may lead to a surprising response per the actual message history).
         lock = self._locks.setdefault(conversation_id, asyncio.Lock())
         if lock.locked():
             raise ConversationBusy()
@@ -100,6 +106,7 @@ class Server:
                 )
             except OpenAIError as error:
                 raise AgentFailure(str(error))
+
             agent.start_turn(payload.message)
             event = await agent.step([])
 
@@ -108,9 +115,7 @@ class Server:
 
             messages = agent.messages()
             usage = agent.usage()
-            usage_data = (
-                usage.model_dump() if hasattr(usage, "model_dump") else None
-            )
+            usage_data = usage.model_dump() if hasattr(usage, "model_dump") else None
             self.controller.save_messages(conversation_id, messages, usage_data)
 
             reply = messages[-1]

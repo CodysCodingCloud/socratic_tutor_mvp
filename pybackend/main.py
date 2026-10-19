@@ -38,6 +38,17 @@ def get_user_id(authorization: str | None = Header(default=None)) -> str:
         raise HTTPException(status_code=401, detail="Invalid bearer token")
 
 
+@app.post("/conversations", status_code=201)
+async def create_conversation(user_id: str = Depends(get_user_id)):
+    conversation_id = server.create_conversation(user_id)
+    return {"conversationId": conversation_id}
+
+
+@app.get("/conversations")
+async def list_conversations(user_id: str = Depends(get_user_id)):
+    return {"conversationIds": server.list_conversations(user_id)}
+
+
 @app.post("/send_message")
 async def send_message(
     payload: SendMessageRequest,
@@ -54,12 +65,6 @@ async def send_message(
         )
     except AgentFailure:
         raise HTTPException(status_code=502, detail="The tutor could not respond")
-
-
-@app.get("/fetch_response")
-async def fetch_response():
-    # Deprecated: use POST /send_message.
-    return {"status": "success", "response": "Placeholder response"}
 
 
 @app.post("/login")

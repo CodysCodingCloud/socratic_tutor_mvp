@@ -1,8 +1,9 @@
 from pydantic import BaseModel, EmailStr
 
+
 class SendMessageRequest(BaseModel):
     message: str
-    conversationId: str | None = None
+    conversationId: str
 
 
 class LoginRequest(BaseModel):
@@ -16,4 +17,3 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str
     grade_level: int
-
