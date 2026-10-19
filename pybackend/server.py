@@ -1,6 +1,7 @@
 import asyncio
 import os
 import uuid
+from contextlib import asynccontextmanager
 
 from agent import Agent, AgentOptions, StepEventError
 from openai import AsyncOpenAI, OpenAIError
@@ -26,22 +27,38 @@ class RateLimitExceeded(Exception):
 
     def __init__(self, retry_after: float) -> None:
         self.retry_after = retry_after
-        super().__init__("The provider requests-per-minute limit is reached.")
+        super().__init__("RPM exceeded.")
 
 
 class Server:
     def __init__(self):
         self.controller = TutorDataController()
         self.options: AgentOptions = {
-            "model": os.getenv("OPENAI_MODEL") or "gpt-4o-mini",
+            "model": os.getenv("LLM_MODEL"),
         }
         self._backend: AsyncOpenAI | None = None
-        self._locks: dict[str, asyncio.Lock] = {}
+        self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
         self.limiter = RateLimiter()
+
+    @asynccontextmanager
+    async def _try_get_lock(self, user_id: str, conversation_id: str):
+        """Hold the lock for one user's conversation, or raise ConversationBusy."""
+        key = (user_id, conversation_id)
+        lock = self._conversation_locks.setdefault(key, asyncio.Lock())
+        if lock.locked():
+            raise ConversationBusy()
+
+        try:
+            async with lock:
+                yield
+        finally:
+            # Remove the entry after done to free memory.
+            if self._conversation_locks.get(key) is lock and not lock.locked():
+                del self._conversation_locks[key]
 
     @property
     def backend(self) -> AsyncOpenAI:
-        """Create the shared client on first use, not at import."""
+        """Lazy-init the backend"""
         if self._backend is None:
             self._backend = AsyncOpenAI()
         return self._backend
@@ -87,6 +104,27 @@ class Server:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
 
+    async def decide(self, conversation_id: str, user_id: str):
+        """
+        Trigger the decision router for what the user wants. Transitions the conversation state
+        from inactive (user explains what they want) to active (working through an assigned
+        question).
+        """
+        # Must check whether the conversation exists for that user first before taking a lock, to avoid another user
+        # from creating a lock for that convo.
+        conversation = self.controller.get_conversation(conversation_id, user_id)
+        if conversation is None:
+            raise ConversationNotFound()
+
+        async with self._try_get_lock(user_id, conversation_id):
+            # Read again under the lock so the turn uses the current messages.
+            conversation = self.controller.get_conversation(conversation_id, user_id)
+            if conversation is None:
+                raise ConversationNotFound()
+
+            # TODO: Agent needs to support structured output! Or, it can make a tool call?
+            # Here, the agent must report what it routes the user to?
+
     async def send_message(
         self,
         user_id: str,
@@ -98,11 +136,12 @@ class Server:
         # For now, locks are used to prevent a conversation from getting requests at the same time
         # TODO: this doesn't prevent syncing problems (e.g. client A sends message while client B is still on the old state,
         # and so client B sending a message may lead to a surprising response per the actual message history).
-        lock = self._locks.setdefault(conversation_id, asyncio.Lock())
-        if lock.locked():
-            raise ConversationBusy()
+        conversation = self.controller.get_conversation(conversation_id, user_id)
+        if conversation is None:
+            raise ConversationNotFound()
 
-        async with lock:
+        async with self._try_get_lock(user_id, conversation_id):
+            # Read again under the lock so the turn uses the current messages.
             conversation = self.controller.get_conversation(conversation_id, user_id)
             if conversation is None:
                 raise ConversationNotFound()

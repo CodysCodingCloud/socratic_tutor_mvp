@@ -27,11 +27,7 @@ server = Server()
 
 
 def get_user_id(authorization: str | None = Header(default=None)) -> str:
-    """Read the user id from the bearer token.
-
-    MVP only: the token is the user id. It is not signed or verified. Any
-    client can send another user's id. Replace this before deployment.
-    """
+    """Read the user id from the bearer token."""
     if not authorization:
         raise HTTPException(status_code=401, detail="Missing bearer token")
 
@@ -74,11 +70,11 @@ async def send_message(
         retry_after = max(1, math.ceil(error.retry_after))
         raise HTTPException(
             status_code=429,
-            detail="The tutor is busy. Please try again later.",
+            detail="The backend is busy. Please try again later.",
             headers={"Retry-After": str(retry_after)},
         )
     except AgentFailure:
-        raise HTTPException(status_code=502, detail="The tutor could not respond")
+        raise HTTPException(status_code=502, detail="The backend could not respond")
 
 
 @app.post("/login")
