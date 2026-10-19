@@ -2,6 +2,7 @@ from pydantic import BaseModel, EmailStr
 
 class SendMessageRequest(BaseModel):
     message: str
+    conversationId: str | None = None
 
 
 class LoginRequest(BaseModel):

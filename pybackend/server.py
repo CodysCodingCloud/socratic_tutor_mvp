@@ -1,10 +1,41 @@
-from request_types import LoginRequest, RegisterRequest
+import asyncio
+import os
+import uuid
+
+from openai import AsyncOpenAI, OpenAIError
+
+from agent import Agent, AgentOptions, StepEventError
+from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from tutor_data_controller import TutorDataController
+
+
+class ConversationNotFound(Exception):
+    """The conversation does not exist or belongs to another user."""
+
+
+class AgentFailure(Exception):
+    """The AI backend did not return a usable answer."""
+
+
+class ConversationBusy(Exception):
+    """A turn for this conversation is already in progress."""
 
 
 class Server:
     def __init__(self):
         self.controller = TutorDataController()
+        self.options: AgentOptions = {
+            "model": os.getenv("OPENAI_MODEL") or "gpt-4o-mini",
+        }
+        self._backend: AsyncOpenAI | None = None
+        self._locks: dict[str, asyncio.Lock] = {}
+
+    @property
+    def backend(self) -> AsyncOpenAI:
+        """Create the shared client on first use, not at import."""
+        if self._backend is None:
+            self._backend = AsyncOpenAI()
+        return self._backend
 
     def login(self, payload: LoginRequest) -> dict | None:
         """Return the signed-in user, or None when credentials are invalid."""
@@ -31,7 +62,6 @@ class Server:
         if user_id is None:
             return None
 
-        # Returns the same result as login() so callers can share code
         return {
             "userId": user_id,
             "first_name": payload.first_name,
@@ -40,3 +70,53 @@ class Server:
             "grade_level": payload.grade_level,
         }
 
+    async def send_message(
+        self,
+        user_id: str,
+        payload: SendMessageRequest,
+    ) -> dict:
+        """Run one tutor turn and save the new messages."""
+        if payload.conversationId is None:
+            conversation_id = self.controller.create_conversation(user_id)
+        else:
+            conversation_id = payload.conversationId
+
+        # One lock per conversation. This blocks two turns for the same
+        # conversation from changing the same message list at the same time.
+        lock = self._locks.setdefault(conversation_id, asyncio.Lock())
+        if lock.locked():
+            raise ConversationBusy()
+
+        async with lock:
+            conversation = self.controller.get_conversation(conversation_id, user_id)
+            if conversation is None:
+                raise ConversationNotFound()
+
+            try:
+                agent = Agent.with_messages(
+                    self.backend,
+                    self.options,
+                    conversation.get("messages", []),
+                )
+            except OpenAIError as error:
+                raise AgentFailure(str(error))
+            agent.start_turn(payload.message)
+            event = await agent.step([])
+
+            if isinstance(event, StepEventError):
+                raise AgentFailure(str(event.error))
+
+            messages = agent.messages()
+            usage = agent.usage()
+            usage_data = (
+                usage.model_dump() if hasattr(usage, "model_dump") else None
+            )
+            self.controller.save_messages(conversation_id, messages, usage_data)
+
+            reply = messages[-1]
+            return {
+                "id": uuid.uuid4().hex,
+                "sender": "tutor",
+                "text": reply.get("content") or "",
+                "conversationId": conversation_id,
+            }

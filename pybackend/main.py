@@ -1,9 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from bson import ObjectId
+from bson.errors import InvalidId
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from agent import Agent
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
-from server import Server
+from server import AgentFailure, ConversationBusy, ConversationNotFound, Server
 
 app = FastAPI(title="Socratic Tutor Server")
 app.add_middleware(
@@ -18,15 +19,46 @@ app.add_middleware(
 server = Server()
 
 
+def get_user_id(authorization: str | None = Header(default=None)) -> str:
+    """Read the user id from the bearer token.
+
+    MVP only: the token is the user id. It is not signed or verified. Any
+    client can send another user's id. Replace this before deployment.
+    """
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Missing bearer token")
+
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        raise HTTPException(status_code=401, detail="Invalid bearer token")
+
+    try:
+        return str(ObjectId(token))
+    except (InvalidId, TypeError):
+        raise HTTPException(status_code=401, detail="Invalid bearer token")
+
+
 @app.post("/send_message")
-async def send_message(payload: SendMessageRequest):
-    # TODO: Implement message handling logic
-    return {"status": "success", "received_message": payload.message}
+async def send_message(
+    payload: SendMessageRequest,
+    user_id: str = Depends(get_user_id),
+):
+    try:
+        return await server.send_message(user_id, payload)
+    except ConversationNotFound:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    except ConversationBusy:
+        raise HTTPException(
+            status_code=409,
+            detail="A turn for this conversation is already in progress",
+        )
+    except AgentFailure:
+        raise HTTPException(status_code=502, detail="The tutor could not respond")
 
 
 @app.get("/fetch_response")
 async def fetch_response():
-    # TODO: Implement response fetching logic
+    # Deprecated: use POST /send_message.
     return {"status": "success", "response": "Placeholder response"}
 
 
@@ -36,19 +68,19 @@ async def login(payload: LoginRequest):
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    return {"user": user, "token": "placeholder_token"}
+    return {"user": user, "token": user["userId"]}
 
 
 @app.post("/register", status_code=201)
 async def register(payload: RegisterRequest):
-    user_id = server.register(payload)
-    if user_id is None:
+    user = server.register(payload)
+    if user is None:
         raise HTTPException(
             status_code=409,
             detail="An account with this email already exists",
         )
 
-    return {"user": user_id}
+    return {"user": user, "token": user["userId"]}
 
 
 if __name__ == "__main__":

@@ -1,11 +1,13 @@
 import os
 import bcrypt  # pip install bcrypt
 import os
+from datetime import datetime, timezone
 from pymongo import MongoClient, ASCENDING, database
 from dotenv import load_dotenv
 from pymongo import MongoClient
 from pymongo.errors import DuplicateKeyError
 from bson import ObjectId
+from bson.errors import InvalidId
 from typing import List, Union
 
 load_dotenv()
@@ -103,6 +105,71 @@ class TutorDataController:
         Retrieves a user's profile from the db. 
         """
         return self.app_db["users"].find_one({"_id": user_id}, {"_id": 0})
+
+    @staticmethod
+    def _to_object_id(value) -> ObjectId | None:
+        """Convert a value to an ObjectId. Return None when it is not valid."""
+        if isinstance(value, ObjectId):
+            return value
+        try:
+            return ObjectId(value)
+        except (InvalidId, TypeError):
+            return None
+
+    def create_conversation(self, user_id: str) -> str:
+        """Create an empty conversation and return its id as a string."""
+        user_object_id = self._to_object_id(user_id)
+        if user_object_id is None:
+            raise ValueError("Invalid user id")
+
+        conversation_id = ObjectId()
+        now = datetime.now(timezone.utc)
+        self.app_db["conversations"].insert_one({
+            "_id": conversation_id,
+            "userId": user_object_id,
+            "messages": [],
+            "createdAt": now,
+            "updatedAt": now,
+            "version": 0,
+        })
+        return str(conversation_id)
+
+    def get_conversation(self, conversation_id: str, user_id: str) -> dict | None:
+        """Return a conversation only when it belongs to the given user."""
+        conversation_object_id = self._to_object_id(conversation_id)
+        user_object_id = self._to_object_id(user_id)
+        if conversation_object_id is None or user_object_id is None:
+            return None
+
+        return self.app_db["conversations"].find_one({
+            "_id": conversation_object_id,
+            "userId": user_object_id,
+        })
+
+    def save_messages(
+        self,
+        conversation_id: str,
+        messages: list[dict],
+        usage: dict | None = None,
+    ) -> bool:
+        """Save the full message list for a conversation."""
+        conversation_object_id = self._to_object_id(conversation_id)
+        if conversation_object_id is None:
+            return False
+
+        now = datetime.now(timezone.utc)
+        update = {
+            "$set": {"messages": messages, "updatedAt": now},
+            "$inc": {"version": 1},
+        }
+        if usage is not None:
+            update["$set"]["usage"] = usage
+
+        result = self.app_db["conversations"].update_one(
+            {"_id": conversation_object_id},
+            update,
+        )
+        return result.modified_count == 1
 
     def get_cc_data(self) -> dict | None:
         """
