@@ -183,6 +183,8 @@ Sends one student turn and returns the tutor's reply. Non-streaming: one request
 
 Requires `Authorization: Bearer <token>`. The server uses the token as the user id and checks that the conversation belongs to that user. Create the conversation first with `POST /conversations`.
 
+The server also enforces one requests-per-minute limit for the AI provider. All users share this limit. The limit is local to one server process.
+
 ### Request
 
 ```json
@@ -222,6 +224,7 @@ Requires `Authorization: Bearer <token>`. The server uses the token as the user 
 | `401` | Missing or malformed bearer token | Return to the login page |
 | `404` | `conversationId` is unknown or belongs to another user | Clear the stored id and start a new conversation |
 | `409` | A turn for this conversation is already in progress | Keep the input disabled and retry after the current turn finishes |
+| `429` | The provider requests-per-minute limit is reached | Show the `Retry-After` wait and retry after it |
 | `502` | The AI provider failed to respond | Show retry UI; the transcript is unchanged |
 | `422` | Empty/missing `message`, missing `conversationId`, or malformed body | Show a validation message |
 

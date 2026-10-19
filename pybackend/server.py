@@ -2,9 +2,9 @@ import asyncio
 import os
 import uuid
 
-from openai import AsyncOpenAI, OpenAIError
-
 from agent import Agent, AgentOptions, StepEventError
+from openai import AsyncOpenAI, OpenAIError
+from rate_limiter import RateLimiter
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from tutor_data_controller import TutorDataController
 
@@ -21,6 +21,14 @@ class ConversationBusy(Exception):
     """A turn for this conversation is already in progress."""
 
 
+class RateLimitExceeded(Exception):
+    """The provider requests-per-minute limit is reached."""
+
+    def __init__(self, retry_after: float) -> None:
+        self.retry_after = retry_after
+        super().__init__("The provider requests-per-minute limit is reached.")
+
+
 class Server:
     def __init__(self):
         self.controller = TutorDataController()
@@ -29,6 +37,7 @@ class Server:
         }
         self._backend: AsyncOpenAI | None = None
         self._locks: dict[str, asyncio.Lock] = {}
+        self.limiter = RateLimiter()
 
     @property
     def backend(self) -> AsyncOpenAI:
@@ -97,6 +106,9 @@ class Server:
             conversation = self.controller.get_conversation(conversation_id, user_id)
             if conversation is None:
                 raise ConversationNotFound()
+
+            if not self.limiter.allow():
+                raise RateLimitExceeded(self.limiter.retry_after())
 
             try:
                 agent = Agent.with_messages(

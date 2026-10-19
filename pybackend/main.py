@@ -1,10 +1,17 @@
+import math
+
 from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
-from server import AgentFailure, ConversationBusy, ConversationNotFound, Server
+from server import (
+    AgentFailure,
+    ConversationBusy,
+    ConversationNotFound,
+    RateLimitExceeded,
+    Server,
+)
 
 app = FastAPI(title="Socratic Tutor Server")
 app.add_middleware(
@@ -62,6 +69,13 @@ async def send_message(
         raise HTTPException(
             status_code=409,
             detail="A turn for this conversation is already in progress",
+        )
+    except RateLimitExceeded as error:
+        retry_after = max(1, math.ceil(error.retry_after))
+        raise HTTPException(
+            status_code=429,
+            detail="The tutor is busy. Please try again later.",
+            headers={"Retry-After": str(retry_after)},
         )
     except AgentFailure:
         raise HTTPException(status_code=502, detail="The tutor could not respond")
