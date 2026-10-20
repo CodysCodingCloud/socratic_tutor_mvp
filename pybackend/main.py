@@ -6,10 +6,12 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from server import (
+    AccountIncomplete,
     AgentFailure,
     ConversationBusy,
     ConversationNotFound,
     RateLimitExceeded,
+    RegistrationFailed,
     Server,
 )
 
@@ -79,7 +81,11 @@ async def send_message(
 
 @app.post("/login")
 async def login(payload: LoginRequest):
-    user = server.login(payload)
+    try:
+        user = server.login(payload)
+    except AccountIncomplete:
+        raise HTTPException(status_code=500, detail="Account data is incomplete")
+
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
@@ -88,7 +94,11 @@ async def login(payload: LoginRequest):
 
 @app.post("/register", status_code=201)
 async def register(payload: RegisterRequest):
-    user = server.register(payload)
+    try:
+        user = server.register(payload)
+    except RegistrationFailed:
+        raise HTTPException(status_code=500, detail="Could not create the account")
+
     if user is None:
         raise HTTPException(
             status_code=409,

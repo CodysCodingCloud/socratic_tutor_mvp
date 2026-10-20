@@ -3,7 +3,7 @@ import bcrypt  # pip install bcrypt
 from datetime import datetime, timezone
 from pymongo import MongoClient, ASCENDING
 from dotenv import load_dotenv
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, PyMongoError
 from bson import ObjectId
 from bson.errors import InvalidId
 from typing import List, Union
@@ -97,14 +97,25 @@ class TutorDataController:
         except DuplicateKeyError:
             return None
 
-        self.app_db["users"].insert_one(
-            {
-                "_id": user_id,
-                "first_name": first_name,
-                "last_name": last_name,
-                "grade_level": grade_level,
-            }
-        )
+        try:
+            self.app_db["users"].insert_one(
+                {
+                    "_id": user_id,
+                    "email": email,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "grade_level": grade_level,
+                }
+            )
+        except DuplicateKeyError:
+            # The email is already used by a profile without a credential record.
+            self.app_db["credentials"].delete_one({"userId": user_id})
+            return None
+        except PyMongoError:
+            # Do not leave a credential record without a user profile.
+            self.app_db["credentials"].delete_one({"userId": user_id})
+            raise
+
         return str(user_id)
 
     def get_user_by_email(self, email: str) -> dict | None:

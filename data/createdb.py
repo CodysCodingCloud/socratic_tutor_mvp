@@ -13,16 +13,24 @@ json_glob_pattern="./mathcamps_data/*.conv.json"
 user_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["email", "name"],
+        "required": ["email", "first_name", "last_name", "grade_level"],
         "properties": {
             "email": {
                 "bsonType": "string",
                 "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
                 "description": "must be a valid email address and is required"
             },
-            "name": {
+            "first_name": {
                 "bsonType": "string",
                 "description": "must be a string and is required"
+            },
+            "last_name": {
+                "bsonType": "string",
+                "description": "must be a string and is required"
+            },
+            "grade_level": {
+                "bsonType": "int",
+                "description": "must be an integer and is required"
             }
         }
     }
@@ -30,8 +38,13 @@ user_validator = {
 credential_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["userId", "passwordHash"],
+        "required": ["email", "userId", "passwordHash"],
         "properties": {
+            "email": {
+                "bsonType": "string",
+                "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+                "description": "must be a valid email address and is required"
+            },
             "userId": {
                 "bsonType": "objectId",
                 "description": "must be a valid ObjectId matching the users collection"

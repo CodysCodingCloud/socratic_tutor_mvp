@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from agent import Agent, AgentOptions, StepEventError
 from openai import AsyncOpenAI, OpenAIError
+from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from tutor_data_controller import TutorDataController
@@ -12,6 +13,14 @@ from tutor_data_controller import TutorDataController
 
 class ConversationNotFound(Exception):
     """The conversation does not exist or belongs to another user."""
+
+
+class AccountIncomplete(Exception):
+    """The account has a credential record but no user profile."""
+
+
+class RegistrationFailed(Exception):
+    """The account could not be stored."""
 
 
 class AgentFailure(Exception):
@@ -69,7 +78,10 @@ class Server:
         if result is None:
             return None
 
-        profile = result.get("profile") or {}
+        profile = result.get("profile")
+        if profile is None:
+            raise AccountIncomplete()
+
         return {
             "userId": result["userId"],
             "email": result["email"],
@@ -78,13 +90,17 @@ class Server:
 
     def register(self, payload: RegisterRequest) -> dict | None:
         """Return the created user, or None if the email is already taken."""
-        user_id = self.controller.sign_up(
-            payload.first_name,
-            payload.last_name,
-            payload.email,
-            payload.password,
-            payload.grade_level,
-        )
+        try:
+            user_id = self.controller.sign_up(
+                payload.first_name,
+                payload.last_name,
+                payload.email,
+                payload.password,
+                payload.grade_level,
+            )
+        except PyMongoError as error:
+            raise RegistrationFailed(str(error)) from error
+
         if user_id is None:
             return None
 
