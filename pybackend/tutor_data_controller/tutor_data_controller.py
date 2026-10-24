@@ -1,6 +1,8 @@
 import os
+import hashlib
+import secrets
 import bcrypt  # pip install bcrypt
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pymongo import MongoClient, ASCENDING
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError, PyMongoError
@@ -9,22 +11,13 @@ from bson.errors import InvalidId
 from typing import List, Union
 
 load_dotenv()
-MONGO_ROOT_USER = os.environ.get("MONGO_URI", "root")
-MONGO_ROOT_PASSWORD = os.environ.get("MONGO_URI", "password")
-MONGO_HOST = os.environ.get("MONGO_URI", "localhost")
-MONGO_PORT = int(os.environ.get("MONGO_URI", "27017"))
-ENV = os.environ.get("MONGO_URI", "DEV")
+# This matches data/docker-compose.yaml. Set MONGO_URI to override it.
+MONGO_URI = os.environ.get(
+    "MONGO_URI", "mongodb://root:password@localhost:27017/"
+)
 
-
-def get_mongo_uri():
-    # mongodb://root:password@localhost:27017/
-    url_builder = f"mongodb://{MONGO_ROOT_USER}:{MONGO_ROOT_PASSWORD}@{MONGO_HOST}/"
-    if ENV == "PRODUCTION":
-        url_builder += "?retryWrites=true&w=majority"
-    return os.environ.get("MONGO_URI", url_builder)
-
-
-MONGO_URI = get_mongo_uri()
+SIGNUP_RECLAIM_AFTER = timedelta(minutes=5)
+SESSION_TTL = timedelta(days=7)
 
 
 class TutorDataController:
@@ -38,9 +31,20 @@ class TutorDataController:
         self.app_db = self.client["app_db"]
         self.cc_db = self.client["common_core"]
 
-        # Use a unique index to prevent race condition when registering emails
+        # Unique indexes protect registration when requests run concurrently.
         self.app_db["credentials"].create_index(
             [("email", ASCENDING)], unique=True, name="unique_email"
+        )
+        self.app_db["users"].create_index(
+            [("email", ASCENDING)], unique=True, name="unique_email"
+        )
+        self.app_db["sessions"].create_index(
+            [("expiresAt", ASCENDING)],
+            expireAfterSeconds=0,
+            name="session_ttl",
+        )
+        self.app_db["conversations"].create_index(
+            [("userId", ASCENDING)], name="user_conversations"
         )
 
     def sign_in(self, email: str, plain_password: str) -> dict | None:
@@ -54,11 +58,20 @@ class TutorDataController:
         if not credential_record:
             return None
 
-        password_bytes = plain_password.encode("utf-8")
-        hash_bytes = credential_record["passwordHash"].encode("utf-8")
+        password_hash = credential_record.get("passwordHash")
+        if not isinstance(password_hash, str):
+            return None
 
-        # Password mismatch
-        if not bcrypt.checkpw(password_bytes, hash_bytes):
+        try:
+            password_matches = bcrypt.checkpw(
+                plain_password.encode("utf-8"),
+                password_hash.encode("utf-8"),
+            )
+        except ValueError:
+            # Treat a malformed stored hash as an unsuccessful login.
+            return None
+
+        if not password_matches:
             return None
 
         user_profile = self.get_user_profile(credential_record["userId"])
@@ -76,8 +89,10 @@ class TutorDataController:
         password: str,
         grade_level: int,
     ) -> str | None:
-        if self.get_user_by_email(email) is not None:
-            # User already exists!
+        existing_credential = self.get_user_by_email(email)
+        if existing_credential is not None and not self._reclaim_stale_credential(
+            existing_credential
+        ):
             return None
 
         password_bytes = password.encode("utf-8")
@@ -92,6 +107,7 @@ class TutorDataController:
                     "email": email,
                     "passwordHash": hashed_password.decode("utf-8"),
                     "userId": user_id,
+                    "createdAt": datetime.now(timezone.utc),
                 }
             )
         except DuplicateKeyError:
@@ -118,6 +134,28 @@ class TutorDataController:
 
         return str(user_id)
 
+    def _reclaim_stale_credential(self, credential: dict) -> bool:
+        """Delete an old credential whose profile was never created."""
+        user_id = credential.get("userId")
+        if user_id is None:
+            return False
+
+        profile = self.app_db["users"].find_one({"_id": user_id}, {"_id": 1})
+        if profile is not None:
+            return False
+
+        created_at = credential.get("createdAt")
+        if created_at is not None:
+            if created_at.tzinfo is None:
+                created_at = created_at.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) - created_at < SIGNUP_RECLAIM_AFTER:
+                return False
+
+        result = self.app_db["credentials"].delete_one(
+            {"_id": credential.get("_id")}
+        )
+        return result.deleted_count == 1
+
     def get_user_by_email(self, email: str) -> dict | None:
         return self.app_db["credentials"].find_one({"email": email})
 
@@ -126,6 +164,45 @@ class TutorDataController:
         Retrieves a user's profile from the db.
         """
         return self.app_db["users"].find_one({"_id": user_id}, {"_id": 0})
+
+    def create_session(self, user_id: str) -> str:
+        """Create a session and return its opaque bearer token."""
+        user_object_id = self._to_object_id(user_id)
+        if user_object_id is None:
+            raise ValueError("Invalid user id")
+
+        token = secrets.token_urlsafe(32)
+        now = datetime.now(timezone.utc)
+        self.app_db["sessions"].insert_one(
+            {
+                "tokenHash": hashlib.sha256(token.encode("utf-8")).hexdigest(),
+                "userId": user_object_id,
+                "createdAt": now,
+                "expiresAt": now + SESSION_TTL,
+            }
+        )
+        return token
+
+    def resolve_session(self, token: str) -> str | None:
+        """Return the user id for a valid session token."""
+        if not token:
+            return None
+
+        token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+        session = self.app_db["sessions"].find_one({"tokenHash": token_hash})
+        if session is None:
+            return None
+
+        expires_at = session.get("expiresAt")
+        if expires_at is None:
+            return None
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        if expires_at <= datetime.now(timezone.utc):
+            self.app_db["sessions"].delete_one({"_id": session["_id"]})
+            return None
+
+        return str(session["userId"])
 
     @staticmethod
     def _to_object_id(value) -> ObjectId | None:
@@ -187,12 +264,15 @@ class TutorDataController:
     def save_messages(
         self,
         conversation_id: str,
+        user_id: str,
+        expected_version: int,
         messages: list[dict],
         usage: dict | None = None,
     ) -> bool:
-        """Save the full message list for a conversation."""
+        """Save messages only when ownership and the expected version still match."""
         conversation_object_id = self._to_object_id(conversation_id)
-        if conversation_object_id is None:
+        user_object_id = self._to_object_id(user_id)
+        if conversation_object_id is None or user_object_id is None:
             return False
 
         now = datetime.now(timezone.utc)
@@ -204,7 +284,11 @@ class TutorDataController:
             update["$set"]["usage"] = usage
 
         result = self.app_db["conversations"].update_one(
-            {"_id": conversation_object_id},
+            {
+                "_id": conversation_object_id,
+                "userId": user_object_id,
+                "version": int(expected_version),
+            },
             update,
         )
         return result.modified_count == 1

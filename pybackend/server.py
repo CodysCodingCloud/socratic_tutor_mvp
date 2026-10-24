@@ -4,6 +4,7 @@ import uuid
 from contextlib import asynccontextmanager
 
 from agent import Agent, AgentOptions, StepEventError
+from fastapi.concurrency import run_in_threadpool
 from openai import AsyncOpenAI, OpenAIError
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
@@ -27,6 +28,10 @@ class AgentFailure(Exception):
     """The AI backend did not return a usable answer."""
 
 
+class MessageSaveFailed(Exception):
+    """The generated conversation state could not be stored."""
+
+
 class ConversationBusy(Exception):
     """A turn for this conversation is already in progress."""
 
@@ -41,10 +46,15 @@ class RateLimitExceeded(Exception):
 
 class Server:
     def __init__(self):
+        model = os.getenv("OPENAI_MODEL")
+        if not model:
+            raise RuntimeError(
+                "OPENAI_MODEL is not set. Configure the model explicitly; "
+                "there is no default."
+            )
+
         self.controller = TutorDataController()
-        self.options: AgentOptions = {
-            "model": os.getenv("LLM_MODEL"),
-        }
+        self.options: AgentOptions = {"model": model}
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
         self.limiter = RateLimiter()
@@ -73,7 +83,7 @@ class Server:
         return self._backend
 
     def login(self, payload: LoginRequest) -> dict | None:
-        """Return the signed-in user, or None when credentials are invalid."""
+        """Return the signed-in user and session token, or None on failure."""
         result = self.controller.sign_in(payload.email, payload.password)
         if result is None:
             return None
@@ -83,9 +93,12 @@ class Server:
             raise AccountIncomplete()
 
         return {
-            "userId": result["userId"],
-            "email": result["email"],
-            **profile,
+            "user": {
+                "userId": result["userId"],
+                "email": result["email"],
+                **profile,
+            },
+            "token": self.controller.create_session(result["userId"]),
         }
 
     def register(self, payload: RegisterRequest) -> dict | None:
@@ -105,12 +118,19 @@ class Server:
             return None
 
         return {
-            "userId": user_id,
-            "first_name": payload.first_name,
-            "last_name": payload.last_name,
-            "email": payload.email,
-            "grade_level": payload.grade_level,
+            "user": {
+                "userId": user_id,
+                "first_name": payload.first_name,
+                "last_name": payload.last_name,
+                "email": payload.email,
+                "grade_level": payload.grade_level,
+            },
+            "token": self.controller.create_session(user_id),
         }
+
+    def resolve_session(self, token: str) -> str | None:
+        """Return the user id for a valid session token."""
+        return self.controller.resolve_session(token)
 
     def create_conversation(self, user_id: str) -> str:
         """Create a new conversation and return its id."""
@@ -149,16 +169,19 @@ class Server:
         """Run one tutor turn and save the new messages."""
         conversation_id = payload.conversationId
 
-        # For now, locks are used to prevent a conversation from getting requests at the same time
-        # TODO: this doesn't prevent syncing problems (e.g. client A sends message while client B is still on the old state,
-        # and so client B sending a message may lead to a surprising response per the actual message history).
-        conversation = self.controller.get_conversation(conversation_id, user_id)
+        # The lock serializes turns in this server process. The version check on
+        # save_messages also rejects a stale write if that assumption changes.
+        conversation = await run_in_threadpool(
+            self.controller.get_conversation, conversation_id, user_id
+        )
         if conversation is None:
             raise ConversationNotFound()
 
         async with self._try_get_lock(user_id, conversation_id):
             # Read again under the lock so the turn uses the current messages.
-            conversation = self.controller.get_conversation(conversation_id, user_id)
+            conversation = await run_in_threadpool(
+                self.controller.get_conversation, conversation_id, user_id
+            )
             if conversation is None:
                 raise ConversationNotFound()
 
@@ -183,7 +206,16 @@ class Server:
             messages = agent.messages()
             usage = agent.usage()
             usage_data = usage.model_dump() if hasattr(usage, "model_dump") else None
-            self.controller.save_messages(conversation_id, messages, usage_data)
+            saved = await run_in_threadpool(
+                self.controller.save_messages,
+                conversation_id,
+                user_id,
+                conversation.get("version", 0),
+                messages,
+                usage_data,
+            )
+            if not saved:
+                raise MessageSaveFailed()
 
             reply = messages[-1]
             return {

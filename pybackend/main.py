@@ -1,7 +1,5 @@
 import math
 
-from bson import ObjectId
-from bson.errors import InvalidId
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
@@ -10,6 +8,7 @@ from server import (
     AgentFailure,
     ConversationBusy,
     ConversationNotFound,
+    MessageSaveFailed,
     RateLimitExceeded,
     RegistrationFailed,
     Server,
@@ -29,7 +28,7 @@ server = Server()
 
 
 def get_user_id(authorization: str | None = Header(default=None)) -> str:
-    """Read the user id from the bearer token."""
+    """Resolve the bearer token to a user id."""
     if not authorization:
         raise HTTPException(status_code=401, detail="Missing bearer token")
 
@@ -37,20 +36,20 @@ def get_user_id(authorization: str | None = Header(default=None)) -> str:
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(status_code=401, detail="Invalid bearer token")
 
-    try:
-        return str(ObjectId(token))
-    except (InvalidId, TypeError):
-        raise HTTPException(status_code=401, detail="Invalid bearer token")
+    user_id = server.resolve_session(token)
+    if user_id is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired session")
+    return user_id
 
 
 @app.post("/conversations", status_code=201)
-async def create_conversation(user_id: str = Depends(get_user_id)):
+def create_conversation(user_id: str = Depends(get_user_id)):
     conversation_id = server.create_conversation(user_id)
     return {"conversationId": conversation_id}
 
 
 @app.get("/conversations")
-async def list_conversations(user_id: str = Depends(get_user_id)):
+def list_conversations(user_id: str = Depends(get_user_id)):
     return {"conversationIds": server.list_conversations(user_id)}
 
 
@@ -77,10 +76,12 @@ async def send_message(
         )
     except AgentFailure:
         raise HTTPException(status_code=502, detail="The backend could not respond")
+    except MessageSaveFailed:
+        raise HTTPException(status_code=500, detail="Could not save the conversation")
 
 
 @app.post("/login")
-async def login(payload: LoginRequest):
+def login(payload: LoginRequest):
     try:
         user = server.login(payload)
     except AccountIncomplete:
@@ -89,11 +90,11 @@ async def login(payload: LoginRequest):
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    return {"user": user, "token": user["userId"]}
+    return user
 
 
 @app.post("/register", status_code=201)
-async def register(payload: RegisterRequest):
+def register(payload: RegisterRequest):
     try:
         user = server.register(payload)
     except RegistrationFailed:
@@ -105,7 +106,7 @@ async def register(payload: RegisterRequest):
             detail="An account with this email already exists",
         )
 
-    return {"user": user, "token": user["userId"]}
+    return user
 
 
 if __name__ == "__main__":
