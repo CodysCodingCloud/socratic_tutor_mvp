@@ -45,7 +45,7 @@ services:
     environment:
       <<: *mongo_env
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      LLM_MODEL: ${LLM_MODEL}
       PYTHONUNBUFFERED: "1"
     command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     ports:

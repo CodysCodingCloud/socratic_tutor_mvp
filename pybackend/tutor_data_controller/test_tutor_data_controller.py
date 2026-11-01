@@ -41,6 +41,9 @@ def test_create_conversation(payload={}):
     print(str(conversation["questionId"]) == question["_id"])
     # The stored id resolves back to the same question
     print(dc.get_question_by_id(question["_id"])["_id"] == question["_id"])
+    print(conversation["chat_attempt_num"] == 0)
+    print(conversation["hints_received"] == 0)
+    print(conversation["answer_status"] == "unanswered")
 
 def tests():
     # test_get_data()

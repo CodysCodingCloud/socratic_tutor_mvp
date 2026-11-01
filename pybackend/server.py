@@ -50,10 +50,10 @@ class RateLimitExceeded(Exception):
 
 class Server:
     def __init__(self):
-        model = os.getenv("OPENAI_MODEL")
+        model = os.getenv("LLM_MODEL")
         if not model:
             raise RuntimeError(
-                "OPENAI_MODEL is not set. Configure the model explicitly; "
+                "LLM_MODEL is not set. Configure the model explicitly; "
                 "there is no default."
             )
 
@@ -145,30 +145,6 @@ class Server:
     def list_conversations(self, user_id: str) -> list[str]:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
-
-    # TODO Remve
-    async def decide(self, conversation_id: str, user_id: str):
-        """
-        Trigger the decision router for what the user wants. Transitions the conversation state
-        from inactive (user explains what they want) to active (working through an assigned
-        question).
-        """
-        # Must check whether the conversation exists for that user first before taking a lock, to avoid another user
-        # from creating a lock for that convo.
-        conversation = self.controller.get_conversation(
-            conversation_id, user_id)
-        if conversation is None:
-            raise ConversationNotFound()
-
-        async with self._try_get_lock(user_id, conversation_id):
-            # Read again under the lock so the turn uses the current messages.
-            conversation = self.controller.get_conversation(
-                conversation_id, user_id)
-            if conversation is None:
-                raise ConversationNotFound()
-
-            # TODO: Agent needs to support structured output! Or, it can make a tool call?
-            # Here, the agent must report what it routes the user to?
 
     async def send_message(
         self,
