@@ -278,9 +278,12 @@ class TutorDataController:
         user_id: str,
         expected_version: int,
         messages: list[dict],
+        chat_attempt_num: int,
+        hints_received: int,
+        answer_status: str,
         usage: dict | None = None,
     ) -> bool:
-        """Save messages only when ownership and the expected version still match."""
+        """Save messages and turn state only when ownership and the version match."""
         conversation_object_id = self._to_object_id(conversation_id)
         user_object_id = self._to_object_id(user_id)
         if conversation_object_id is None or user_object_id is None:
@@ -288,7 +291,13 @@ class TutorDataController:
 
         now = datetime.now(timezone.utc)
         update = {
-            "$set": {"messages": messages, "updatedAt": now},
+            "$set": {
+                "messages": messages,
+                "chat_attempt_num": chat_attempt_num,
+                "hints_received": hints_received,
+                "answer_status": answer_status,
+                "updatedAt": now,
+            },
             "$inc": {"version": 1},
         }
         if usage is not None:

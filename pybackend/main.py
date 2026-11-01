@@ -1,7 +1,9 @@
 import math
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from pymongo.errors import PyMongoError
 from request_types import (
     CreateConversationRequest,
     LoginRequest,
@@ -91,6 +93,8 @@ async def send_message(
         raise HTTPException(status_code=502, detail="The backend could not respond")
     except MessageSaveFailed:
         raise HTTPException(status_code=500, detail="Could not save the conversation")
+    except PyMongoError:
+        raise HTTPException(status_code=500, detail="Database operation failed")
 
 
 @app.post("/login")
@@ -128,7 +132,7 @@ def register(payload: RegisterRequest):
 @app.get("/common_core", status_code=201)
 async def get_common_core():
     try:
-        data = server.get_common_core()
+        data = await run_in_threadpool(server.get_common_core)
     except Exception as e:
         print(e)
         raise HTTPException(
@@ -139,7 +143,7 @@ async def get_common_core():
 @app.post("/get_question_data", status_code=201)
 async def get_question(payload: RegisterRequest):
     try:
-        data = server.get_question(payload)
+        data = await run_in_threadpool(server.get_question, payload)
     except Exception as e:
         print(e)
         raise HTTPException(

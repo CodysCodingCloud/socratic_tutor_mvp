@@ -1,15 +1,20 @@
 import asyncio
+import json
 import os
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import cast
 
 from agent import Agent, AgentOptions, StepEventError
 from fastapi.concurrency import run_in_threadpool
 from openai import AsyncOpenAI, OpenAIError
+from openai.types.chat.parsed_chat_completion import ParsedChatCompletionMessage
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
 from request_types import LoginRequest, RegisterRequest, SendMessageRequest
 from tutor_data_controller import TutorDataController
+from tutor_turn import TutorTurn
 
 
 class ConversationNotFound(Exception):
@@ -48,16 +53,39 @@ class RateLimitExceeded(Exception):
         super().__init__("RPM exceeded.")
 
 
+HINT_LIMIT = 3
+SYSTEM_PROMPT_PATH = (
+    Path(__file__).parent / "tutor_data_controller" / "sysprompt.md"
+)
+
+
+def _load_system_prompt() -> str:
+    with SYSTEM_PROMPT_PATH.open(encoding="utf-8") as file:
+        return file.read()
+
+
+def _next_answer_status(current: str, turn: TutorTurn) -> str:
+    """Return the answer status to store after one turn."""
+    if turn.ready_to_move_on:
+        return "completed"
+    if turn.correct:
+        return "correct_unverified"
+    if turn.answer_attempted:
+        return "incorrect"
+    return current
+
+
 class Server:
     def __init__(self):
-        model = os.getenv("LLM_MODEL")
+        model = os.getenv("OPENAI_MODEL")
         if not model:
             raise RuntimeError(
-                "LLM_MODEL is not set. Configure the model explicitly; "
+                "OPENAI_MODEL is not set. Configure the model explicitly; "
                 "there is no default."
             )
 
         self.controller = TutorDataController()
+        self.system_prompt = _load_system_prompt()
         self.options: AgentOptions = {"model": model}
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
@@ -146,6 +174,26 @@ class Server:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
 
+    def _tutor_input(
+        self,
+        conversation_id: str,
+        conversation: dict,
+        user_input: str,
+        question: dict,
+    ) -> str:
+        """Build the input for one turn without changing the stored transcript."""
+        return json.dumps(
+            {
+                "user_input": user_input,
+                "conversation_id": conversation_id,
+                "chat_attempt_num": int(conversation.get("chat_attempt_num", 0)) + 1,
+                "hints_received": int(conversation.get("hints_received", 0)),
+                "problem": question,
+                "context": conversation.get("messages", []),
+            },
+            ensure_ascii=False,
+        )
+
     async def send_message(
         self,
         user_id: str,
@@ -170,6 +218,13 @@ class Server:
             if conversation is None:
                 raise ConversationNotFound()
 
+            question = await run_in_threadpool(
+                self.controller.get_question_by_id,
+                str(conversation.get("questionId", "")),
+            )
+            if question is None:
+                raise ConversationNotFound()
+
             if not self.limiter.allow():
                 raise RateLimitExceeded(self.limiter.retry_after())
 
@@ -177,18 +232,48 @@ class Server:
                 agent = Agent.with_messages(
                     self.backend,
                     self.options,
-                    conversation.get("messages", []),
+                    [{"role": "system", "content": self.system_prompt}],
                 )
             except OpenAIError as error:
                 raise AgentFailure(str(error))
 
-            agent.start_turn(payload.message)
-            event = await agent.step([])
+            agent.start_turn(
+                self._tutor_input(
+                    conversation_id, conversation, payload.message, question
+                )
+            )
+            event = await agent.step([], TutorTurn)
 
             if isinstance(event, StepEventError):
                 raise AgentFailure(str(event.error))
 
-            messages = agent.messages()
+            completion = agent.last_completion()
+            if completion is None or not completion.choices:
+                raise AgentFailure("The model returned no choices.")
+
+            message = cast(
+                ParsedChatCompletionMessage[TutorTurn],
+                completion.choices[0].message,
+            )
+            turn = message.parsed
+            if turn is None:
+                raise AgentFailure("The model returned no structured turn.")
+
+            chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
+            hints_received = int(conversation.get("hints_received", 0))
+            if turn.response_is_hint:
+                hints_received = min(hints_received + 1, HINT_LIMIT)
+            answer_status = _next_answer_status(
+                conversation.get("answer_status", "unanswered"), turn
+            )
+
+            # The model transcript holds the wrapper input and the JSON reply.
+            # History keeps the student's text and the reply text.
+            stored_messages = list(conversation.get("messages", [])) + [
+                {"role": "user", "content": payload.message},
+                {"role": "assistant", "content": turn.response_text},
+            ]
+
             usage = agent.usage()
             usage_data = usage.model_dump() if hasattr(usage, "model_dump") else None
             saved = await run_in_threadpool(
@@ -196,17 +281,19 @@ class Server:
                 conversation_id,
                 user_id,
                 conversation.get("version", 0),
-                messages,
+                stored_messages,
+                chat_attempt_num,
+                hints_received,
+                answer_status,
                 usage_data,
             )
             if not saved:
                 raise MessageSaveFailed()
 
-            reply = messages[-1]
             return {
                 "id": uuid.uuid4().hex,
                 "sender": "tutor",
-                "text": reply.get("content") or "",
+                "text": turn.response_text,
                 "conversationId": conversation_id,
             }
 
@@ -223,11 +310,12 @@ class Server:
         question_order = payload.get("question_order", None)
         get_follow_up = payload.get("get_follow_up", None)
         result = self.controller.get_question(
-            grade,
-            domain,
-            cluster,
-            standard_num,
-            question_sub_num_id,
-            question_order,
-            get_follow_up)
+            grade=grade,
+            domain=domain,
+            cluster=cluster,
+            standard_num=standard_num,
+            question_sub_num_id=question_sub_num_id,
+            question_order=question_order,
+            get_follow_up=bool(get_follow_up),
+        )
         return result

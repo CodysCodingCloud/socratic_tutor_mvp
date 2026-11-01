@@ -9,9 +9,10 @@ from openai.types.chat.completion_create_params import (
     CompletionCreateParamsNonStreaming,
 )
 from openai.types.completion_usage import CompletionUsage
+from pydantic import ValidationError
 
 Backend: TypeAlias = AsyncOpenAI
-BackendError: TypeAlias = OpenAIError
+BackendError: TypeAlias = OpenAIError | ValidationError
 BackendRequest: TypeAlias = CompletionCreateParamsNonStreaming
 TokenUsage: TypeAlias = CompletionUsage
 

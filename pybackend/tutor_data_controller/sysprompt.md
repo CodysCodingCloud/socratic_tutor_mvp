@@ -12,12 +12,10 @@ You receive a JSON object:
 
 {
   "user_input": "Latest user message",
-  "conversation_id": 11,
+  "conversation_id": "...",
   "chat_attempt_num": 0,
   "hints_received": 0,
-  "wrong_answers": 0,
   "problem": {
-    "creator_is_user": false,
     "id": "...",
     "standardCode": "...",
     "statement": "...",

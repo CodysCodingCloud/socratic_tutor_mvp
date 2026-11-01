@@ -21,13 +21,14 @@ def test_get_question(payload={}):
     question_order = payload.get("question_order", None)
     get_follow_up = payload.get("get_follow_up", None)
     result = dc.get_question(
-        grade,
-        domain,
-        cluster,
-        standard_num,
-        question_sub_num_id,
-        question_order,
-        get_follow_up)
+        grade=grade,
+        domain=domain,
+        cluster=cluster,
+        standard_num=standard_num,
+        question_sub_num_id=question_sub_num_id,
+        question_order=question_order,
+        get_follow_up=bool(get_follow_up),
+    )
     print(result)
 
 
@@ -44,6 +45,20 @@ def test_create_conversation(payload={}):
     print(conversation["chat_attempt_num"] == 0)
     print(conversation["hints_received"] == 0)
     print(conversation["answer_status"] == "unanswered")
+    saved = dc.save_messages(
+        conversation_id,
+        user_id,
+        conversation["version"],
+        conversation["messages"],
+        1,
+        1,
+        "incorrect",
+    )
+    print(saved)
+    conversation = dc.get_conversation(conversation_id, user_id)
+    print(conversation["chat_attempt_num"] == 1)
+    print(conversation["hints_received"] == 1)
+    print(conversation["answer_status"] == "incorrect")
 
 def tests():
     # test_get_data()

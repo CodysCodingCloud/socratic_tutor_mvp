@@ -8,8 +8,10 @@ from collections.abc import Coroutine, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Any, Generic, Literal, TypeAlias, TypeVar, cast
 
+from openai import OpenAIError
 from openai.types.chat import ChatCompletion
 from openai.types.chat.chat_completion import Choice
+from pydantic import BaseModel
 
 from .backend import (
     Backend,
@@ -38,6 +40,7 @@ __all__ = [
     "BackendRequest",
     "BackendRequestOptions",
     "Message",
+    "ResponseFormat",
     "StepEvent",
     "StepEventError",
     "StepEventFinished",
@@ -51,6 +54,9 @@ __all__ = [
 
 # SDK request options; the agent supplies its transcript and tools.
 AgentOptions: TypeAlias = dict[str, Any]
+
+# A Pydantic model for a structured response.
+ResponseFormat: TypeAlias = type[BaseModel]
 
 
 @dataclass(frozen=True)
@@ -96,6 +102,7 @@ class Agent(Generic[B]):
 
         self._messages: list[Message] = []
         self._pending_response: ResponseState | None = None
+        self._last_completion: ChatCompletion | None = None
 
         self._token_usage: TokenUsage = TokenUsage(
             prompt_tokens=0,
@@ -128,6 +135,12 @@ class Agent(Generic[B]):
 
     def usage(self) -> TokenUsage:
         return copy.deepcopy(self._token_usage)
+
+    # TODO: Rethink this API. The caller should not need the raw completion to
+    # read the parsed result. Consider a typed result on the step event.
+    def last_completion(self) -> ChatCompletion | None:
+        """Return the completion of the last finished step."""
+        return self._last_completion
 
     def _uncommitted_tool_calls(self) -> tuple[list[ToolCall], int] | None:
         """Return the pending assistant's calls and the number already resolved."""
@@ -197,19 +210,29 @@ class Agent(Generic[B]):
 
         return StepEventFinished()
 
-    async def step(self, tools: Sequence[ToolDefinition]) -> StepEvent:
+    async def step(
+        self,
+        tools: Sequence[ToolDefinition],
+        response_format: ResponseFormat | None = None,
+    ) -> StepEvent:
         """Run a backend step to its terminal event."""
-        self.start_step(tools)
+        self.start_step(tools, response_format)
         event: StepEvent | None = await self.poll_step()
 
         assert event is not None
 
         return event
 
-    def start_step(self, tools: Sequence[ToolDefinition]) -> None:
+    def start_step(
+        self,
+        tools: Sequence[ToolDefinition],
+        response_format: ResponseFormat | None = None,
+    ) -> None:
         """Start one response while idle."""
         if self.has_active_request():
             raise RuntimeError("A request is already active.")
+
+        self._last_completion = None
 
         loop: asyncio.AbstractEventLoop = asyncio.get_running_loop()
         options: AgentOptions = dict(self._options)
@@ -217,11 +240,17 @@ class Agent(Generic[B]):
         if tools:
             options["tools"] = list(tools)
 
-        response: Coroutine[Any, Any, ChatCompletion] = (
-            self._backend.chat.completions.create(
+        response: Coroutine[Any, Any, ChatCompletion]
+        if response_format is None:
+            response = self._backend.chat.completions.create(
                 messages=self.messages(), stream=False, **options
             )
-        )
+        else:
+            options["response_format"] = response_format
+            response = self._backend.chat.completions.parse(
+                messages=self.messages(), stream=False, **options
+            )
+
         self._pending_response = _WaitingResponseState(
             response=response, task=loop.create_task(response)
         )
@@ -234,10 +263,13 @@ class Agent(Generic[B]):
 
         assert pending.task is not None
 
+        # The SDK also raises plain errors while converting the response, for
+        # example when the provider rejects a field type. Treat them all as
+        # step errors so a turn fails with 502, not an unhandled 500.
         try:
             response: ChatCompletion = await pending.task
-        except BackendError as error:
-            return StepEventError(error)
+        except Exception as error:
+            return StepEventError(OpenAIError(str(error)))
         finally:
             if self._pending_response is pending:
                 self._pending_response = None
@@ -246,16 +278,18 @@ class Agent(Generic[B]):
             self._token_usage = response.usage
 
         if not response.choices:
-            return StepEventError(BackendError("Response contained no choices."))
+            return StepEventError(OpenAIError("Response contained no choices."))
 
         choice: Choice = response.choices[0]
 
         if choice.finish_reason not in ("stop", "tool_calls"):
             return StepEventError(
-                BackendError(
+                OpenAIError(
                     f"Response did not finish successfully: {choice.finish_reason}."
                 )
             )
+
+        self._last_completion = response
 
         assistant: AssistantMessage = cast(
             AssistantMessage,
