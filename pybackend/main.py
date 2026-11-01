@@ -2,13 +2,19 @@ import math
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from request_types import LoginRequest, RegisterRequest, SendMessageRequest
+from request_types import (
+    CreateConversationRequest,
+    LoginRequest,
+    RegisterRequest,
+    SendMessageRequest,
+)
 from server import (
     AccountIncomplete,
     AgentFailure,
     ConversationBusy,
     ConversationNotFound,
     MessageSaveFailed,
+    QuestionNotFound,
     RateLimitExceeded,
     RegistrationFailed,
     Server,
@@ -43,8 +49,15 @@ def get_user_id(authorization: str | None = Header(default=None)) -> str:
 
 
 @app.post("/conversations", status_code=201)
-def create_conversation(user_id: str = Depends(get_user_id)):
-    conversation_id = server.create_conversation(user_id)
+def create_conversation(
+    payload: CreateConversationRequest,
+    user_id: str = Depends(get_user_id),
+):
+    try:
+        conversation_id = server.create_conversation(
+            user_id, payload.questionId)
+    except QuestionNotFound:
+        raise HTTPException(status_code=404, detail="Question not found")
     return {"conversationId": conversation_id}
 
 

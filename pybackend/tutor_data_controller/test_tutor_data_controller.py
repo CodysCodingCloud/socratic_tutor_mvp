@@ -1,3 +1,5 @@
+from bson import ObjectId
+
 from tutor_data_controller import TutorDataController
 
 dc = TutorDataController()
@@ -28,9 +30,22 @@ def test_get_question(payload={}):
         get_follow_up)
     print(result)
 
+
+def test_create_conversation(payload={}):
+    print("test_create_conversation")
+    user_id = payload.get("user_id", str(ObjectId()))
+    question = payload.get("question", None) or dc.get_question("7")
+    conversation_id = dc.create_conversation(user_id, question["_id"])
+    conversation = dc.get_conversation(conversation_id, user_id)
+    # The conversation stores the question id
+    print(str(conversation["questionId"]) == question["_id"])
+    # The stored id resolves back to the same question
+    print(dc.get_question_by_id(question["_id"])["_id"] == question["_id"])
+
 def tests():
     # test_get_data()
     test_get_question()
+    test_create_conversation()
     # dc.tester()
     pass
 

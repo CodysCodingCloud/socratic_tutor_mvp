@@ -16,6 +16,10 @@ class ConversationNotFound(Exception):
     """The conversation does not exist or belongs to another user."""
 
 
+class QuestionNotFound(Exception):
+    """The question does not exist or the id is not valid."""
+
+
 class AccountIncomplete(Exception):
     """The account has a credential record but no user profile."""
 
@@ -132,9 +136,11 @@ class Server:
         """Return the user id for a valid session token."""
         return self.controller.resolve_session(token)
 
-    def create_conversation(self, user_id: str) -> str:
-        """Create a new conversation and return its id."""
-        return self.controller.create_conversation(user_id)
+    def create_conversation(self, user_id: str, question_id: str) -> str:
+        """Create a new conversation for the given question and return its id."""
+        if self.controller.get_question_by_id(question_id) is None:
+            raise QuestionNotFound()
+        return self.controller.create_conversation(user_id, question_id)
 
     def list_conversations(self, user_id: str) -> list[str]:
         """Return the ids of all conversations that belong to the user."""

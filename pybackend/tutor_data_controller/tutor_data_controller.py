@@ -214,11 +214,18 @@ class TutorDataController:
         except (InvalidId, TypeError):
             return None
 
-    def create_conversation(self, user_id: str) -> str:
-        """Create an empty conversation and return its id as a string."""
+    def create_conversation(self, user_id: str, question_id: str) -> str:
+        """
+        Create a conversation linked to one question and return its id as a string.
+        The link stores only the question id.
+        """
         user_object_id = self._to_object_id(user_id)
         if user_object_id is None:
             raise ValueError("Invalid user id")
+
+        question_object_id = self._to_object_id(question_id)
+        if question_object_id is None:
+            raise ValueError("Invalid question id")
 
         conversation_id = ObjectId()
         now = datetime.now(timezone.utc)
@@ -226,6 +233,7 @@ class TutorDataController:
             {
                 "_id": conversation_id,
                 "userId": user_object_id,
+                "questionId": question_object_id,
                 "messages": [],
                 "createdAt": now,
                 "updatedAt": now,
@@ -355,14 +363,34 @@ class TutorDataController:
         pipeline = [
             {"$match": match_filter},
             {"$sample": {"size": 1}},
-            {"$project": {"_id": 0}}
         ]
 
         result = list(
             self.cc_db["common_core_questions"].aggregate(pipeline)
         )
+        if not result:
+            return None
 
-        return result[0] if result else None
+        question = result[0]
+        # Return the id as a string so the client can use it to link a
+        # conversation to this question.
+        question["_id"] = str(question["_id"])
+        return question
+
+    def get_question_by_id(self, question_id: str) -> dict | None:
+        """Return one question by its id, or None when it does not exist."""
+        question_object_id = self._to_object_id(question_id)
+        if question_object_id is None:
+            return None
+
+        question = self.cc_db["common_core_questions"].find_one(
+            {"_id": question_object_id}
+        )
+        if question is None:
+            return None
+
+        question["_id"] = str(question["_id"])
+        return question
 
     def tester(self):
         print("tutordata controller tester")

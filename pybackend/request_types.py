@@ -22,6 +22,10 @@ def _check_password(value: str) -> str:
 Password = Annotated[str, AfterValidator(_check_password)]
 
 
+class CreateConversationRequest(BaseModel):
+    questionId: str
+
+
 class SendMessageRequest(BaseModel):
     message: str = Field(min_length=1, max_length=8192)
     conversationId: str = Field(min_length=1, max_length=64)
