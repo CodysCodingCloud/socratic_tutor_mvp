@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import {  useState, useEffect, useRef  } from 'react'
 import './Conversation.css'
 import { sendMessage } from '../services/chatService'
 
@@ -11,6 +11,7 @@ function Conversation() {
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const bottomRef = useRef(null)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -35,6 +36,10 @@ function Conversation() {
     }
   }
 
+  useEffect(() => {
+    bottomRef.current.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
+
   return (
     <div className="conversation-page">
       <div className="conversation-header">
@@ -48,6 +53,7 @@ function Conversation() {
             {message.text}
           </div>
         ))}
+        <div ref={bottomRef} />
       </div>
 
       {isLoading && <p className="status">Tutor is typing...</p>}
