@@ -76,7 +76,8 @@ async def send_message(
             headers={"Retry-After": str(retry_after)},
         )
     except AgentFailure:
-        raise HTTPException(status_code=502, detail="The backend could not respond")
+        raise HTTPException(
+            status_code=502, detail="The backend could not respond")
 
 
 @app.post("/login")
@@ -84,10 +85,12 @@ async def login(payload: LoginRequest):
     try:
         user = server.login(payload)
     except AccountIncomplete:
-        raise HTTPException(status_code=500, detail="Account data is incomplete")
+        raise HTTPException(
+            status_code=500, detail="Account data is incomplete")
 
     if user is None:
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        raise HTTPException(
+            status_code=401, detail="Invalid email or password")
 
     return {"user": user, "token": user["userId"]}
 
@@ -97,7 +100,8 @@ async def register(payload: RegisterRequest):
     try:
         user = server.register(payload)
     except RegistrationFailed:
-        raise HTTPException(status_code=500, detail="Could not create the account")
+        raise HTTPException(
+            status_code=500, detail="Could not create the account")
 
     if user is None:
         raise HTTPException(
@@ -107,6 +111,28 @@ async def register(payload: RegisterRequest):
 
     return {"user": user, "token": user["userId"]}
 
+
+@app.get("/common_core", status_code=201)
+async def get_common_core():
+    try:
+        data = server.get_common_core()
+    except Exception as e:
+        print(e)
+        raise HTTPException(
+            status_code=500, detail="common core data could not be retrieved")
+    return data
+
+
+@app.post("/get_question_data", status_code=201)
+async def get_question(payload: RegisterRequest):
+    try:
+        data = server.get_question(payload)
+    except Exception as e:
+        print(e)
+        raise HTTPException(
+            status_code=500, detail="common core data could not be retrieved")
+    return data
+# @app.post("/get_random_question_for_user", status_code=201)
 
 if __name__ == "__main__":
     import uvicorn
