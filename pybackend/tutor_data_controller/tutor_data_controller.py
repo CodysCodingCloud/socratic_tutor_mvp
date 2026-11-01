@@ -1,4 +1,5 @@
 import os
+import re
 import bcrypt  # pip install bcrypt
 from datetime import datetime, timezone
 from pymongo import MongoClient, ASCENDING
@@ -218,66 +219,71 @@ class TutorDataController:
         cursor = self.cc_db["common_core_info"].find({}, {"_id": 0})
         return list(cursor)
 
+
+
     def get_question(
         self,
         grade: Union[str, List[str]],
         domain: Union[str, List[str]] = None,
         cluster: Union[str, List[str]] = None,
         standard_num: Union[str, List[str]] = None,
-        question_sub_num_id: int = None,
-        question_order: int = None,
+        question_sub_num_id: Union[int, List[int]] = None,
+        question_order: Union[int, List[int]] = None,
+        answer_type: Union[str, List[str]] = None,
+        standardCode: Union[str, List[str]] = None,
         get_follow_up: bool = False,
     ) -> dict | None:
-        """
-        Retrieves a specific question using direct field queries.
-        Supports single strings, lists of allowed values, or None (any allowed).
-        Performs an efficient server-side random sample if exact identifiers are missing.
-        """
+
         match_filter = {}
 
-        # Helper function to convert single values or lists into an MongoDB query
-        def build_field_query(value):
+        def add_filter(field, value, cast=str):
             if value is None:
-                return None
+                return
+
             if isinstance(value, list):
-                # Match any value in the array
-                return {"$in": [str(v) for v in value]}
-            return str(value)  # Direct single value match
+                match_filter[field] = {
+                    "$in": [cast(v) for v in value]
+                }
+            else:
+                match_filter[field] = cast(value)
 
-        # 1. Apply Curriculum Parameters
-        grade_query = build_field_query(grade)
-        if grade_query:
-            match_filter["grade"] = grade_query
+        # Curriculum filters
+        add_filter("grade", grade)
+        add_filter("domain", domain)
+        add_filter("cluster", cluster)
+        add_filter("standard_num", standard_num)
+        add_filter("standardCode", standardCode)
 
-        domain_query = build_field_query(domain)
-        if domain_query:
-            match_filter["domain"] = domain_query
+        # Question metadata filters
+        add_filter("question_sub_num_id", question_sub_num_id, int)
+        add_filter("answer_type", answer_type)
 
-        cluster_query = build_field_query(cluster)
-        if cluster_query:
-            match_filter["cluster"] = cluster_query
-
-        std_num_query = build_field_query(standard_num)
-        if std_num_query:
-            match_filter["standard_num"] = std_num_query
-
-        if question_sub_num_id is not None:
-            match_filter["question_sub_num_id"] = int(question_sub_num_id)
-
+        # Follow-up selection
         if question_order is not None:
-            match_filter["question_order"] = int(question_order)
+            add_filter("question_order", question_order, int)
 
-        match_filter["is_followup"] = bool(get_follow_up)
+        elif get_follow_up:
+            match_filter["question_order"] = {"$gt": 0}
 
-        pipeline = [{"$match": match_filter}]
+        else:
+            match_filter["question_order"] = 0
 
-        if question_sub_num_id is None and question_order is None:
-            pipeline.append({"$sample": {"size": 1}})
+        # Retrieve one random matching question
+        pipeline = [
+            {"$match": match_filter},
+            {"$sample": {"size": 1}},
+            {"$project": {"_id": 0}}
+        ]
 
-        # Strip out the internal database ID for clean application consumption
-        pipeline.append({"$project": {"_id": 0}})
-
-        # 6. Execute against the collection
-        result = list(self.cc_db["common_core_questions"].aggregate(pipeline))
+        result = list(
+            self.cc_db["common_core_questions"].aggregate(pipeline)
+        )
 
         return result[0] if result else None
+
+    def tester(self):
+        print("tutordata controller tester")
+        dat = self.cc_db.common_core_questions.find_one()
+        print(dat)
+
+

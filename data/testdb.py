@@ -53,8 +53,8 @@ def check_data():
                         sample["_id"] = str(sample["_id"])
                     
                     sample_str = str(sample)
-                    if len(sample_str) > 120:
-                        sample_str = sample_str[:120] + "..."
+                    # if len(sample_str) > 120:
+                        # sample_str = sample_str[:120] + "..."
                         
                     print(f"     Sample: {sample_str}")
             except Exception as e:
