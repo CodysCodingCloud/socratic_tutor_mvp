@@ -140,6 +140,7 @@ class Server:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
 
+    # TODO Remve
     async def decide(self, conversation_id: str, user_id: str):
         """
         Trigger the decision router for what the user wants. Transitions the conversation state

@@ -1,18 +1,35 @@
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from typing import Annotated
+
+from pydantic import AfterValidator, BaseModel, EmailStr, Field, field_validator
 
 
 PASSWORD_MIN_LENGTH = 8
-PASSWORD_MAX_BYTES = 72
+PASSWORD_MAX_BYTES = 72 # bcrypt limit
+
+
+def _check_password(value: str) -> str:
+    if len(value) < PASSWORD_MIN_LENGTH:
+        raise ValueError(
+            f"Password must be at least {PASSWORD_MIN_LENGTH} characters"
+        )
+    if len(value.encode("utf-8")) > PASSWORD_MAX_BYTES:
+        raise ValueError(
+            f"Password must be at most {PASSWORD_MAX_BYTES} bytes"
+        )
+    return value
+
+
+Password = Annotated[str, AfterValidator(_check_password)]
 
 
 class SendMessageRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=8000)
+    message: str = Field(min_length=1, max_length=8192)
     conversationId: str = Field(min_length=1, max_length=64)
 
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: Password
 
     @field_validator("email")
     @classmethod
@@ -24,7 +41,7 @@ class RegisterRequest(BaseModel):
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
+    password: Password
     grade_level: int = Field(ge=1, le=12)
 
     @field_validator("email")
@@ -38,17 +55,4 @@ class RegisterRequest(BaseModel):
         value = value.strip()
         if not value:
             raise ValueError("Name cannot be blank")
-        return value
-
-    @field_validator("password")
-    @classmethod
-    def check_password(cls, value: str) -> str:
-        if len(value) < PASSWORD_MIN_LENGTH:
-            raise ValueError(
-                f"Password must be at least {PASSWORD_MIN_LENGTH} characters"
-            )
-        if len(value.encode("utf-8")) > PASSWORD_MAX_BYTES:
-            raise ValueError(
-                f"Password must be at most {PASSWORD_MAX_BYTES} bytes"
-            )
         return value
