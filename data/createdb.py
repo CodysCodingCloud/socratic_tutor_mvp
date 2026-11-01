@@ -2,7 +2,7 @@ import os
 import csv
 import json
 import glob
-from pymongo import MongoClient, ASCENDING,database
+from pymongo import MongoClient, ASCENDING, database, UpdateOne
 from dotenv import load_dotenv
 load_dotenv()
 from env_setup import *
@@ -149,44 +149,95 @@ cc_info_validator = {
     }
 }
 
+
 cc_questions_validator = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["id", "standardCode", "statement", "answer", "answerVerificationStatus"],
+        "required": [
+            "id",
+            "standardCode",
+            "grade",
+            "domain",
+            "cluster",
+            "standard_num",
+            "question_sub_num_id",
+            "question_order",
+            "statement",
+            "answer",
+            "answerVerificationStatus",
+            "equationCount",
+            "parsedSymbolicStruct"
+        ],
         "properties": {
+            # Unique question identifier
             "id": {
                 "bsonType": "string",
-                "description": "Unique problem string identifier (e.g., '8.EE.C.8-0-0')"
+                "description": "Unique problem identifier (e.g., '7.NS.A.1-fraction-0-0')"
             },
+
+            # Curriculum metadata
+            "grade": {
+                "bsonType": "string",
+                "description": "Grade level (e.g., '7')"
+            },
+            "domain": {
+                "bsonType": "string",
+                "description": "Common Core domain (e.g., 'NS', 'EE', 'G')"
+            },
+            "cluster": {
+                "bsonType": "string",
+                "description": "Common Core cluster identifier (e.g., 'A', 'B', 'C')"
+            },
+            "standard_num": {
+                "bsonType": "string",
+                "description": "Standard number within the cluster (e.g., '1', '2', '8')"
+            },
+
+            # Question identifiers
+            "question_sub_num_id": {
+                "bsonType": "int",
+                "description": "Sub-question identifier grouping related questions"
+            },
+            "question_order": {
+                "bsonType": "int",
+                "minimum": 0,
+                "description": "Question sequence order; 0 represents an original question, values greater than 0 represent follow-ups"
+            },
+
+            # Parent standard reference
             "standardCode": {
                 "bsonType": "string",
-                "description": "Parent reference string mapping directly back to cc_info (e.g., '8.EE.C.8')"
+                "description": "Parent reference mapping to cc_info (e.g., '7.NS.A.1')"
             },
+
+            # Problem content
             "statement": {
                 "bsonType": "string",
-                "description": "The exact instructional math word problem text prompt"
+                "description": "Exact instructional math word problem text"
             },
             "answer": {
                 "bsonType": "string",
-                "description": "The target expected literal evaluation answer output string"
+                "description": "Expected literal evaluation answer"
             },
+
+            # Validation metadata
             "answerVerificationStatus": {
                 "bsonType": "string",
                 "enum": ["pass", "fail", "unchecked"],
-                "description": "Status result tracking for algorithmic processing engines"
+                "description": "Algorithmic answer verification status"
             },
             "equationCount": {
                 "bsonType": "int",
-                "description": "Count metric analyzing problem constraints"
+                "description": "Count of equations or constraints in the problem"
             },
+
+            # Symbolic representation
             "parsedSymbolicStruct": {
                 "bsonType": "object",
                 "required": ["equations", "question"],
-                "description": "Deconstructed programmatic mapping elements of the problem",
                 "properties": {
                     "variables": {
                         "bsonType": "array",
-                        "description": "Array of named problem variables",
                         "items": {
                             "bsonType": "object",
                             "required": ["name"],
@@ -223,6 +274,7 @@ cc_questions_validator = {
         }
     }
 }
+
 
 def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
     if os.path.exists(csv_path):
@@ -318,67 +370,160 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
     else:
         print(f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
 
-def init_data_questions(cc_db:database.Database,json_glob_pattern=json_glob_pattern):
+
+
+
+def init_data_questions(
+    cc_db: database.Database,
+    json_glob_pattern=json_glob_pattern
+):
     json_files = glob.glob(json_glob_pattern)
-    if json_files:
+
+    if not json_files:
         print(
-            f"\nProcessing {len(json_files)} structural algorithmic JSON data collections...")
-        total_questions = 0
+            f"\n[Warning] No JSON files found matching: "
+            f"{json_glob_pattern}"
+        )
+        return
 
-        for file_path in json_files:
-            with open(file_path, mode="r", encoding="utf-8") as f:
-                try:
-                    questions_array = json.load(f)
-                except json.JSONDecodeError:
-                    print(
-                        f" -> Skiped invalid or broken formatting payload context at: {file_path}")
-                    continue
+    collection = cc_db["common_core_questions"]
 
-                transformed_questions = []
-                for q in questions_array:
-                    # Map the raw symbolic sub-objects to meet schema validator layouts
-                    raw_struct = q.get("parsed_symbolic_struct", {})
-                    raw_question_meta = raw_struct.get("question", {})
+    # Prevent duplicate question IDs.
+    collection.create_index(
+        [("id", ASCENDING)],
+        unique=True
+    )
 
-                    parsed_struct = {
-                        "variables": raw_struct.get("variables", []),
-                        "equations": [
-                            {"lhs": str(eq.get("lhs")),
-                             "rhs": str(eq.get("rhs"))}
-                            for eq in raw_struct.get("equations", [])
-                        ],
-                        "question": {
-                            "target": str(raw_question_meta.get("target", "x")),
-                            "dependsOn": raw_question_meta.get("depends_on", [])
-                        }
+    print(
+        f"\nProcessing {len(json_files)} JSON data collections..."
+    )
+
+    total_questions = 0
+
+    for file_path in json_files:
+
+        with open(file_path, "r", encoding="utf-8") as f:
+            try:
+                questions_array = json.load(f)
+            except json.JSONDecodeError:
+                print(f" -> Skipping invalid JSON: {file_path}")
+                continue
+
+        operations = []
+
+        for q in questions_array:
+
+            # Extract answer type and normalize standard number.
+            raw_standard_num = str(q.get("standard_num", ""))
+
+            if "-" in raw_standard_num:
+                standard_num, inferred_type = (
+                    raw_standard_num.split("-", 1)
+                )
+            else:
+                standard_num = raw_standard_num
+                inferred_type = None
+
+            answer_type = (
+                q.get("answer_type")
+                or inferred_type
+            )
+
+            # Normalize the standard code.
+            standard_code = q.get("standard")
+
+            if standard_code and answer_type:
+                suffix = f"-{answer_type}"
+
+                if standard_code.endswith(suffix):
+                    standard_code = standard_code[:-len(suffix)]
+
+            # Extract parsed symbolic structure.
+            raw_struct = q.get("parsed_symbolic_struct", {})
+
+            raw_question_meta = raw_struct.get("question", {})
+
+            parsed_struct = {
+                "variables": raw_struct.get("variables", []),
+
+                "equations": [
+                    {
+                        "lhs": str(eq.get("lhs")),
+                        "rhs": str(eq.get("rhs"))
                     }
+                    for eq in raw_struct.get("equations", [])
+                ],
 
-                    # Assemble final document payload conversion
-                    clean_q = {
-                        "id": q.get("id"),
-                        "standardCode": q.get("standard_full") or q.get("standard"),
-                        "statement": q.get("statement"),
-                        "answer": q.get("answer"),
-                        "answerVerificationStatus": q.get("answer_verification_status", "unchecked"),
-                        "equationCount": int(q.get("equation_count", 0)),
-                        "parsedSymbolicStruct": parsed_struct
-                    }
-                    transformed_questions.append(clean_q)
+                "question": {
+                    "target": str(
+                        raw_question_meta.get("target", "x")
+                    ),
+                    "dependsOn": raw_question_meta.get(
+                        "depends_on",
+                        raw_question_meta.get("dependsOn", [])
+                    )
+                }
+            }
 
-                if transformed_questions:
-                    cc_db.common_core_questions.insert_many(
-                        transformed_questions)
-                    total_questions += len(transformed_questions)
-                    print(
-                        f" -> Loaded {len(transformed_questions)} elements extracted out from: {file_path}")
+            clean_q = {
+                "id": q.get("id"),
 
-        print(
-            f"\nPipeline finished. Loaded a grand total of {total_questions} questions.")
-    else:
-        print(
-            f"\n[Warning] No JSON file arrays discovered matching the path search parameters: {json_glob_pattern}")
+                "grade": str(q.get("grade")),
+                "domain": q.get("domain"),
+                "cluster": q.get("cluster"),
 
+                "standard_num": standard_num,
+                "answer_type": answer_type,
 
+                "question_sub_num_id": int(
+                    q.get("question_sub_num_id", 0)
+                ),
+                "question_order": int(
+                    q.get("question_order", 0)
+                ),
+
+                "standardCode": standard_code,
+
+                "statement": q.get("statement"),
+                "answer": q.get("answer"),
+
+                "answerVerificationStatus": q.get(
+                    "answer_verification_status",
+                    "unchecked"
+                ),
+
+                "equationCount": int(
+                    q.get("equation_count", 0)
+                ),
+
+                "parsedSymbolicStruct": parsed_struct
+            }
+
+            operations.append(
+                UpdateOne(
+                    {"id": clean_q["id"]},
+                    {"$set": clean_q},
+                    upsert=True
+                )
+            )
+
+        if operations:
+            result = collection.bulk_write(
+                operations,
+                ordered=False
+            )
+
+            total_questions += len(operations)
+
+            print(
+                f" -> Processed {len(operations)} questions "
+                f"from {file_path}"
+            )
+
+    print(
+        f"\nPipeline finished. Processed "
+        f"{total_questions} questions."
+    )
 def init_data(app_db:database.Database,cc_db:database.Database):
     init_data_cc(cc_db)
     init_data_questions(cc_db)

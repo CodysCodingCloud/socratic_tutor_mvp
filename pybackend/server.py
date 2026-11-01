@@ -149,13 +149,15 @@ class Server:
         """
         # Must check whether the conversation exists for that user first before taking a lock, to avoid another user
         # from creating a lock for that convo.
-        conversation = self.controller.get_conversation(conversation_id, user_id)
+        conversation = self.controller.get_conversation(
+            conversation_id, user_id)
         if conversation is None:
             raise ConversationNotFound()
 
         async with self._try_get_lock(user_id, conversation_id):
             # Read again under the lock so the turn uses the current messages.
-            conversation = self.controller.get_conversation(conversation_id, user_id)
+            conversation = self.controller.get_conversation(
+                conversation_id, user_id)
             if conversation is None:
                 raise ConversationNotFound()
 
@@ -225,3 +227,25 @@ class Server:
                 "text": reply.get("content") or "",
                 "conversationId": conversation_id,
             }
+
+    def get_common_core(self):
+        result = self.controller.get_cc_data()
+        return result
+
+    def get_question(self, payload):
+        grade = payload.get("grade", None)
+        domain = payload.get("domain", None)
+        cluster = payload.get("cluster", None)
+        standard_num = payload.get("standard_num", None)
+        question_sub_num_id = payload.get("question_sub_num_id", None)
+        question_order = payload.get("question_order", None)
+        get_follow_up = payload.get("get_follow_up", None)
+        result = self.controller.get_question(
+            grade,
+            domain,
+            cluster,
+            standard_num,
+            question_sub_num_id,
+            question_order,
+            get_follow_up)
+        return result
