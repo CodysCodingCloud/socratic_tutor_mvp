@@ -12,6 +12,7 @@ from request_types import (
     LoginRequest,
     RegisterRequest,
     SendMessageRequest,
+    QuestionPayload
 )
 from server import (
     AccountIncomplete,
@@ -145,8 +146,9 @@ async def get_common_core():
 
 
 @app.post("/get_question_data", status_code=201)
-async def get_question(payload: RegisterRequest):
+async def get_question(payload:QuestionPayload):
     try:
+        print(payload)
         data = await run_in_threadpool(server.get_question, payload)
     except Exception as e:
         print(e)

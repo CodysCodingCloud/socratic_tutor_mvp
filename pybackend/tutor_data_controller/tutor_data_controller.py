@@ -13,7 +13,7 @@ from typing import List, Union
 load_dotenv()
 # This matches data/docker-compose.yaml. Set MONGO_URI to override it.
 MONGO_URI = os.environ.get(
-    "MONGO_URI", "mongodb://root:password@localhost:27017/"
+    "MONGO_URI", "mongodb://root:password@localhost:27018/"
 )
 
 SIGNUP_RECLAIM_AFTER = timedelta(minutes=5)
@@ -322,8 +322,6 @@ class TutorDataController:
         cursor = self.cc_db["common_core_info"].find({}, {"_id": 0})
         return list(cursor)
 
-
-
     def get_question(
         self,
         grade: Union[str, List[str]],
@@ -349,45 +347,49 @@ class TutorDataController:
                 }
             else:
                 match_filter[field] = cast(value)
+        try:
+            # Curriculum filters
+            add_filter("grade", grade)
+            add_filter("domain", domain)
+            add_filter("cluster", cluster)
+            add_filter("standard_num", standard_num)
+            add_filter("standardCode", standardCode)
 
-        # Curriculum filters
-        add_filter("grade", grade)
-        add_filter("domain", domain)
-        add_filter("cluster", cluster)
-        add_filter("standard_num", standard_num)
-        add_filter("standardCode", standardCode)
+            # Question metadata filters
+            add_filter("question_sub_num_id", question_sub_num_id, int)
+            add_filter("answer_type", answer_type)
 
-        # Question metadata filters
-        add_filter("question_sub_num_id", question_sub_num_id, int)
-        add_filter("answer_type", answer_type)
+            # Follow-up selection
+            if question_order is not None:
+                add_filter("question_order", question_order, int)
 
-        # Follow-up selection
-        if question_order is not None:
-            add_filter("question_order", question_order, int)
+            elif get_follow_up:
+                match_filter["question_order"] = {"$gt": 0}
 
-        elif get_follow_up:
-            match_filter["question_order"] = {"$gt": 0}
+            else:
+                match_filter["question_order"] = 0
 
-        else:
-            match_filter["question_order"] = 0
+            # Retrieve one random matching question
+            pipeline = [
+                {"$match": match_filter},
+                {"$sample": {"size": 1}},
+            ]
 
-        # Retrieve one random matching question
-        pipeline = [
-            {"$match": match_filter},
-            {"$sample": {"size": 1}},
-        ]
+            result = list(
+                self.cc_db["common_core_questions"].aggregate(pipeline)
+            )
+            if not result:
+                return None
 
-        result = list(
-            self.cc_db["common_core_questions"].aggregate(pipeline)
-        )
-        if not result:
-            return None
-
-        question = result[0]
-        # Return the id as a string so the client can use it to link a
-        # conversation to this question.
-        question["_id"] = str(question["_id"])
-        return question
+            question = result[0]
+            # Return the id as a string so the client can use it to link a
+            # conversation to this question.
+            question["_id"] = str(question["_id"])
+            return question
+        
+        except Exception as e:
+            print(e)
+            raise
 
     def get_question_by_id(self, question_id: str) -> dict | None:
         """Return one question by its id, or None when it does not exist."""
@@ -408,5 +410,3 @@ class TutorDataController:
         print("tutordata controller tester")
         dat = self.cc_db.common_core_questions.find_one()
         print(dat)
-
-

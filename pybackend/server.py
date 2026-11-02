@@ -302,13 +302,14 @@ class Server:
         return result
 
     def get_question(self, payload):
-        grade = payload.get("grade", None)
-        domain = payload.get("domain", None)
-        cluster = payload.get("cluster", None)
-        standard_num = payload.get("standard_num", None)
-        question_sub_num_id = payload.get("question_sub_num_id", None)
-        question_order = payload.get("question_order", None)
-        get_follow_up = payload.get("get_follow_up", None)
+        print(payload)
+        grade = payload.grade
+        domain = payload.domain
+        cluster = payload.cluster
+        standard_num = payload.standard_num
+        question_sub_num_id = payload.question_sub_num_id
+        question_order = payload.question_order
+        get_follow_up = payload.get_follow_up
         result = self.controller.get_question(
             grade=grade,
             domain=domain,
@@ -318,4 +319,5 @@ class Server:
             question_order=question_order,
             get_follow_up=bool(get_follow_up),
         )
+        print(result)
         return result
