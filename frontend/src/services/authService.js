@@ -1,21 +1,20 @@
 const API_URL = "http://localhost:8000";
 
-const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json'
-        
-    }
-});
+
 
 export async function registerUser(userData) {
-  // 1. Send POST request to `${API_URL}/register`
+    const response = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body:JSON.stringify(userData)
+    });
+    const data = await response.json();
 
-  // 2. Set Content-Type to application/json
+    if (!response.ok) {
+        throw new Error(data.detail);
+    }
 
-  // 3. Convert userData to JSON
-
-  // 4. Check whether the request succeeded
-
-  // 5. Return the response data
+    return data;
 }

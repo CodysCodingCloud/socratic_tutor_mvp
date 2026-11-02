@@ -1,4 +1,7 @@
 import math
+import logging
+
+logger = logging.getLogger(__name__)
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -117,6 +120,7 @@ def register(payload: RegisterRequest):
     try:
         user = server.register(payload)
     except RegistrationFailed:
+        logger.exception("Registration failed")
         raise HTTPException(
             status_code=500, detail="Could not create the account")
 

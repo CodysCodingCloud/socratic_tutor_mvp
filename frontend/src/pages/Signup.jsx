@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { registerUser } from '../services/authService'
 import './Signup.css'
 
 function Signup() {
@@ -14,15 +15,31 @@ function Signup() {
   const[grade, setGrade] = useState('')
   const navigate = useNavigate()
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (password !== confirmPassword) {
       setError('Passwords do not match. Please check them and try again.')
       return
     }
     setError('')
-    console.log('Signing up with', email, firstName, lastName, grade)
-    navigate('/dashboard')
+    
+   const  userData = {
+      first_name: firstName,
+      last_name: lastName,
+      email,
+      password,
+      grade_level: Number(grade)
+    }
+
+    try {
+      const response = await registerUser(userData);
+      navigate('/dashboard');
+
+    } catch (error) {
+      setError(error.message);
+    }
+
+
   }
 
   return (
