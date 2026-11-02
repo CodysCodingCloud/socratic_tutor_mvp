@@ -21,6 +21,10 @@ function Signup() {
       setError('Passwords do not match. Please check them and try again.')
       return
     }
+    if (password.length < 8) {
+    setError("Password must be at least 8 characters.");
+    return;
+    }
     setError('')
     
    const  userData = {

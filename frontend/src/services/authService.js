@@ -13,7 +13,7 @@ export async function registerUser(userData) {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.detail);
+        throw new Error(data.detail[0].msg);
     }
 
     return data;

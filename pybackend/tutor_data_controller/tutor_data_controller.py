@@ -36,7 +36,7 @@ class TutorDataController:
             [("email", ASCENDING)], unique=True, name="unique_email"
         )
         self.app_db["users"].create_index(
-            [("email", ASCENDING)], unique=True, name="unique_email"
+            [("email", ASCENDING)], unique=True, name="email_1"
         )
         self.app_db["sessions"].create_index(
             [("expiresAt", ASCENDING)],
