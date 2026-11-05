@@ -1,0 +1,35 @@
+.profile-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.profile-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-info {
+  width: 300px;
+  flex-shrink: 0;
+  padding: 24px;
+  background-color: rgba(245, 245, 245, 0.5);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.profile-info p {
+  margin: 12px 0;
+}
+
+@media (max-width: 768px) {
+  .profile-layout {
+    flex-direction: column;
+  }
+
+  .profile-info {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

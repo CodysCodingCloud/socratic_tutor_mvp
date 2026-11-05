@@ -4,7 +4,7 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Dashboard from './pages/Dashboard'
 import Conversation from './pages/Conversation'
-import Options from './pages/Options'
+import Profile from './pages/Profile'
 import Stats from './pages/Stats'
 
 function App() {
@@ -15,7 +15,7 @@ function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/conversation" element={<Conversation />} />
-      <Route path="/options" element={<Options />} />
+      <Route path="/profile" element={<Profile />} />
       <Route path="/stats" element={<Stats />} />
     </Routes>
   )

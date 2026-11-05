@@ -2,50 +2,66 @@
 import { Link } from 'react-router-dom'
 import { useState, useEffect, useRef } from 'react'
 import './Conversation.css'
-import { sendMessage } from '../services/chatService'
-import { getCurriculum } from '../services/curriculumService'
+
+import {
+  getCurriculum,
+  getProblem
+} from '../services/curriculumService'
+
+import {
+  createConversation,
+  sendMessage
+} from '../services/conversationService'
 
 function Conversation() {
+  // --------------------
   // Chat state
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      sender: 'tutor',
-      text: 'Hi! What would you like to practice today?',
-    },
-    {
-      id: 2,
-      sender: 'student',
-      text: 'I want to practice fractions.',
-    },
-  ])
-
+  // --------------------
+  const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const bottomRef = useRef(null)
 
-  // Problem selection state
-  const [selectedGrade, setSelectedGrade] = useState('')
+  // --------------------
+  // Problem selection
+  // --------------------
+
+  // Default to the student's registered grade,
+  // but allow them to select another grade.
+  const [selectedGrade, setSelectedGrade] = useState(() => {
+    try {
+      const user = JSON.parse(
+        sessionStorage.getItem('user') || 'null'
+      )
+
+      return user?.grade_level != null
+        ? String(user.grade_level)
+        : ''
+    } catch {
+      return ''
+    }
+  })
+
   const [selectedDomain, setSelectedDomain] = useState('')
   const [selectedProblem, setSelectedProblem] = useState(null)
+  const [conversationId, setConversationId] = useState(null)
 
-  // Curriculum state
+  // --------------------
+  // Curriculum
+  // --------------------
   const [curriculum, setCurriculum] = useState([])
   const [curriculumLoading, setCurriculumLoading] = useState(true)
 
-  // Load curriculum from FastAPI when the page opens
+  // Load curriculum when the component mounts
   useEffect(() => {
     async function loadCurriculum() {
       try {
         const data = await getCurriculum()
-
-        console.log('Curriculum from backend:', data)
-
         setCurriculum(data)
       } catch (err) {
         console.error('Curriculum loading error:', err)
-        setError(err.message)
+        setError(err.message || 'Could not load curriculum.')
       } finally {
         setCurriculumLoading(false)
       }
@@ -54,67 +70,142 @@ function Conversation() {
     loadCurriculum()
   }, [])
 
-  // Find the curriculum object matching the selected grade
+  // Find curriculum matching the selected grade
   const gradeData = curriculum.find(
     (item) => String(item.gradeLevel) === selectedGrade
   )
 
-  // Get domains for the selected grade
+  // Get available domains
   const availableDomains = gradeData?.domains ?? []
 
-  // Scroll to the latest message
+  // Scroll to the newest message
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    bottomRef.current?.scrollIntoView({
+      behavior: 'smooth'
+    })
   }, [messages, selectedProblem])
 
-  // Send student messages
-  async function handleSubmit(e) {
+  // --------------------
+  // Find a math problem
+  // --------------------
+  async function handleFindProblem(e) {
     e.preventDefault()
 
-    const text = input.trim()
-
-    if (text === '') {
-      setError('Please type a message before sending.')
+    if (!selectedGrade || !selectedDomain) {
+      setError('Please select a grade and math domain.')
       return
     }
 
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        sender: 'student',
-        text,
-      },
-    ])
+    if (isLoading) return
 
-    setInput('')
-    setError('')
     setIsLoading(true)
+    setError('')
 
     try {
-      const reply = await sendMessage(text)
+      // Retrieve a math problem
+      const problem = await getProblem(
+        selectedGrade,
+        selectedDomain
+      )
 
-      setMessages((prev) => [...prev, reply])
+      if (!problem?._id) {
+        throw new Error(
+          'The backend did not return a valid question ID.'
+        )
+      }
+
+      // Create a conversation associated with the problem
+      const newConversationId = await createConversation(
+        problem._id
+      )
+
+      if (!newConversationId) {
+        throw new Error(
+          'The backend did not return a conversation ID.'
+        )
+      }
+
+      // Save problem and conversation
+      setConversationId(newConversationId)
+      setSelectedProblem(problem)
+      setMessages([])
+      setInput('')
+
+      console.log('Conversation created:', newConversationId)
+
     } catch (err) {
-      console.error('Message error:', err)
-      setError("The tutor couldn't respond. Please try again.")
+      console.error('Problem selection error:', err)
+      setError(err.message || 'Could not retrieve a problem.')
     } finally {
       setIsLoading(false)
     }
   }
 
-  // Find a problem (API integration comes next)
-  function handleFindProblem(e) {
+  // --------------------
+  // Send a message
+  // --------------------
+  async function handleSubmit(e) {
     e.preventDefault()
 
-    if (!selectedGrade || !selectedDomain) {
-      setError('Please select a grade and domain.')
+    const text = input.trim()
+
+    if (!text) {
+      setError('Please type a message before sending.')
       return
     }
 
-    setError('Problem selection API is not connected yet.')
+    if (!conversationId || isLoading) return
+
+    setError('')
+    setIsLoading(true)
+
+    // Display student message
+    const studentMessage = {
+      id: crypto.randomUUID(),
+      sender: 'student',
+      text
+    }
+
+    setMessages((prev) => [...prev, studentMessage])
+    setInput('')
+
+    try {
+      // Send message to FastAPI
+      const response = await sendMessage(
+        conversationId,
+        text
+      )
+
+      console.log('Tutor response:', response)
+
+      // Extract tutor's reply
+      const replyText = response.response
+
+      if (typeof replyText !== 'string' || !replyText.trim()) {
+        throw new Error(
+          'The tutor returned an unexpected response.'
+        )
+      }
+
+      const tutorMessage = {
+        id: crypto.randomUUID(),
+        sender: 'tutor',
+        text: replyText
+      }
+
+      setMessages((prev) => [...prev, tutorMessage])
+
+    } catch (err) {
+      console.error('Message error:', err)
+      setError(err.message || "The tutor couldn't respond.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
+  // --------------------
+  // Interface
+  // --------------------
   return (
     <div className="conversation-page">
 
@@ -140,6 +231,7 @@ function Conversation() {
               <select
                 id="grade"
                 value={selectedGrade}
+                disabled={isLoading}
                 onChange={(e) => {
                   setSelectedGrade(e.target.value)
                   setSelectedDomain('')
@@ -164,7 +256,7 @@ function Conversation() {
               <select
                 id="domain"
                 value={selectedDomain}
-                disabled={!selectedGrade}
+                disabled={!selectedGrade || isLoading}
                 onChange={(e) => {
                   setSelectedDomain(e.target.value)
                   setError('')
@@ -184,9 +276,15 @@ function Conversation() {
 
               <button
                 type="submit"
-                disabled={!selectedGrade || !selectedDomain}
+                disabled={
+                  !selectedGrade ||
+                  !selectedDomain ||
+                  isLoading
+                }
               >
-                Find a Problem
+                {isLoading
+                  ? 'Finding problem...'
+                  : 'Find a Problem'}
               </button>
 
             </form>
@@ -199,7 +297,13 @@ function Conversation() {
         </div>
       ) : (
         <>
-          {/* Conversation messages */}
+          {/* Selected problem */}
+          <div className="problem-card">
+            <h2>Your Math Problem</h2>
+            <p>{selectedProblem.statement}</p>
+          </div>
+
+          {/* Chat messages */}
           <div className="chat">
             {messages.map((message) => (
               <div
@@ -221,7 +325,7 @@ function Conversation() {
             <p className="status error">{error}</p>
           )}
 
-          {/* Message input */}
+          {/* Chat input */}
           <form
             className="chat-input"
             onSubmit={handleSubmit}
@@ -230,6 +334,7 @@ function Conversation() {
               type="text"
               placeholder="Type your message..."
               value={input}
+              disabled={isLoading}
               onChange={(e) => {
                 setInput(e.target.value)
                 setError('')
@@ -238,9 +343,13 @@ function Conversation() {
 
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={
+                isLoading ||
+                !conversationId ||
+                !input.trim()
+              }
             >
-              Send
+              {isLoading ? 'Sending...' : 'Send'}
             </button>
           </form>
         </>

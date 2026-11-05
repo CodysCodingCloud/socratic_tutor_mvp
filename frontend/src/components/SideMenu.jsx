@@ -3,7 +3,7 @@ import './SideMenu.css'
 
 const menuItems = [
   { label: 'Conversation', path: '/conversation' },
-  { label: 'Options', path: '/options' },
+  { label: 'Profile', path: '/profile' },
   { label: 'Stats', path: '/stats' },
 ]
 

@@ -1,18 +1,37 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import './Login.css'
+import { loginUser } from '../services/authService'
 
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const navigate = useNavigate()
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    console.log('Logging in with', email)
-    navigate('/dashboard')
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+    const data = await loginUser(email, password);
+
+    sessionStorage.setItem('token', data.token);
+    sessionStorage.setItem('user', JSON.stringify(data.user));
+
+    navigate('/dashboard');
+
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
   }
+
+
 
   return (
     <div className="login-page page-bg">
@@ -41,7 +60,10 @@ function Login() {
             </button>
           </div>
           <div>
-            <button type="submit">Log In</button>
+            {error && <p className="error">{error}</p>}
+            <button type="submit" disabled={loading}>
+              {loading ? 'Logging in...' : 'Log In'}
+            </button>
           </div>
         </form>
         <Link to="/">Back</Link>
