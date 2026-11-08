@@ -1,4 +1,6 @@
+import sys
 from bson import ObjectId
+import json
 
 from tutor_data_controller import TutorDataController
 
@@ -7,7 +9,7 @@ dc = TutorDataController()
 
 def test_get_data():
     dat = dc.get_cc_data()
-    print(dat)
+    print(json.dumps(dat))
     pass
 
 
@@ -60,14 +62,34 @@ def test_create_conversation(payload={}):
     print(conversation["hints_received"] == 1)
     print(conversation["answer_status"] == "incorrect")
 
-def tests():
-    # test_get_data()
-    test_get_question()
-    test_create_conversation()
-    # dc.tester()
+
+test_list = [
+    test_get_data,
+    test_get_question,
+    test_create_conversation,
+    dc.tester
+]
+
+
+def tests(test_enum: int = 0):
+    if test_enum == 0:
+        print("--- Executing ALL tests ---")
+        for t in test_list():
+            t()
+    else:
+        max_enum = len(test_list)-1
+        if test_enum > len(test_list):
+            raise (f"test enum input exceeds bounds: {test_enum}>{max_enum}")
+        test_index = test_enum-1
+        test_func = test_list[test_index]
+        print(f"Running test_index: {test_index}\n{test_func}")
+        test_func()
     pass
 
 
 if __name__ == "__main__":
     # check_data()
-    tests()
+    test_enum = 4
+    if len(sys.argv)>1:
+        test_enum = int(sys.argv[1])
+    tests(test_enum)
