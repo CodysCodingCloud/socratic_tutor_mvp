@@ -36,7 +36,11 @@ function Signup() {
     }
 
     try {
-      const response = await registerUser(userData);
+      const data = await registerUser(userData);
+
+      sessionStorage.setItem('token', data.token);
+      sessionStorage.setItem('user', JSON.stringify(data.user));
+
       navigate('/dashboard');
 
     } catch (error) {

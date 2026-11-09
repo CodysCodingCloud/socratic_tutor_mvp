@@ -111,7 +111,11 @@ class Server:
     def backend(self) -> AsyncOpenAI:
         """Lazy-init the backend"""
         if self._backend is None:
-            self._backend = AsyncOpenAI()
+            base_url = (
+                os.getenv("OPENAI_BASE_URL")
+                or "https://api.openai.com/v1"
+            )
+            self._backend = AsyncOpenAI(base_url=base_url)
         return self._backend
 
     def login(self, payload: LoginRequest) -> dict | None:

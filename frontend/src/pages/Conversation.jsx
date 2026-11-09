@@ -179,7 +179,7 @@ function Conversation() {
       console.log('Tutor response:', response)
 
       // Extract tutor's reply
-      const replyText = response.response
+      const replyText = response.text
 
       if (typeof replyText !== 'string' || !replyText.trim()) {
         throw new Error(

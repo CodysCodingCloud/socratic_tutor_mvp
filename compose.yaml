@@ -45,7 +45,8 @@ services:
     environment:
       <<: *mongo_env
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL}
+      OPENAI_MODEL: "${OPENAI_MODEL:?OPENAI_MODEL is required}"
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       PYTHONUNBUFFERED: 1
     command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     ports:

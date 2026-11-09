@@ -248,7 +248,7 @@ class Agent(Generic[B]):
         else:
             options["response_format"] = response_format
             response = self._backend.chat.completions.parse(
-                messages=self.messages(), stream=False, **options
+                messages=self.messages(), **options
             )
 
         self._pending_response = _WaitingResponseState(

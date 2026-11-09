@@ -93,7 +93,8 @@ async def send_message(
             detail="The backend is busy. Please try again later.",
             headers={"Retry-After": str(retry_after)},
         )
-    except AgentFailure:
+    except AgentFailure as error:
+        logger.exception("Tutor backend failed: %s", error)
         raise HTTPException(status_code=502, detail="The backend could not respond")
     except MessageSaveFailed:
         raise HTTPException(status_code=500, detail="Could not save the conversation")
