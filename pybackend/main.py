@@ -81,6 +81,8 @@ async def send_message(
         return await server.send_message(user_id, payload)
     except ConversationNotFound:
         raise HTTPException(status_code=404, detail="Conversation not found")
+    except QuestionNotFound:
+        raise HTTPException(status_code=404, detail="Question not found")
     except ConversationBusy:
         raise HTTPException(
             status_code=409,

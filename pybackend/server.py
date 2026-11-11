@@ -8,7 +8,7 @@ from typing import cast
 
 from agent import Agent, AgentOptions, StepEventError
 from fastapi.concurrency import run_in_threadpool
-from openai import AsyncOpenAI, OpenAIError
+from openai import AsyncOpenAI
 from openai.types.chat.parsed_chat_completion import ParsedChatCompletionMessage
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
@@ -206,16 +206,7 @@ class Server:
         """Run one tutor turn and save the new messages."""
         conversation_id = payload.conversationId
 
-        # The lock serializes turns in this server process. The version check on
-        # save_messages also rejects a stale write if that assumption changes.
-        conversation = await run_in_threadpool(
-            self.controller.get_conversation, conversation_id, user_id
-        )
-        if conversation is None:
-            raise ConversationNotFound()
-
         async with self._try_get_lock(user_id, conversation_id):
-            # Read again under the lock so the turn uses the current messages.
             conversation = await run_in_threadpool(
                 self.controller.get_conversation, conversation_id, user_id
             )
@@ -227,19 +218,16 @@ class Server:
                 str(conversation.get("questionId", "")),
             )
             if question is None:
-                raise ConversationNotFound()
+                raise QuestionNotFound()
 
             if not self.limiter.allow():
                 raise RateLimitExceeded(self.limiter.retry_after())
 
-            try:
-                agent = Agent.with_messages(
-                    self.backend,
-                    self.options,
-                    [{"role": "system", "content": self.system_prompt}],
-                )
-            except OpenAIError as error:
-                raise AgentFailure(str(error))
+            agent = Agent.with_messages(
+                self.backend,
+                self.options,
+                [{"role": "system", "content": self.system_prompt}],
+            )
 
             agent.start_turn(
                 self._tutor_input(
@@ -252,8 +240,7 @@ class Server:
                 raise AgentFailure(str(event.error))
 
             completion = agent.last_completion()
-            if completion is None or not completion.choices:
-                raise AgentFailure("The model returned no choices.")
+            assert completion is not None
 
             message = cast(
                 ParsedChatCompletionMessage[TutorTurn],
@@ -261,18 +248,18 @@ class Server:
             )
             turn = message.parsed
             if turn is None:
-                raise AgentFailure("The model returned no structured turn.")
+                raise AgentFailure("The model returned no structured output.")
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
             if turn.response_is_hint:
                 hints_received = min(hints_received + 1, HINT_LIMIT)
+
             answer_status = _next_answer_status(
                 conversation.get("answer_status", "unanswered"), turn
             )
 
-            # The model transcript holds the wrapper input and the JSON reply.
-            # History keeps the student's text and the reply text.
+            # Append the new messages to history
             stored_messages = list(conversation.get("messages", [])) + [
                 {"role": "user", "content": payload.message},
                 {"role": "assistant", "content": turn.response_text},

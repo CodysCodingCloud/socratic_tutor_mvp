@@ -36,7 +36,9 @@ function Conversation() {
       )
 
       return user?.grade_level != null
-        ? String(user.grade_level)
+        ? String(user.grade_level) === '0'
+          ? 'K'
+          : String(user.grade_level)
         : ''
     } catch {
       return ''

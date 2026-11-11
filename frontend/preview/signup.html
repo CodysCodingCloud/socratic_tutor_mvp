@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../public/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview: Signup</title>
+    <link rel="stylesheet" href="../src/index.css" />
+    <link rel="stylesheet" href="dashboard-preview.css" />
+    <link rel="stylesheet" href="signup-preview.css" />
+  </head>
+  <body>
+    <div class="signup-page">
+      <header class="preview-topbar">
+        <div class="preview-brand-group">
+          <span class="preview-brand">tutor<span class="preview-brand-period">.</span></span>
+        </div>
+        <a class="signup-back" href="welcome.html"><span aria-hidden="true">←</span> Back</a>
+      </header>
+
+      <main class="signup-main">
+        <section class="signup-card" aria-labelledby="signup-heading">
+          <header class="signup-header">
+            <h1 id="signup-heading">Create your account</h1>
+          </header>
+
+          <form class="signup-form" onsubmit="return false">
+            <div class="field-row">
+              <div class="form-field">
+                <label class="field-label" for="first-name">First name</label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required />
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="last-name">Last name</label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="grade">Grade</label>
+              <div class="select-field">
+                <select id="grade" name="grade" required>
+                  <option value="" disabled selected>Select a grade</option>
+                  <option value="0">Kindergarten</option>
+                  <option value="1">Grade 1</option>
+                  <option value="2">Grade 2</option>
+                  <option value="3">Grade 3</option>
+                  <option value="4">Grade 4</option>
+                  <option value="5">Grade 5</option>
+                  <option value="6">Grade 6</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                  <option value="11">Grade 11</option>
+                  <option value="12">Grade 12</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="password">Password</label>
+              <div class="password-field">
+                <input id="password" name="password" type="password" autocomplete="new-password" required />
+                <button class="password-toggle" type="button" aria-controls="password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="confirm-password">Confirm password</label>
+              <div class="password-field">
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required />
+                <button class="password-toggle" type="button" aria-controls="confirm-password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+
+            <button class="signup-submit" type="submit">Create account</button>
+
+            <p class="signup-switch">Already have an account? <a href="login.html">Log in</a></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('.password-toggle').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var input = document.getElementById(button.getAttribute('aria-controls'))
+          var show = input.type === 'password'
+          input.type = show ? 'text' : 'password'
+          button.textContent = show ? 'Hide' : 'Show'
+          button.setAttribute('aria-pressed', show ? 'true' : 'false')
+        })
+      })
+    </script>
+  </body>
+</html>

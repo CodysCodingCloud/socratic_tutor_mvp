@@ -60,7 +60,7 @@ Creates the account (credentials + profile) and returns the new profile and a to
 | `last_name` | string | yes | |
 | `email` | string | yes | Must be a valid email address |
 | `password` | string | yes | Hashed with bcrypt before storage; never returned |
-| `grade_level` | integer | yes | e.g. `7` |
+| `grade_level` | integer | yes | `0` for Kindergarten, or `1`–`12` |
 
 ### Responses
 
