@@ -28,6 +28,7 @@ from .message import (
     ToolCallKind,
     ToolDefinition,
     ToolResult,
+    UserContent,
 )
 
 __all__ = [
@@ -174,12 +175,17 @@ class Agent(Generic[B]):
 
         return True
 
-    def start_turn(self, user_content: str) -> None:
+    def start_turn(self, user_content: UserContent) -> None:
         """Append a user message while no request is active."""
         if self.has_active_request():
             raise RuntimeError("Cannot append a user message during an active request.")
 
-        self._messages.append({"role": "user", "content": user_content})
+        content = (
+            user_content
+            if isinstance(user_content, str)
+            else list(user_content)
+        )
+        self._messages.append({"role": "user", "content": content})
         self._version += 1
 
     # Not needed yet

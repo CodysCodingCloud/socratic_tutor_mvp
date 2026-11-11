@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import json
 import os
 import uuid
@@ -9,10 +10,20 @@ from typing import cast
 from agent import Agent, AgentOptions, StepEventError
 from fastapi.concurrency import run_in_threadpool
 from openai import AsyncOpenAI
+from openai.types.chat import (
+    ChatCompletionContentPartImageParam,
+    ChatCompletionContentPartParam,
+    ChatCompletionContentPartTextParam,
+)
 from openai.types.chat.parsed_chat_completion import ParsedChatCompletionMessage
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
-from request_types import LoginRequest, RegisterRequest, SendMessageRequest
+from request_types import (
+    LoginRequest,
+    RegisterRequest,
+    SendMessageRequest,
+    decode_image_data_url,
+)
 from tutor_data_controller import TutorDataController
 from tutor_turn import TutorTurn
 
@@ -73,6 +84,20 @@ def _next_answer_status(current: str, turn: TutorTurn) -> str:
     if turn.answer_attempted:
         return "incorrect"
     return current
+
+
+def _image_content_part(
+    mime_type: str, data: bytes
+) -> ChatCompletionContentPartImageParam:
+    """Return one image part for a Chat Completions message."""
+    encoded = base64.b64encode(data).decode("ascii")
+    return {
+        "type": "image_url",
+        "image_url": {
+            "url": f"data:{mime_type};base64,{encoded}",
+            "detail": "high",
+        },
+    }
 
 
 class Server:
@@ -220,8 +245,44 @@ class Server:
             if question is None:
                 raise QuestionNotFound()
 
+            new_image = None
+            if payload.image is not None:
+                mime_type, image_data = decode_image_data_url(payload.image)
+                new_image = {"mimeType": mime_type, "data": image_data}
+
+            user_text = payload.message
+            if new_image is not None:
+                user_text = f"{payload.message}\n[image attached]".strip()
+
+            stored_images = await run_in_threadpool(
+                self.controller.get_conversation_images,
+                conversation_id,
+                user_id,
+            )
+
             if not self.limiter.allow():
                 raise RateLimitExceeded(self.limiter.retry_after())
+
+            images = stored_images + ([new_image] if new_image else [])
+            turn_text = self._tutor_input(
+                conversation_id, conversation, user_text, question
+            )
+
+            content: str | list[ChatCompletionContentPartParam]
+            if images:
+                text_part: ChatCompletionContentPartTextParam = {
+                    "type": "text",
+                    "text": turn_text,
+                }
+                content = [
+                    text_part,
+                    *[
+                        _image_content_part(image["mimeType"], image["data"])
+                        for image in images
+                    ],
+                ]
+            else:
+                content = turn_text
 
             agent = Agent.with_messages(
                 self.backend,
@@ -229,11 +290,7 @@ class Server:
                 [{"role": "system", "content": self.system_prompt}],
             )
 
-            agent.start_turn(
-                self._tutor_input(
-                    conversation_id, conversation, payload.message, question
-                )
-            )
+            agent.start_turn(content)
             event = await agent.step([], TutorTurn)
 
             if isinstance(event, StepEventError):
@@ -261,7 +318,7 @@ class Server:
 
             # Append the new messages to history
             stored_messages = list(conversation.get("messages", [])) + [
-                {"role": "user", "content": payload.message},
+                {"role": "user", "content": user_text},
                 {"role": "assistant", "content": turn.response_text},
             ]
 
@@ -277,6 +334,7 @@ class Server:
                 hints_received,
                 answer_status,
                 usage_data,
+                images=[new_image] if new_image else None,
             )
             if not saved:
                 raise MessageSaveFailed()
