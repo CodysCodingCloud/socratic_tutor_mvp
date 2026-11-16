@@ -266,6 +266,21 @@ class TutorDataController:
             }
         )
 
+    def get_conversation_full(self, conversation_id: str, user_id: str) -> dict | None:
+        """
+        Return a full conversation with messages and images only when it belongs to the given user.
+        """
+        conversation = self.get_conversation(conversation_id, user_id)
+        if conversation is None:
+            return None
+        try:
+            images = self.get_conversation_images(conversation_id, user_id)
+            if images:
+                conversation["images"] = images
+        except Exception as e:
+            print("error retrieving images")
+        return conversation
+
     def get_conversation_images(
         self, conversation_id: str, user_id: str
     ) -> list[dict]:

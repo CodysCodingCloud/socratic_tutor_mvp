@@ -203,6 +203,10 @@ class Server:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
 
+    def get_conversation_full(self, conversation_id: str, user_id: str) -> dict | None:
+        """Return a full conversation by id"""
+        return self.controller.get_conversation_full(conversation_id, user_id)
+
     def _tutor_input(
         self,
         conversation_id: str,
