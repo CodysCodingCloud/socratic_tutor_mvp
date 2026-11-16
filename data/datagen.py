@@ -324,7 +324,7 @@ def load_standard_info() -> List:
     return standard_list
 
 
-def gen_q_based_on_standard_info(iteration=5):
+def gen_q_based_on_standard_info(iteration=10):
 
     standard_list = load_standard_info()
     for standard in standard_list:
@@ -339,11 +339,25 @@ def gen_q_based_on_standard_info(iteration=5):
 
 
 def write_standard(standard, data):
-    SUBFOLDER="new_question_data/"
-    json_path=f"{SUBFOLDER}{standard["standard"]}.json"
-    with open(json_path,'w',encoding='utf-8') as f:
-        json.dump(data,f,indent=2,ensure_ascii=False,default=str)
+    SUBFOLDER = "new_question_data/"
+    os.makedirs(SUBFOLDER, exist_ok=True)
+    json_path = f"{SUBFOLDER}{standard['standard']}.json"
 
+    existing_data = []
+    if os.path.exists(json_path):
+        with open(json_path, "r", encoding="utf-8") as f:
+            try:
+                existing_data = json.load(f)
+            except json.JSONDecodeError:
+                existing_data = []
+
+    if isinstance(data, list):
+        existing_data.extend(data)
+    else:
+        existing_data.append(data)
+
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(existing_data, f, indent=2, ensure_ascii=False, default=str)
 
 def test_gen(iteration=1):
     standard_list = load_standard_info()
@@ -359,5 +373,5 @@ def test_gen(iteration=1):
         write_standard(standard, questions)
 
 if __name__ == "__main__":
-    test_gen()
-    # gen_q_based_on_standard_info()
+    # test_gen()
+    gen_q_based_on_standard_info()
