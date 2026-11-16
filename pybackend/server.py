@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import json
 import os
 import uuid
@@ -8,11 +9,21 @@ from typing import cast
 
 from agent import Agent, AgentOptions, StepEventError
 from fastapi.concurrency import run_in_threadpool
-from openai import AsyncOpenAI, OpenAIError
+from openai import AsyncOpenAI
+from openai.types.chat import (
+    ChatCompletionContentPartImageParam,
+    ChatCompletionContentPartParam,
+    ChatCompletionContentPartTextParam,
+)
 from openai.types.chat.parsed_chat_completion import ParsedChatCompletionMessage
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
-from request_types import LoginRequest, RegisterRequest, SendMessageRequest
+from request_types import (
+    LoginRequest,
+    RegisterRequest,
+    SendMessageRequest,
+    decode_image_data_url,
+)
 from tutor_data_controller import TutorDataController
 from tutor_turn import TutorTurn
 
@@ -75,6 +86,20 @@ def _next_answer_status(current: str, turn: TutorTurn) -> str:
     return current
 
 
+def _image_content_part(
+    mime_type: str, data: bytes
+) -> ChatCompletionContentPartImageParam:
+    """Return one image part for a Chat Completions message."""
+    encoded = base64.b64encode(data).decode("ascii")
+    return {
+        "type": "image_url",
+        "image_url": {
+            "url": f"data:{mime_type};base64,{encoded}",
+            "detail": "high",
+        },
+    }
+
+
 class Server:
     def __init__(self):
         model = os.getenv("OPENAI_MODEL")
@@ -111,7 +136,11 @@ class Server:
     def backend(self) -> AsyncOpenAI:
         """Lazy-init the backend"""
         if self._backend is None:
-            self._backend = AsyncOpenAI()
+            base_url = (
+                os.getenv("OPENAI_BASE_URL")
+                or "https://api.openai.com/v1"
+            )
+            self._backend = AsyncOpenAI(base_url=base_url)
         return self._backend
 
     def login(self, payload: LoginRequest) -> dict | None:
@@ -202,16 +231,7 @@ class Server:
         """Run one tutor turn and save the new messages."""
         conversation_id = payload.conversationId
 
-        # The lock serializes turns in this server process. The version check on
-        # save_messages also rejects a stale write if that assumption changes.
-        conversation = await run_in_threadpool(
-            self.controller.get_conversation, conversation_id, user_id
-        )
-        if conversation is None:
-            raise ConversationNotFound()
-
         async with self._try_get_lock(user_id, conversation_id):
-            # Read again under the lock so the turn uses the current messages.
             conversation = await run_in_threadpool(
                 self.controller.get_conversation, conversation_id, user_id
             )
@@ -223,33 +243,61 @@ class Server:
                 str(conversation.get("questionId", "")),
             )
             if question is None:
-                raise ConversationNotFound()
+                raise QuestionNotFound()
+
+            new_image = None
+            if payload.image is not None:
+                mime_type, image_data = decode_image_data_url(payload.image)
+                new_image = {"mimeType": mime_type, "data": image_data}
+
+            user_text = payload.message
+            if new_image is not None:
+                user_text = f"{payload.message}\n[image attached]".strip()
+
+            stored_images = await run_in_threadpool(
+                self.controller.get_conversation_images,
+                conversation_id,
+                user_id,
+            )
 
             if not self.limiter.allow():
                 raise RateLimitExceeded(self.limiter.retry_after())
 
-            try:
-                agent = Agent.with_messages(
-                    self.backend,
-                    self.options,
-                    [{"role": "system", "content": self.system_prompt}],
-                )
-            except OpenAIError as error:
-                raise AgentFailure(str(error))
-
-            agent.start_turn(
-                self._tutor_input(
-                    conversation_id, conversation, payload.message, question
-                )
+            images = stored_images + ([new_image] if new_image else [])
+            turn_text = self._tutor_input(
+                conversation_id, conversation, user_text, question
             )
+
+            content: str | list[ChatCompletionContentPartParam]
+            if images:
+                text_part: ChatCompletionContentPartTextParam = {
+                    "type": "text",
+                    "text": turn_text,
+                }
+                content = [
+                    text_part,
+                    *[
+                        _image_content_part(image["mimeType"], image["data"])
+                        for image in images
+                    ],
+                ]
+            else:
+                content = turn_text
+
+            agent = Agent.with_messages(
+                self.backend,
+                self.options,
+                [{"role": "system", "content": self.system_prompt}],
+            )
+
+            agent.start_turn(content)
             event = await agent.step([], TutorTurn)
 
             if isinstance(event, StepEventError):
                 raise AgentFailure(str(event.error))
 
             completion = agent.last_completion()
-            if completion is None or not completion.choices:
-                raise AgentFailure("The model returned no choices.")
+            assert completion is not None
 
             message = cast(
                 ParsedChatCompletionMessage[TutorTurn],
@@ -257,20 +305,20 @@ class Server:
             )
             turn = message.parsed
             if turn is None:
-                raise AgentFailure("The model returned no structured turn.")
+                raise AgentFailure("The model returned no structured output.")
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
             if turn.response_is_hint:
                 hints_received = min(hints_received + 1, HINT_LIMIT)
+
             answer_status = _next_answer_status(
                 conversation.get("answer_status", "unanswered"), turn
             )
 
-            # The model transcript holds the wrapper input and the JSON reply.
-            # History keeps the student's text and the reply text.
+            # Append the new messages to history
             stored_messages = list(conversation.get("messages", [])) + [
-                {"role": "user", "content": payload.message},
+                {"role": "user", "content": user_text},
                 {"role": "assistant", "content": turn.response_text},
             ]
 
@@ -286,6 +334,7 @@ class Server:
                 hints_received,
                 answer_status,
                 usage_data,
+                images=[new_image] if new_image else None,
             )
             if not saved:
                 raise MessageSaveFailed()

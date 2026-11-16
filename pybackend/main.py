@@ -81,6 +81,8 @@ async def send_message(
         return await server.send_message(user_id, payload)
     except ConversationNotFound:
         raise HTTPException(status_code=404, detail="Conversation not found")
+    except QuestionNotFound:
+        raise HTTPException(status_code=404, detail="Question not found")
     except ConversationBusy:
         raise HTTPException(
             status_code=409,
@@ -93,7 +95,8 @@ async def send_message(
             detail="The backend is busy. Please try again later.",
             headers={"Retry-After": str(retry_after)},
         )
-    except AgentFailure:
+    except AgentFailure as error:
+        logger.exception("Tutor backend failed: %s", error)
         raise HTTPException(status_code=502, detail="The backend could not respond")
     except MessageSaveFailed:
         raise HTTPException(status_code=500, detail="Could not save the conversation")

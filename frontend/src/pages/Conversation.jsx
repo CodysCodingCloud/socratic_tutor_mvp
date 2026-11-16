@@ -36,7 +36,9 @@ function Conversation() {
       )
 
       return user?.grade_level != null
-        ? String(user.grade_level)
+        ? String(user.grade_level) === '0'
+          ? 'K'
+          : String(user.grade_level)
         : ''
     } catch {
       return ''
@@ -179,7 +181,7 @@ function Conversation() {
       console.log('Tutor response:', response)
 
       // Extract tutor's reply
-      const replyText = response.response
+      const replyText = response.text
 
       if (typeof replyText !== 'string' || !replyText.trim()) {
         throw new Error(

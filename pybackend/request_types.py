@@ -1,7 +1,16 @@
-from pydantic import BaseModel
+import base64
+import binascii
+import re
 from typing import Annotated, List, Union, Optional, Any
 
-from pydantic import AfterValidator, BaseModel, EmailStr, Field, field_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    EmailStr,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 
 PASSWORD_MIN_LENGTH = 8
@@ -22,14 +31,60 @@ def _check_password(value: str) -> str:
 
 Password = Annotated[str, AfterValidator(_check_password)]
 
+IMAGE_MAX_BYTES = 5 * 1024 * 1024
+IMAGE_MAX_LENGTH = 8_000_000
+
+_IMAGE_DATA_URL = re.compile(
+    r"^data:([A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+);base64,([A-Za-z0-9+/]+={0,2})$"
+)
+
+
+def decode_image_data_url(value: str) -> tuple[str, bytes]:
+    """Return the MIME type and bytes of a base64 data URL."""
+    match = _IMAGE_DATA_URL.fullmatch(value)
+    if match is None:
+        raise ValueError("Image must be a base64 data URL")
+
+    mime_type = match.group(1)
+    try:
+        data = base64.b64decode(match.group(2), validate=True)
+    except (binascii.Error, ValueError) as error:
+        raise ValueError("Image data is not valid base64") from error
+
+    if len(data) > IMAGE_MAX_BYTES:
+        raise ValueError(
+            f"Image must be at most {IMAGE_MAX_BYTES // (1024 * 1024)} MB"
+        )
+
+    return mime_type, data
+
 
 class CreateConversationRequest(BaseModel):
     questionId: str
 
 
 class SendMessageRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=8192)
+    message: str = Field(default="", max_length=8192)
     conversationId: str = Field(min_length=1, max_length=64)
+    image: Optional[str] = Field(default=None, max_length=IMAGE_MAX_LENGTH)
+
+    @field_validator("message")
+    @classmethod
+    def strip_message(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("image")
+    @classmethod
+    def check_image(cls, value: Optional[str]) -> Optional[str]:
+        if value is not None:
+            decode_image_data_url(value)
+        return value
+
+    @model_validator(mode="after")
+    def require_text_or_image(self):
+        if not self.message and self.image is None:
+            raise ValueError("Provide a message or an image")
+        return self
 
 
 class LoginRequest(BaseModel):

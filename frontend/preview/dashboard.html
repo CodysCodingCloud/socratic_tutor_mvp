@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../public/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview: Dashboard</title>
+    <link rel="stylesheet" href="../src/index.css" />
+    <link rel="stylesheet" href="dashboard-preview.css" />
+  </head>
+  <body>
+    <div class="preview-dashboard">
+      <header class="preview-topbar">
+        <div class="preview-brand-group">
+          <span class="preview-brand">tutor<span class="preview-brand-period">.</span></span>
+        </div>
+        <button type="button" id="menu-button" class="preview-menu-button">
+          ☰ <span>Menu</span>
+        </button>
+      </header>
+
+      <div class="overlay" id="overlay"></div>
+      <nav class="side-menu" id="side-menu" aria-label="Main navigation">
+        <button type="button" id="close-button" class="side-menu-close">✕ Close</button>
+        <a href="conversation.html">Conversation</a>
+        <a href="options.html">Options</a>
+        <a href="stats.html">Stats</a>
+      </nav>
+
+      <main class="preview-main">
+        <header class="preview-greeting">
+          <p>Good afternoon, [Username].</p>
+          <h1>Let's work it out.</h1>
+        </header>
+
+        <div class="preview-workspace">
+          <article class="problem-sheet">
+            <header class="problem-header">
+              <div>
+                <p class="section-label">Recently</p>
+                <h2>Multiplying fractions</h2>
+              </div>
+              <span class="standard-code">7.NS.A.2</span>
+            </header>
+
+            <div class="problem-paper">
+              <p class="problem-instruction">
+                Calculate the product. Write your answer in its simplest form.
+              </p>
+              <div class="equation" aria-label="three fourths times two fifths">
+                <span class="fraction"><span>3</span><span>4</span></span>
+                <span class="operator">×</span>
+                <span class="fraction"><span>2</span><span>5</span></span>
+                <span class="operator">=</span>
+                <span class="unknown">?</span>
+              </div>
+            </div>
+
+            <div class="tutor-question">
+              <span class="question-mark" aria-hidden="true">?</span>
+              <div>
+                <p class="section-label">A question from your tutor</p>
+                <h3>What would you try first?</h3>
+                <p>You don't need the answer yet. Explain the first step you would take.</p>
+              </div>
+            </div>
+
+            <footer class="problem-actions">
+              <a class="primary-action" href="conversation.html">
+                Continue <span aria-hidden="true">→</span>
+              </a>
+              <a class="hint-link" href="conversation.html">I need a hint</a>
+            </footer>
+          </article>
+
+          <aside class="progress-rail" aria-label="Your learning progress">
+            <div>
+              <p class="rail-label">Your progress</p>
+              <h2>One step at a time.</h2>
+              <p class="rail-intro">Keep it up!</p>
+            </div>
+
+            <dl class="rail-stats">
+              <div>
+                <dt>Problems solved</dt>
+                <dd>12</dd>
+              </div>
+              <div>
+                <dt>Current streak</dt>
+                <dd>5 <span>days</span></dd>
+              </div>
+            </dl>
+
+            <a class="rail-link" href="stats.html">See your progress <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+
+        <section class="recent-problems" aria-labelledby="recent-heading">
+          <div class="recent-heading">
+            <div>
+              <p class="section-label">Pick up a thread</p>
+              <h2 id="recent-heading">Recent problems</h2>
+            </div>
+            <a href="conversation.html">Back to your latest problem <span aria-hidden="true">→</span></a>
+          </div>
+
+          <ol class="recent-list">
+            <li>
+              <a href="conversation.html" class="recent-link">
+                <span class="recent-number">01</span>
+                <span class="recent-text">
+                  <strong>Decimal operations</strong>
+                  <span>7.NS.A.1 · 3 days ago</span>
+                </span>
+                <span class="recent-state in-progress">In progress</span>
+                <span class="recent-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="conversation.html" class="recent-link">
+                <span class="recent-number">02</span>
+                <span class="recent-text">
+                  <strong>Equivalent expressions</strong>
+                  <span>6.EE.A.1 · Last week</span>
+                </span>
+                <span class="recent-state">Completed</span>
+                <span class="recent-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="conversation.html" class="recent-link">
+                <span class="recent-number">03</span>
+                <span class="recent-text">
+                  <strong>Area and perimeter</strong>
+                  <span>6.EE.B.7 · Last week</span>
+                </span>
+                <span class="recent-state">Completed</span>
+                <span class="recent-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      var menuButton = document.getElementById('menu-button')
+      var closeButton = document.getElementById('close-button')
+      var overlay = document.getElementById('overlay')
+      var menu = document.getElementById('side-menu')
+
+      function toggle(open) {
+        menu.classList.toggle('open', open)
+        overlay.classList.toggle('show', open)
+      }
+
+      menuButton.addEventListener('click', function () { toggle(true) })
+      closeButton.addEventListener('click', function () { toggle(false) })
+      overlay.addEventListener('click', function () { toggle(false) })
+
+      if (window.location.search.indexOf('menu=open') !== -1) {
+        toggle(true)
+      }
+    </script>
+  </body>
+</html>

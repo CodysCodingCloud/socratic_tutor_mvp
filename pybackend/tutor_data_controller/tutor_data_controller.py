@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pymongo import MongoClient, ASCENDING
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError, PyMongoError
-from bson import ObjectId
+from bson import Binary, ObjectId
 from bson.errors import InvalidId
 from typing import List, Union
 
@@ -45,6 +45,13 @@ class TutorDataController:
         )
         self.app_db["conversations"].create_index(
             [("userId", ASCENDING)], name="user_conversations"
+        )
+        self.app_db["conversation_images"].create_index(
+            [
+                ("conversationId", ASCENDING),
+                ("createdAt", ASCENDING),
+            ],
+            name="conversation_images",
         )
 
     def sign_in(self, email: str, plain_password: str) -> dict | None:
@@ -259,6 +266,30 @@ class TutorDataController:
             }
         )
 
+    def get_conversation_images(
+        self, conversation_id: str, user_id: str
+    ) -> list[dict]:
+        """Return the stored images for a conversation, oldest first."""
+        conversation_object_id = self._to_object_id(conversation_id)
+        user_object_id = self._to_object_id(user_id)
+        if conversation_object_id is None or user_object_id is None:
+            return []
+
+        cursor = (
+            self.app_db["conversation_images"]
+            .find(
+                {
+                    "conversationId": conversation_object_id,
+                    "userId": user_object_id,
+                }
+            )
+            .sort([("createdAt", ASCENDING), ("_id", ASCENDING)])
+        )
+        return [
+            {"mimeType": document["mimeType"], "data": bytes(document["data"])}
+            for document in cursor
+        ]
+
     def list_conversations(self, user_id: str) -> list[str]:
         """Return the ids of all conversations that belong to the user."""
         user_object_id = self._to_object_id(user_id)
@@ -282,6 +313,8 @@ class TutorDataController:
         hints_received: int,
         answer_status: str,
         usage: dict | None = None,
+        *,
+        images: list[dict] | None = None,
     ) -> bool:
         """Save messages and turn state only when ownership and the version match."""
         conversation_object_id = self._to_object_id(conversation_id)
@@ -303,15 +336,48 @@ class TutorDataController:
         if usage is not None:
             update["$set"]["usage"] = usage
 
-        result = self.app_db["conversations"].update_one(
-            {
-                "_id": conversation_object_id,
-                "userId": user_object_id,
-                "version": int(expected_version),
-            },
-            update,
-        )
-        return result.modified_count == 1
+        image_ids: list[ObjectId] = []
+        if images:
+            image_documents = [
+                {
+                    "conversationId": conversation_object_id,
+                    "userId": user_object_id,
+                    "mimeType": image["mimeType"],
+                    "data": Binary(image["data"]),
+                    "createdAt": now,
+                }
+                for image in images
+            ]
+            inserted = self.app_db["conversation_images"].insert_many(
+                image_documents
+            )
+            image_ids = inserted.inserted_ids
+
+        try:
+            result = self.app_db["conversations"].update_one(
+                {
+                    "_id": conversation_object_id,
+                    "userId": user_object_id,
+                    "version": int(expected_version),
+                },
+                update,
+            )
+        except PyMongoError:
+            self._delete_images(image_ids)
+            raise
+
+        if result.modified_count != 1:
+            self._delete_images(image_ids)
+            return False
+
+        return True
+
+    def _delete_images(self, image_ids: list[ObjectId]) -> None:
+        """Delete images that were not committed with a conversation update."""
+        if image_ids:
+            self.app_db["conversation_images"].delete_many(
+                {"_id": {"$in": image_ids}}
+            )
 
     def get_cc_data(self) -> dict | None:
         """

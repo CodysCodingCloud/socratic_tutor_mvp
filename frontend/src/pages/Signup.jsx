@@ -12,7 +12,7 @@ function Signup() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
   const [error, setError] = useState('')
-  const[grade, setGrade] = useState('')
+  const [grade, setGrade] = useState('')
   const navigate = useNavigate()
 
   async function handleSubmit(e) {
@@ -22,12 +22,12 @@ function Signup() {
       return
     }
     if (password.length < 8) {
-    setError("Password must be at least 8 characters.");
-    return;
+      setError("Password must be at least 8 characters.");
+      return;
     }
     setError('')
-    
-   const  userData = {
+
+    const userData = {
       first_name: firstName,
       last_name: lastName,
       email,
@@ -36,7 +36,11 @@ function Signup() {
     }
 
     try {
-      const response = await registerUser(userData);
+      const data = await registerUser(userData);
+
+      sessionStorage.setItem('token', data.token);
+      sessionStorage.setItem('user', JSON.stringify(data.user));
+
       navigate('/dashboard');
 
     } catch (error) {
@@ -62,8 +66,14 @@ function Signup() {
               onChange={(e) => setEmail(e.target.value)} required />
           </div>
           <div>
-            <input type="text" placeholder="Grade" value={grade}
-              onChange={(e) => setGrade(e.target.value)} required />
+            <select value={grade}
+              onChange={(e) => setGrade(e.target.value)} required>
+              <option value="" disabled>Select a grade</option>
+              <option value={0}>Kindergarten</option>
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((g) => (
+                <option key={g} value={g}>Grade {g}</option>
+              ))}
+            </select>
           </div>
           <div>
             <input
@@ -101,7 +111,8 @@ function Signup() {
           <button type="submit">Sign Up</button>
         </form>
         <Link to="/">Back</Link>
-    </div></div>
+      </div>
+    </div>
   )
 }
 
