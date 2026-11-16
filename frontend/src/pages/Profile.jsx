@@ -11,20 +11,23 @@ function Profile() {
   )
 
   return (
-    <div className="page-bg">
-    <div className="profile-layout">
+    <div className="page-bg profile-page">
+    <div className="profile-layout app-card">
       <div className="profile-main">
-        {/* Your existing Profile page content */}
+        <div className="card-sparkle" aria-hidden="true">⭐ ✦ ⭐</div>
+          <h1>My Explorer Profile</h1>
+          <p>Every learner has their own superpowers!</p>
+          <Link className="button-link" to="/conversation">✏️ Practice math</Link>
       </div>
 
       <div className="profile-info">
-        <h2>Personal Information</h2>
+        <h2>📚 My Details</h2>
         <p><strong>First name:</strong> {user?.first_name}</p>
         <p><strong>Last name:</strong> {user?.last_name}</p>
         <p><strong>Email:</strong> {user?.email}</p>
         <p><strong>Grade:</strong> {user?.grade_level}</p>
       </div>
-        <Link to="/dashboard">Back to Dashboard</Link>
+        <Link className="back-link" to="/dashboard">← Back to Dashboard</Link>
       </div>
     </div>
   )

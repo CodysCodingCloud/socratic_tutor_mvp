@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useState, useEffect, useRef } from 'react'
 import './Conversation.css'
 
@@ -22,6 +22,18 @@ function Conversation() {
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const bottomRef = useRef(null)
+  const chatRef = useRef(null)
+  const navigate = useNavigate()
+  const { conversationId: routeConversationId } = useParams()
+  const MAX_ATTEMPTS = 5
+  const [answerStatus, setAnswerStatus] = useState('unanswered')
+  const [attemptCount, setAttemptCount] = useState(0)
+
+  const isCompleted = answerStatus === 'completed'
+  const reachedAttemptLimit = attemptCount >= MAX_ATTEMPTS
+
+  const isChatFinished = isCompleted || reachedAttemptLimit
+
 
   // --------------------
   // Problem selection
@@ -82,17 +94,18 @@ function Conversation() {
 
   // Scroll to the newest message
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({
-      behavior: 'smooth'
-    })
+    const chat = chatRef.current
+    if (chat) chat.scrollTop = chat.scrollHeight
   }, [messages, selectedProblem])
 
   // --------------------
   // Find a math problem
   // --------------------
+  
   async function handleFindProblem(e) {
     e.preventDefault()
 
+    // Validate selection before requesting a problem
     if (!selectedGrade || !selectedDomain) {
       setError('Please select a grade and math domain.')
       return
@@ -132,6 +145,11 @@ function Conversation() {
       setSelectedProblem(problem)
       setMessages([])
       setInput('')
+      setAnswerStatus('unanswered')
+      setAttemptCount(0)
+
+      // Update the URL with the conversation ID
+      navigate(`/conversation/${newConversationId}`)
 
       console.log('Conversation created:', newConversationId)
 
@@ -142,6 +160,7 @@ function Conversation() {
       setIsLoading(false)
     }
   }
+
 
   // --------------------
   // Send a message
@@ -156,7 +175,7 @@ function Conversation() {
       return
     }
 
-    if (!conversationId || isLoading) return
+    if (!conversationId || isLoading || isChatFinished) return
 
     setError('')
     setIsLoading(true)
@@ -196,6 +215,16 @@ function Conversation() {
       }
 
       setMessages((prev) => [...prev, tutorMessage])
+      if (typeof response.answerStatus === 'string') {
+        setAnswerStatus(response.answerStatus)
+      }
+
+      if (
+        Number.isInteger(response.attemptCount) &&
+        response.attemptCount >= 0
+      ) {
+        setAttemptCount(response.attemptCount)
+      }
 
     } catch (err) {
       console.error('Message error:', err)
@@ -205,21 +234,44 @@ function Conversation() {
     }
   }
 
+  function handleNewProblem() {
+    // Clear the current problem
+    setSelectedProblem(null)
+    setConversationId(null)
+
+    // Reset chat
+    setMessages([])
+    setInput('')
+    setError('')
+
+    // Reset progress
+    setAnswerStatus('unanswered')
+    setAttemptCount(0)
+
+    // Return to the problem selection page
+    navigate('/conversation')
+  }
+
   // --------------------
   // Interface
   // --------------------
   return (
     <div className="conversation-page">
 
-      <div className="conversation-header">
-        <h1>Conversation</h1>
-        <Link to="/dashboard">Back to Dashboard</Link>
-      </div>
+      <header className="conversation-header">
+        <div>
+          <h1>✦ Math Adventure</h1>
+          <p className="conversation-subtitle">Big ideas start with little steps!</p>
+        </div>
+        <nav className="conversation-header-actions" aria-label="Conversation navigation">
+          <Link className="dashboard-link" to="/dashboard">Dashboard</Link>
+        </nav>
+      </header>
 
       {!selectedProblem ? (
         <div className="problem-selection">
 
-          <h2>Choose a math problem</h2>
+          <h2>⭐ Pick your next challenge!</h2>
           <p>Select a grade and math topic to get started.</p>
 
           {curriculumLoading ? (
@@ -301,12 +353,17 @@ function Conversation() {
         <>
           {/* Selected problem */}
           <div className="problem-card">
-            <h2>Your Math Problem</h2>
+            <div className="problem-card-heading">
+              <h2>✏️ Your Math Challenge</h2>
+              <button type="button" className="change-problem" onClick={handleNewProblem} disabled={isLoading}>
+                New problem
+              </button>
+            </div>
             <p>{selectedProblem.statement}</p>
           </div>
 
           {/* Chat messages */}
-          <div className="chat">
+          <div className="chat" ref={chatRef} role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions">
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -319,41 +376,76 @@ function Conversation() {
             <div ref={bottomRef} />
           </div>
 
-          {isLoading && (
-            <p className="status">Tutor is typing...</p>
+          {isLoading && selectedProblem && (
+            <p className="status" role="status">Tutor is responding...</p>
           )}
 
           {error && (
             <p className="status error">{error}</p>
           )}
 
-          {/* Chat input */}
-          <form
-            className="chat-input"
-            onSubmit={handleSubmit}
-          >
-            <input
-              type="text"
-              placeholder="Type your message..."
-              value={input}
-              disabled={isLoading}
-              onChange={(e) => {
-                setInput(e.target.value)
-                setError('')
-              }}
-            />
+          <div className="conversation-progress">
+            {attemptCount > 0 || isChatFinished ? (
+              <span>Attempts: {attemptCount} / {MAX_ATTEMPTS}</span>
+            ) : (
+              <span>🌟 Practice at your own pace</span>
+            )}
+          </div>
 
-            <button
-              type="submit"
-              disabled={
-                isLoading ||
-                !conversationId ||
-                !input.trim()
-              }
-            >
-              {isLoading ? 'Sending...' : 'Send'}
-            </button>
-          </form>
+          {/* When finished, replace the input with navigation options. */}
+          {isChatFinished ? (
+            <div className="conversation-finished" role="status">
+              {isCompleted ? (
+                <>
+                  <h3>Problem Completed!</h3>
+                  <p>
+                    Great work! You finished this problem and
+                    explained your reasoning.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3>Time to Try Something New</h3>
+                  <p>
+                    You've reached five attempts on this problem.
+                    You can try another problem or return to your dashboard.
+                  </p>
+                </>
+              )}
+
+              <div className="completion-actions">
+                <button type="button" onClick={handleNewProblem}>
+                  Try Another Problem
+                </button>
+                <Link to="/dashboard">Back to Dashboard</Link>
+              </div>
+            </div>
+          ) : (
+            <form className="chat-input" onSubmit={handleSubmit}>
+              <input
+                aria-label="Your message"
+                type="text"
+                placeholder="Type your message..."
+                value={input}
+                disabled={isLoading}
+                onChange={(e) => {
+                  setInput(e.target.value)
+                  setError('')
+                }}
+              />
+
+              <button
+                type="submit"
+                disabled={
+                  isLoading ||
+                  !conversationId ||
+                  !input.trim()
+                }
+              >
+                {isLoading ? 'Sending...' : 'Send'}
+              </button>
+            </form>
+          )}
         </>
       )}
     </div>

@@ -1,35 +1,6 @@
-.profile-layout {
-  display: flex;
-  gap: 30px;
-  align-items: flex-start;
-  width: 100%;
-}
-
-.profile-main {
-  flex: 1;
-  min-width: 0;
-}
-
-.profile-info {
-  width: 300px;
-  flex-shrink: 0;
-  padding: 24px;
-  background-color: rgba(245, 245, 245, 0.5);
-  border-radius: 16px;
-  backdrop-filter: blur(8px);
-}
-
-.profile-info p {
-  margin: 12px 0;
-}
-
-@media (max-width: 768px) {
-  .profile-layout {
-    flex-direction: column;
-  }
-
-  .profile-info {
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
+.profile-page { justify-content: center; align-items: center; }
+.profile-layout { display: flex; gap: 2rem; align-items: flex-start; width: min(100%, 900px); flex-wrap: wrap; }
+.profile-main { flex: 1 1 300px; }
+.profile-info { flex: 1 1 260px; background: var(--color-surface-muted); border: 2px dashed var(--color-border); border-radius: 22px; padding: 1.5rem; }
+.profile-info p { margin: .8rem 0; overflow-wrap: anywhere; }
+.profile-layout > .back-link { flex-basis: 100%; }
