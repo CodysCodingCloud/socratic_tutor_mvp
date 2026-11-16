@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import SideMenu from '../components/SideMenu'
 import './Dashboard.css'
@@ -14,14 +15,15 @@ function Dashboard() {
       </div>
 
       <SideMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-    <div className="dashboard-card">
-      <h1>Dashboard</h1>
-      <p>Welcome back! Ready to keep learning?</p>
+    <div className="dashboard-card app-card">
+      <div className="card-sparkle" aria-hidden="true">✦ ⭐ ✦</div>
+        <h1>Your Learning Club</h1>
+      <p>Welcome back, explorer! Ready for a new challenge?</p>
 
-      <div>
-        <h2>Your progress</h2>
-        <p>Problems solved: 12</p>
-        <p>Current streak: 5 days</p>
+      <Link className="button-link dashboard-start" to="/conversation">✏️ Start practicing</Link>
+      <div className="progress-preview">
+        <h2>⭐ Your progress</h2>
+        <p>Progress tracking is coming soon!</p>
       </div>
     </div>
     </div>

@@ -1,82 +1,179 @@
 .conversation-page {
-  padding: 1rem;
-  height: 100vh;
-  box-sizing: border-box;
+  min-height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
+  gap: .8rem;
+  max-width: 1050px;
+  padding: 1rem clamp(.75rem, 3vw, 2rem);
+  margin: 0 auto;
+  overflow: hidden;
 }
 
 .conversation-header {
+  padding: 1rem 1.2rem;
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  flex-shrink: 0;
 }
+.conversation-header h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.85rem); }
+.conversation-subtitle { margin: .25rem 0 0; color: var(--color-text-muted); font-size: .9rem; }
+.conversation-header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.dashboard-link, .change-problem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  padding: .55rem .85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.dashboard-link:hover, .change-problem:hover { background: var(--color-surface-muted); }
+
+.problem-selection, .problem-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.problem-selection { width: min(100%, 600px); margin: 2rem auto 0; overflow-y: auto; }
+.problem-selection h2, .problem-card h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.problem-selection p { color: var(--color-text-muted); }
+.problem-selection form { display: flex; flex-direction: column; gap: .7rem; }
+.problem-selection label { font-weight: 600; margin-top: .5rem; }
+.problem-selection select, .problem-selection button {
+  padding: .75rem; border-radius: 10px;
+}
+.problem-selection select { background: var(--color-surface); color: var(--color-text); border: 2px solid var(--color-border); }
+.problem-selection button, .chat-input button, .completion-actions button {
+  color: #253752; background: #ffd36d; border: 2px solid #bf8b36; cursor: pointer;
+}
+.problem-selection button:disabled, .chat-input button:disabled { opacity: .5; cursor: not-allowed; }
+
+.problem-card { flex-shrink: 0; }
+.problem-card-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.problem-card-heading h2 { margin: 0; }
+.problem-card p { margin: .8rem 0 0; line-height: 1.55; overflow-wrap: anywhere; }
+.change-problem { font-size: .85rem; white-space: nowrap; }
+.change-problem:disabled { cursor: not-allowed; opacity: .5; }
 
 .chat {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 1rem;
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  gap: .8rem;
+  overscroll-behavior: contain;
 }
-
 .message {
-  padding: 10px 14px;
-  border-radius: 18px;
-  margin: 6px 0;
-  max-width: 70%;
+  padding: .85rem 1rem;
+  border-radius: 24px;
+  max-width: min(84%, 720px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
-
-.tutor {
+.message.tutor {
   align-self: flex-start;
-  background-color: var(--color-surface);
+  background: var(--color-tutor);
   color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-bottom-left-radius: 6px;
 }
-
-.student {
+.message.student {
   align-self: flex-end;
-  background-color: var(--color-accent);
-  color: white;
+  background: var(--color-student);
+  color: var(--color-student-text);
+  border-bottom-right-radius: 6px;
+  border: 2px solid var(--color-border);
 }
 
-.status {
-  margin: 0.25rem 1rem;
-  font-size: 0.85rem;
-  color: #6b7280;
-}
-
-.status.error {
-  color: #b91c1c;
-}
-
+.status { margin: 0 .35rem; font-size: .85rem; color: var(--color-text-muted); flex-shrink: 0; }
+.status.error { color: var(--color-error); }
+.conversation-progress { color: var(--color-text-muted); font-size: .8rem; flex-shrink: 0; padding: 0 .4rem; }
 .chat-input {
   display: flex;
-  gap: 0.5rem;
-  padding: 0.75rem;
+  flex-shrink: 0;
+  gap: .7rem;
+  padding: .7rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
 }
-
 .chat-input input {
   flex: 1;
-  padding: 0.6rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 999px;
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
   outline: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.chat-input input:focus-visible, .problem-selection select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.chat-input button { padding: .75rem 1.15rem; border-radius: 12px; }
+
+.conversation-finished {
+  flex-shrink: 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  text-align: center;
+}
+.conversation-finished h3 { margin: 0; }
+.conversation-finished p { margin: .55rem 0; }
+.completion-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.completion-actions button, .completion-actions a {
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  font: inherit;
+  text-decoration: none;
+}
+.completion-actions a { color: var(--color-text); border: 2px solid var(--color-border); }
+
+@media (max-width: 640px) {
+  .conversation-page { padding: .65rem; gap: .55rem; }
+  .conversation-header-actions { gap: .4rem; }
+  .conversation-subtitle { display: none; }
+  .problem-card { padding: .8rem; }
+  .message { max-width: 92%; padding: .7rem .85rem; }
+  .chat-input { padding: .5rem; gap: .4rem; }
+  .chat-input input { padding: .65rem; }
+  .chat-input button { padding: .65rem .8rem; }
 }
 
-.chat-input input:focus {
-  border-color: var(--color-accent);
-}
-
-.chat-input button {
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--color-accent);
-  color: white;
-  cursor: pointer;
-}
-
-.chat-input button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+/* Keep the chat scrollable even with the decorative panels. */
+.conversation-header h1 { font-weight: 800; }
+.conversation-subtitle { color: var(--color-text-muted); }
+.conversation-header-actions .dashboard-link, .change-problem { font-weight: 700; }
+.message { box-shadow: 0 3px 0 rgba(30,60,92,.10); }
+.chat-input { box-shadow: var(--shadow-card); }
+.problem-selection { box-shadow: var(--shadow-card); }
+@media (max-width: 640px) {
+  .conversation-page { padding-top: 4rem; }
+  .chat { padding: .65rem; }
+  .conversation-header { padding: .7rem .9rem; }
 }
