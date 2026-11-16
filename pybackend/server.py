@@ -65,6 +65,7 @@ class RateLimitExceeded(Exception):
 
 
 HINT_LIMIT = 3
+IMAGE_ATTACHMENT_MARKER = "[image attached]"
 SYSTEM_PROMPT_PATH = (
     Path(__file__).parent / "tutor_data_controller" / "sysprompt.md"
 )
@@ -98,6 +99,65 @@ def _image_content_part(
             "detail": "high",
         },
     }
+
+
+def _image_attachment(mime_type: str, data: bytes) -> dict:
+    """Return one image in the shape used by the fetch response."""
+    encoded = base64.b64encode(data).decode("ascii")
+    return {
+        "mimeType": mime_type,
+        "dataUrl": f"data:{mime_type};base64,{encoded}",
+    }
+
+
+def _conversation_messages(
+    conversation: dict, images: list[dict]
+) -> list[dict]:
+    """Return the stored transcript with images attached to user messages."""
+    items: list[tuple[int, str, dict]] = []
+    for index, message in enumerate(conversation.get("messages", [])):
+        role = message.get("role")
+        if role not in ("user", "assistant"):
+            continue
+
+        item: dict = {
+            "sender": "student" if role == "user" else "tutor",
+            "text": str(message.get("content", "")),
+        }
+        if role == "user":
+            item["images"] = []
+        items.append((index, role, item))
+
+    user_items = {
+        index: item for index, role, item in items if role == "user"
+    }
+
+    pending: list[dict] = []
+    for image in images:
+        attachment = _image_attachment(image["mimeType"], image["data"])
+        item = user_items.get(image.get("messageIndex"))
+        if item is None:
+            pending.append(attachment)
+        else:
+            item["images"].append(attachment)
+
+    # Images stored before message indexes existed have no direct link.
+    # Pair them with unused attachment markers in order.
+    slots = [
+        item
+        for item in user_items.values()
+        for _ in range(
+            max(
+                0,
+                item["text"].count(IMAGE_ATTACHMENT_MARKER)
+                - len(item["images"]),
+            )
+        )
+    ]
+    for item, attachment in zip(slots, pending):
+        item["images"].append(attachment)
+
+    return [item for _, _, item in items]
 
 
 class Server:
@@ -203,6 +263,33 @@ class Server:
         """Return the ids of all conversations that belong to the user."""
         return self.controller.list_conversations(user_id)
 
+    def fetch_conversation(
+        self, user_id: str, conversation_id: str
+    ) -> dict:
+        """Return one conversation in the shape the frontend renders."""
+        conversation = self.controller.get_conversation(
+            conversation_id, user_id
+        )
+        if conversation is None:
+            raise ConversationNotFound()
+
+        question = self.controller.get_question_by_id(
+            str(conversation.get("questionId", ""))
+        )
+        if question is None:
+            raise QuestionNotFound()
+
+        images = self.controller.get_conversation_images(
+            conversation_id, user_id
+        )
+        return {
+            "question": question,
+            "messages": _conversation_messages(conversation, images),
+            "answerStatus": conversation.get("answer_status", "unanswered"),
+            "hintsReceived": int(conversation.get("hints_received", 0)),
+            "chatAttemptNum": int(conversation.get("chat_attempt_num", 0)),
+        }
+
     def _tutor_input(
         self,
         conversation_id: str,
@@ -248,7 +335,11 @@ class Server:
             new_image = None
             if payload.image is not None:
                 mime_type, image_data = decode_image_data_url(payload.image)
-                new_image = {"mimeType": mime_type, "data": image_data}
+                new_image = {
+                    "mimeType": mime_type,
+                    "data": image_data,
+                    "messageIndex": len(conversation.get("messages", [])),
+                }
 
             user_text = payload.message
             if new_image is not None:

@@ -286,7 +286,11 @@ class TutorDataController:
             .sort([("createdAt", ASCENDING), ("_id", ASCENDING)])
         )
         return [
-            {"mimeType": document["mimeType"], "data": bytes(document["data"])}
+            {
+                "mimeType": document["mimeType"],
+                "data": bytes(document["data"]),
+                "messageIndex": document.get("messageIndex"),
+            }
             for document in cursor
         ]
 
@@ -344,6 +348,7 @@ class TutorDataController:
                     "userId": user_object_id,
                     "mimeType": image["mimeType"],
                     "data": Binary(image["data"]),
+                    "messageIndex": image.get("messageIndex"),
                     "createdAt": now,
                 }
                 for image in images
