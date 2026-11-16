@@ -171,7 +171,10 @@ class Server:
 
         self.controller = TutorDataController()
         self.system_prompt = _load_system_prompt()
-        self.options: AgentOptions = {"model": model}
+        self.options: AgentOptions = {
+            "model": model,
+            "reasoning_effort": "medium",
+        }
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
         self.limiter = RateLimiter()
