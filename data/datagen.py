@@ -324,7 +324,7 @@ def load_standard_info() -> List:
     return standard_list
 
 
-def gen_q_based_on_standard_info(iteration=10):
+def gen_q_based_on_standard_info(iteration=1):
 
     standard_list = load_standard_info()
     for standard in standard_list:
@@ -334,7 +334,10 @@ def gen_q_based_on_standard_info(iteration=10):
             for i in range(iteration):
                 print(f"question progress: {i}/{iteration}")
                 new_q = gen_question(standard)
-                questions.append([new_q])
+                if new_q is not None:
+                    questions.append([new_q])
+                else:
+                    print(f"Failed to generate question {i + 1}")
             write_standard(standard, questions)
 
 
@@ -348,8 +351,10 @@ def write_standard(standard, data):
         with open(json_path, "r", encoding="utf-8") as f:
             try:
                 existing_data = json.load(f)
-            except json.JSONDecodeError:
-                existing_data = []
+            except json.JSONDecodeError as e:
+                raise ValueError(
+                    f"Existing question file is corrupted: {json_path}"
+                ) from e
 
     if isinstance(data, list):
         existing_data.extend(data)
@@ -362,7 +367,7 @@ def write_standard(standard, data):
 def test_gen(iteration=1):
     standard_list = load_standard_info()
     standard = standard_list[181]
-    print("target standard:", standard)
+    print("target standard:", standard["standard"])
     if standard:
         questions = []
         for i in range(iteration):
@@ -373,5 +378,5 @@ def test_gen(iteration=1):
         write_standard(standard, questions)
 
 if __name__ == "__main__":
-    # test_gen()
-    gen_q_based_on_standard_info()
+    test_gen()
+    # gen_q_based_on_standard_info()
