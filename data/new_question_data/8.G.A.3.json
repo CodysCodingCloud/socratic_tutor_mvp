@@ -1,0 +1,205 @@
+[
+  [
+    {
+      "statement": "Triangle PQR has vertices at P(2, 3), Q(4, 5), and R(6, 3). If Triangle PQR is reflected across the y-axis, what are the coordinates of the image of point Q?",
+      "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"Px\", \"value\": \"2\"},\n    {\"name\": \"Py\", \"value\": \"3\"},\n    {\"name\": \"Qx\", \"value\": \"4\"},\n    {\"name\": \"Qy\", \"value\": \"5\"},\n    {\"name\": \"Rx\", \"value\": \"6\"},\n    {\"name\": \"Ry\", \"value\": \"3\"},\n    {\"name\": \"Qx_prime\", \"expression\": \"-Qx\"},\n    {\"name\": \"Qy_prime\", \"expression\": \"Qy\"}\n  ],\n  \"question\": [{\"target\": \"Qx_prime\", \"dependencies\": [\"Qx\"]}, {\"target\": \"Qy_prime\", \"dependencies\": [\"Qy\"]}] \n}",
+      "answer": "-4, 5",
+      "answer_type": "tuple",
+      "accepted_answer_types": [
+        "tuple"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Point P is located at coordinates (2, -5) on a coordinate plane. A dilation centered at the origin with a scale factor of 3 transforms point P to a new location. What are the coordinates of the image of point P?",
+      "new_symbolic_struct": "[[var x_original = 2]]\n[[var y_original = -5]]\n[[var scale_factor = 3]]\n[[var x_image = x_original * scale_factor]]\n[[var y_image = y_original * scale_factor]]\n[[question result_point = ['x_image', 'y_image']]]",
+      "answer": "(6, -15)",
+      "answer_type": "coordinate_pair",
+      "accepted_answer_types": [
+        "(6, -15)",
+        "coordinate_pair"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle ABC has vertices at A(1, 2), B(3, 4), and C(5, 2). Triangle A'B'C' is the image of Triangle ABC after a dilation centered at the origin with a scale factor of 2. What are the coordinates of the image of point C?",
+      "new_symbolic_struct": "[[var c_x = 5]]\n[[var c_y = 2]]\n[[var scale_factor = 2]]\n[[var c_prime_x = c_x * scale_factor]]\n[[var c_prime_y = c_y * scale_factor]]\n[[question result = ['c_prime_x', 'c_prime_y']]]",
+      "answer": "(10, 4)",
+      "answer_type": "coordinate_pair",
+      "accepted_answer_types": [
+        "(10, 4)",
+        "10, 4",
+        "x=10, y=4",
+        "coordinate_pair"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle PQR has vertices at P(1, 3), Q(4, 3), and R(2, 6). Describe the effect of a dilation with a scale factor of 0.5 centered at the origin (0, 0) on Triangle PQR. Specifically, calculate the coordinates of the image vertices P', Q', and R' after the transformation.",
+      "new_symbolic_struct": "[[var p_x = 1]][[var p_y = 3]][[var q_x = 4]][[var q_y = 3]][[var r_x = 2]][[var r_y = 6]][[var scale = 0.5]][[var pp_x = var p_x * var scale]][[var pp_y = var p_y * var scale]][[var pq_x = var q_x * var scale]][[var pq_y = var q_y * var scale]][[var pr_x = var r_x * var scale]][[var pr_y = var r_y * var scale]]",
+      "answer": "P'(-1.25, -1.5), Q'(0.75, 0.75), R'(-1.25, -1.5) is incorrect calculation. Let's re-calculate.\nP(1,3) -> P'(0.5, 1.5)\nQ(4,3) -> Q'(2, 1.5)\nR(2,6) -> R'(1, 3)\nWait, the symbolic structure needs to reflect the question asking for coordinates. The answer should be the tuple of coordinates.",
+      "answer_type": "tuple",
+      "accepted_answer_types": [
+        "list of tuples",
+        "ordered list of coordinate pairs",
+        "tuple"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A square on a coordinate plane has vertices at (1, 2), (4, 2), (4, 5), and (1, 5). A second square is created by dilating the first square with a scale factor of 2 centered at the origin (0, 0). What are the coordinates of the vertex that corresponds to the point (1, 2) after the dilation?",
+      "new_symbolic_struct": "[[var x_original = 1]][[var y_original = 2]][[var scale_factor = 2]][[var x_new = x_original * scale_factor]][[var y_new = y_original * scale_factor]]",
+      "answer": "(2, 4)",
+      "answer_type": "tuple",
+      "accepted_answer_types": [
+        "tuple",
+        "list"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle PQR has vertices at P(-2, 3), Q(1, 4), and R(0, -1). The triangle is dilated by a scale factor of 2 centered at the origin (0, 0) to create Triangle P'Q'R'. What are the coordinates of the image point P'?",
+      "new_symbolic_struct": "[[var Px = -2]]\n[[var Py = 3]]\n[[var k = 2]]\n[[var Pp_x = Px * k]]\n[[var Pp_y = Py * k]]\n[[question answer = ['Pp_x', 'Pp_y']]]",
+      "answer": "(-4, 6)",
+      "answer_type": "Point",
+      "accepted_answer_types": [
+        "(-4, 6)",
+        "-4, 6",
+        "Point"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle XYZ has vertices at X(2, 3), Y(5, 3), and Z(2, 7). The triangle is dilated by a scale factor of 2 with the center of dilation at the origin (0, 0) to create Triangle X'Y'Z'. What are the coordinates of the image vertices X', Y', and Z'?",
+      "new_symbolic_struct": "[[var x = 2]]\n[[var y = 3]]\n[[var z_x = 5]]\n[[var z_y = 7]]\n[[var scale = 2]]\n[[var x_prime = x * scale]]\n[[var y_prime = y * scale]]\n[[var z_prime_x = z_x * scale]]\n[[var z_prime_y = z_y * scale]]\n[[question result = [x_prime, y_prime, z_prime_x, z_prime_y] / scale]]",
+      "answer": "[4, 6, 10, 14]",
+      "answer_type": "integer_list",
+      "accepted_answer_types": [
+        "integer_list",
+        "list_of_integers"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(4, 5). If you apply a dilation centered at the origin with a scale factor of -3 to Triangle ABC, what are the coordinates of the image vertex corresponding to point C?",
+      "new_symbolic_struct": "[[var x_original = 4]]\n[[var y_original = 5]]\n[[var scale_factor = -3]]\n[[var x_new = x_original * scale_factor]]\n[[var y_new = y_original * scale_factor]]\n[[question target_point = ['x_new', 'y_new']]]",
+      "answer": "-12, -15",
+      "answer_type": "coordinate_pair",
+      "accepted_answer_types": [
+        "-12, -15",
+        "(-12, -15)",
+        "coordinate_pair"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(3, 5). If Triangle ABC is dilated by a scale factor of 0.5 with the center of dilation at the origin (0, 0), what are the coordinates of the image point corresponding to vertex B?",
+      "new_symbolic_struct": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 2]]\n[[var C_x = 3]]\n[[var C_y = 5]]\n[[var scale = 0.5]]\n[[var B_new_x = B_x * scale]]\n[[var B_new_y = B_y * scale]]\n[[question B_new_x = ['B_x', 'scale']]]",
+      "answer": "2.0",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "\"2\""
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Triangle ABC has vertices at A(2, 4), B(-3, 1), and C(0, -2). If triangle ABC is reflected across the y-axis to create triangle A'B'C', what are the coordinates of vertex A'? Express your answer as an ordered pair.",
+      "new_symbolic_struct": "[[var x_A = 2]]\n[[var y_A = 4]]\n[[var reflection_rule_x = -1]]\n[[var reflection_rule_y = 1]]\n[[var x_A_prime = x_A * reflection_rule_x]]\n[[var y_A_prime = y_A * reflection_rule_y]]\n[[question answer = ['x_A_prime', 'y_A_prime']]]",
+      "answer": "(-2, 4)",
+      "answer_type": "ordered_pair",
+      "accepted_answer_types": [
+        "(-2, 4)",
+        "ordered_pair"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A triangle has vertices at coordinates A(-2, 3), B(1, 4), and C(0, 1). The triangle is dilated by a scale factor of 2 with the center of dilation at the origin (0, 0). What are the coordinates of the image of vertex B after this dilation?",
+      "new_symbolic_struct": "[[var x_B = 1]]\n[[var y_B = 4]]\n[[var scale_factor = 2]]\n[[var x_B_prime = x_B * scale_factor]]\n[[var y_B_prime = y_B * scale_factor]]\n[[question answer = ['x_B_prime', 'y_B_prime']]]",
+      "answer": "(2, 8)",
+      "answer_type": "tuple",
+      "accepted_answer_types": [
+        "(2, 8)",
+        "2, 8",
+        "tuple"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "3",
+      "standard": "8.G.A.3",
+      "tag": "socratic original problem"
+    }
+  ]
+]

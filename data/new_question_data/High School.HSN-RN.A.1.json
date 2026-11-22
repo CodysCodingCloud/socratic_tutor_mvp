@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "statement": "Evaluate the expression $8^{2/3}$. Explain how your result follows from the properties of integer exponents, specifically showing that $(8^2)^{1/3}$ or $(8^{1/3})^2$ yields the same value.",
+      "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** numerator) ** (1/denominator)]]\n[[question exponent_value = ['base', 'numerator', 'denominator']]]",
+      "answer": "4",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Evaluate the expression $16^{3/2}$ by first rewriting it using radical notation as $(\\sqrt{16})^3$, then simplifying to find the final integer value.",
+      "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_num = 3]]\n[[var exponent_denom = 2]]\n[[var root_val = sqrt(base)]]\n[[var final_answer = pow(root_val, exponent_num)]]\n[[question final_answer = ['base', 'exponent_num', 'exponent_denom']]]",
+      "answer": "64",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "natural number"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Simplify the expression $16^{\\frac{3}{4}}$. Express your final answer as an integer.",
+      "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_numerator = 3]]\n[[var exponent_denominator = 4]]\n[[var root_value = power(base, 1/exponent_denominator)]]\n[[var final_answer = power(root_value, exponent_numerator)]]",
+      "answer": "8",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Rewrite the expression $\\sqrt[3]{x^4}$ using a rational exponent. First, express the radical as an exponent with a fractional denominator equal to the index of the root. Then, multiply this fraction by the power inside the radical. What is the final simplified expression in the form $x^{m/n}$?",
+      "new_symbolic_struct": "[[var n = 4]]\n[[var d = 3]]\n[[var exponent = (n / d)]]\n[[question exponent = ['n', 'd']]]",
+      "answer": "4/3",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Simplify the expression $8^{2/3}$ by rewriting it using radical notation, evaluating the root, and then raising to the power. What is the final integer value?",
+      "new_symbolic_struct": "[[var base = 8]]\n[[var num = 2]]\n[[var den = 3]]\n[[var expression = (base ^ (num / den))]]",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "4.0",
+        "integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Explain why $8^{1/3}$ is equivalent to $\\sqrt[3]{8}$. Then, use this understanding to evaluate the expression $64^{2/3}$. Show your work by first simplifying $64^{1/3}$ as a radical and then squaring the result.",
+      "new_symbolic_struct": "",
+      "answer": "16",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "fraction",
+        "integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Explain why $8^{2/3}$ is equal to 4 by connecting the definition of rational exponents to integer exponent properties. Specifically, show that taking the cube root of 8 first and then squaring the result yields the same value as squaring 8 first and then taking the cube root.",
+      "new_symbolic_struct": "[[var base = 8]]\n[[var exponent_num = 2]]\n[[var exponent_denom = 3]]\n[[var step1_root = (base ** (1/exponent_denom))]]\n[[var step2_sqr = (step1_root ** exponent_num)]]\n[[var step3_sqr = (base ** exponent_num)]]\n[[var step4_root = (step3_sqr ** (1/exponent_denom))]]\n[[question check = ['step2_sqr', 'step4_root']]]",
+      "answer": "4",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Simplify the expression $8^{2/3}$. Explain how you used the properties of integer exponents to extend the definition to this rational exponent.",
+      "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var root_val = base ** (1 / denominator)]]\n[[var final_val = root_val ** numerator]]\n[[question final_val = ['base', 'numerator', 'denominator']]]",
+      "answer": "4",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Simplify the expression $16^{\\frac{3}{4}}$ by first rewriting it using radical notation, then evaluating the result.",
+      "new_symbolic_struct": "[[var base = 16]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var root_val = 2]]\n[[var power_val = 2]]\n[[var expected_result = 8]]",
+      "answer": "8",
+      "answer_type": "rational_number",
+      "accepted_answer_types": [
+        "rational_number",
+        "integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Evaluate the expression $8^{\\frac{2}{3}}$ by first rewriting it using radical notation, simplifying the result to an integer.",
+      "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** (numerator / denominator))]]",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "real number"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Write $81^{\\frac{3}{4}}$ as a radical expression, simplify it to find its value, and then write the result using rational exponent notation. Specifically, express the number as $(\\sqrt[4]{81})^3$, evaluate the fourth root of 81, and cube the result.",
+      "new_symbolic_struct": "[[var base = 81]]",
+      "answer": "27",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer",
+        "positive integer"
+      ],
+      "grade": "High School",
+      "domain": "HSN-RN",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "High School.HSN-RN.A.1",
+      "tag": "socratic original problem"
+    }
+  ]
+]

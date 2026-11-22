@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "statement": "You want to draw a triangle with side lengths of 3 cm, 4 cm, and 8 cm. Determine how many distinct triangles can be drawn with these specific side lengths. Explain your reasoning based on the relationship between the side lengths.",
+      "new_symbolic_struct": "[[var s1 = 3]][[var s2 = 4]][[var s3 = 8]][[var sum_small = s1 + s2]][[var condition_met = (sum_small > s3) ? 'true' : 'false']][[question triangles_count = ['condition_met']]]",
+      "answer": "0",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to construct a triangle with side lengths of 3 cm, 4 cm, and 5 cm. Is it possible to draw exactly one unique triangle with these specific side lengths? Explain your reasoning based on the given measurements.",
+      "new_symbolic_struct": "[[var s1 = 3]]\n[[var s2 = 4]]\n[[var s3 = 5]]\n[[var check_unique = true]]\n[[question can_draw_unique_triangle = ['check_unique']]]",
+      "answer": "true",
+      "answer_type": "boolean",
+      "accepted_answer_types": [
+        "boolean"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to construct a triangle with angle measures of 50°, 60°, and 70°. Another student wants to construct a triangle with side lengths of 3 cm, 4 cm, and 8 cm. For each case, determine if it is possible to draw the triangle. If possible, describe how many unique triangles can be drawn.",
+      "new_symbolic_struct": "Let angles A=50, B=60, C=70. Sum1 = A + B + C. Let sides s1=3, s2=4, s3=8. SumSides = s1 + s2. TrianglePossible1 exists if Sum1 == 180. TrianglePossible2 exists if s1 + s2 > s3.",
+      "answer": "Case 1: Possible; Unique triangle (SSA/ASA logic implies unique given two angles and included side or just AAA similarity fixes shape, but construction of specific size requires a scale, however the prompt asks about existence/uniqueness based on measures. With three angles fixed, the shape is unique. With one side length added implicitly for construction, it's unique. If only angles are given, infinite similar triangles exist, but usually 'constructing from three measures' implies specific lengths for sides or specific angles sum to 180. Let's assume the standard interpretation: Angles 50,60,70 sum to 180 -> Possible. Sides 3,4,8 fail triangle inequality (3+4=7 < 8) -> Impossible.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Draw a triangle with side lengths of 3 cm, 4 cm, and 8 cm. Does this set of side lengths determine a unique triangle, more than one triangle, or no triangle? Explain your reasoning based on the relationship between the lengths.",
+      "new_symbolic_struct": "[[var s1 = 3]][[var s2 = 4]][[var s3 = 8]][[var sum_smaller = s1 + s2]][[var check = sum_smaller < s3]]",
+      "answer": "no triangle",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "no triangle",
+        "string"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to construct a triangle with side lengths of 3 cm, 4 cm, and 8 cm. Using a ruler, will this student be able to draw such a triangle? Explain your reasoning based on the relationship between the side lengths.",
+      "new_symbolic_struct": "",
+      "answer": "no",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "no",
+        "string"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to construct a triangle with side lengths of 3 cm, 4 cm, and 8 cm. Determine how many distinct triangles can be constructed with these specific side lengths.",
+      "new_symbolic_struct": "[[var side1 = 3]]\n[[var side2 = 4]]\n[[var side3 = 8]]\n[[var max_sum_small_sides = side1 + side2]]\n[[var largest_side = side3]]\n[[var condition_met = max_sum_small_sides > largest_side]]\n[[question triangles_constructible = ['condition_met']]]",
+      "answer": "0",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Draw a triangle with side lengths of 3 cm, 4 cm, and 5 cm. Then draw a second triangle using these same three side lengths. How many distinct triangles can be formed if you strictly use these three specific side lengths? (Note: If the conditions determine exactly one unique triangle shape regardless of orientation, state that number.)",
+      "new_symbolic_struct": "",
+      "answer": "1",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to construct a triangle using three side lengths of 3 cm, 4 cm, and 8 cm. Determine if it is possible to draw such a triangle. If not possible, explain why based on the relationship between the side lengths.",
+      "new_symbolic_struct": "[[var side1 = 3]][[var side2 = 4]][[var side3 = 8]][[var sum_shorter_sides = side1 + side2]][[var longest_side = side3]][[question possible = 'sum_shorter_sides >= longest_side']]",
+      "answer": "false",
+      "answer_type": "boolean",
+      "accepted_answer_types": [
+        "boolean",
+        "no",
+        "impossible"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student tries to construct a triangle with side lengths of 3 cm, 4 cm, and 8 cm. Using the Triangle Inequality Theorem, determine if a unique triangle can be formed with these dimensions. If not, explain why.",
+      "new_symbolic_struct": "[[var s1 = 3]][[var s2 = 4]][[var s3 = 8]][[var sum_shorter = s1 + s2]][[question can_form_triangle = (sum_shorter > s3)]]",
+      "answer": "false",
+      "answer_type": "boolean",
+      "accepted_answer_types": [
+        "boolean"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student wants to draw a triangle where one side is 5 cm long, another side is 6 cm long, and the angle between these two sides is 45 degrees. Another student wants to draw a triangle where one side is 5 cm long, another side is 8 cm long, and the included angle is 45 degrees. Compare the number of triangles each student can draw under these specific conditions.",
+      "new_symbolic_struct": "[[var side1_1 = 5]]\n[[var side2_1 = 6]]\n[[var angle_1 = 45]]\n[[var side1_2 = 5]]\n[[var side2_2 = 8]]\n[[var angle_2 = 45]]\n[[var triangles_case_1 = 1]]\n[[var triangles_case_2 = 1]]\n[[question text = \"Both students can draw exactly one unique triangle with the given conditions.\"]]",
+      "answer": "Both students can draw exactly one unique triangle with the given conditions.",
+      "answer_type": "text",
+      "accepted_answer_types": [
+        "Both students can draw exactly one unique triangle with the given conditions.",
+        "Each student can construct exactly one unique triangle.",
+        "One unique triangle exists for both cases.",
+        "text"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "You want to build a triangular frame for a picture. The three side lengths you have chosen are 3 cm, 4 cm, and 5 cm. Calculate the perimeter of this triangle by adding these three lengths together.",
+      "new_symbolic_struct": "[[var a = 3]][[var b = 4]][[var c = 5]][[var perimeter = a + b + c]][[question perimeter = ['a', 'b', 'c']]]",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.G.A.2",
+      "tag": "socratic original problem"
+    }
+  ]
+]

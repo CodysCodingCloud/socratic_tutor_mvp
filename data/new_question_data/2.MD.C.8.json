@@ -1,0 +1,202 @@
+[
+  [
+    {
+      "statement": "Maria has 3 quarters, 2 dimes, and 1 nickel in her piggy bank. She wants to buy a toy that costs $0.75. Does she have enough money? If yes, how much change will she receive? If no, how much more money does she need?",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"quarters\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"dimes\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"nickels\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.75\n    },\n    {\n      \"name\": \"quarter_val\",\n      \"value\": 0.25\n    },\n    {\n      \"name\": \"dime_val\",\n      \"value\": 0.10\n    },\n    {\n      \"name\": \"nickel_val\",\n      \"value\": 0.05\n    },\n    {\n      \"name\": \"total_money\",\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\n    },\n    {\n      \"name\": \"is_enough\",\n      \"expression\": \"total_money >= cost\"\n    },\n    {\n      \"name\": \"change\",\n      \"expression\": \"total_money - cost\"\n    }\n  ],\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\n}",
+      "answer": "0.25",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "fraction"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has 3 quarters. She finds 2 dimes in her pocket. How much money does she have in total? Use $ to represent dollars and c to represent cents.",
+      "new_symbolic_struct": "[[var quarters_count = 3]][[var dimes_count = 2]][[var quarter_value = 25]][[var dime_value = 10]][[var total_cents = (quarters_count * quarter_value) + (dimes_count * dime_value)]][[question total_cents = ['quarters_count', 'quarter_value', 'dimes_count', 'dime_value']]]",
+      "answer": "95c",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "95c",
+        "95 cents",
+        "string"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam has 2 dimes and 3 pennies in his pocket. His sister gives him 1 dime and 4 pennies. How much money does Liam have now? Show your answer using the $ sign for dollars and the c symbol for cents.",
+      "new_symbolic_struct": "[[var initial_dimes = 2]][[var initial_pennies = 3]][[var given_dimes = 1]][[var given_pennies = 4]][[var total_dimes = initial_dimes + given_dimes]][[var total_pennies = initial_pennies + given_pennies]][[question total_cents = (total_dimes * 10) + total_pennies]]",
+      "answer": "35",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole_number"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has a collection of coins. She has 2 quarters, 3 dimes, and 1 nickel. How much money does she have in total? Express your answer using the dollar sign ($).",
+      "new_symbolic_struct": "[[var q_count = 2]][[var d_count = 3]][[var n_count = 1]][[var q_value = 0.25]][[var d_value = 0.10]][[var n_value = 0.05]][[var total_quarters = q_count * q_value]][[var total_dimes = d_count * d_value]][[var total_nickels = n_count * n_value]][[var total_money = total_quarters + total_dimes + total_nickels]]",
+      "answer": "$0.95",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "$0.95",
+        "0.95",
+        "string"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam has a jar of coins containing 3 dimes and 2 nickels. His sister gives him another 4 dimes and 1 nickel. How much money does Liam have now in total? Use the $ symbol for dollars.",
+      "new_symbolic_struct": "[[var dimes_initial = 3]]\n[[var nickels_initial = 2]]\n[[var dimes_added = 4]]\n[[var nickels_added = 1]]\n[[var dimes_total = dimes_initial + dimes_added]]\n[[var nickels_total = nickels_initial + nickels_added]]\n[[var amount_dimes = dimes_total * 0.10]]\n[[var amount_nickels = nickels_total * 0.05]]\n[[var total_cents = amount_dimes + amount_nickels]]\n[[question total_dollars = ['total_cents']]]",
+      "answer": "85",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Tom has 3 quarters in his pocket. He wants to buy a toy that costs $1.25. How much more money does Tom need to have exactly $1.25?",
+      "new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question needed_amount = ['current_money', 'target_amount']]]",
+      "answer": "0.00",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "fraction"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam has a nickel and a penny in his pocket. He goes to a store and buys a sticker that costs 6 cents. How much more money does Liam need to pay for the sticker?",
+      "new_symbolic_struct": "[[var nickel = 5]]\n[[var penny = 1]]\n[[var total_current = nickel + penny]]\n[[var sticker_cost = 6]]\n[[var needed_money = sticker_cost - total_current]]\n[[question needed_money = ['sticker_cost', 'total_current']]]",
+      "answer": "-0.05",
+      "answer_type": "rational_number",
+      "accepted_answer_types": [
+        "integer",
+        "rational_number"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam has 3 dimes and 2 nickels. How much money does he have in total? Use the symbol $ for dollars and c for cents in your answer.",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"dimes\",\n      \"value_expr\": \"3\"\n    },\n    {\n      \"name\": \"nickels\",\n      \"value_expr\": \"2\"\n    },\n    {\n      \"name\": \"value_dime\",\n      \"expr\": \"10\"\n    },\n    {\n      \"name\": \"value_nickel\",\n      \"expr\": \"5\"\n    },\n    {\n      \"name\": \"total_cents\",\n      \"expr\": \"dimes * value_dime + nickels * value_nickel\"\n    }\n  ],\n  \"question\": \"total_cents = ['dimes', 'nickels', 'value_dime', 'value_nickel']\"\n}",
+      "answer": "50",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "fraction"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has 2 quarters and 1 nickel in her piggy bank. Her brother gives her 3 more dimes. How much money does she have now? Write your answer using the $ symbol (e.g., $0.55).",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"quarters\", \"value\": 2},\n    {\"name\": \"nickel\", \"value\": 1},\n    {\"name\": \"dimes\", \"value\": 3},\n    {\"name\": \"total_cents\", \"expression\": \"(quarters * 25) + (nickel * 5) + (dimes * 10)\"}\n  ],\n  \"question\": {\n    \"target\": \"total_cents\",\n    \"dependencies\": [\"quarters\", \"nickel\", \"dimes\"]\n  }\n}",
+      "answer": "$0.70",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sam has $1.25 in his pocket. He wants to buy a toy that costs 95 cents. How much more money does Sam need to pay for the toy?",
+      "new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question needed = ['initial_money', 'cost']]]",
+      "answer": "-0.30",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "-0.30",
+        "-30/100",
+        "-3/10",
+        "decimal"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam has 3 quarters in his pocket. Each quarter is worth $0.25. How much money, in dollars, does Liam have in total?",
+      "new_symbolic_struct": "[[var q = 3]][[var v = 0.25]][[var total = q * v]][[question total = ['q', 'v']]]",
+      "answer": "0.75",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "C",
+      "standard_num": "8",
+      "standard": "2.MD.C.8",
+      "tag": "socratic original problem"
+    }
+  ]
+]

@@ -1,0 +1,197 @@
+[
+  [
+    {
+      "statement": "A rectangle has a length of 8 inches and a width of 3 inches. Another rectangle has a length of 5 inches and a width of 6 inches. Find the difference in perimeter between these two rectangles.",
+      "new_symbolic_struct": "[[var len1 = 8]]\n[[var wid1 = 3]]\n[[var p1 = (len1 + wid1) * 2]]\n[[var len2 = 5]]\n[[var wid2 = 6]]\n[[var p2 = (len2 + wid2) * 2]]\n[[var diff = p1 - p2]]\n[[question diff = ['p1', 'p2']]]",
+      "answer": "-2",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "-2"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A garden plot is a rectangle with side lengths of 5 meters and 7 meters. Another garden plot is a square with a perimeter of 24 meters. Which garden plot has the larger perimeter? What is that larger perimeter?",
+      "new_symbolic_struct": "[[var rect_side1 = 5]]\n[[var rect_side2 = 7]]\n[[var rect_perimeter = rect_side1 + rect_side2 + rect_side1 + rect_side2]]\n[[var sq_perimeter = 24]]\n[[var is_rect_larger = rect_perimeter > sq_perimeter]]\n[[var max_perimeter = if is_rect_larger then rect_perimeter else sq_perimeter]]\n[[question max_perimeter = ['rect_perimeter', 'sq_perimeter']]]",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangle has a length of 6 meters and a width of 4 meters. What is the perimeter of this rectangle? Remember that the perimeter is the total distance around the outside of the shape.",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var perimeter = length + width + length + width]]\n[[question perimeter = ['length', 'width']]]",
+      "answer": "20",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. Another rectangular garden has a length of 7 meters and a width of 3 meters. Calculate the perimeter of each garden by adding the lengths of all four sides. Then, determine which of these two gardens has the greater perimeter.",
+      "new_symbolic_struct": "[[var side1_len = 6]]\n[[var side1_width = 4]]\n[[var side2_len = 7]]\n[[var side2_width = 3]]\n[[var perim1 = side1_len + side1_width + side1_len + side1_width]]\n[[var perim2 = side2_len + side2_width + side2_len + side2_width]]\n[[question target = max(perim1, perim2)]]",
+      "answer": "perim2",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. A second rectangular garden has a length of 5 meters and a width of 5 meters. Find the perimeter of each garden. Which statement correctly compares their perimeters?",
+      "new_symbolic_struct": "[[var l1 = 6]]\n[[var w1 = 4]]\n[[var p1 = 2 * (l1 + w1)]]\n[[var l2 = 5]]\n[[var w2 = 5]]\n[[var p2 = 2 * (l2 + w2)]]\n[[question comparison = ['p1', 'p2']]]",
+      "answer": "The perimeter of the first garden is 20 meters and the perimeter of the second garden is 20 meters. They have the same perimeter.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you want to build a fence around the entire garden, how many meters of fencing do you need? Remember that the perimeter is the total distance around the outside of the shape.",
+      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var perimeter = (length * 2) + (width * 2)]]\n[[question perimeter = ['length', 'width']]]",
+      "answer": "26",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number",
+        "rational_number"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. Calculate the perimeter of the garden by adding the lengths of all four sides.",
+      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var side1 = length]]\n[[var side2 = length]]\n[[var side3 = width]]\n[[var side4 = width]]\n[[var perimeter = side1 + side2 + side3 + side4]]\n[[question perimeter = ['length', 'width']]]",
+      "answer": "26",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A garden is shaped like a rectangle with side lengths of 5 meters and 7 meters. A second garden is also rectangular with side lengths of 6 meters and 6 meters. Find the difference in the perimeter of these two gardens.",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"len1\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"width1\",\n      \"value\": \"7\"\n    },\n    {\n      \"name\": \"len2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"width2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"perim1\",\n      \"expression\": \"(len1 + width1) * 2\"\n    },\n    {\n      \"name\": \"perim2\",\n      \"expression\": \"(len2 + width2) * 2\"\n    },\n    {\n      \"name\": \"diff\",\n      \"expression\": \"perim1 - perim2\"\n    }\n  ],\n  \"question_target\": [\"diff\"]\n}",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. A fence is built around the entire perimeter of the garden. How many meters of fencing are needed to enclose the garden?",
+      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var sides_a = 2]]\n[[var sides_b = 2]]\n[[var total_sides = sides_a + sides_b]]\n[[var perimeter = (length * sides_a) + (width * sides_b)]]\n[[question perimeter = ['length', 'width']]]",
+      "answer": "26",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangle has a length of 6 units and a width of 4 units. What is the perimeter of this rectangle?",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var side1 = length]]\n[[var side2 = width]]\n[[var side3 = width]]\n[[var side4 = length]]\n[[var perimeter = side1 + side2 + side3 + side4]]",
+      "answer": "20",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. A fence is built around the entire perimeter of the garden. How many meters of fencing are needed in total?",
+      "new_symbolic_struct": "[[var length = 8]][[var width = 5]][[var perimeter = (length + width) * 2]][[question perimeter = ['length', 'width']]]",
+      "answer": "26",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "3",
+      "domain": "MD",
+      "cluster": "D",
+      "standard_num": "8",
+      "standard": "3.MD.D.8",
+      "tag": "socratic original problem"
+    }
+  ]
+]

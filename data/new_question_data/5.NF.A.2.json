@@ -1,0 +1,206 @@
+[
+  [
+    {
+      "statement": "Sarah has a pizza cut into 8 equal slices. She eats 3 slices, then her brother eats 2/8 of the remaining pizza. How much of the original pizza is left? Express your answer as a fraction.",
+      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var sarah_eats = 3]]\n[[var remaining_after_sarah = total_slices - sarah_eats]]\n[[var brother_fraction = 2]]\n[[var brother_eats_num = brother_fraction]]\n[[var brother_eats_den = total_slices]]\n[[var brother_eats_val = brother_eats_num / brother_eats_den]]\n[[var remaining_after_brother_dec = (remaining_after_sarah * brother_eats_val) / 8]]\n[[var remaining_after_brother = remaining_after_sarah - remaining_after_brother_dec]]\n[[question remaining_after_brother = ['total_slices', 'sarah_eats', 'brother_fraction']]]",
+      "answer": "3/8",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "3/8",
+        "0.375",
+        "3 ÷ 8",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has a garden plot that is divided into two sections. One section covers $3/8$ of the total area, and the other section covers $1/4$ of the total area. What fraction of the total garden plot does Sarah have if she combines both sections? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+      "answer": "5/8",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "5/8",
+        "5 over 8",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has \\frac{3}{4} of a pizza left. She eats \\frac{1}{8} of the pizza at lunch and then eats another \\frac{1}{8} of the pizza at dinner. What fraction of the original pizza is left?",
+      "new_symbolic_struct": "{ \"vars\": [{ \"name\": \"start\", \"value_expr\": \"3/4\" }, { \"name\": \"lunch\", \"value_expr\": \"1/8\" }, { \"name\": \"dinner\", \"value_expr\": \"1/8\" }, { \"name\": \"total_eaten\", \"value_expr\": \"lunch + dinner\" }, { \"name\": \"left\", \"value_expr\": \"start - total_eaten\" }], \"question_target\": [\"left\"] }",
+      "answer": "1/2",
+      "answer_type": "rational_number",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal",
+        "rational_number"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sally ate 1/2 of a pizza on Monday and 3/8 of the same pizza on Tuesday. How much more of the pizza did she eat on Monday than on Tuesday?",
+      "new_symbolic_struct": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
+      "answer": "1/8",
+      "answer_type": "rational_number",
+      "accepted_answer_types": [
+        "rational_number",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has 2/3 of a pizza left over from lunch. Her brother eats 1/4 of the same pizza for dinner. How much of the pizza is left? Represent your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
+      "answer": "5/12",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "5/12",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam ate 1/2 of a pizza for dinner and then ate another 3/4 of a pizza for breakfast. How much more pizza did Liam eat at breakfast than at dinner?",
+      "new_symbolic_struct": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
+      "answer": "1/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "rational_number"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has two different sized jars of chocolate chips. One jar contains 3/4 of a cup, and the other jar contains 2/3 of a cup. Sarah wants to know how many cups of chocolate chips she has in total. What is the sum of these two amounts?",
+      "new_symbolic_struct": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
+      "answer": "17/12",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "17/12",
+        "1 5/12",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has two pizzas. The first pizza is cut into 4 equal slices, and she eats 1 slice. The second pizza is cut into 8 equal slices, and she eats 3 slices. What fraction of the total amount of pizza (from both pies) did Sarah eat? Write your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var first_slices_total = 4]][[var first_slices_eaten = 1]][[var second_slices_total = 8]][[var second_slices_eaten = 3]][[var total_slices = first_slices_total + second_slices_total]][[var total_eaten = first_slices_eaten + (second_slices_eaten * (first_slices_total / second_slices_total))]]",
+      "answer": "7/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "mixed_number"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah ate 3/8 of a pizza, and her brother ate 1/4 of the same pizza. How much of the pizza did they eat in total? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var part_sarah = 3/8]][[var part_brother = 1/4]][[var common_denominator = 8]][[var brother_as_eighths = part_brother * common_denominator]][[var total_eaten = part_sarah + brother_as_eighths]][[question total_eaten = ['part_sarah', 'brother_as_eighths']]]",
+      "answer": "5/8",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has two pizzas cut into different sizes. The first pizza is divided into 4 equal pieces, and she eats 1 piece. The second pizza is divided into 6 equal pieces, and she eats 2 pieces. What fraction of the total amount of pizza (both pizzas combined) did Sarah eat? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var p1_pieces = 4]]\n[[var p1_eaten = 1]]\n[[var p2_pieces = 6]]\n[[var p2_eaten = 2]]\n[[var total_p1 = 1]]\n[[var total_p2 = 1]]\n[[var eaten_fraction_p1 = p1_eaten / p1_pieces]]\n[[var eaten_fraction_p2 = p2_eaten / p2_pieces]]\n[[var common_denominator = 12]]\n[[var eaten_fraction_p1_common = eaten_fraction_p1 * (common_denominator / p1_pieces)]]\n[[var eaten_fraction_p2_common = eaten_fraction_p2 * (common_denominator / p2_pieces)]]\n[[var total_eaten_numerator = eaten_fraction_p1_common + eaten_fraction_p2_common]]\n[[question answer = total_eaten_numerator / common_denominator]]",
+      "answer": "5/6",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "5/6",
+        "0.833...",
+        "five sixths",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah ate 1/4 of a pizza. Her brother then ate 3/8 of the same pizza. How much of the pizza did they eat in total?",
+      "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+      "answer": "5/8",
+      "answer_type": "Rational Number",
+      "accepted_answer_types": [
+        "Rational Number"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "5.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ]
+]

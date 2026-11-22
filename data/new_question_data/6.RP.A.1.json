@@ -1,0 +1,204 @@
+[
+  [
+    {
+      "statement": "A recipe calls for 3 cups of flour and 2 cups of sugar to make a batch of cookies. If a baker uses 9 cups of flour, how many cups of sugar are needed to keep the same ratio of ingredients?",
+      "new_symbolic_struct": "[[var flour_original = 3]]\n[[var sugar_original = 2]]\n[[var flour_new = 9]]\n[[var sugar_new = (flour_new / flour_original) * sugar_original]]\n[[question sugar_new = ['flour_original', 'sugar_original', 'flour_new']]]",
+      "answer": "6",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe calls for 2 cups of flour and 3 cups of sugar. If you use 4 cups of flour, how many cups of sugar do you need to keep the same ratio?",
+      "new_symbolic_struct": "[[var flour_initial = 2]]\n[[var sugar_initial = 3]]\n[[var flour_new = 4]]\n[[var sugar_new = (flour_new / flour_initial) * sugar_initial]]",
+      "answer": "6",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "decimal",
+        "integer"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school band has a ratio of drums to trombones of 1 to 4. If there are 3 drums in the marching band, how many trombones are there?",
+      "new_symbolic_struct": "[[var drums = 3]]\n[[var trombone_ratio = 4]]\n[[var total_trombones = drums * trombone_ratio]]\n[[question total_trombones = ['drums', 'trombone_ratio']]]",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 4 eggs. If you want to make a batch that uses exactly 6 cups of flour, how many eggs will you need?",
+      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var egg_ratio = 4]]\n[[var new_flour = 6]]\n[[var multiplier = new_flour / flour_ratio]]\n[[var needed_eggs = egg_ratio * multiplier]]\n[[question needed_eggs = ['flour_ratio', 'egg_ratio', 'new_flour']]]",
+      "answer": "8",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "fraction"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 1 cup of sugar. If the baker uses 6 cups of flour, how many cups of sugar should be used?",
+      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 1]]\n[[var flour_used = 6]]\n[[var sugar_needed = (flour_used / flour_ratio) * sugar_ratio]]\n[[question sugar_needed = ['flour_ratio', 'sugar_ratio', 'flour_used']]]",
+      "answer": "2",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for chocolate chip cookies calls for 2 cups of flour to make 12 cookies. If you use 5 cups of flour, how many cookies can you make? Assume the ratio of flour to cookies remains constant.",
+      "new_symbolic_struct": "[[var flour_base = 2]][[var cookies_base = 12]][[var flour_new = 5]][[var k = flour_base / cookies_base]][[var cookies_new = flour_new / k]]",
+      "answer": "30",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A class collected 48 seashells and 36 starfish during a beach trip. What is the ratio of the number of seashells to the number of starfish in simplest form?",
+      "new_symbolic_struct": "[[var s = 48]]\n[[var f = 36]]\n[[var common_factor = 12]]\n[[var reduced_seashells = s / common_factor]]\n[[var reduced_starfish = f / common_factor]]\n[[question answer = [\"reduced_seashells\", \"reduced_starfish\"]]]",
+      "answer": "4:3",
+      "answer_type": "ratio",
+      "accepted_answer_types": [
+        "4:3",
+        "4 to 3",
+        "frac{4}{3}",
+        "ratio"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for fruit salad calls for a ratio of 2 cups of apples to 3 cups of grapes. If you want to make a batch that uses exactly 8 cups of apples, how many cups of grapes are needed? Express your answer as a decimal rounded to the nearest hundredth if necessary.",
+      "new_symbolic_struct": "[[var apple_ratio = 2]]\n[[var grape_ratio = 3]]\n[[var target_apples = 8]]\n[[var multiplier = target_apples / apple_ratio]]\n[[var needed_grapes = grape_ratio * multiplier]]\n[[question needed_grapes = ['apple_ratio', 'grape_ratio', 'target_apples']]]",
+      "answer": "12.00",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "12",
+        "12.0",
+        "12.00",
+        "number"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A classroom has 12 boys and 8 girls. If you write a ratio to compare the number of boys to the number of girls, which of the following ratios is equivalent to this relationship? (Simplify your answer if possible.)",
+      "new_symbolic_struct": "[[var boys = 12]]\n[[var girls = 8]]\n[[var ratio_num = boys / girls]]\n[[var simplified_ratio_num = ratio_num * (girls / boys)]]",
+      "answer": "3/2",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal",
+        "mixed_number"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for fruit punch calls for a ratio of 3 cups of orange juice to 2 cups of apple juice. If you use 6 cups of orange juice, how many cups of apple juice are needed to keep the same ratio?",
+      "new_symbolic_struct": "[[var o = 3]]\n[[var a = 2]]\n[[var new_o = 6]]\n[[var new_a = (new_o / o) * a]]\n[[question new_a = ['o', 'a', 'new_o']]]",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "In a classroom survey, the ratio of students who like apples to students who like bananas is 3 to 2. If there are 15 students who like apples, how many students like bananas?",
+      "new_symbolic_struct": "[[var apple_ratio = 3]]\n[[var banana_ratio = 2]]\n[[var num_apples = 15]]\n[[var multiplier = num_apples / apple_ratio]]\n[[var num_bananas = multiplier * banana_ratio]]\n[[question num_bananas = ['num_apples', 'apple_ratio', 'banana_ratio']]]",
+      "answer": "10",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "10",
+        "ten",
+        "integer"
+      ],
+      "grade": "6",
+      "domain": "RP",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "6.RP.A.1",
+      "tag": "socratic original problem"
+    }
+  ]
+]
