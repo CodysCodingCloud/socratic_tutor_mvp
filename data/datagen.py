@@ -257,43 +257,55 @@ Return only the required JSON object.
 
 
 def gen_question(standard_info):
-    response = chat(
-        # math specialized model
-        # ollama pull qwen2-math:7b
-        model='qwen3:14b',
-        # model='qwen2-math:7b',
-        # model='qwen2-math:1.5b',
-        messages=[
-            {
-                'role': 'system',
-                'content': system_instructions
-            },
-            {
-                'role': 'user',
-                'content': gen_question_prompt.format(standard_info=standard_info),
+    try:
+        prompt = gen_question_prompt.replace(
+            "{standard_info}", json.dumps(standard_info, indent=2)
+        )
+        response = chat(
+            # math specialized model
+            # ollama pull qwen2-math:7b
+            model='qwen3.5:9b',
+            # model='qwen2-math:7b',
+            # model='qwen2-math:1.5b',
+            think=False,
+            messages=[
+                {
+                    'role': 'system',
+                    'content': system_instructions
+                },
+                {
+                    'role': 'user',
+                    'content': prompt,
+                }
+            ],
+            format=MathProblemSchema.model_json_schema(),
+            options={
+                # Strict compliance to stucture
+                'temperature': 0.7, 
+                'num_ctx': 4096,
+                'num_predict': 2048
             }
-        ],
-        format=MathProblemSchema.model_json_schema(),
-        options={
-            # Strict compliance to stucture
-            'temperature': 0.0
-        }
-    )
+        )
 
-    math_problem = MathProblemSchema.model_validate_json(
-        response.message.content)
+        math_problem = MathProblemSchema.model_validate_json(
+            response.message.content)
 
-    # Print as a standard Python dictionary matching your layout
-    result = math_problem.model_dump(mode="json")
-    result.update({
-        "grade": standard_info["grade"],
-        "domain": standard_info["domain"],
-        "cluster": standard_info["cluster"],
-        "standard_num": standard_info["standard_num"],
-        "standard": standard_info["standard"],
-        "tag": "socratic original problem"
-    })
-    return result
+        # Print as a standard Python dictionary matching your layout
+        result = math_problem.model_dump(mode="json")
+        result.update({
+            "grade": standard_info["grade"],
+            "domain": standard_info["domain"],
+            "cluster": standard_info["cluster"],
+            "standard_num": standard_info["standard_num"],
+            "standard": standard_info["standard"],
+            "tag": "socratic original problem"
+        })
+        return result
+
+        pass
+    except Exception as e:
+        print(f"error: {e}")
+        return None
 
 
 def load_standard_info() -> List:
@@ -324,20 +336,21 @@ def load_standard_info() -> List:
     return standard_list
 
 
-def gen_q_based_on_standard_info(iteration=1):
+def gen_q_based_on_standard_info(iteration=10):
 
     standard_list = load_standard_info()
     for standard in standard_list:
         print("target standard:", standard.get("standard"))
         if standard:
             questions = []
+            print(f"question progress: 0/{iteration}")
             for i in range(iteration):
-                print(f"question progress: {i}/{iteration}")
                 new_q = gen_question(standard)
                 if new_q is not None:
                     questions.append([new_q])
                 else:
                     print(f"Failed to generate question {i + 1}")
+                print(f"question progress: {i+1}/{iteration}")
             write_standard(standard, questions)
 
 
@@ -378,5 +391,5 @@ def test_gen(iteration=1):
         write_standard(standard, questions)
 
 if __name__ == "__main__":
-    test_gen()
-    # gen_q_based_on_standard_info()
+    # test_gen()
+    gen_q_based_on_standard_info()
