@@ -7,7 +7,13 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import cast
 
-from agent import Agent, AgentOptions, StepEventError, StepEventFinished
+from agent import (
+    Agent,
+    AgentOptions,
+    Message,
+    StepEventError,
+    StepEventFinished,
+)
 from fastapi.concurrency import run_in_threadpool
 from openai import AsyncOpenAI
 from openai.types.chat import (
@@ -75,8 +81,8 @@ QUESTION_GENERATION_SYSTEM_PROMPT_PATH = (
 
 
 class Sysprompts:
-    CONTROLLER: 0
-    QUESTION_GENERATOR: 1
+    CONTROLLER = 0
+    QUESTION_GENERATOR = 1
 
 
 def _load_system_prompt(sysprompt_enum=0) -> str:
@@ -126,12 +132,93 @@ def _image_attachment(mime_type: str, data: bytes) -> dict:
     }
 
 
+def _format_symbolic_struct(struct: dict) -> list[str]:
+    """Format symbolic variables, equations, and targets as plain-text lines."""
+    if not isinstance(struct, dict):
+        return []
+
+    lines: list[str] = []
+    for variable in struct.get("variables") or []:
+        if not isinstance(variable, dict):
+            continue
+        name = variable.get("name")
+        expression = variable.get("expression")
+        if name and expression:
+            lines.append(f"Variable: {name} = {expression}")
+        elif name:
+            lines.append(f"Variable: {name}")
+
+    for equation in struct.get("equations") or []:
+        if not isinstance(equation, dict):
+            continue
+        lhs = equation.get("lhs")
+        rhs = equation.get("rhs")
+        if lhs is not None and rhs is not None:
+            lines.append(f"Equation: {lhs} = {rhs}")
+
+    question_meta = struct.get("question")
+    if isinstance(question_meta, dict):
+        target = question_meta.get("target")
+        depends_on = (
+            question_meta.get("dependsOn")
+            or question_meta.get("depends_on")
+            or []
+        )
+        if target and depends_on:
+            deps = ", ".join(str(item) for item in depends_on)
+            lines.append(f"Target: {target} (depends on: {deps})")
+        elif target:
+            lines.append(f"Target: {target}")
+
+    return lines
+
+
+def _pair_images_by_message(
+    messages: list[dict], images: list[dict]
+) -> dict[int, list[dict]]:
+    """Map user message indexes to their stored image records in order."""
+    user_texts: dict[int, str] = {}
+    paired: dict[int, list[dict]] = {}
+    for index, message in enumerate(messages):
+        if message.get("role") == "user":
+            user_texts[index] = str(message.get("content", ""))
+            paired[index] = []
+
+    pending: list[dict] = []
+    for image in images:
+        target = paired.get(image.get("messageIndex"))
+        if target is None:
+            pending.append(image)
+        else:
+            target.append(image)
+
+    # Images stored before message indexes existed have no direct link.
+    # Pair them with unused attachment markers in order.
+    slots = [
+        index
+        for index, text in user_texts.items()
+        for _ in range(
+            max(
+                0,
+                text.count(IMAGE_ATTACHMENT_MARKER) - len(paired[index]),
+            )
+        )
+    ]
+    for index, image in zip(slots, pending):
+        paired[index].append(image)
+
+    return paired
+
+
 def _conversation_messages(
     conversation: dict, images: list[dict]
 ) -> list[dict]:
     """Return the stored transcript with images attached to user messages."""
-    items: list[tuple[int, str, dict]] = []
-    for index, message in enumerate(conversation.get("messages", [])):
+    raw_messages = conversation.get("messages", [])
+    paired = _pair_images_by_message(raw_messages, images)
+
+    items: list[dict] = []
+    for index, message in enumerate(raw_messages):
         role = message.get("role")
         if role not in ("user", "assistant"):
             continue
@@ -141,39 +228,47 @@ def _conversation_messages(
             "text": str(message.get("content", "")),
         }
         if role == "user":
-            item["images"] = []
-        items.append((index, role, item))
+            item["images"] = [
+                _image_attachment(image["mimeType"], image["data"])
+                for image in paired.get(index, [])
+            ]
+        items.append(item)
 
-    user_items = {
-        index: item for index, role, item in items if role == "user"
-    }
+    return items
 
-    pending: list[dict] = []
-    for image in images:
-        attachment = _image_attachment(image["mimeType"], image["data"])
-        item = user_items.get(image.get("messageIndex"))
-        if item is None:
-            pending.append(attachment)
-        else:
-            item["images"].append(attachment)
 
-    # Images stored before message indexes existed have no direct link.
-    # Pair them with unused attachment markers in order.
-    slots = [
-        item
-        for item in user_items.values()
-        for _ in range(
-            max(
-                0,
-                item["text"].count(IMAGE_ATTACHMENT_MARKER)
-                - len(item["images"]),
-            )
-        )
-    ]
-    for item, attachment in zip(slots, pending):
-        item["images"].append(attachment)
+def _history_messages(
+    conversation: dict, images: list[dict]
+) -> list[Message]:
+    """Build Chat Completions history messages with images on their user turns."""
+    raw_messages = conversation.get("messages", [])
+    paired = _pair_images_by_message(raw_messages, images)
 
-    return [item for _, _, item in items]
+    history: list[Message] = []
+    for index, message in enumerate(raw_messages):
+        role = message.get("role")
+        text = str(message.get("content", ""))
+        if role == "user":
+            turn_images = paired.get(index, [])
+            if turn_images:
+                text_part: ChatCompletionContentPartTextParam = {
+                    "type": "text",
+                    "text": text,
+                }
+                parts: list[ChatCompletionContentPartParam] = [
+                    text_part,
+                    *[
+                        _image_content_part(image["mimeType"], image["data"])
+                        for image in turn_images
+                    ],
+                ]
+                history.append({"role": "user", "content": parts})
+            else:
+                history.append({"role": "user", "content": text})
+        elif role == "assistant":
+            history.append({"role": "assistant", "content": text})
+
+    return history
 
 
 class Server:
@@ -190,7 +285,7 @@ class Server:
         self.question_generator_system_prompt = _load_system_prompt(1)
         self.options: AgentOptions = {
             "model": model,
-            "reasoning_effort": "medium",
+            "reasoning_effort": "high",
         }
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
@@ -314,25 +409,41 @@ class Server:
             "chatAttemptNum": int(conversation.get("chat_attempt_num", 0)),
         }
 
-    def _tutor_input(
+    def _format_user_turn(
         self,
-        conversation_id: str,
         conversation: dict,
         user_input: str,
         question: dict,
     ) -> str:
-        """Build the input for one turn without changing the stored transcript."""
-        return json.dumps(
-            {
-                "user_input": user_input,
-                "conversation_id": conversation_id,
-                "chat_attempt_num": int(conversation.get("chat_attempt_num", 0)) + 1,
-                "hints_received": int(conversation.get("hints_received", 0)),
-                "problem": question,
-                "context": conversation.get("messages", []),
-            },
-            ensure_ascii=False,
+        """Prepend current turn statistics and problem data to the user message."""
+        attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
+        hints_received = int(conversation.get("hints_received", 0))
+        answer_status = conversation.get("answer_status", "unanswered")
+
+        lines = [
+            "<turn_context>",
+            f"Turn number: {attempt_num}",
+            f"Hints given: {hints_received} of {HINT_LIMIT}",
+            f"Answer status: {answer_status}",
+            f"Grade: {question.get('grade', '')}",
+            f"Standard: {question.get('standardCode', '')}",
+            f"Problem statement: {question.get('statement', '')}",
+            f"Reference answer: {question.get('answer', '')}",
+            (
+                "Answer verification: "
+                f"{question.get('answerVerificationStatus', 'unchecked')}"
+            ),
+        ]
+        symbolic_lines = _format_symbolic_struct(
+            question.get("parsedSymbolicStruct") or {}
         )
+        if symbolic_lines:
+            lines.append("Symbolic relationships:")
+            lines.extend(f"  {line}" for line in symbolic_lines)
+        lines.append("</turn_context>")
+
+        header = "\n".join(lines)
+        return f"{header}\n\n{user_input}"
 
     async def send_message(
         self,
@@ -378,23 +489,22 @@ class Server:
             if not self.limiter.allow():
                 raise RateLimitExceeded(self.limiter.retry_after())
 
-            images = stored_images + ([new_image] if new_image else [])
-            turn_text = self._tutor_input(
-                conversation_id, conversation, user_text, question
+            history = _history_messages(conversation, stored_images)
+            turn_text = self._format_user_turn(
+                conversation, user_text, question
             )
 
             content: str | list[ChatCompletionContentPartParam]
-            if images:
+            if new_image is not None:
                 text_part: ChatCompletionContentPartTextParam = {
                     "type": "text",
                     "text": turn_text,
                 }
                 content = [
                     text_part,
-                    *[
-                        _image_content_part(image["mimeType"], image["data"])
-                        for image in images
-                    ],
+                    _image_content_part(
+                        new_image["mimeType"], new_image["data"]
+                    ),
                 ]
             else:
                 content = turn_text
@@ -402,7 +512,10 @@ class Server:
             agent = Agent.with_messages(
                 self.backend,
                 self.options,
-                [{"role": "system", "content": self.system_prompt}],
+                [
+                    {"role": "system", "content": self.system_prompt},
+                    *history,
+                ],
             )
 
             agent.start_turn(content)
