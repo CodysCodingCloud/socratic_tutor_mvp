@@ -1,9 +1,10 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import './Login.css'
 import { loginUser } from '../services/authService'
 
 function Login() {
+  const location = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -22,7 +23,14 @@ function Login() {
     sessionStorage.setItem('token', data.token);
     sessionStorage.setItem('user', JSON.stringify(data.user));
 
-    navigate('/dashboard');
+    const destination = location.state?.from
+
+    navigate(
+      destination
+        ? `${destination.pathname}${destination.search || ''}`
+        : '/dashboard',
+      { replace: true }
+    )
 
     } catch (error) {
       setError(error.message);
@@ -35,12 +43,15 @@ function Login() {
 
   return (
     <div className="login-page page-bg">
-      <div className="login-card">
-        <h1>Login</h1>
-        <form onSubmit={handleSubmit}>
+      <div className="login-card app-card">
+        <div className="card-sparkle" aria-hidden="true">✦ ✏️ ✦</div>
+        <h1>Welcome back!</h1>
+        <p className="form-intro">Ready for another math adventure?</p>
+        <form className="auth-form" onSubmit={handleSubmit}>
           <div>
             <input
               type="email"
+              aria-label="Email address"
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -50,6 +61,7 @@ function Login() {
           <div>
             <input
               type={showPassword ? 'text' : 'password'}
+              aria-label="Password"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -66,7 +78,8 @@ function Login() {
             </button>
           </div>
         </form>
-        <Link to="/">Back</Link>
+        <p className="auth-footer">New here? <Link to="/signup">Create an account</Link></p>
+        <Link className="back-link" to="/">← Back to home</Link>
       </div>
     </div>
   )

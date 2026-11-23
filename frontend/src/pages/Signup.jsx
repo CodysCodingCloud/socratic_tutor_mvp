@@ -52,9 +52,11 @@ function Signup() {
 
   return (
     <div className="page-bg signup-page">
-      <div className="signup-card">
-        <h1>Sign Up</h1>
-        <form onSubmit={handleSubmit}>
+      <div className="signup-card app-card">
+        <div className="card-sparkle" aria-hidden="true">⭐ 📚 ⭐</div>
+        <h1>Join the adventure!</h1>
+        <p className="form-intro">Let’s make learning math fun.</p>
+        <form className="auth-form" onSubmit={handleSubmit}>
           <div>
             <input type="text" placeholder="First Name" value={firstName}
               onChange={(e) => setFirstName(e.target.value)} required />
@@ -110,9 +112,9 @@ function Signup() {
 
           <button type="submit">Sign Up</button>
         </form>
-        <Link to="/">Back</Link>
-      </div>
-    </div>
+        <p className="auth-footer">Already have an account? <Link to="/login">Log in</Link></p>
+        <Link className="back-link" to="/">← Back to home</Link>
+    </div></div>
   )
 }
 
