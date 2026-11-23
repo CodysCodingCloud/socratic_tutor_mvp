@@ -260,7 +260,7 @@ function Conversation() {
 
       <header className="conversation-header">
         <div>
-          <h1>✦ Math Adventure</h1>
+            <h1>✦ Socratic </h1>
           <p className="conversation-subtitle">Big ideas start with little steps!</p>
         </div>
         <nav className="conversation-header-actions" aria-label="Conversation navigation">
