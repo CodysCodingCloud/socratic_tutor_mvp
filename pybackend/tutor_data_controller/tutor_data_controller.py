@@ -496,3 +496,119 @@ class TutorDataController:
         print("tutordata controller tester")
         dat = self.cc_db.common_core_questions.find_one()
         print(dat)
+
+    def insert_new_question(self,question_data:dict):
+        collection = self.cc_db["common_core_questions"]
+
+        result = collection.update_one(
+            {"id": question_data["id"]},
+            {"$set": question_data},
+            upsert=True
+        )
+
+        return {
+            "id": question_data["id"],
+            "inserted": result.upserted_id is not None,
+            "modified": result.modified_count > 0
+        }
+    def validate_question(
+        self,
+        generated,
+        standard,
+        question_sub_num_id=0
+    ):
+        return generated
+    # def validate_question(
+    #     self,
+    #     generated,
+    #     payload,
+    #     question_sub_num_id=0
+    # ):
+    #     # 1. Validate generated question fields
+    #     math_problem = MathProblemSchema.model_validate(generated)
+
+    #     # 2. Parse symbolic structure using existing parser
+    #     parsed = self.parse_symbolic_struct(
+    #         math_problem.new_symbolic_struct
+    #     )
+
+    #     parsed = ParsedSymbolicStruct.model_validate(parsed)
+
+    #     # 3. Convert parsed structure to MongoDB format
+    #     parsed_data = parsed.model_dump()
+
+    #     # Convert depends_on to dependsOn
+    #     parsed_data["question"]["dependsOn"] = (
+    #         parsed_data["question"].pop("depends_on")
+    #     )
+
+    #     # 4. Verify mathematical answer
+    #     answer_is_correct = self.verify_answer(
+    #         parsed,
+    #         math_problem.answer
+    #     )
+
+    #     if not answer_is_correct:
+    #         raise ValueError(
+    #             "Generated answer does not match symbolic evaluation."
+    #         )
+
+    #     # 5. Populate metadata and defaults
+    #     standard_code = payload["standard"]
+    #     answer_type = math_problem.answer_type
+
+    #     question_order = 0
+
+    #     question_id = (
+    #         f"{standard_code}-{answer_type}-"
+    #         f"{question_sub_num_id}-{question_order}"
+    #     )
+
+    #     question_doc = {
+    #         # Identifiers
+    #         "id": question_id,
+    #         "standardCode": standard_code,
+
+    #         # Curriculum metadata
+    #         "grade": payload["grade"],
+    #         "domain": payload["domain"],
+    #         "cluster": payload["cluster"],
+    #         "standard_num": payload["standard_num"],
+
+    #         # Question ordering
+    #         "question_sub_num_id": question_sub_num_id,
+    #         "question_order": question_order,
+
+    #         # Generated content
+    #         "statement": math_problem.statement,
+    #         "answer": math_problem.answer,
+    #         "new_symbolic_struct": math_problem.new_symbolic_struct,
+
+    #         # Answer metadata
+    #         "answer_type": answer_type,
+    #         "accepted_answer_types": (
+    #             math_problem.accepted_answer_types
+    #         ),
+
+    #         # Validation metadata
+    #         "answerVerificationStatus": "pass",
+    #         "equationCount": len(parsed.equations),
+
+    #         # Parsed symbolic structure
+    #         "parsedSymbolicStruct": parsed_data,
+
+    #         # Defaults
+    #         "tag": getattr(
+    #             math_problem,
+    #             "tag",
+    #             "socratic original problem"
+    #         )
+    #     }
+
+    #     # 6. Validate final MongoDB document
+    #     validated_doc = MongoMathProblemSchema.model_validate(
+    #         question_doc
+    #     )
+
+    #     return validated_doc.model_dump()
+
