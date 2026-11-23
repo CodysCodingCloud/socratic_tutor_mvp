@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import cast
 
-from agent import Agent, AgentOptions, StepEventError
+from agent import Agent, AgentOptions, StepEventError, StepEventFinished
 from fastapi.concurrency import run_in_threadpool
 from openai import AsyncOpenAI
 from openai.types.chat import (
@@ -15,7 +15,6 @@ from openai.types.chat import (
     ChatCompletionContentPartParam,
     ChatCompletionContentPartTextParam,
 )
-from openai.types.chat.parsed_chat_completion import ParsedChatCompletionMessage
 from pymongo.errors import PyMongoError
 from rate_limiter import RateLimiter
 from request_types import (
@@ -24,7 +23,7 @@ from request_types import (
     SendMessageRequest,
     decode_image_data_url,
 )
-from tutor_data_controller import TutorDataController
+from tutor_data_controller import TutorDataController, MathProblemSchema, gen_question_prompt
 from tutor_turn import TutorTurn
 
 
@@ -69,10 +68,27 @@ IMAGE_ATTACHMENT_MARKER = "[image attached]"
 SYSTEM_PROMPT_PATH = (
     Path(__file__).parent / "tutor_data_controller" / "sysprompt.md"
 )
+QUESTION_GENERATION_SYSTEM_PROMPT_PATH = (
+    Path(__file__).parent / "tutor_data_controller" /
+    "question_generation_sysprompt.md"
+)
 
 
-def _load_system_prompt() -> str:
-    with SYSTEM_PROMPT_PATH.open(encoding="utf-8") as file:
+class Sysprompts:
+    CONTROLLER: 0
+    QUESTION_GENERATOR: 1
+
+
+def _load_system_prompt(sysprompt_enum=0) -> str:
+    sys_prompt_path = SYSTEM_PROMPT_PATH
+    match sysprompt_enum:
+        case Sysprompts.CONTROLLER:
+            sys_prompt_path = SYSTEM_PROMPT_PATH
+        case Sysprompts.QUESTION_GENERATOR:
+            sys_prompt_path = QUESTION_GENERATION_SYSTEM_PROMPT_PATH
+        case Sysprompts_:
+            sys_prompt_path = SYSTEM_PROMPT_PATH
+    with sys_prompt_path.open(encoding="utf-8") as file:
         return file.read()
 
 
@@ -171,6 +187,7 @@ class Server:
 
         self.controller = TutorDataController()
         self.system_prompt = _load_system_prompt()
+        self.question_generator_system_prompt = _load_system_prompt(1)
         self.options: AgentOptions = {
             "model": model,
             "reasoning_effort": "medium",
@@ -394,16 +411,10 @@ class Server:
             if isinstance(event, StepEventError):
                 raise AgentFailure(str(event.error))
 
-            completion = agent.last_completion()
-            assert completion is not None
-
-            message = cast(
-                ParsedChatCompletionMessage[TutorTurn],
-                completion.choices[0].message,
-            )
-            turn = message.parsed
+            turn = event.result if isinstance(event, StepEventFinished) else None
             if turn is None:
                 raise AgentFailure("The model returned no structured output.")
+            turn = cast(TutorTurn, turn)
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
@@ -452,7 +463,7 @@ class Server:
         if self.common_core_standard_info:
             return self.common_core_standard_info
         result = self.controller.get_cc_data()
-        self.common_core_standard_info=result
+        self.common_core_standard_info = result
         return result
 
     def get_question(self, payload):
@@ -475,3 +486,71 @@ class Server:
         )
         print(result)
         return result
+
+    async def _gen_new_question(self, standard):
+        options: AgentOptions = {
+            "model": "qwen3.5:14b",
+            # "reasoning_effort": "medium"
+        },
+        cc_standard_prompt = gen_question_prompt.replace(
+            "{standard_info}", json.dumps(standard, indent=2)
+        )
+        messages = [
+            {"role": "system", "content": self.question_generator_system_prompt},
+            {"role": "user", "content": cc_standard_prompt}
+        ]
+        agent = Agent.with_messages(
+            self.backend,
+            options=options,
+            messages=messages
+        )
+        event = await agent.step([], MathProblemSchema)
+
+
+        # Check whether generation succeeded.
+        if isinstance(event, StepEventError):
+            raise RuntimeError(
+                f"Question generation failed: {event.error}"
+            )
+
+        if not isinstance(event, StepEventFinished):
+            raise RuntimeError(
+                f"Unexpected agent event: {event}"
+            )
+
+        generated = event.result
+
+        if generated is None:
+            raise ValueError(
+                "Agent finished without returning a parsed result."
+            )
+
+        # Convert the generated Pydantic model into a dictionary.
+        question_data = generated.model_dump()
+
+        # Restore standard metadata from the original payload.
+        question_data.update({
+            "grade": standard["grade"],
+            "domain": standard["domain"],
+            "cluster": standard["cluster"],
+            "standard_num": standard["standard_num"],
+            "standard": standard["standard"]
+        })
+
+        # Validate against the complete question schema.
+        math_problem = MathProblemSchema.model_validate(
+            question_data
+        )
+
+        return math_problem
+
+    async def generate_new_question(self, payload):
+        """
+        gneerate and insert new question to db
+        """
+        new_question = self._gen_new_question(self, payload)
+        
+        formatted_question = self.controller.insert_new_question(new_question)
+        self.controller.insert_new_question(new_question, standard = payload)
+        return formatted_question
+        

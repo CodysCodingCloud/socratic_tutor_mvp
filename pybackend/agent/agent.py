@@ -62,6 +62,7 @@ ResponseFormat: TypeAlias = type[BaseModel]
 
 @dataclass(frozen=True)
 class StepEventFinished:
+    result: BaseModel | None = None
     kind: Literal["finished"] = "finished"
 
 
@@ -103,7 +104,6 @@ class Agent(Generic[B]):
 
         self._messages: list[Message] = []
         self._pending_response: ResponseState | None = None
-        self._last_completion: ChatCompletion | None = None
 
         self._token_usage: TokenUsage = TokenUsage(
             prompt_tokens=0,
@@ -136,12 +136,6 @@ class Agent(Generic[B]):
 
     def usage(self) -> TokenUsage:
         return copy.deepcopy(self._token_usage)
-
-    # TODO: Rethink this API. The caller should not need the raw completion to
-    # read the parsed result. Consider a typed result on the step event.
-    def last_completion(self) -> ChatCompletion | None:
-        """Return the completion of the last finished step."""
-        return self._last_completion
 
     def _uncommitted_tool_calls(self) -> tuple[list[ToolCall], int] | None:
         """Return the pending assistant's calls and the number already resolved."""
@@ -238,8 +232,6 @@ class Agent(Generic[B]):
         if self.has_active_request():
             raise RuntimeError("A request is already active.")
 
-        self._last_completion = None
-
         loop: asyncio.AbstractEventLoop = asyncio.get_running_loop()
         options: AgentOptions = dict(self._options)
 
@@ -295,8 +287,6 @@ class Agent(Generic[B]):
                 )
             )
 
-        self._last_completion = response
-
         assistant: AssistantMessage = cast(
             AssistantMessage,
             choice.message.model_dump(
@@ -305,4 +295,7 @@ class Agent(Generic[B]):
             ),
         )
 
-        return self.submit_assistant_msg(assistant)
+        event: StepEvent = self.submit_assistant_msg(assistant)
+        if isinstance(event, StepEventFinished):
+            return StepEventFinished(result=getattr(choice.message, "parsed", None))
+        return event
