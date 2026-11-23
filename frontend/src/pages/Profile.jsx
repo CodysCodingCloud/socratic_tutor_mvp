@@ -9,6 +9,12 @@ function Profile() {
   const user = JSON.parse(
   sessionStorage.getItem('user') || 'null'
   )
+  const grade =
+    user?.grade_level == null
+      ? ''
+      : String(user.grade_level) === '0'
+        ? 'K'
+        : user.grade_level
 
   return (
     <div className="page-bg profile-page">
@@ -25,7 +31,7 @@ function Profile() {
         <p><strong>First name:</strong> {user?.first_name}</p>
         <p><strong>Last name:</strong> {user?.last_name}</p>
         <p><strong>Email:</strong> {user?.email}</p>
-        <p><strong>Grade:</strong> {user?.grade_level}</p>
+        <p><strong>Grade:</strong> {grade}</p>
       </div>
         <Link className="back-link" to="/dashboard">← Back to Dashboard</Link>
       </div>
