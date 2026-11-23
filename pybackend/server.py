@@ -289,6 +289,7 @@ class Server:
         }
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
+        self.common_core_standard_info: dict | None = None
         self.limiter = RateLimiter()
 
     @asynccontextmanager

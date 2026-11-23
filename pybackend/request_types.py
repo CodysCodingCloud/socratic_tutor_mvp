@@ -102,7 +102,7 @@ class RegisterRequest(BaseModel):
     last_name: str = Field(min_length=1, max_length=100)
     email: EmailStr
     password: Password
-    grade_level: str = Field(min_length=1, max_length=1)
+    grade_level: int = Field(ge=0, le=12)
 
     @field_validator("email")
     @classmethod
