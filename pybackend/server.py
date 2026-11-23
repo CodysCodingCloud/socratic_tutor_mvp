@@ -445,7 +445,14 @@ class Server:
             }
 
     def get_common_core(self):
+        """
+        caches common core data and pulls from cache if available.
+        data is called often enough that it does not need to be repulled to reduce data retrieval speed
+        """
+        if self.common_core_standard_info:
+            return self.common_core_standard_info
         result = self.controller.get_cc_data()
+        self.common_core_standard_info=result
         return result
 
     def get_question(self, payload):
