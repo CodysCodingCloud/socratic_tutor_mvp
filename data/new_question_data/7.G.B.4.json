@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "statement": "A circular garden has a diameter of 14 meters. What is the area of this garden in square meters? Use 3.14 for pi.",
+      "new_symbolic_struct": "[[var d = 14]]\n[[var r = d / 2]]\n[[var pi = 3.14]]\n[[var A = pi * r * r]]\n[[question A = ['pi', 'r']]]",
+      "answer": "153.86",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 7 meters. Using the approximation pi ≈ 22/7, calculate the area of the garden in square meters.",
+      "new_symbolic_struct": "[[var r = 7]]\n[[var pi = 22/7]]\n[[var A = pi * r * r]]",
+      "answer": "154",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. If you use the formula A = pi * r^2 to find the area, what is the area of the garden in terms of pi? Use 3.14 for pi if a decimal answer is required, but express the exact answer as a multiple of pi.",
+      "new_symbolic_struct": "[[var r = 5]]\n[[var pi_approx = 3.14]]\n[[var area_exact = \"pi * \" + str(r) + \"^2\"]]\n[[var area_decimal = pi_approx * (r ** 2)]]\n[[question area_exact = ['area_decimal']]]",
+      "answer": "25*pi",
+      "answer_type": "expression",
+      "accepted_answer_types": [
+        "25*pi",
+        "25\\pi",
+        "approximately 78.5",
+        "expression"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. Calculate the area of this garden in square meters using the formula for the area of a circle.",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"r\",\n      \"expression\": \"5\"\n    }\n  ],\n  \"question_target\": {\n    \"target_var\": \"area\",\n    \"dependencies\": [\"r\"]\n  },\n  \"answer_type\": \"number\"\n}",
+      "answer": "78.5",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 10 meters. Calculate the area of the garden in square meters.",
+      "new_symbolic_struct": "[[var r = 10]]\n[[var pi_val = 3.14]]\n[[var A = pi_val * r * r]]\n[[question A = ['r', 'pi_val']]]",
+      "answer": "314",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters, rounded to two decimal places.",
+      "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"r\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"A\",\n      \"value\": \"3.14 * r^2\"\n    }\n  ],\n  \"question\": [\n    \"A\"\n  ]\n}",
+      "answer": "78.50",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "number",
+        "string"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a diameter of 14 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"d\",\n      \"value\": \"14\"\n    },\n    {\n      \"name\": \"r\",\n      \"expression\": \"var d = 14; var r = d / 2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"var pi_val = 3.14; var r = d / 2; var area = pi_val * r * r\"\n    }\n  ],\n  \"question\": \"area\"\n}",
+      "answer": "153.86",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+      "new_symbolic_struct": "[[var r = 5]][[var pi = 3.14]][[var A = pi * (r ** 2)]]",
+      "answer": "78.50",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 6 meters. Calculate the circumference of the garden.",
+      "new_symbolic_struct": "[[var r = 6]]\n[[var pi_val = 3.14]]\n[[var c = 2 * pi_val * r]]\n[[question c = ['r', 'pi_val']]]",
+      "answer": "37.68",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. Calculate the area of this garden in square meters. Round your answer to two decimal places if necessary.",
+      "new_symbolic_struct": "[[var r = 5]]\n[[var pi_val = 3.1415926535]]\n[[var A = pi_val * (r ** 2)]]\n[[question A = ['r']]]",
+      "answer": "78.54",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A circular garden has a radius of 5 meters. Using the formula for the area of a circle (A = πr²), calculate the approximate area of the garden if you use 3.14 for π. Round your answer to two decimal places.",
+      "new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question A = ['r', 'pi']]]",
+      "answer": "78.50",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "4",
+      "standard": "7.G.B.4",
+      "tag": "socratic original problem"
+    }
+  ]
+]

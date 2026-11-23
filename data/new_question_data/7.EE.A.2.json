@@ -1,0 +1,200 @@
+[
+  [
+    {
+      "statement": "A gym membership costs a $50 start-up fee plus $20 for each month of membership. Write an expression to represent the total cost, in dollars, for m months of membership. Then, rewrite this expression by factoring out the greatest common factor. Compare the two expressions and explain what the coefficient of m represents in the context of the gym membership.",
+      "new_symbolic_struct": "[[var fee = 50]]\n[[var rate = 20]]\n[[var expr1 = fee + (rate * 'm')]]\n[[var factor = rate]]\n[[var expr2 = factor * ('m' + (fee / factor))]]\n[[question expr2 = ['expr1']]]",
+      "answer": "20(m + 2.5)",
+      "answer_type": "expression",
+      "accepted_answer_types": [
+        "20(m + 2.5)",
+        "20 * (m + 2.5)",
+        "expression"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school fundraiser sells two types of cookies: chocolate chip and oatmeal raisin. The total number of cookies sold is represented by the expression $5x + 30$, where $x$ represents the number of dozen packs of chocolate chip cookies sold, and $30$ represents the fixed number of individual oatmeal raisin cookies sold.\n\nIf the school sells 12 dozen packs of chocolate chip cookies ($x = 12$), how many total cookies were sold?\n\nCalculate the value of the expression when $x = 12$. Show your work by first substituting the value into the expression, then simplifying.",
+      "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+      "answer": "90",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The total cost to rent a kayak is calculated by the expression $15 + 4h$, where $h$ represents the number of hours rented. Another rental shop charges a flat fee of $20$ plus $3$ dollars per hour, represented by the expression $20 + 3h$. If you rent for exactly 5 hours, calculate the total cost at both shops and determine which one is cheaper.",
+      "new_symbolic_struct": "[[var h = 5]]\n[[var cost1_expr = 15 + 4*h]]\n[[var cost2_expr = 20 + 3*h]]\n[[var cost1 = 15 + (4 * h)]]\n[[var cost2 = 20 + (3 * h)]]\n[[question target = 'cost1 - cost2', dependencies = ['cost1', 'cost2']]]",
+      "answer": "-5",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "-5",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah has a collection of stickers. She bought 12 packs of blue stickers, where each pack contains x stickers. Then, she found an old box containing 45 red stickers. The total number of stickers she has now is represented by the expression 12x + 45.\n\nRewrite this expression as a single equivalent expression in terms of (x + 4) to see how the blue packs and red stickers relate to groups of (one pack plus 4 extra stickers).\n\nWhat is the new expression?",
+      "new_symbolic_struct": "[[var x = 'x']]\n[[var term1 = 12 * x]]\n[[var term2 = 45]]\n[[var original_expr = term1 + term2]]\n[[var factor = 12]]\n[[var adjustment = 4 * factor]]\n[[var new_expr = factor * (x + 4) + adjustment]]",
+      "answer": "12(x + 4) + 3",
+      "answer_type": "algebraic_expression",
+      "accepted_answer_types": [
+        "12(x + 4) + 3",
+        "12x + 48 + 3",
+        "algebraic_expression"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school fundraiser raised money by selling cookies for $2 each and lemonade for $1.50 each. The total money raised can be represented by the expression $2c + 1.5l$, where $c$ is the number of cookie boxes sold and $l$ is the number of lemonades sold. If the school sells 40 boxes of cookies and 30 glasses of lemonade, rewrite the expression to show the total earnings as a single value.",
+      "new_symbolic_struct": "[[var c = 40]][[var l = 30]][[var coeff_c = 2]][[var coeff_l = 1.5]][[var term_c = coeff_c * c]][[var term_l = coeff_l * l]][[var total = term_c + term_l]][[question total = ['c', 'l', 'coeff_c', 'coeff_l']]]",
+      "answer": "135",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The price of a video game is $50. The store offers a discount represented by the expression (3/4)(p) - 10, where p is the original price in dollars. Another student suggests the expression (3/4)p - 20 + 10 as an equivalent way to calculate the final price. If you substitute the value of p = 50 into both expressions, what is the resulting numerical value for each? How does comparing these two results help you understand if the students' methods yield the same discount amount?",
+      "new_symbolic_struct": "",
+      "answer": "25",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The total cost of a school trip is given by the expression $150 + 8n$, where $n$ is the number of students attending. Another student writes the same cost as $2(75 + 4n)$. Explain how rewriting the expression from the first form to the second form helps you understand the relationship between the fixed cost and the cost per student more clearly.",
+      "new_symbolic_struct": "",
+      "answer": "The two expressions are equivalent because $150 + 8n = 2(75) + 2(4n)$. Rewriting the expression as $2(75 + 4n)$ shows that the total cost is exactly twice the sum of a base fee of 75 and a per-student cost of 4. This reveals that the original fixed cost of 150 consists of two parts of 75 each, and the variable cost of 8 per student is composed of two parts of 4 each, implying a scenario where there might be two identical groups or a scaling factor of 2 applied to a smaller model.",
+      "answer_type": "explanation",
+      "accepted_answer_types": [
+        "explanation"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school library currently has 140 books in its fiction section. The librarian plans to add a new batch of books, represented by the variable b. After adding the new batch, the total number of fiction books will be expressed as (140 + b). If the librarian decides to rearrange the shelves and express the total number of books as (b + 140), explain how the two expressions relate to each other in terms of the value of the total number of books. Then, calculate the specific numerical value of the total number of books if the new batch contains 85 books.",
+      "new_symbolic_struct": "",
+      "answer": "225",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school library has a budget of $120 to buy books. They spent $45 on fiction books and $35 on non-fiction books. How much more money did they spend on fiction books than on non-fiction books? After finding the difference, calculate how much money remains in the budget.",
+      "new_symbolic_struct": "[[var fiction_cost = 45]]\n[[var nonfiction_cost = 35]]\n[[var total_budget = 120]]\n[[var difference = fiction_cost - nonfiction_cost]]\n[[var remaining_budget = total_budget - (fiction_cost + nonfiction_cost)]]",
+      "answer": "45",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A car rental company charges a flat fee of $50 plus $25 for every mile driven. A second company charges a flat fee of $30 plus $30 for every mile driven.\n\na) Write an expression for the total cost (in dollars) to drive x miles with the first company.\nb) Write an expression for the total cost (in dollars) to drive x miles with the second company.\nc) Rewrite the difference between the two costs as a single simplified expression in terms of x. Explain what this simplified expression tells you about how the cost difference changes as the number of miles driven increases.",
+      "new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+      "answer": "-5",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "-5",
+        "integer"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A school is planning a fundraiser. They have raised $150 so far. They need to raise a total of $480. The expression (480 - 150) / 24 represents the amount each of the 24 remaining students needs to contribute equally. What is the value of this expression, and what does it represent in the context of the fundraiser?",
+      "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+      "answer": "13.75",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "fraction"
+      ],
+      "grade": "7",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "7.EE.A.2",
+      "tag": "socratic original problem"
+    }
+  ]
+]

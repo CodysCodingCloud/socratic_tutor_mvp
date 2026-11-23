@@ -266,6 +266,21 @@ class TutorDataController:
             }
         )
 
+    def get_conversation_full(self, conversation_id: str, user_id: str) -> dict | None:
+        """
+        Return a full conversation with messages and images only when it belongs to the given user.
+        """
+        conversation = self.get_conversation(conversation_id, user_id)
+        if conversation is None:
+            return None
+        try:
+            images = self.get_conversation_images(conversation_id, user_id)
+            if images:
+                conversation["images"] = images
+        except Exception as e:
+            print("error retrieving images")
+        return conversation
+
     def get_conversation_images(
         self, conversation_id: str, user_id: str
     ) -> list[dict]:
@@ -286,7 +301,11 @@ class TutorDataController:
             .sort([("createdAt", ASCENDING), ("_id", ASCENDING)])
         )
         return [
-            {"mimeType": document["mimeType"], "data": bytes(document["data"])}
+            {
+                "mimeType": document["mimeType"],
+                "data": bytes(document["data"]),
+                "messageIndex": document.get("messageIndex"),
+            }
             for document in cursor
         ]
 
@@ -344,6 +363,7 @@ class TutorDataController:
                     "userId": user_object_id,
                     "mimeType": image["mimeType"],
                     "data": Binary(image["data"]),
+                    "messageIndex": image.get("messageIndex"),
                     "createdAt": now,
                 }
                 for image in images

@@ -1,0 +1,201 @@
+[
+  [
+    {
+      "statement": "A chef needs to convert 4 liters of soup into milliliters for a recipe. Since there are 1,000 milliliters in 1 liter, how many total milliliters of soup does the chef have?",
+      "new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+      "answer": "4000",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A runner plans to run a total of 15 kilometers for the week. She has already run 4,500 meters on Monday and 3,200 meters on Tuesday. How many more meters does she need to run to reach her goal of 15 kilometers?",
+      "new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+      "answer": "7300",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe calls for 2 cups of flour. If you want to make half of the recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
+      "new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
+      "answer": "1",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "1"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe calls for 4 cups of milk. You want to make a smaller batch that uses half as much milk. If you then need to add an additional 0.5 cup of milk to account for evaporation, how many total cups of milk do you need? First convert the initial amount needed from cups to fluid ounces (1 cup = 8 fluid ounces), calculate the reduced amount in cups, convert that back to fluid ounces if necessary or keep in cups, and then add the extra amount. Express your final answer in cups.",
+      "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+      "answer": "2.5",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe calls for 3/4 cup of sugar. If you want to double the recipe, how many cups of sugar will you need? Express your answer as a mixed number.",
+      "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
+      "answer": "6/4",
+      "answer_type": "rational_number",
+      "accepted_answer_types": [
+        "mixed_number",
+        "improper_fraction",
+        "rational_number"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for lemonade requires 1/2 cup of sugar. If you want to make 4 batches of this lemonade, how many cups of sugar will you need in total? Express your answer as a mixed number.",
+      "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }",
+      "answer": "2",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe requires 3/4 cup of flour. You want to make half of this recipe. How many cups of flour do you need? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
+      "answer": "3/8",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "3/8",
+        "0.375",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for baking cookies calls for 3/4 cup of chocolate chips. If you want to make twice as many cookies, how many cups of chocolate chips will you need? Express your answer as a fraction in simplest form.",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
+      "answer": "6/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "simplified fraction",
+        "improper fraction",
+        "fraction"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe calls for 3 cups of flour to make a batch of cookies. If you want to make 4 batches of cookies, how many cups of flour will you need in total? (Note: 1 cup = 8 fluid ounces, but you can answer in cups.)",
+      "new_symbolic_struct": "None",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah needs to buy a new rug for her bedroom. The rug is 3 meters long. Her bedroom floor plan shows that each small square represents an area of 0.5 square decimeters (dm²). If the room's length is measured as 60 small squares along the meter-marked wall, and Sarah wants to know how many square centimeters (cm²) the rug covers if she uses a smaller version of the rug that is exactly one-tenth the original length, what is the area in cm²?",
+      "new_symbolic_struct": "[[var room_length_squares = 60]][[var unit_area_dm2 = 0.5]][[var room_length_meters = 3]][[var original_rug_length_meters = 3]][[var new_rug_length_ratio = 1/10]][[var new_rug_length_meters = original_rug_length_meters * new_rug_length_ratio]][[var area_conversion_factor_dm2_to_cm2 = 100]]",
+      "answer": "90",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A recipe for apple pie requires 2 and 1/4 cups of flour. You want to make 3 batches of this pie. If each cup of flour weighs 120 grams, how many total grams of flour will you need? First, convert the mixed number to an improper fraction or decimal, then multiply by the number of batches, and finally convert the total cups to grams.",
+      "new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+      "answer": "810",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "810",
+        "810.0",
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "5.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ]
+]

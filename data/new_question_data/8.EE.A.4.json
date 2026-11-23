@@ -1,0 +1,206 @@
+[
+  [
+    {
+      "statement": "A scientist is measuring the rate of seafloor spreading and records it as 0.00005 meters per year. Another geologist measures the thickness of a specific rock layer found in the ocean floor at 0.0003 meters. Express both measurements in scientific notation, then calculate the total amount of time (in years) required for one meter of new seafloor to form if the spreading continues at that rate.",
+      "new_symbolic_struct": "[[var rate_decimal = 0.00005]][[var layer_thickness = 0.0003]][[var rate_sci = rate_decimal * 10]][[var thickness_sci = layer_thickness * 10]][[var target_distance = 1.0]][[var time_needed = target_distance / (rate_decimal * 10)]]",
+      "answer": "20000",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist is measuring the thickness of a layer of ice on a glacier. The thickness is recorded as $0.000045$ meters. Express this measurement in scientific notation.",
+      "new_symbolic_struct": "[[var decimal = 0.000045]]\n[[var sci_notation = 4.5 * 10^-5]]\n[[question sci_notation = ['decimal']]]",
+      "answer": "4.5 * 10^-5",
+      "answer_type": "scientific_notation",
+      "accepted_answer_types": [
+        "4.5e-5",
+        "4.5 \\times 10^{-5}",
+        "4.5 \\cdot 10^{-5}",
+        "4.5 × 10^-5",
+        "scientific_notation"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist measures the distance between two galaxies as $4.5 \\times 10^6$ light-years. She then measures the distance to a nearby star cluster as $3.2 \\times 10^5$ light-years. If she adds these two distances together, what is the total distance in scientific notation? Express your final answer in the form $a \\times 10^n$, where $1 \\le a < 10$.",
+      "new_symbolic_struct": "[[var d1 = 4.5 * (10 ** 6)]]\n[[var d2 = 3.2 * (10 ** 5)]]\n[[var sum_raw = d1 + d2]]\n[[var exponent_diff = 6 - 5]]\n[[var coeff_sum = sum_raw / (10 ** exponent_diff)]]\n[[var final_exponent = exponent_diff + 1]]\n[[var final_coeff = coeff_sum * (10 ** (-exponent_diff))]]\n[[question total_distance = ['final_coeff', 'final_exponent']]]",
+      "answer": "4.82 \\times 10^6",
+      "answer_type": "scientific_notation",
+      "accepted_answer_types": [
+        "scientific_notation",
+        "decimal"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The core of a specific star has a temperature of approximately 15,000,000 degrees Celsius. Express this temperature in scientific notation multiplied by the unit for degrees Celsius. Then, add 3.2 \\times 10^6 to your expression. What is the resulting sum expressed in scientific notation?",
+      "new_symbolic_struct": "[[var temp_base = 15000000]]\n[[var temp_sci = 1.5 * 10^7]]\n[[var add_val = 3.2 * 10^6]]\n[[var sum_raw = temp_sci + add_val]]\n[[var answer = sum_raw / 10^7]]",
+      "answer": "18.2",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "string"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist is measuring the speed at which the Earth's plates are moving apart (seafloor spreading). One plate moves at a rate of $4.5 \\times 10^{-2}$ meters per year, and another nearby plate moves at a rate of $3.2 \\times 10^{-2}$ meters per year. If these plates move in opposite directions relative to a fixed point between them, what is the total distance they separate each other by in one year? Express your final answer in standard decimal notation.",
+      "new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+      "answer": "0.077",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal",
+        "scientific_notation"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist measured the thickness of a single sheet of paper as approximately $0.000087$ meters. Express this measurement in scientific notation.",
+      "new_symbolic_struct": "[[var decimal_value = 0.000087]]\n[[var exponent = -4]]\n[[var significand = 8.7]]\n[[question answer = ['decimal_value']]]",
+      "answer": "8.7e-5",
+      "answer_type": "scientific_notation",
+      "accepted_answer_types": [
+        "scientific_notation",
+        "decimal",
+        "fraction"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist measures the distance between Earth and the Moon as approximately $384,000,000$ meters. Another measurement for the diameter of a specific cell is $0.0001$ meters. Calculate the sum of these two lengths by first converting the number of zeros in the scientific notation representation of the larger distance ($3.84 \\times 10^8$) and adding it to the value $1 \\times 10^{-4}$.",
+      "new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+      "answer": "384000000.0001",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The diameter of a typical atom is approximately $9 \\times 10^{-3}$ millimeters. The diameter of a large molecule is approximately $2.5 \\times 10^{-6}$ millimeters. What is the ratio of the diameter of the atom to the diameter of the molecule? Write your answer as a decimal.",
+      "new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+      "answer": "3600",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "integer",
+        "decimal",
+        "scientific notation"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A virus has a diameter of approximately $0.00000012$ millimeters. Express this measurement in scientific notation.",
+      "new_symbolic_struct": "[[var decimal_value = 0.00000012]]\n[[var scientific_exponent = -7]]\n[[var scientific_mantissa = 1.2]]\n[[question answer = ['decimal_value', 'scientific_exponent', 'scientific_mantissa']]]",
+      "answer": "1.2e-7",
+      "answer_type": "scientific_notation",
+      "accepted_answer_types": [
+        "1.2 × 10^-7",
+        "1.2e-7",
+        "scientific_notation"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist measures the rate of seafloor spreading to be approximately 45 millimeters per year. Another measurement for a different location is recorded as $3.6 \\times 10^{-3}$ meters per year. First, convert the second measurement into scientific notation with millimeters as the unit. Then, calculate the difference in spreading rates between the two locations, expressing your final answer in scientific notation with millimeters per year.",
+      "new_symbolic_struct": "[[var rate_millimeter = 45]]\n[[var rate_meter = 3.6e-3]]\n[[var rate_millimeter_decimal = rate_meter * 1000]]\n[[var difference = rate_millimeter - rate_millimeter_decimal]]\n[[question difference = ['rate_millimeter', 'rate_millimeter_decimal']]]",
+      "answer": "44.64",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A scientist measured the thickness of a layer of sediment in a lake as approximately 0.000042 meters. Express this measurement in scientific notation.",
+      "new_symbolic_struct": "[[var original_value = 0.000042]]\n[[var decimal_places = 5]]\n[[var mantissa_part = 4.2]]\n[[var scientific_notation_result = \"4.2 \\times 10^{-5}\" ]]",
+      "answer": "4.2 \\times 10^{-5}",
+      "answer_type": "scientific notation",
+      "accepted_answer_types": [
+        "4.2 \\times 10^{-5}",
+        "4.2e-5",
+        "scientific notation"
+      ],
+      "grade": "8",
+      "domain": "EE",
+      "cluster": "A",
+      "standard_num": "4",
+      "standard": "8.EE.A.4",
+      "tag": "socratic original problem"
+    }
+  ]
+]

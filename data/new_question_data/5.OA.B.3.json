@@ -1,0 +1,200 @@
+[
+  [
+    {
+      "statement": "Start with two patterns:\n\nPattern A: Start at 1 and add 3 for each step.\nPattern B: Start at 2 and add 5 for each step.\n\nWrite out the first four terms of each pattern. Then, form ordered pairs using the corresponding terms (the 1st term of Pattern A with the 1st term of Pattern B, the 2nd with the 2nd, etc.). Finally, calculate the sum of the x-coordinate and y-coordinate for the third ordered pair you formed.",
+      "new_symbolic_struct": "[[var patternA_rule = \"start=1, add=3\"]]",
+      "answer": "17",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole_number"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with two patterns: Pattern A starts at 1 and adds 4 each time (1, 5, 9, ...). Pattern B starts at 2 and adds 3 each time (2, 5, 8, ...). Form ordered pairs using the first five terms of each pattern. Graph these points on a coordinate plane.",
+      "new_symbolic_struct": "[[var startA = 1]]\n[[var stepA = 4]]\n[[var startB = 2]]\n[[var stepB = 3]]\n[[var termCount = 5]]",
+      "answer": "(1, 2), (5, 5), (9, 8), (13, 11), (17, 14)",
+      "answer_type": "list of coordinate pairs",
+      "accepted_answer_types": [
+        "list of coordinate pairs",
+        "text description of plotted points",
+        "ordered pair list"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with two separate number patterns. For Pattern A, start at 2 and add 3 to each term. For Pattern B, start at 5 and add 4 to each term. Write down the first four terms for both patterns. Find the relationship between the position number (1st, 2nd, 3rd, etc.) and the values in the two patterns. If you form ordered pairs where the x-value is the term from Pattern A and the y-value is the corresponding term from Pattern B, what are the first four ordered pairs?",
+      "new_symbolic_struct": "[[var p1_start = 2]]\n[[var p1_step = 3]]\n[[var p2_start = 5]]\n[[var p2_step = 4]]\n[[var a1 = p1_start + (p1_step * 0)]]\n[[var b1 = p2_start + (p2_step * 0)]]\n[[var a2 = p1_start + (p1_step * 1)]]\n[[var b2 = p2_start + (p2_step * 1)]]\n[[var a3 = p1_start + (p1_step * 2)]]\n[[var b3 = p2_start + (p2_step * 2)]]\n[[var a4 = p1_start + (p1_step * 3)]]\n[[var b4 = p2_start + (p2_step * 3)]]\n[[question pairs = [a1, b1], [a2, b2], [a3, b3], [a4, b4]]]]",
+      "answer": "[[2,5],[5,9],[8,13],[11,17]]",
+      "answer_type": "list_of_tuples",
+      "accepted_answer_types": [
+        "list_of_tuples",
+        "list_of_lists"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with the numbers 1 and 5. Create Pattern A by starting at 1 and adding 4 to each previous term. Create Pattern B by starting at 5 and adding 3 to each previous term.\n\nThe first few terms of Pattern A are: 1, 5, 9, 13, 17...\nThe first few terms of Pattern B are: 5, 8, 11, 14, 17...\n\nForm ordered pairs using the corresponding terms (the 1st term with the 1st, the 2nd with the 2nd, etc.). If the first five terms of each pattern form the ordered pairs (1,5), (5,8), (9,11), (13,14), and (17,17), what is the sum of the x-coordinates and y-coordinates of the fifth ordered pair?",
+      "new_symbolic_struct": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question sum_coords = ['x_coord_5', 'y_coord_5']]]",
+      "answer": "34",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Rule A starts with 2 and adds 3 each time. Rule B starts with 5 and adds 4 each time.\n\n1. Generate the first two terms for Rule A: (Start with 2, then add 3).\n2. Generate the first two terms for Rule B: (Start with 5, then add 4).\n3. Form an ordered pair using the corresponding first terms from Rule A and Rule B.\n4. Form an ordered pair using the corresponding second terms from Rule A and Rule B.\n\nWhat are the two ordered pairs?",
+      "new_symbolic_struct": "[[var ruleA_start = 2]]\n[[var ruleA_step = 3]]\n[[var termA1 = ruleA_start]]\n[[var termA2 = ruleA_start + ruleA_step]]\n[[var ruleB_start = 5]]\n[[var ruleB_step = 4]]\n[[var termB1 = ruleB_start]]\n[[var termB2 = ruleB_start + ruleB_step]]\n[[var pair1_x = termA1]]\n[[var pair1_y = termB1]]\n[[var pair2_x = termA2]]\n[[var pair2_y = termB2]]",
+      "answer": "[[pair1_x, pair1_y]], [[pair2_x, pair2_y]]",
+      "answer_type": "list of lists of numbers",
+      "accepted_answer_types": [
+        "list of lists of numbers"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with the number 2. Rule A: multiply by 3 and add 1. Rule B: multiply by 2 and subtract 1. Generate two numerical patterns, one for each rule, using the starting number 2. Create at least three terms for each pattern. Identify the relationship between the corresponding terms of the two patterns and express it as an equation in the form y = mx + b.",
+      "new_symbolic_struct": "[[var x = 2]]\n[[var r1_start = x]]\n[[var r1_next = r1_start * 3 + 1]]\n[[var r2_start = x]]\n[[var r2_next = r2_start * 2 - 1]]\n[[var diff = r1_next - r2_next]]\n[[question diff = ['r1_next', 'r2_next']]]",
+      "answer": "y = 3x + 5",
+      "answer_type": "linear_equation",
+      "accepted_answer_types": [
+        "y = 3x + 5",
+        "y=3x+5",
+        "linear_equation"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with the number 2. For each step in Pattern A, add 3 to the previous term. Start with the number 5. For each step in Pattern B, add 4 to the previous term.\n\nCreate a table listing the first 5 terms for both patterns:\nPattern A: 2, 5, ...\nPattern B: 5, 9, ...\n\nIdentify the relationship between the terms at the same position (e.g., compare the 1st term of A with the 1st term of B). Then, form an ordered pair for the 3rd term of Pattern A and the 3rd term of Pattern B. What is this ordered pair?",
+      "new_symbolic_struct": "[[var startA = 2]]\n[[var ruleA = 3]]\n[[var term1A = startA]]\n[[var term2A = term1A + ruleA]]\n[[var term3A = term2A + ruleA]]\n[[var term4A = term3A + ruleA]]\n[[var term5A = term4A + ruleA]]\n\n[[var startB = 5]]\n[[var ruleB = 4]]\n[[var term1B = startB]]\n[[var term2B = term1B + ruleB]]\n[[var term3B = term2B + ruleB]]\n[[var term4B = term3B + ruleB]]\n[[var term5B = term4B + ruleB]]\n\n[[var pairX = term3A]]\n[[var pairY = term3B]]\n[[question orderedPair = ['pairX', 'pairY']]]",
+      "answer": "[5, 17]",
+      "answer_type": "list_of_integers",
+      "accepted_answer_types": [
+        "list_of_integers",
+        "tuple"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with two numerical patterns:\n\nPattern A starts at 1, and each term increases by 2 (Rule: +2).\nPattern B starts at 2, and each term increases by 3 (Rule: +3).\n\nThe first few terms are:\nPattern A: 1, 3, 5, ...\nPattern B: 2, 5, 8, ...\n\nCalculate the 5th term for both patterns. Write these two values as an ordered pair (A_5, B_5) and determine the sum of the two terms in this pair.",
+      "new_symbolic_struct": "[[var a_start = 1]]\n[[var a_rule = 2]]\n[[var b_start = 2]]\n[[var b_rule = 3]]\n[[var n = 5]]\n[[var term_a_1 = a_start + (n - 1) * a_rule]]\n[[var term_b_1 = b_start + (n - 1) * b_rule]]\n[[var sum = term_a_1 + term_b_1]]\n[[question sum = ['term_a_1', 'term_b_1']]]",
+      "answer": "18",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Two numerical patterns are generated using the following rules: Pattern A starts with 3, and each subsequent term increases by adding 5. Pattern B starts with 2, and each subsequent term increases by adding 4.\n\n1. Find the first five terms of each pattern.\n2. Create a table showing the corresponding terms for both patterns (Term 1 through Term 5).\n3. Form ordered pairs using these corresponding terms (e.g., (Term A_n, Term B_n)).\n4. Graph these ordered pairs on a coordinate plane.",
+      "new_symbolic_struct": "[[var rule_a_start = 3]]\n[[var rule_a_step = 5]]\n[[var rule_b_start = 2]]\n[[var rule_b_step = 4]]\n[[var term1_a = rule_a_start]]\n[[var term1_b = rule_b_start]]\n[[var term2_a = term1_a + rule_a_step]]\n[[var term2_b = term1_b + rule_b_step]]\n[[var term3_a = term2_a + rule_a_step]]\n[[var term3_b = term2_b + rule_b_step]]\n[[var term4_a = term3_a + rule_a_step]]\n[[var term4_b = term3_b + rule_b_step]]\n[[var term5_a = term4_a + rule_a_step]]\n[[var term5_b = term4_b + rule_b_step]]\n[[var pair1_x = term1_a]]\n[[var pair1_y = term1_b]]\n[[var pair2_x = term2_a]]\n[[var pair2_y = term2_b]]\n[[var pair3_x = term3_a]]\n[[var pair3_y = term3_b]]\n[[var pair4_x = term4_a]]\n[[var pair4_y = term4_b]]\n[[var pair5_x = term5_a]]\n[[var pair5_y = term5_b]]",
+      "answer": "1. Pattern A: 3, 8, 13, 18, 23\n   Pattern B: 2, 6, 10, 14, 18\n   2. Table of corresponding terms:\n      Term 1: (3, 2)\n      Term 2: (8, 6)\n      Term 3: (13, 10)\n      Term 4: (18, 14)\n      Term 5: (23, 18)\n   3. Ordered Pairs: (3,2), (8,6), (13,10), (18,14), (23,18)\n   4. Graph points on coordinate plane.",
+      "answer_type": "numerical",
+      "accepted_answer_types": [
+        "numerical",
+        "tabular",
+        "graphical"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Start with two patterns:\n\nPattern A: Start at 2 and add 3 each time.\nPattern B: Start at 10 and add 4 each time.\n\nCreate a table of values for the first 5 terms (Terms 1 through 5) for both patterns. Identify the relationship between the corresponding terms of Pattern A and Pattern B. Then, form ordered pairs using these terms (Term number, Pattern B value) and determine the equation that represents the line graphed by these points on a coordinate plane where the x-axis is the Term Number and the y-axis is the Pattern B value.",
+      "new_symbolic_struct": "[[var start_a = 2]]\n[[var step_a = 3]]\n[[var start_b = 10]]\n[[var step_b = 4]]\n[[var term_count = 5]]\n[[var t1 = start_a + (step_a * 0)]]\n[[var t2 = start_a + (step_a * 1)]]\n[[var t3 = start_a + (step_a * 2)]]\n[[var t4 = start_a + (step_a * 3)]]\n[[var t5 = start_a + (step_a * 4)]]\n[[var p1_b = start_b + (step_b * 0)]]\n[[var p2_b = start_b + (step_b * 1)]]\n[[var p3_b = start_b + (step_b * 2)]]\n[[var p4_b = start_b + (step_b * 3)]]\n[[var p5_b = start_b + (step_b * 4)]]\n[[var slope_m = step_b / step_a]]\n[[var y_intercept_c = start_b - (start_a * slope_m)]]\n[[question relation = \"y = \" + var_to_string(slope_m, 1) + \"x + \" + var_to_string(y_intercept_c)]]",
+      "answer": "y = 1.33x + 4.67",
+      "answer_type": "linear_equation",
+      "accepted_answer_types": [
+        "linear_equation_decimal",
+        "linear_equation_fraction",
+        "linear_equation"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Generate two numerical patterns starting with 1 using these rules: Rule A - multiply by 3, then add 2; Rule B - multiply by 5, then subtract 4. Find the first three terms for each pattern. Write the ordered pairs formed by matching the corresponding terms (Rule A term first, Rule B term second) and list them.",
+      "new_symbolic_struct": "[[var ruleA_start = 1]]\n[[var ruleB_start = 1]]\n[[var a1 = ruleA_start * 3 + 2]]\n[[var b1 = ruleB_start * 5 - 4]]\n[[var pair1 = \"(\" + a1 + \",\" + b1 + \")\"]]\n[[var a2 = a1 * 3 + 2]]\n[[var b2 = b1 * 5 - 4]]\n[[var pair2 = \"(\" + a2 + \",\" + b2 + \")\"]]\n[[var a3 = a2 * 3 + 2]]\n[[var b3 = b2 * 5 - 4]]\n[[var pair3 = \"(\" + a3 + \",\" + b3 + \")\"]]\n[[question target_list = ['pair1', 'pair2', 'pair3']]]",
+      "answer": "[\"(8,1)\", \"(26,46)\", \"(80,236)\"]",
+      "answer_type": "list of strings",
+      "accepted_answer_types": [
+        "list of strings"
+      ],
+      "grade": "5",
+      "domain": "OA",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "5.OA.B.3",
+      "tag": "socratic original problem"
+    }
+  ]
+]

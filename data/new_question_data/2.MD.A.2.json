@@ -1,0 +1,195 @@
+[
+  [
+    {
+      "statement": "A pencil is 4 inches long. If you measure the same pencil using centimeters instead of inches, what will be the approximate length? Use the conversion that 1 inch is about 2.5 centimeters.",
+      "new_symbolic_struct": "[[var inches = 4]]\n[[var cm_per_inch = 2.5]]\n[[var total_cm = inches * cm_per_inch]]\n[[question total_cm = ['inches', 'cm_per_inch']]]",
+      "answer": "10",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A snake has a length of 12 inches. A worm has a length of 3 inches. How many times longer is the snake than the worm?",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"snake_length\", \"value\": \"12\"},\n    {\"name\": \"worm_length\", \"value\": \"3\"}\n  ],\n  \"question_target\": \"times_longer\"\n}",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah measures a pencil that is 12 centimeters long. She then uses a ruler with larger units to measure the same pencil and finds it is 1 decimeter long. How many more centimeters would she need to add to her first measurement (12 cm) to equal her second measurement (1 dm)?",
+      "new_symbolic_struct": "[[var unit1 = 12]]\n[[var unit2_base = 10]]\n[[var difference = unit2_base - unit1]]\n[[question difference = ['unit1', 'unit2_base']]]",
+      "answer": "2",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student measures a pencil that is 15 centimeters long. The same student then measures the same pencil using inches and finds it is 6 inches long. If the student adds the two measurement values together (15 + 6), what is the total sum?",
+      "new_symbolic_struct": "[[var cm = 15]][[var in = 6]][[var sum = cm + in]][[question sum = ['cm', 'in']]]",
+      "answer": "21",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah wants to measure the length of her pencil. First, she measures it with a ruler marked in inches and finds it is 6 inches long. Next, she measures the same pencil using a ruler marked in centimeters and finds it is 15 centimeters long. What is the difference between the two measurement values if you subtract the smaller number from the larger number?",
+      "new_symbolic_struct": "[[var inch_value = 6]][[var cm_value = 15]][[var diff = cm_value - inch_value]][[question diff = ['inch_value', 'cm_value']]]",
+      "answer": "9",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A worm is 3 inches long when measured with a ruler that has inch marks. If you measure the same worm again using a ruler that has centimeter marks, the measurement might look different because the units are different. Imagine the worm is exactly 7.5 centimeters long. What is the length of the worm in inches if we assume 1 inch equals 2.54 centimeters? Round to two decimal places.",
+      "new_symbolic_struct": "[[var cm = 7.5]]\n[[var conv_factor = 2.54]]\n[[var inches = cm / conv_factor]]\n[[question inches = ['cm', 'conv_factor']]]",
+      "answer": "2.95",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Liam measured a pencil and found it was 10 inches long. He also measured the same pencil and found it was 80 centimeters long. How many more inches does the first measurement show compared to the second measurement if we convert the difference in length units? Assume 1 inch is approximately 2.54 centimeters.",
+      "new_symbolic_struct": "[[var inches = 10]]\n[[var centimeters = 80]]\n[[var conversion = 2.54]]\n[[var inches_equivalent = centimeters / conversion]]\n[[var difference = inches - inches_equivalent]]\n[[question difference = ['inches', 'centimeters', 'conversion']]]",
+      "answer": "-1.893678160918825",
+      "answer_type": "decimal",
+      "accepted_answer_types": [
+        "decimal"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Sarah wants to measure the length of her pencil. She uses a ruler marked in inches and measures it as 6 inches. Then, she uses a ruler marked in centimeters and measures it as 15 centimeters.\n\nIf Sarah's friend asks how many times longer the measurement in centimeters is compared to the measurement in inches (treating them as raw numbers), what is the result of dividing the centimeter measurement by the inch measurement?",
+      "new_symbolic_struct": "[[var inches = 6]]\n[[var cms = 15]]\n[[var ratio = cms / inches]]\n[[question ratio = ['cms', 'inches']]]",
+      "answer": "2.5",
+      "answer_type": "number",
+      "accepted_answer_types": [
+        "number",
+        "decimal",
+        "fraction"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A pencil is 12 inches long. A ruler shows that the same pencil is 96 centimeters long. If you measured a bookshelf and found it to be 120 centimeters using a centimeter ruler, how many inches would your measurement be if you used an inch ruler instead? Assume the conversion rate is 1 inch = 2.54 centimeters, but for this problem, round the result to the nearest whole number after dividing by 2.5.",
+      "new_symbolic_struct": "[[var cm_pencil = 96]]\n[[var cm_bookshelf = 120]]\n[[var conversion_factor = 2.5]]\n[[var inches_bookshelf = cm_bookshelf / conversion_factor]]\n[[question inches_bookshelf = ['cm_bookshelf', 'conversion_factor']]]",
+      "answer": "48",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A ruler has two different units marked on it: inches and centimeters. If a book is measured once in inches, it measures 10 inches. If the same book is measured twice in centimeters, it measures 25 centimeters each time. How many more centimeters does the book measure compared to one inch unit? (Note: This question tests comparing measurements made with different units based on the given counts.)",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"inches_count\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"cm_count\",\n      \"expression\": \"25\"\n    }\n  ],\n  \"question_target\": \"difference\",\n  \"dependencies\": [\"inches_count\", \"cm_count\"]\n}",
+      "answer": "15",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Measuring a pencil with a centimeter ruler shows it is 8 cm long. Measuring the same pencil with an inch ruler shows it is 3 inches long. How many more centimeters is the measurement in centimeters than the measurement in inches?",
+      "new_symbolic_struct": "[[var c = 8]][[var i = 3]][[var diff = c - i]][[question diff = ['c', 'i']]]",
+      "answer": "5",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "2",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "2.MD.A.2",
+      "tag": "socratic original problem"
+    }
+  ]
+]

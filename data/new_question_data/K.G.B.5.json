@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "statement": "You are building a shape using exactly 4 straight sticks connected at their ends. If you connect the ends of the sticks in a closed loop so that no two sticks cross each other, what shape have you created?",
+      "new_symbolic_struct": "[[var num_sticks = 4]]\n[[var question TARGET = ['num_sticks']]]",
+      "answer": "quadrilateral",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "quadrilateral",
+        "4-sided polygon",
+        "string"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student builds a shape by connecting 3 straight sticks to form a closed figure. Which geometric shape has been modeled?",
+      "new_symbolic_struct": "[[var sticks = 3]]\n[[var answer_text = \"triangle\"]]\n[[question target = \"answer_text\", dependencies = [\"sticks\"]]]",
+      "answer": "triangle",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "triangle",
+        "string"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student builds a square shape using 4 identical sticks for its sides. If each stick has a length of 3 centimeters, what is the total perimeter of the square in centimeters?",
+      "new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var perimeter = side_length * number_of_sides]][[question perimeter = ['side_length', 'number_of_sides']]]",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "You have 5 sticks. Each stick is a straight line segment. If you connect the ends of two sticks to form a closed shape with exactly three sides, that shape is called a triangle. If you connect the ends of three sticks to form a closed shape with exactly four sides, that shape is called a square. How many different triangles can you make using exactly 3 sticks from your set of 5?",
+      "new_symbolic_struct": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
+      "answer": "1",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Maria builds a shape by connecting two straight sticks to form an 'L' shape and then adds a third stick perpendicular to both ends of the 'L'. How many distinct straight sides does her final shape have?",
+      "new_symbolic_struct": "[[var sides = 3]]\n[[question result = ['sides']]]",
+      "answer": "3",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "You are building a square shape using sticks for the sides. If each side of the square is made of exactly 3 sticks, how many sticks do you need in total to build one complete square?",
+      "new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var total_sticks = side_length * number_of_sides]][[question total_sticks = ['side_length', 'number_of_sides']]]",
+      "answer": "12",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "You build a square shape using four sticks of equal length. Each stick has a length of 5 units. How many total units of length are needed for all four sticks to form the square?",
+      "new_symbolic_struct": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question total_length = ['side_length', 'number_of_sides']]]",
+      "answer": "20",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "whole number"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Mia builds a square shape using exactly 4 sticks, where each stick is 1 unit long. She then builds a triangle shape using exactly 3 sticks, where each stick is 1 unit long. How many total sticks did Mia use to build both shapes?",
+      "new_symbolic_struct": "[[var sticks_square = 4]][[var sticks_triangle = 3]][[var total_sticks = sticks_square + sticks_triangle]][[question total_sticks = ['sticks_square', 'sticks_triangle']]]",
+      "answer": "7",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "7",
+        "integer"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Maria draws a shape made of two triangles joined at one side to form a larger four-sided figure (a rectangle). She labels the top side with 4 units and the bottom side with 4 units. If she wants the left and right sides to also be equal in length, forming a rectangle, what whole number should she label on the left side? Assume the right side will have the same number.",
+      "new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
+      "answer": "4",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "number"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "You are building a triangle using 3 straight sticks and 2 clay balls for corners. If each stick is 10 centimeters long, what is the total length of all the sticks combined?",
+      "new_symbolic_struct": "{ \"vars\": [\"stick_length\", \"number_of_sticks\", \"total_length\"], \"question_target\": \"total_length\" }",
+      "answer": "30",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer",
+        "decimal"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "A student builds a shape using exactly 3 straight sticks and connects them at their ends to form a closed figure. What is the name of this shape?",
+      "new_symbolic_struct": "",
+      "answer": "triangle",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "K",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "K.G.B.5",
+      "tag": "socratic original problem"
+    }
+  ]
+]

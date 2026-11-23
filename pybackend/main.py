@@ -3,7 +3,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Path
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
@@ -70,6 +70,21 @@ def create_conversation(
 @app.get("/conversations")
 def list_conversations(user_id: str = Depends(get_user_id)):
     return {"conversationIds": server.list_conversations(user_id)}
+
+
+@app.get("/fetch_conversation/{conversation_id}")
+def fetch_conversation(
+    conversation_id: str = Path(min_length=1, max_length=64),
+    user_id: str = Depends(get_user_id),
+):
+    try:
+        return server.fetch_conversation(user_id, conversation_id)
+    except ConversationNotFound:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    except QuestionNotFound:
+        raise HTTPException(status_code=404, detail="Question not found")
+    except PyMongoError:
+        raise HTTPException(status_code=500, detail="Database operation failed")
 
 
 @app.post("/send_message")

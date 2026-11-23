@@ -1,0 +1,192 @@
+[
+  [
+    {
+      "statement": "Three pencils are lined up to compare their lengths. Pencil A is 8 inches long. Pencil B is 10 inches long. Pencil C is 6 inches long. Which pencil is the longest, and which pencil is the shortest?",
+      "new_symbolic_struct": "[[var len_a = 8]]\n[[var len_b = 10]]\n[[var len_c = 6]]\n[[var max_len = max(len_a, len_b, len_c)]]\n[[var min_len = min(len_a, len_b, len_c)]]\n[[question target = 'max_len', dependencies = ['len_a', 'len_b', 'len_c']]]",
+      "answer": "10",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "string",
+        "integer"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are placed on a desk: Pencil A is 10 cm long, Pencil B is 15 cm long, and Pencil C is 8 cm long. Order these three pencils by length from shortest to longest.",
+      "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]][[var order = \"C, A, B\"]]",
+      "answer": "C, A, B",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are measured: a red pencil is 12 cm long, a blue pencil is 8 cm long, and a green pencil is 15 cm long. Order these three pencils from shortest to longest.",
+      "new_symbolic_struct": "[[var r = 12]][[var b = 8]][[var g = 15]]",
+      "answer": "b < r < g",
+      "answer_type": "ordered_list",
+      "accepted_answer_types": [
+        "ordered_list"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three snakes are lined up to compare their lengths. Snake A is 12 centimeters long. Snake B is 9 centimeters long. Snake C is 15 centimeters long.\n\nWhich snake is the longest? Which snake is the shortest?\n\nNow, imagine you cannot see Snake C directly. You know Snake A is 12 cm and Snake B is 9 cm. If you place Snake B next to Snake A, you can see how much longer Snake A is than Snake B.\n\nUsing this idea of comparing lengths indirectly or directly:\nIf you had a third snake (Snake D) that was exactly as long as the difference between Snake A and Snake B, would Snake D be longer than Snake C?\n\nAnswer: Is a snake with length equal to the difference between 12 cm and 9 cm longer than a snake with length 15 cm? Yes or No?",
+      "new_symbolic_struct": "[[var len_A = 12]][[var len_B = 9]][[var len_C = 15]][[var diff_AB = len_A - len_B]][[var comparison_result = (diff_AB > len_C) ? \"No\" : \"Yes\"]][[question answer = ['comparison_result']]]",
+      "answer": "No",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are measured in inches: Pencil A is 4 inches long, Pencil B is 6 inches long, and Pencil C is 3 inches long.\n\nFirst, order the three pencils from shortest to longest length.\nSecond, compare Pencil A and Pencil C indirectly. Use Pencil B as the intermediate object. Explain how many times the length of Pencil C fits into Pencil B, and how many times the length of Pencil B fits into Pencil A.",
+      "new_symbolic_struct": "[[var pencil_A = 4]]\n[[var pencil_B = 6]]\n[[var pencil_C = 3]]\n[[var question_target = \"Order pencils A, B, C from shortest to longest and describe the indirect comparison of A and C using B.\"]]]",
+      "answer": "Shortest to Longest: C, A, B. Indirect Comparison: Pencil C (3 inches) fits into Pencil B (6 inches) exactly 2 times. Pencil B (6 inches) fits into Pencil A (4 inches) less than 2 times but more than 1 time.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are placed in a line: Pencil A is 10 cm long, Pencil B is 8 cm long, and Pencil C is 12 cm long. Order the three pencils from shortest to longest.",
+      "new_symbolic_struct": "[[var len_A = 10]]\n[[var len_B = 8]]\n[[var len_C = 12]]\n[[question order = ['len_B', 'len_A', 'len_C']]]",
+      "answer": "Pencil B, Pencil A, Pencil C",
+      "answer_type": "list_of_strings",
+      "accepted_answer_types": [
+        "list_of_strings"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils have the following lengths: Pencil A is 10 centimeters long, Pencil B is 15 centimeters long, and Pencil C is 8 centimeters long. Order the three pencils from shortest to longest.",
+      "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+      "answer": "Pencil C, Pencil A, Pencil B",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Rita has three ribbons: a Red ribbon that is 12 inches long, a Blue ribbon that is 9 inches long, and a Green ribbon that is 15 inches long.\n\nTask A: Order the ribbons from shortest to longest length.\nTask B: Compare the lengths of the Red ribbon and the Blue ribbon indirectly by using the Green ribbon as a reference. Explain how you can tell if one ribbon is longer than the other without directly placing them side-by-side.",
+      "new_symbolic_struct": "[[var red = 12]][[var blue = 9]][[var green = 15]][[question order = ['red', 'blue', 'green']]]",
+      "answer": "Blue, Red, Green",
+      "answer_type": "text_string",
+      "accepted_answer_types": [
+        "text_string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are lined up on a desk. Pencil A is 12 cm long. Pencil B is 8 cm long. Pencil C is 15 cm long. Order the pencils from shortest to longest length.",
+      "new_symbolic_struct": "[[var lenA = 12]]\n[[var lenB = 8]]\n[[var lenC = 15]]\n[[question order = ['lenB', 'lenA', 'lenC']]]",
+      "answer": "Pencil B, Pencil A, Pencil C",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string",
+        "list"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are placed on a table. Pencil A is 10 cm long, Pencil B is 15 cm long, and Pencil C is 8 cm long. Order the three pencils from shortest to longest by length.",
+      "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+      "answer": "Pencil C, Pencil A, Pencil B",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Three pencils are shown: Red, Blue, and Green. The Red pencil is 10 cm long. The Blue pencil is 8 cm long. The Green pencil is 9 cm long. Order these three pencils from shortest to longest by length.",
+      "new_symbolic_struct": "Let red_len = 10, blue_len = 8, green_len = 9. Let min_len be the minimum of the three lengths (Blue). Let max_len be the maximum of the three lengths (Red). The order is Blue, Green, Red.",
+      "answer": "Blue, Green, Red",
+      "answer_type": "list_order",
+      "accepted_answer_types": [
+        "list_order",
+        "text_sequence"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "A",
+      "standard_num": "1",
+      "standard": "1.MD.A.1",
+      "tag": "socratic original problem"
+    }
+  ]
+]

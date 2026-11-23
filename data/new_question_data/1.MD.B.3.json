@@ -1,0 +1,191 @@
+[
+  [
+    {
+      "statement": "Look at the clock shown below. If the short hand is pointing to the number 2 and the long hand is pointing to the number 6, what time is it? Write the time using numbers (e.g., 2:30).",
+      "new_symbolic_struct": "",
+      "answer": "2:30",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "An analog clock shows the time as 2:30. Write this time in digital format.",
+      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"var_name\": \"analog_hour\",\n      \"expression\": \"2\"\n    },\n    {\n      \"var_name\": \"analog_minute\",\n      \"expression\": \"30\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"digital_time\",\n    \"dependencies\": [\"analog_hour\", \"analog_minute\"]\n  }\n}",
+      "answer": "2:30",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. The short hand is pointing directly at the 3, and the long hand is pointing directly at the 6. Write the time in hours and half-hours using digital format.",
+      "new_symbolic_struct": "[[var hour = 3]]\n[[var minute = 30]]\n[[var time_str = hour + \" half-past \"+ (hour) + \" o'clock\"]]",
+      "answer": "half-past 3",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. The short hand is pointing directly at the number 3, and the long hand is pointing directly at the number 6. What time is it? Write the time using both a digital format (e.g., 3:30) and words.",
+      "new_symbolic_struct": "null",
+      "answer": "3:30 half past three",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. The short hand is pointing exactly to the 3, and the long hand is pointing exactly to the 6. What time is it? Write your answer using both an analog description (e.g., 'half past') and a digital format (e.g., '3:30').",
+      "new_symbolic_struct": "",
+      "answer": "3:30",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "An analog clock shows the time as 3:00. If you add 1 hour to this time, what time will it be? Write your answer in hours using a digital clock format (e.g., 4:00).",
+      "new_symbolic_struct": "[[var start_hour = 3]]\n[[var added_hours = 1]]\n[[var result_hour = start_hour + added_hours]]\n[[question time_result = ['result_hour']]]",
+      "answer": "4:00",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. If the short hand is pointing directly at the number 3 and the long hand is pointing directly at the number 12, what time does it show? Write the time using both numbers (e.g., 3:00) and words.",
+      "new_symbolic_struct": "[[var hour = 3]]\n[[var minute = 12]]\n[[var digital_time = \"3:00\"]]\n[[var word_time = \"three o'clock\"]]\n[[question time = ['digital_time', 'word_time']]]",
+      "answer": "3:00",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "3:00",
+        "three o'clock",
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. The hour hand is pointing directly at the number 3, and the minute hand is pointing straight up at the 12. Write the time shown on the clock using digital format.",
+      "new_symbolic_struct": "[[var hour = 3]]\n[[var minute = 0]]\n[[var time_str = \":00\"]]\n[[question answer = [\"hour\", \"time_str\"]]]",
+      "answer": "3:00",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "The time on a clock is 3:00. What is the time if you add half an hour to it? Write your answer in digital format using hours and minutes (e.g., 3:30).",
+      "new_symbolic_struct": "[[var start_hour = 3]]\n[[var start_minute = 0]]\n[[var added_minutes = 30]]\n[[var total_minutes = start_minute + added_minutes]]\n[[var end_hour = start_hour]]\n[[var end_minute = total_minutes]]\n[[question answer = ['end_hour', 'end_minute']]]",
+      "answer": "3:30",
+      "answer_type": "Time String",
+      "accepted_answer_types": [
+        "Time String"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock. The hour hand points to 2 and the minute hand points to 6. What time does the clock show? Write the time in hours and half-hours using both analog and digital formats.",
+      "new_symbolic_struct": "[[var hour = 2]]\n[[var minute_position = 6]]\n[[var half_hour_value = minute_position * 5]]\n[[var digital_time = hour + \".\" + half_hour_value]]\n[[question digital_time = ['hour', 'half_hour_value']]]",
+      "answer": "2:30",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Look at the clock below. The hour hand is pointing directly at the 2, and the minute hand is pointing directly at the 6. What time does this clock show? Write your answer using both digital (hour:minute) and written formats.",
+      "new_symbolic_struct": "[[var hour = 2]]\n[[var minute_index = 6]]\n[[var minutes = minute_index * 5]]\n[[var digital_time = \"02:30\"]]\n[[question target = \"digital_time\"]]",
+      "answer": "02:30",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "1",
+      "domain": "MD",
+      "cluster": "B",
+      "standard_num": "3",
+      "standard": "1.MD.B.3",
+      "tag": "socratic original problem"
+    }
+  ]
+]

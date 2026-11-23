@@ -1,0 +1,196 @@
+[
+  [
+    {
+      "statement": "Sarah has two pizzas cut into different sizes. One pizza is cut into 8 equal slices, and she eats 3 of them. The other pizza is cut into 6 equal slices, and she eats 2 of them. Did Sarah eat more than one whole pizza? Explain your reasoning by comparing the fractions of pizza eaten from each.",
+      "new_symbolic_struct": "[[var slice_pizza1 = 8]]\n[[var slices_eaten1 = 3]]\n[[var fraction1 = slices_eaten1 / slice_pizza1]]\n[[var slice_pizza2 = 6]]\n[[var slices_eaten2 = 2]]\n[[var fraction2 = slices_eaten2 / slice_pizza2]]\n[[var sum_fractions = fraction1 + fraction2]]",
+      "answer": "No, she ate less than one whole pizza because the sum of the fractions is less than 1.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 3/8 and 1/2 by rewriting them with a common denominator. Which fraction is greater?",
+      "new_symbolic_struct": "{ \"vars\": [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"], \"q\": \"Which value is greater: [[var e = a / c]] or [[var f = d / b]]?\" }",
+      "answer": "3/8",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string",
+        "rational"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 3/8 and 5/8. Which fraction is greater?",
+      "new_symbolic_struct": "[[var num1 = 3]]\n[[var den = 8]]\n[[var frac1 = \"frac{\" + num1 + \",\" + den + \"}\"]]\n[[var num2 = 5]]\n[[var frac2 = \"frac{\" + num2 + \",\" + den + \"}\"]]\n[[question target = \"frac2 > frac1\"]]",
+      "answer": "5/8",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "5/8",
+        "5 over 8"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 2/5 and 3/8. To decide which fraction is larger, rewrite both fractions so they have a common denominator of 40. Then compare the new numerators to determine which fraction is greater.",
+      "new_symbolic_struct": "[[var f1_num = 2]][[var f1_den = 5]][[var f2_num = 3]][[var f2_den = 8]][[var common_denom = 40]][[var new_f1_num = (f1_num * (common_denom / f1_den))]][[var new_f2_num = (f2_num * (common_denom / f2_den))]][[question which_is_larger = ['new_f1_num', 'new_f2_num']]]",
+      "answer": "3/8 is larger because its numerator (15) is greater than the numerator of 2/5 when both have a denominator of 40.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 3/8 and 5/8. Since the denominators are the same, which fraction is larger? Express your answer as 'greater than', 'less than', or 'equal to' in the format: [fraction1] ____ [fraction2].",
+      "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_den = 8]]\n[[var f2_num = 5]]\n[[var f2_den = 8]]\n[[var comparison = 'greater than' if (f1_num < f2_num) else ('less than' if f1_num > f2_num else 'equal to')]]\n[[question result = ['f1_num', 'f1_den', 'f2_num', 'f2_den']]]",
+      "answer": "3/8 is less than 5/8",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 3/4 and 5/8 by creating common denominators. Which fraction is greater? (Hint: To compare them, rewrite both fractions so they have the same denominator.)",
+      "new_symbolic_struct": "[[var num1 = 3]][[var den1 = 4]][[var num2 = 5]][[var den2 = 8]][[var lcm = 8]][[var num1_new = num1 * (lcm / den1)]][[var num2_new = num2]]",
+      "answer": "3/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the two fractions 3/4 and 5/8. To decide which fraction is larger, create a common denominator for both fractions and then compare the resulting numerators. Which fraction represents a greater amount?",
+      "new_symbolic_struct": "[[var f1_num = 3]][[var f1_den = 4]][[var f2_num = 5]][[var f2_den = 8]][[var common_den = 8]][[var f1_equiv_num = (f1_num * 2) / (f1_den * 2) * f1_den]]",
+      "answer": "3/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal",
+        "common_name"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fraction 3/4 to the fraction 1/2. Show that 3/4 is greater than 1/2 by rewriting 1/2 with a denominator of 4 and then comparing the numerators.",
+      "new_symbolic_struct": "[[var f1_num = 3]][[var f1_den = 4]][[var f2_num = 1]][[var f2_den = 2]][[var common_denom = 4]][[var f2_new_num = (f2_num * 2)]]",
+      "answer": "3/4 > 1/2",
+      "answer_type": "inequality_statement",
+      "accepted_answer_types": [
+        ">",
+        "inequality_statement"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 2/3 and 3/4. Create a common denominator for both fractions to determine which one is larger.",
+      "new_symbolic_struct": "[[var n1 = 2]][[var d1 = 3]][[var n2 = 3]][[var d2 = 4]][[var lcm = 12]][[var num1_new = 8]][[var num2_new = 9]][[question result = ['num1_new', 'num2_new']]]",
+      "answer": "3/4",
+      "answer_type": "fraction",
+      "accepted_answer_types": [
+        "fraction",
+        "decimal"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 2/3 and 1/2. To determine which fraction is larger, find a common denominator for both fractions. Rewrite each fraction with the common denominator you chose, then compare the new numerators to decide whether 2/3 is greater than, less than, or equal to 1/2.",
+      "new_symbolic_struct": "[[var f1_num = 2]][[var f1_den = 3]][[var f2_num = 1]][[var f2_den = 2]][[var lcd = 6]][[var f1_eq_num = 4]][[var f1_eq_den = 6]][[var f2_eq_num = 3]][[var f2_eq_den = 6]]",
+      "answer": "2/3 > 1/2",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the fractions 3/5 and 2/4. To compare them, rewrite both fractions so they have the same denominator, then determine which fraction is larger.",
+      "new_symbolic_struct": "[[var n1 = 3]]\n[[var d1 = 5]]\n[[var n2 = 2]]\n[[var d2 = 4]]\n[[var lcd = 20]]\n[[var eq_n1 = 12]]\n[[var eq_n2 = 10]]\n[[question compare_result = ['eq_n1', 'eq_n2']]]",
+      "answer": "3/5 is greater than 2/4",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "4",
+      "domain": "NF",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "4.NF.A.2",
+      "tag": "socratic original problem"
+    }
+  ]
+]
