@@ -69,6 +69,7 @@ class _FakeController:
             "userId": user_id,
             "questionId": self.question["_id"],
             "chat_attempt_num": 0,
+            "answer_attempt_num": 0,
             "hints_received": 0,
             "answer_status": "unanswered",
             "messages": [],
@@ -97,11 +98,13 @@ class _FakeController:
         expected_version: int,
         messages: list[dict],
         chat_attempt_num: int,
+        answer_attempt_num: int,
         hints_received: int,
         answer_status: str,
         usage: dict | None = None,
         *,
         images: list[dict] | None = None,
+        solved_correctly: bool | None = None,
     ) -> bool:
         key = (conversation_id, user_id)
         record = self.conversations.get(key)
@@ -110,14 +113,37 @@ class _FakeController:
 
         record["messages"] = list(messages)
         record["chat_attempt_num"] = chat_attempt_num
+        record["answer_attempt_num"] = answer_attempt_num
         record["hints_received"] = hints_received
         record["answer_status"] = answer_status
         record["version"] += 1
         if usage is not None:
             record["usage"] = usage
+        if solved_correctly is not None:
+            record["solved_correctly"] = solved_correctly
         if images:
             self.images[key].extend(images)
         return True
+
+    def count_performance(self, user_id: str) -> dict:
+        """Count the user's conversations with the same rules as the database."""
+        records = [
+            record
+            for (_, owner_id), record in self.conversations.items()
+            if owner_id == user_id
+        ]
+        solved_statuses = ("correct_unverified", "completed")
+        tried = sum(1 for record in records if record["chat_attempt_num"] > 0)
+        solved = sum(
+            1
+            for record in records
+            if record.get("solved_correctly")
+            or (
+                "solved_correctly" not in record
+                and record["answer_status"] in solved_statuses
+            )
+        )
+        return {"problemsTried": tried, "solvedCorrectly": solved}
 
 
 class _FakeBackend:
@@ -174,6 +200,10 @@ class ServerMessageTests(unittest.TestCase):
         )
 
         self.assertEqual(result["text"], "Subtract 3 from both sides first.")
+        self.assertEqual(result["answerStatus"], "unanswered")
+        self.assertEqual(result["answerAttemptNum"], 0)
+        self.assertEqual(result["chatAttemptNum"], 1)
+        self.assertEqual(result["hintsReceived"], 1)
         self.assertEqual(len(backend.calls), 1)
         sent = backend.calls[0]
         self.assertEqual([m["role"] for m in sent], ["system", "user"])
@@ -198,6 +228,7 @@ class ServerMessageTests(unittest.TestCase):
                 {
                     "role": "assistant",
                     "content": "Subtract 3 from both sides first.",
+                    "misconception": "",
                 },
             ],
         )
@@ -227,18 +258,23 @@ class ServerMessageTests(unittest.TestCase):
         )
         srv = _build_server(controller, backend)
 
-        asyncio.run(
+        first_result = asyncio.run(
             srv.send_message(
                 "u1",
                 SendMessageRequest(conversationId="c1", message="Help please."),
             )
         )
-        asyncio.run(
+        second_result = asyncio.run(
             srv.send_message(
                 "u1",
                 SendMessageRequest(conversationId="c1", message="Is x = 5?"),
             )
         )
+
+        self.assertEqual(first_result["answerAttemptNum"], 0)
+        self.assertEqual(second_result["answerAttemptNum"], 1)
+        self.assertEqual(second_result["chatAttemptNum"], 2)
+        self.assertEqual(second_result["answerStatus"], "incorrect")
 
         sent = backend.calls[1]
         self.assertEqual(
@@ -336,12 +372,107 @@ class ServerMessageTests(unittest.TestCase):
         self.assertEqual(third_call[5]["content"][1]["image_url"]["url"], img3)
 
         fetched = srv.fetch_conversation("u1", "c1")
+        self.assertEqual(fetched["answerStatus"], "completed")
+        self.assertEqual(fetched["answerAttemptNum"], 1)
+        self.assertEqual(fetched["chatAttemptNum"], 3)
         self.assertEqual(len(fetched["messages"]), 6)
         self.assertEqual(len(fetched["messages"][0]["images"]), 1)
         self.assertEqual(fetched["messages"][0]["images"][0]["dataUrl"], img1)
         self.assertEqual(fetched["messages"][2]["images"], [])
         self.assertEqual(len(fetched["messages"][4]["images"]), 1)
         self.assertEqual(fetched["messages"][4]["images"][0]["dataUrl"], img3)
+
+    def test_get_stats_counts_only_conversations_with_messages(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("c1", "u1")
+        # This conversation gets no message, so it is not counted.
+        controller.add_conversation("c2", "u1")
+        backend = _FakeBackend(
+            [
+                TutorTurn(
+                    misconception="",
+                    answer_attempted=True,
+                    correct=True,
+                    ready_to_move_on=False,
+                    response_text="Your answer is correct. How did you get it?",
+                    response_is_hint=False,
+                )
+            ]
+        )
+        srv = _build_server(controller, backend)
+
+        asyncio.run(
+            srv.send_message(
+                "u1",
+                SendMessageRequest(conversationId="c1", message="Is x = 4?"),
+            )
+        )
+
+        self.assertEqual(
+            srv.get_stats("u1"),
+            {
+                "streak": {"current": 0, "longest": 0},
+                "performance": {"problemsTried": 1, "solvedCorrectly": 1},
+                "areasForImprovement": "",
+            },
+        )
+        # The counts are for one user only.
+        self.assertEqual(
+            srv.get_stats("u2")["performance"],
+            {"problemsTried": 0, "solvedCorrectly": 0},
+        )
+
+    def test_later_incorrect_turn_does_not_clear_solved_flag(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("c1", "u1")
+        backend = _FakeBackend(
+            [
+                TutorTurn(
+                    misconception="",
+                    answer_attempted=True,
+                    correct=True,
+                    ready_to_move_on=False,
+                    response_text="Your answer is correct. How did you get it?",
+                    response_is_hint=False,
+                ),
+                TutorTurn(
+                    misconception="Added 3 instead of subtracting 3.",
+                    answer_attempted=True,
+                    correct=False,
+                    ready_to_move_on=False,
+                    response_text="Check that step.",
+                    response_is_hint=False,
+                ),
+            ]
+        )
+        srv = _build_server(controller, backend)
+
+        asyncio.run(
+            srv.send_message(
+                "u1",
+                SendMessageRequest(conversationId="c1", message="Is x = 4?"),
+            )
+        )
+        asyncio.run(
+            srv.send_message(
+                "u1",
+                SendMessageRequest(conversationId="c1", message="I added 3."),
+            )
+        )
+
+        stored = controller.get_conversation("c1", "u1")
+        assert stored is not None
+        # The status is "incorrect", but the correct answer stays counted.
+        self.assertEqual(stored["answer_status"], "incorrect")
+        self.assertTrue(stored["solved_correctly"])
+        self.assertEqual(
+            stored["messages"][3]["misconception"],
+            "Added 3 instead of subtracting 3.",
+        )
+        self.assertEqual(
+            srv.get_stats("u1")["performance"],
+            {"problemsTried": 1, "solvedCorrectly": 1},
+        )
 
 
 if __name__ == "__main__":

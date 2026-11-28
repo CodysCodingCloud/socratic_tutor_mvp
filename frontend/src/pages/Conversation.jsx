@@ -220,10 +220,10 @@ function Conversation() {
       }
 
       if (
-        Number.isInteger(response.attemptCount) &&
-        response.attemptCount >= 0
+        Number.isInteger(response.answerAttemptNum) &&
+        response.answerAttemptNum >= 0
       ) {
-        setAttemptCount(response.attemptCount)
+        setAttemptCount(response.answerAttemptNum)
       }
 
     } catch (err) {

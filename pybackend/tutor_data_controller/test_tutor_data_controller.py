@@ -45,6 +45,7 @@ def test_create_conversation(payload={}):
     # The stored id resolves back to the same question
     print(dc.get_question_by_id(question["_id"])["_id"] == question["_id"])
     print(conversation["chat_attempt_num"] == 0)
+    print(conversation["answer_attempt_num"] == 0)
     print(conversation["hints_received"] == 0)
     print(conversation["answer_status"] == "unanswered")
     saved = dc.save_messages(
@@ -54,20 +55,47 @@ def test_create_conversation(payload={}):
         conversation["messages"],
         1,
         1,
+        1,
         "incorrect",
     )
     print(saved)
     conversation = dc.get_conversation(conversation_id, user_id)
     print(conversation["chat_attempt_num"] == 1)
+    print(conversation["answer_attempt_num"] == 1)
     print(conversation["hints_received"] == 1)
     print(conversation["answer_status"] == "incorrect")
+
+
+def test_count_performance():
+    print("test_count_performance")
+    user_id = str(ObjectId())
+    question = dc.get_question("7")
+    tried_id = dc.create_conversation(user_id, question["_id"])
+    # This conversation gets no message, so it is not counted.
+    dc.create_conversation(user_id, question["_id"])
+    conversation = dc.get_conversation(tried_id, user_id)
+    saved = dc.save_messages(
+        tried_id,
+        user_id,
+        conversation["version"],
+        conversation["messages"],
+        1,
+        1,
+        0,
+        "correct_unverified",
+        solved_correctly=True,
+    )
+    print(saved)
+    counts = dc.count_performance(user_id)
+    print(counts == {"problemsTried": 1, "solvedCorrectly": 1})
 
 
 test_list = [
     test_get_data,
     test_get_question,
     test_create_conversation,
-    dc.tester
+    dc.tester,
+    test_count_performance
 ]
 
 

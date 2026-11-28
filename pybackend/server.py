@@ -71,6 +71,8 @@ class RateLimitExceeded(Exception):
 
 HINT_LIMIT = 3
 IMAGE_ATTACHMENT_MARKER = "[image attached]"
+# Placeholder until streak days are recorded.
+DUMMY_STREAK = {"current": 0, "longest": 0}
 SYSTEM_PROMPT_PATH = (
     Path(__file__).parent / "tutor_data_controller" / "sysprompt.md"
 )
@@ -408,6 +410,15 @@ class Server:
             "answerStatus": conversation.get("answer_status", "unanswered"),
             "hintsReceived": int(conversation.get("hints_received", 0)),
             "chatAttemptNum": int(conversation.get("chat_attempt_num", 0)),
+            "answerAttemptNum": int(conversation.get("answer_attempt_num", 0)),
+        }
+
+    def get_stats(self, user_id: str) -> dict:
+        """Return the streak, performance counts, and areas for improvement."""
+        return {
+            "streak": dict(DUMMY_STREAK),
+            "performance": self.controller.count_performance(user_id),
+            "areasForImprovement": "",
         }
 
     def _format_user_turn(
@@ -532,6 +543,9 @@ class Server:
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
+            answer_attempt_num = int(conversation.get("answer_attempt_num", 0))
+            if turn.answer_attempted:
+                answer_attempt_num += 1
             if turn.response_is_hint:
                 hints_received = min(hints_received + 1, HINT_LIMIT)
 
@@ -539,10 +553,19 @@ class Server:
                 conversation.get("answer_status", "unanswered"), turn
             )
 
+            # A correct answer stays counted after a later incorrect turn.
+            solved_correctly = bool(
+                conversation.get("solved_correctly")
+            ) or turn.correct
+
             # Append the new messages to history
             stored_messages = list(conversation.get("messages", [])) + [
                 {"role": "user", "content": user_text},
-                {"role": "assistant", "content": turn.response_text},
+                {
+                    "role": "assistant",
+                    "content": turn.response_text,
+                    "misconception": turn.misconception,
+                },
             ]
 
             usage = agent.usage()
@@ -554,10 +577,12 @@ class Server:
                 conversation.get("version", 0),
                 stored_messages,
                 chat_attempt_num,
+                answer_attempt_num,
                 hints_received,
                 answer_status,
                 usage_data,
                 images=[new_image] if new_image else None,
+                solved_correctly=solved_correctly,
             )
             if not saved:
                 raise MessageSaveFailed()
@@ -567,6 +592,10 @@ class Server:
                 "sender": "tutor",
                 "text": turn.response_text,
                 "conversationId": conversation_id,
+                "answerStatus": answer_status,
+                "answerAttemptNum": answer_attempt_num,
+                "chatAttemptNum": chat_attempt_num,
+                "hintsReceived": hints_received,
             }
 
     def get_common_core(self):

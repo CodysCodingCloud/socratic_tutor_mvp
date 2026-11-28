@@ -242,6 +242,7 @@ class TutorDataController:
                 "userId": user_object_id,
                 "questionId": question_object_id,
                 "chat_attempt_num": 0,
+                "answer_attempt_num": 0,
                 "hints_received": 0,
                 "answer_status": "unanswered",
                 "messages": [],
@@ -322,6 +323,37 @@ class TutorDataController:
         )
         return [str(document["_id"]) for document in cursor]
 
+    def count_performance(self, user_id: str) -> dict:
+        """
+        Count the conversations of the user that have at least one message,
+        and those where the student's answer was correct at least once.
+        """
+        user_object_id = self._to_object_id(user_id)
+        if user_object_id is None:
+            return {"problemsTried": 0, "solvedCorrectly": 0}
+
+        conversations = self.app_db["conversations"]
+        tried = conversations.count_documents(
+            {"userId": user_object_id, "chat_attempt_num": {"$gt": 0}}
+        )
+        # Conversations stored before solved_correctly existed have no flag.
+        # For those, the answer status is an approximate rule.
+        solved = conversations.count_documents(
+            {
+                "userId": user_object_id,
+                "$or": [
+                    {"solved_correctly": True},
+                    {
+                        "solved_correctly": {"$exists": False},
+                        "answer_status": {
+                            "$in": ["correct_unverified", "completed"]
+                        },
+                    },
+                ],
+            }
+        )
+        return {"problemsTried": tried, "solvedCorrectly": solved}
+
     def save_messages(
         self,
         conversation_id: str,
@@ -329,13 +361,18 @@ class TutorDataController:
         expected_version: int,
         messages: list[dict],
         chat_attempt_num: int,
+        answer_attempt_num: int,
         hints_received: int,
         answer_status: str,
         usage: dict | None = None,
         *,
         images: list[dict] | None = None,
+        solved_correctly: bool | None = None,
     ) -> bool:
-        """Save messages and turn state only when ownership and the version match."""
+        """
+        Save messages and turn state only when ownership and the version match.
+        solved_correctly is stored only when it is not None.
+        """
         conversation_object_id = self._to_object_id(conversation_id)
         user_object_id = self._to_object_id(user_id)
         if conversation_object_id is None or user_object_id is None:
@@ -346,6 +383,7 @@ class TutorDataController:
             "$set": {
                 "messages": messages,
                 "chat_attempt_num": chat_attempt_num,
+                "answer_attempt_num": answer_attempt_num,
                 "hints_received": hints_received,
                 "answer_status": answer_status,
                 "updatedAt": now,
@@ -354,6 +392,8 @@ class TutorDataController:
         }
         if usage is not None:
             update["$set"]["usage"] = usage
+        if solved_correctly is not None:
+            update["$set"]["solved_correctly"] = solved_correctly
 
         image_ids: list[ObjectId] = []
         if images:

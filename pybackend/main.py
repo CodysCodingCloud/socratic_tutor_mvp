@@ -152,6 +152,14 @@ def register(payload: RegisterRequest):
     return user
 
 
+@app.get("/stats")
+def get_stats(user_id: str = Depends(get_user_id)):
+    try:
+        return server.get_stats(user_id)
+    except PyMongoError:
+        raise HTTPException(status_code=500, detail="Database operation failed")
+
+
 @app.get("/common_core", status_code=201)
 async def get_common_core():
     try:
