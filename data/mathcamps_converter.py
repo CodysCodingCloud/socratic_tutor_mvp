@@ -249,55 +249,63 @@ def _accepted_types(row, inferred):
 
 
 def convert_mathcamps_to_new(input_data, *, max_significant_digits=6, positive_roots_for_context=True):
-    if not isinstance(max_significant_digits,int) or max_significant_digits<1: raise ValueError('max_significant_digits must be a positive integer')
-    rows=[]
-    for source in flatten_mathcamps(input_data):
-        row=dict(source)
-        row.update(parse_question_id(row['id'],row.get('standard')))
-        kind,origin=infer_answer_type(row.get('answer'),row['answer_type_hint'],row.get('answer_type'))
-        row.update(answer_type=kind,answer_type_source=origin)
-        row['is_followup']=row['question_order']!=0
-        marker=f"{row['answer_type_hint']}-" if row['answer_type_hint'] else ''
-        row['parent_id']=(f"{row['standard_full']}-{marker}{row['question_sub_num_id']}-0" if row['is_followup'] else None)
-        raw=row.get('new symbolic struct') or row.get('symbolic-struct')
-        row.update(symbolic_struct_source=raw,parsed_symbolic_struct=None,parsed_symbolic_struct_json=None,
-                   computed_answer_sympy=None,computed_answer=None,computed_answer_fraction=None,
-                   answer_verification_status='not_evaluated',answer_verification_detail='',
-                   answer_verification_method=None,decimal_precision_applied=False,
-                   max_significant_digits=max_significant_digits if kind=='decimal' else None,
-                   normalized_decimal_literals=[],equation_count=0)
-        allowed=_accepted_types(row,kind); row['accepted_answer_types']=allowed
-        try:
-            parsed=convert_mathcamps_to_json(raw)
-            row['parsed_symbolic_struct']=parsed
-            row['parsed_symbolic_struct_json']=json.dumps(parsed,ensure_ascii=False)
-            # Only use contextual positivity for roots where the statement explicitly indicates a length.
-            positive=positive_roots_for_context and bool(re.search(r'\b(length|side|distance|width|height)\b',str(row.get('statement','')),re.I))
-            # check if real
-            is_real = row.get('accepted_answer_types') in [["integer"], ["number"], "integer", "number"]
-            evaluated,metadata=evaluate_json_struct(parsed,return_metadata=True,positive_only=positive,is_real=is_real)
-            row.update(metadata)
-            computed=next(iter(evaluated.values()))
-            if isinstance(computed,dict):
-                row['computed_answer_sympy']=str(computed)
-                row['computed_answer']=str({k:_serialize_scalar(v) for k,v in computed.items()})
-            else:
-                row['computed_answer_sympy']=_serialize_scalar(computed)
-                row['computed_answer_fraction']=_serialize_scalar(computed) if computed.is_Rational else None
-                if kind=='decimal':
-                    if 'fraction' in allowed and row.get('prefer_exact_fraction') is True and computed.is_Rational:
-                        row['computed_answer']=_serialize_scalar(computed)
-                    else:
-                        row['computed_answer']=_sig_decimal(computed,max_significant_digits)
-                        row['decimal_precision_applied']=True
+    try:
+        print("convert_mathcamps_to_new")
+        if not isinstance(max_significant_digits,int) or max_significant_digits<1: raise ValueError('max_significant_digits must be a positive integer')
+        rows=[]
+        for source in flatten_mathcamps(input_data):
+            print("flattened")
+            row=dict(source)
+            row.update(parse_question_id(row['id'],row.get('standard')))
+            kind,origin=infer_answer_type(row.get('answer'),row['answer_type_hint'],row.get('answer_type'))
+            row.update(answer_type=kind,answer_type_source=origin)
+            row['is_followup']=row['question_order']!=0
+            marker=f"{row['answer_type_hint']}-" if row['answer_type_hint'] else ''
+            row['parent_id']=(f"{row['standard_full']}-{marker}{row['question_sub_num_id']}-0" if row['is_followup'] else None)
+            raw=row.get('new symbolic struct') or row.get('symbolic-struct')
+            row.update(symbolic_struct_source=raw,parsed_symbolic_struct=None,parsed_symbolic_struct_json=None,
+                    computed_answer_sympy=None,computed_answer=None,computed_answer_fraction=None,
+                    answer_verification_status='not_evaluated',answer_verification_detail='',
+                    answer_verification_method=None,decimal_precision_applied=False,
+                    max_significant_digits=max_significant_digits if kind=='decimal' else None,
+                    normalized_decimal_literals=[],equation_count=0)
+            allowed=_accepted_types(row,kind); row['accepted_answer_types']=allowed
+            try:
+                parsed=convert_mathcamps_to_json(raw)
+                row['parsed_symbolic_struct']=parsed
+                row['parsed_symbolic_struct_json']=json.dumps(parsed,ensure_ascii=False)
+                # Only use contextual positivity for roots where the statement explicitly indicates a length.
+                positive=positive_roots_for_context and bool(re.search(r'\b(length|side|distance|width|height)\b',str(row.get('statement','')),re.I))
+                # check if real
+                is_real = row.get('accepted_answer_types') in [["integer"], ["number"], "integer", "number"]
+                evaluated,metadata=evaluate_json_struct(parsed,return_metadata=True,positive_only=positive,is_real=is_real)
+                row.update(metadata)
+                computed=next(iter(evaluated.values()))
+                if isinstance(computed,dict):
+                    row['computed_answer_sympy']=str(computed)
+                    row['computed_answer']=str({k:_serialize_scalar(v) for k,v in computed.items()})
                 else:
-                    row['computed_answer']=_serialize_scalar(computed)
-            status,detail,method=_verify(row.get('answer'),computed,kind,max_significant_digits,allowed)
-            row.update(answer_verification_status=status,answer_verification_detail=detail,answer_verification_method=method)
-        except Exception as exc:
-            row.update(answer_verification_status='error',answer_verification_detail=f'{type(exc).__name__}: {exc}')
-        rows.append(row)
-    return pd.DataFrame(rows)
+                    row['computed_answer_sympy']=_serialize_scalar(computed)
+                    row['computed_answer_fraction']=_serialize_scalar(computed) if computed.is_Rational else None
+                    if kind=='decimal':
+                        if 'fraction' in allowed and row.get('prefer_exact_fraction') is True and computed.is_Rational:
+                            row['computed_answer']=_serialize_scalar(computed)
+                        else:
+                            row['computed_answer']=_sig_decimal(computed,max_significant_digits)
+                            row['decimal_precision_applied']=True
+                    else:
+                        row['computed_answer']=_serialize_scalar(computed)
+                status,detail,method=_verify(row.get('answer'),computed,kind,max_significant_digits,allowed)
+                row.update(answer_verification_status=status,answer_verification_detail=detail,answer_verification_method=method)
+            except Exception as exc:
+                print(exc)
+                row.update(answer_verification_status='error',answer_verification_detail=f'{type(exc).__name__}: {exc}')
+            rows.append(row)
+        return pd.DataFrame(rows)
+
+    except Exception as e:
+        print(e)
+        raise Exception
 
 
 def validation_summary(df):

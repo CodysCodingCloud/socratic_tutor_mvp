@@ -9,6 +9,7 @@ from env_setup import *
 
 csv_path="common_cores_w_descriptions.csv"
 json_glob_pattern="./mathcamps_data/*.conv.json"
+json_glob_pattern_2="./new_question_data/*.conv.json"
 
 user_validator = {
     "$jsonSchema": {
@@ -35,6 +36,7 @@ user_validator = {
         }
     }
 }
+
 credential_validator = {
     "$jsonSchema": {
         "bsonType": "object",
@@ -60,45 +62,6 @@ credential_validator = {
         }
     }
 }
-# cc_info_validator = {
-#     "$jsonSchema": {
-#         "bsonType": "object",
-#         "required": [
-#             "standardCode", "gradeLevel", "domainId", "domainName",
-#             "clusterId", "clusterName", "standardLearningObjectiveText"
-#         ],
-#         "properties": {
-#             "standardCode": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Standard ID' (e.g., '8.EE.C.8' or 'CCSS.Math.Content.K.CC.A.1')"
-#             },
-#             "gradeLevel": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Grade Level' (e.g., 'K', '8')"
-#             },
-#             "domainId": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Domain ID' (e.g., 'CC', 'EE')"
-#             },
-#             "domainName": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Domain Name' (e.g., 'Counting & Cardinality')"
-#             },
-#             "clusterId": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Cluster ID' (e.g., 'A', 'C')"
-#             },
-#             "clusterName": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Cluster Name' (e.g., 'Know number names...')"
-#             },
-#             "standardLearningObjectiveText": {
-#                 "bsonType": "string",
-#                 "description": "Corresponds to 'Standard Learning Objective Text'"
-#             }
-#         }
-#     }
-# }
 
 cc_info_validator = {
     "$jsonSchema": {
@@ -524,6 +487,7 @@ def init_data_questions(
         f"\nPipeline finished. Processed "
         f"{total_questions} questions."
     )
+
 def init_data(app_db:database.Database,cc_db:database.Database):
     init_data_cc(cc_db)
     init_data_questions(cc_db)

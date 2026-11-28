@@ -4,6 +4,7 @@ import json
 import re
 import os
 from typing import Any, Iterable
+import glob
 
 import pandas as pd
 import sympy as sp
@@ -32,17 +33,49 @@ def covnert_evaluate_and_save(file,type="json"):
     fn = f"{file}.{type}"
     with open(fn, "r") as f:
         data = json.load(f)
+        print(f"converting {file}")
         converted = convert_mathcamps_to_new(data)
+        print(f"validating {file}")
 
         validation_sum = validation_summary(converted)
         print(converted["answer_verification_status"].value_counts())
         export_converted_data(converted, json_path= f"{file}.conv.{type}")
         export_converted_data(validation_sum, json_path= f"{file}.validation.{type}")
 
-base_data_fldr="mathcamps_data"
-files = ["6.EE.A.1","6.NS.B.3","7.NS.A.2","8.EE.A.2",
-"6.EE.B.7","7.NS.A.1-decimal","7.NS.A.3-decimal","8.EE.C.7",
-"6.NS.B.2","7.NS.A.1-fraction","7.NS.A.3-fraction","8.EE.C.8"]
-for fn in files:
-    fn_p=os.path.join(base_data_fldr,fn)
-    covnert_evaluate_and_save(fn_p)
+def normalize_data(fn):
+    questions_array=None
+    with open(f"{fn}.json", "r", encoding="utf-8") as f:
+        questions_array = json.load(f)
+        for i, q_set in enumerate(questions_array):
+            for j, item in enumerate(q_set):
+                item["id"]=f"{fn}-{i+300}-{j}"
+    if questions_array:
+        with open(f"{fn}.json",'w',encoding='utf-8') as f:
+            json.dump(questions_array,f,indent=2,ensure_ascii=False,default=str)
+
+def iterate_files():
+    base_data_fldr="mathcamps_data"
+    files = ["6.EE.A.1","6.NS.B.3","7.NS.A.2","8.EE.A.2",
+    "6.EE.B.7","7.NS.A.1-decimal","7.NS.A.3-decimal","8.EE.C.7",
+    "6.NS.B.2","7.NS.A.1-fraction","7.NS.A.3-fraction","8.EE.C.8"]
+    for fn in files:
+        fn_p=os.path.join(base_data_fldr,fn)
+        covnert_evaluate_and_save(fn_p)
+
+def iterate_new_files():
+    json_glob_pattern_new ="./new_question_data/*.json"
+    json_files = glob.glob(json_glob_pattern_new)
+    for fn in json_files:
+        fn_p=fn[:-5]
+        print(fn_p)
+        normalize_data(fn_p)
+        covnert_evaluate_and_save(fn_p)
+
+
+if __name__ == "__main__":
+    try:
+        print("running")
+        # iterate_files()
+        iterate_new_files()
+    except Exception as e:
+        print(e)
