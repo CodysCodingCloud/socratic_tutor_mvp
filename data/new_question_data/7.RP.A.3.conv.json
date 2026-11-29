@@ -1,0 +1,605 @@
+[
+  {
+    "statement": "A store sells a jacket for $45. The price includes a markup of 20% over the store's cost. What was the original cost of the jacket to the store? Round your answer to the nearest cent.",
+    "new_symbolic_struct": "[[var selling_price = 45]]\n[[var markup_percent = 20]]\n[[var decimal_markup = markup_percent / 100]]\n[[var cost = selling_price / (1 + decimal_markup)]]\n[[question cost = ['selling_price', 'decimal_markup']]]",
+    "answer": "37.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-300-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var selling_price = 45]]\n[[var markup_percent = 20]]\n[[var decimal_markup = markup_percent / 100]]\n[[var cost = selling_price / (1 + decimal_markup)]]\n[[question cost = ['selling_price', 'decimal_markup']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "selling_price",
+          "expression": "45"
+        },
+        {
+          "name": "markup_percent",
+          "expression": "20"
+        },
+        {
+          "name": "decimal_markup",
+          "expression": "markup_percent / 100"
+        },
+        {
+          "name": "cost",
+          "expression": "selling_price / (1 + decimal_markup)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "cost",
+        "depends_on": [
+          "selling_price",
+          "decimal_markup"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"selling_price\", \"expression\": \"45\"}, {\"name\": \"markup_percent\", \"expression\": \"20\"}, {\"name\": \"decimal_markup\", \"expression\": \"markup_percent / 100\"}, {\"name\": \"cost\", \"expression\": \"selling_price / (1 + decimal_markup)\"}], \"equations\": [], \"question\": {\"target\": \"cost\", \"depends_on\": [\"selling_price\", \"decimal_markup\"]}}",
+    "computed_answer_sympy": "{'selling_price': 45, 'decimal_markup': 1/5}",
+    "computed_answer": "{'selling_price': '45', 'decimal_markup': '1/5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $45. The price includes a markup of 20% over the store's cost. What was the store's cost to buy the shoes?",
+    "new_symbolic_struct": "[[var original_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_decimal = 0.20]]\n[[var cost = original_price / (1 + markup_decimal)]]",
+    "answer": "37.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-301-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var original_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_decimal = 0.20]]\n[[var cost = original_price / (1 + markup_decimal)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a video game for $60. The store applies a markup of 25% to the original cost of the game to set this selling price. What was the original cost of the video game before the markup was added?",
+    "new_symbolic_struct": "[[var base_cost = x]]\n[[var markup_percent = 25]]\n[[var selling_price = 60]]\n[[var multiplier = 1 + markup_percent / 100]]\n[[var equation = selling_price = multiplier * base_cost]]\n[[question base_cost = ['selling_price', 'multiplier']]]",
+    "answer": "48",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-302-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var base_cost = x]]\n[[var markup_percent = 25]]\n[[var selling_price = 60]]\n[[var multiplier = 1 + markup_percent / 100]]\n[[var equation = selling_price = multiplier * base_cost]]\n[[question base_cost = ['selling_price', 'multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base_cost",
+          "expression": "x"
+        },
+        {
+          "name": "markup_percent",
+          "expression": "25"
+        },
+        {
+          "name": "selling_price",
+          "expression": "60"
+        },
+        {
+          "name": "multiplier",
+          "expression": "1 + markup_percent / 100"
+        },
+        {
+          "name": "equation",
+          "expression": "selling_price = multiplier * base_cost"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "base_cost",
+        "depends_on": [
+          "selling_price",
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_cost\", \"expression\": \"x\"}, {\"name\": \"markup_percent\", \"expression\": \"25\"}, {\"name\": \"selling_price\", \"expression\": \"60\"}, {\"name\": \"multiplier\", \"expression\": \"1 + markup_percent / 100\"}, {\"name\": \"equation\", \"expression\": \"selling_price = multiplier * base_cost\"}], \"equations\": [], \"question\": {\"target\": \"base_cost\", \"depends_on\": [\"selling_price\", \"multiplier\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $60. The price includes a markup of 25% over the wholesale cost. What was the wholesale cost of the shoes? Round your answer to the nearest cent.",
+    "new_symbolic_struct": "[[var wholesale_cost = x]]\n[[var markup_percent = 25]]\n[[var retail_price = 60]]\n[[var decimal_markup = markup_percent / 100]]\n[[var equation = wholesale_cost * (1 + decimal_markup) = retail_price]]\n[[var solution = retail_price / (1 + decimal_markup)]]\n[[question solution = ['solution']]]",
+    "answer": "48",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-303-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var wholesale_cost = x]]\n[[var markup_percent = 25]]\n[[var retail_price = 60]]\n[[var decimal_markup = markup_percent / 100]]\n[[var equation = wholesale_cost * (1 + decimal_markup) = retail_price]]\n[[var solution = retail_price / (1 + decimal_markup)]]\n[[question solution = ['solution']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "wholesale_cost",
+          "expression": "x"
+        },
+        {
+          "name": "markup_percent",
+          "expression": "25"
+        },
+        {
+          "name": "retail_price",
+          "expression": "60"
+        },
+        {
+          "name": "decimal_markup",
+          "expression": "markup_percent / 100"
+        },
+        {
+          "name": "equation",
+          "expression": "wholesale_cost * (1 + decimal_markup) = retail_price"
+        },
+        {
+          "name": "solution",
+          "expression": "retail_price / (1 + decimal_markup)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "solution",
+        "depends_on": [
+          "solution"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"wholesale_cost\", \"expression\": \"x\"}, {\"name\": \"markup_percent\", \"expression\": \"25\"}, {\"name\": \"retail_price\", \"expression\": \"60\"}, {\"name\": \"decimal_markup\", \"expression\": \"markup_percent / 100\"}, {\"name\": \"equation\", \"expression\": \"wholesale_cost * (1 + decimal_markup) = retail_price\"}, {\"name\": \"solution\", \"expression\": \"retail_price / (1 + decimal_markup)\"}], \"equations\": [], \"question\": {\"target\": \"solution\", \"depends_on\": [\"solution\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of running shoes for $80. The store applies a markup of 25% to the wholesale price to determine the selling price. What is the wholesale price of the shoes?",
+    "new_symbolic_struct": "[[var selling_price = 80]]\n[[var markup_percent = 25]]\n[[var markup_decimal = 0.25]]\n[[var factor = (1 + markup_decimal)]]\n[[var wholesale_price = selling_price / factor]]",
+    "answer": "64",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal",
+      "fraction"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-304-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var selling_price = 80]]\n[[var markup_percent = 25]]\n[[var markup_decimal = 0.25]]\n[[var factor = (1 + markup_decimal)]]\n[[var wholesale_price = selling_price / factor]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $50. The store adds a markup of 35% to the cost price to determine the selling price. What is the amount of the markup in dollars?",
+    "new_symbolic_struct": "[[var base_price = 50]][[var percent_markup = 35]][[var decimal_markup = percent_markup / 100]][[var markup_amount = base_price * decimal_markup]][[question markup_amount = ['base_price', 'decimal_markup']]]",
+    "answer": "17.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-305-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var base_price = 50]][[var percent_markup = 35]][[var decimal_markup = percent_markup / 100]][[var markup_amount = base_price * decimal_markup]][[question markup_amount = ['base_price', 'decimal_markup']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base_price",
+          "expression": "50"
+        },
+        {
+          "name": "percent_markup",
+          "expression": "35"
+        },
+        {
+          "name": "decimal_markup",
+          "expression": "percent_markup / 100"
+        },
+        {
+          "name": "markup_amount",
+          "expression": "base_price * decimal_markup"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "markup_amount",
+        "depends_on": [
+          "base_price",
+          "decimal_markup"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_price\", \"expression\": \"50\"}, {\"name\": \"percent_markup\", \"expression\": \"35\"}, {\"name\": \"decimal_markup\", \"expression\": \"percent_markup / 100\"}, {\"name\": \"markup_amount\", \"expression\": \"base_price * decimal_markup\"}], \"equations\": [], \"question\": {\"target\": \"markup_amount\", \"depends_on\": [\"base_price\", \"decimal_markup\"]}}",
+    "computed_answer_sympy": "{'base_price': 50, 'decimal_markup': 7/20}",
+    "computed_answer": "{'base_price': '50', 'decimal_markup': '7/20'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $60. The store applies a markup of 25% to the cost price to determine the selling price. If the total profit made on the sale was $15, what is the cost price of the shoes? Round your answer to the nearest cent if necessary.",
+    "new_symbolic_struct": "[[var selling_price = 60]]\n[[var markup_percent = 25]]\n[[var markup_amount = (selling_price / 100) * markup_percent]]\n[[var profit = 15]]\n[[var cost_price = selling_price - markup_amount + profit]]",
+    "answer": "45",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "float"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-306-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var selling_price = 60]]\n[[var markup_percent = 25]]\n[[var markup_amount = (selling_price / 100) * markup_percent]]\n[[var profit = 15]]\n[[var cost_price = selling_price - markup_amount + profit]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $45.00 after applying a 20% discount to the original price. What was the original price of the shoes before the discount?",
+    "new_symbolic_struct": "[[var discount_percent = 20]]\n[[var discounted_price = 45]]\n[[var discount_factor = 1 - (discount_percent / 100)]]\n[[var original_price = discounted_price / discount_factor]]\n[[question original_price = ['discounted_price', 'discount_factor']]]",
+    "answer": "56.25",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-307-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var discount_percent = 20]]\n[[var discounted_price = 45]]\n[[var discount_factor = 1 - (discount_percent / 100)]]\n[[var original_price = discounted_price / discount_factor]]\n[[question original_price = ['discounted_price', 'discount_factor']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "discount_percent",
+          "expression": "20"
+        },
+        {
+          "name": "discounted_price",
+          "expression": "45"
+        },
+        {
+          "name": "discount_factor",
+          "expression": "1 - (discount_percent / 100)"
+        },
+        {
+          "name": "original_price",
+          "expression": "discounted_price / discount_factor"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "original_price",
+        "depends_on": [
+          "discounted_price",
+          "discount_factor"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"discount_percent\", \"expression\": \"20\"}, {\"name\": \"discounted_price\", \"expression\": \"45\"}, {\"name\": \"discount_factor\", \"expression\": \"1 - (discount_percent / 100)\"}, {\"name\": \"original_price\", \"expression\": \"discounted_price / discount_factor\"}], \"equations\": [], \"question\": {\"target\": \"original_price\", \"depends_on\": [\"discounted_price\", \"discount_factor\"]}}",
+    "computed_answer_sympy": "{'discounted_price': 45, 'discount_factor': 4/5}",
+    "computed_answer": "{'discounted_price': '45', 'discount_factor': '4/5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of sneakers for $60. During a sale, the price is reduced by 25%. What is the amount of the discount in dollars?",
+    "new_symbolic_struct": "[[var original_price = 60]]\n[[var percent_decrease = 25]]\n[[var decimal_decrease = 0.25]]\n[[var discount_amount = original_price * decimal_decrease]]\n[[question discount_amount = ['original_price', 'decimal_decrease']]]",
+    "answer": "15",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-308-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var original_price = 60]]\n[[var percent_decrease = 25]]\n[[var decimal_decrease = 0.25]]\n[[var discount_amount = original_price * decimal_decrease]]\n[[question discount_amount = ['original_price', 'decimal_decrease']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_price",
+          "expression": "60"
+        },
+        {
+          "name": "percent_decrease",
+          "expression": "25"
+        },
+        {
+          "name": "decimal_decrease",
+          "expression": "0.25"
+        },
+        {
+          "name": "discount_amount",
+          "expression": "original_price * decimal_decrease"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "discount_amount",
+        "depends_on": [
+          "original_price",
+          "decimal_decrease"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_price\", \"expression\": \"60\"}, {\"name\": \"percent_decrease\", \"expression\": \"25\"}, {\"name\": \"decimal_decrease\", \"expression\": \"0.25\"}, {\"name\": \"discount_amount\", \"expression\": \"original_price * decimal_decrease\"}], \"equations\": [], \"question\": {\"target\": \"discount_amount\", \"depends_on\": [\"original_price\", \"decimal_decrease\"]}}",
+    "computed_answer_sympy": "{'original_price': 60, 'decimal_decrease': 1/4}",
+    "computed_answer": "{'original_price': '60', 'decimal_decrease': '1/4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a jacket for $45. The store adds a markup of 20% to the cost price to determine the selling price. What is the selling price of the jacket?",
+    "new_symbolic_struct": "[[var base_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_amount = base_price * (markup_percent / 100)]]\n[[var selling_price = base_price + markup_amount]]\n[[question selling_price = ['base_price', 'markup_percent']]]",
+    "answer": "54",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number",
+      "integer",
+      "decimal"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-309-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var base_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_amount = base_price * (markup_percent / 100)]]\n[[var selling_price = base_price + markup_amount]]\n[[question selling_price = ['base_price', 'markup_percent']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base_price",
+          "expression": "45"
+        },
+        {
+          "name": "markup_percent",
+          "expression": "20"
+        },
+        {
+          "name": "markup_amount",
+          "expression": "base_price * (markup_percent / 100)"
+        },
+        {
+          "name": "selling_price",
+          "expression": "base_price + markup_amount"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "selling_price",
+        "depends_on": [
+          "base_price",
+          "markup_percent"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_price\", \"expression\": \"45\"}, {\"name\": \"markup_percent\", \"expression\": \"20\"}, {\"name\": \"markup_amount\", \"expression\": \"base_price * (markup_percent / 100)\"}, {\"name\": \"selling_price\", \"expression\": \"base_price + markup_amount\"}], \"equations\": [], \"question\": {\"target\": \"selling_price\", \"depends_on\": [\"base_price\", \"markup_percent\"]}}",
+    "computed_answer_sympy": "{'base_price': 45, 'markup_percent': 20}",
+    "computed_answer": "{'base_price': '45', 'markup_percent': '20'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells a pair of shoes for $45. The store adds a markup of 20% to the cost price to determine the selling price. If the original cost price was calculated by subtracting this 20% markup from the selling price, what was the original cost price of the shoes? Round your answer to the nearest cent if necessary.",
+    "new_symbolic_struct": "[[var selling_price = 45]]",
+    "answer": "37.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "7",
+    "domain": "RP",
+    "cluster": "A",
+    "standard_num": "3",
+    "standard": "7.RP.A.3",
+    "tag": "socratic original problem",
+    "id": "7.RP.A.3-310-0",
+    "standard_full": "7.RP.A.3",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var selling_price = 45]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

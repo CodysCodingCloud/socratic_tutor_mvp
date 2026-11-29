@@ -1,0 +1,611 @@
+[
+  {
+    "statement": "Skip-count by 5s starting from 100. What is the number that comes after 205 in this counting pattern?",
+    "new_symbolic_struct": "null",
+    "answer": "210",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-300-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "null",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: 'null'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Skip-count by 10s starting from 300. What is the number that comes after 470 in this sequence?",
+    "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var term_1 = start + step]]\n[[var term_2 = term_1 + step]]\n[[var target = term_2]]",
+    "answer": "480",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-301-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 300]]\n[[var step = 10]]\n[[var term_1 = start + step]]\n[[var term_2 = term_1 + step]]\n[[var target = term_2]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has a jar of marbles. She counts them by skipping every 50 marbles. After counting 4 times, how many marbles are in the jar?",
+    "new_symbolic_struct": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+    "answer": "200",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-302-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "count_per_step",
+          "expression": "50"
+        },
+        {
+          "name": "num_steps",
+          "expression": "4"
+        },
+        {
+          "name": "total_marbles",
+          "expression": "count_per_step * num_steps"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_marbles",
+        "depends_on": [
+          "count_per_step",
+          "num_steps"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"count_per_step\", \"expression\": \"50\"}, {\"name\": \"num_steps\", \"expression\": \"4\"}, {\"name\": \"total_marbles\", \"expression\": \"count_per_step * num_steps\"}], \"equations\": [], \"question\": {\"target\": \"total_marbles\", \"depends_on\": [\"count_per_step\", \"num_steps\"]}}",
+    "computed_answer_sympy": "{'count_per_step': 50, 'num_steps': 4}",
+    "computed_answer": "{'count_per_step': '50', 'num_steps': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A number line starts at 0 and ends at 1000, with marks every 100 units. If you start at 0 and skip-count by 100s until you reach 800, what is the total number of steps taken? Then, continue skip-counting by 100s from 800 to reach 900. How many additional steps are needed?",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var step_size = 100]]\n[[var target_1 = 800]]\n[[var steps_to_target_1 = (target_1 - start) / step_size]]\n[[var current_pos = target_1]]\n[[var target_2 = 900]]\n[[var additional_steps = (target_2 - current_pos) / step_size]]\n[[question total_answer = ['steps_to_target_1', 'additional_steps']]]",
+    "answer": "1 + 1",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-303-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 0]]\n[[var step_size = 100]]\n[[var target_1 = 800]]\n[[var steps_to_target_1 = (target_1 - start) / step_size]]\n[[var current_pos = target_1]]\n[[var target_2 = 900]]\n[[var additional_steps = (target_2 - current_pos) / step_size]]\n[[question total_answer = ['steps_to_target_1', 'additional_steps']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "0"
+        },
+        {
+          "name": "step_size",
+          "expression": "100"
+        },
+        {
+          "name": "target_1",
+          "expression": "800"
+        },
+        {
+          "name": "steps_to_target_1",
+          "expression": "(target_1 - start) / step_size"
+        },
+        {
+          "name": "current_pos",
+          "expression": "target_1"
+        },
+        {
+          "name": "target_2",
+          "expression": "900"
+        },
+        {
+          "name": "additional_steps",
+          "expression": "(target_2 - current_pos) / step_size"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_answer",
+        "depends_on": [
+          "steps_to_target_1",
+          "additional_steps"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step_size\", \"expression\": \"100\"}, {\"name\": \"target_1\", \"expression\": \"800\"}, {\"name\": \"steps_to_target_1\", \"expression\": \"(target_1 - start) / step_size\"}, {\"name\": \"current_pos\", \"expression\": \"target_1\"}, {\"name\": \"target_2\", \"expression\": \"900\"}, {\"name\": \"additional_steps\", \"expression\": \"(target_2 - current_pos) / step_size\"}], \"equations\": [], \"question\": {\"target\": \"total_answer\", \"depends_on\": [\"steps_to_target_1\", \"additional_steps\"]}}",
+    "computed_answer_sympy": "{'steps_to_target_1': 8, 'additional_steps': 1}",
+    "computed_answer": "{'steps_to_target_1': '8', 'additional_steps': '1'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Count by 10s starting from 340. What is the number you land on after counting 7 times?",
+    "new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+    "answer": "410",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-304-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "340"
+        },
+        {
+          "name": "count_steps",
+          "expression": "7"
+        },
+        {
+          "name": "step_value",
+          "expression": "10"
+        },
+        {
+          "name": "total_added",
+          "expression": "step_value * count_steps"
+        },
+        {
+          "name": "final_number",
+          "expression": "start + total_added"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "final_number",
+        "depends_on": [
+          "start",
+          "count_steps",
+          "step_value"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"count_steps\", \"expression\": \"7\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"step_value * count_steps\"}, {\"name\": \"final_number\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"final_number\", \"depends_on\": [\"start\", \"count_steps\", \"step_value\"]}}",
+    "computed_answer_sympy": "{'start': 340, 'count_steps': 7, 'step_value': 10}",
+    "computed_answer": "{'start': '340', 'count_steps': '7', 'step_value': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start at the number 300. Skip-count by 10s until you reach a number greater than 400. What is that number?",
+    "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var target_low = 400]]\n[[var count_1 = start + step]]\n[[var count_2 = count_1 + step]]\n[[var count_3 = count_2 + step]]\n[[question answer = ['count_3']]]",
+    "answer": "430",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-305-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 300]]\n[[var step = 10]]\n[[var target_low = 400]]\n[[var count_1 = start + step]]\n[[var count_2 = count_1 + step]]\n[[var count_3 = count_2 + step]]\n[[question answer = ['count_3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "300"
+        },
+        {
+          "name": "step",
+          "expression": "10"
+        },
+        {
+          "name": "target_low",
+          "expression": "400"
+        },
+        {
+          "name": "count_1",
+          "expression": "start + step"
+        },
+        {
+          "name": "count_2",
+          "expression": "count_1 + step"
+        },
+        {
+          "name": "count_3",
+          "expression": "count_2 + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "count_3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"300\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"target_low\", \"expression\": \"400\"}, {\"name\": \"count_1\", \"expression\": \"start + step\"}, {\"name\": \"count_2\", \"expression\": \"count_1 + step\"}, {\"name\": \"count_3\", \"expression\": \"count_2 + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"count_3\"]}}",
+    "computed_answer_sympy": "330",
+    "computed_answer": "330",
+    "computed_answer_fraction": "330",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Exact mismatch: source 430, computed 330",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Skip-count by 5s starting at 235. What is the number in the 10th position of the counting sequence?",
+    "new_symbolic_struct": "[[var start = 235]]\n[[var step = 5]]\n[[var count = 10]]\n[[var answer = start + (step * (count - 1))]]",
+    "answer": "285",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-306-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 235]]\n[[var step = 5]]\n[[var count = 10]]\n[[var answer = start + (step * (count - 1))]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Skip-count by 10s starting at 250. What is the number you land on after counting exactly 4 times?",
+    "new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+    "answer": "290",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-307-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "250"
+        },
+        {
+          "name": "count_steps",
+          "expression": "4"
+        },
+        {
+          "name": "step_value",
+          "expression": "10"
+        },
+        {
+          "name": "total_added",
+          "expression": "count_steps * step_value"
+        },
+        {
+          "name": "final_answer",
+          "expression": "start + total_added"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "final_answer",
+        "depends_on": [
+          "start",
+          "count_steps",
+          "step_value"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"250\"}, {\"name\": \"count_steps\", \"expression\": \"4\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"count_steps * step_value\"}, {\"name\": \"final_answer\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"final_answer\", \"depends_on\": [\"start\", \"count_steps\", \"step_value\"]}}",
+    "computed_answer_sympy": "{'start': 250, 'count_steps': 4, 'step_value': 10}",
+    "computed_answer": "{'start': '250', 'count_steps': '4', 'step_value': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Skip-count by 5s starting from 0. What is the number in the 20th position of this counting sequence?",
+    "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+    "answer": "100",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-308-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "step",
+          "expression": "5"
+        },
+        {
+          "name": "count",
+          "expression": "20"
+        },
+        {
+          "name": "result",
+          "expression": "step * count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "step",
+          "count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"20\"}, {\"name\": \"result\", \"expression\": \"step * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"step\", \"count\"]}}",
+    "computed_answer_sympy": "{'step': 5, 'count': 20}",
+    "computed_answer": "{'step': '5', 'count': '20'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start at the number 200. Count forward by 50s three times. What is the final number you land on?",
+    "new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+    "answer": "350",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-309-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "200"
+        },
+        {
+          "name": "step",
+          "expression": "50"
+        },
+        {
+          "name": "count",
+          "expression": "3"
+        },
+        {
+          "name": "result",
+          "expression": "start + (step * count)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "start",
+          "step",
+          "count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"200\"}, {\"name\": \"step\", \"expression\": \"50\"}, {\"name\": \"count\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"start + (step * count)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"step\", \"count\"]}}",
+    "computed_answer_sympy": "{'start': 200, 'step': 50, 'count': 3}",
+    "computed_answer": "{'start': '200', 'step': '50', 'count': '3'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start at the number 100. Skip-count by 5s until you reach 300. How many numbers did you count in total, including the starting number?",
+    "new_symbolic_struct": "[[var start = 100]]\n[[var end = 300]]\n[[var step = 5]]\n[[var diff = end - start]]\n[[var steps = diff / step]]\n[[var total_count = steps + 1]]",
+    "answer": "51",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "2.NBT.A.2",
+    "tag": "socratic original problem",
+    "id": "2.NBT.A.2-310-0",
+    "standard_full": "2.NBT.A.2",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 100]]\n[[var end = 300]]\n[[var step = 5]]\n[[var diff = end - start]]\n[[var steps = diff / step]]\n[[var total_count = steps + 1]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -1,0 +1,659 @@
+[
+  {
+    "statement": "A jar of peanut butter weighs 18 ounces. A box of crackers weighs 8 ounces. If you have 3 jars of peanut butter and 2 boxes of crackers, what is the total weight in ounces?",
+    "new_symbolic_struct": "[[var pb_single = 18]]\n[[var cr_single = 8]]\n[[var num_pb = 3]]\n[[var num_cr = 2]]\n[[var total_pb = pb_single * num_pb]]\n[[var total_cr = cr_single * num_cr]]\n[[var total_weight = total_pb + total_cr]]\n[[question total_weight = ['total_pb', 'total_cr']]]",
+    "answer": "72",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-300-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var pb_single = 18]]\n[[var cr_single = 8]]\n[[var num_pb = 3]]\n[[var num_cr = 2]]\n[[var total_pb = pb_single * num_pb]]\n[[var total_cr = cr_single * num_cr]]\n[[var total_weight = total_pb + total_cr]]\n[[question total_weight = ['total_pb', 'total_cr']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "pb_single",
+          "expression": "18"
+        },
+        {
+          "name": "cr_single",
+          "expression": "8"
+        },
+        {
+          "name": "num_pb",
+          "expression": "3"
+        },
+        {
+          "name": "num_cr",
+          "expression": "2"
+        },
+        {
+          "name": "total_pb",
+          "expression": "pb_single * num_pb"
+        },
+        {
+          "name": "total_cr",
+          "expression": "cr_single * num_cr"
+        },
+        {
+          "name": "total_weight",
+          "expression": "total_pb + total_cr"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_weight",
+        "depends_on": [
+          "total_pb",
+          "total_cr"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pb_single\", \"expression\": \"18\"}, {\"name\": \"cr_single\", \"expression\": \"8\"}, {\"name\": \"num_pb\", \"expression\": \"3\"}, {\"name\": \"num_cr\", \"expression\": \"2\"}, {\"name\": \"total_pb\", \"expression\": \"pb_single * num_pb\"}, {\"name\": \"total_cr\", \"expression\": \"cr_single * num_cr\"}, {\"name\": \"total_weight\", \"expression\": \"total_pb + total_cr\"}], \"equations\": [], \"question\": {\"target\": \"total_weight\", \"depends_on\": [\"total_pb\", \"total_cr\"]}}",
+    "computed_answer_sympy": "{'total_pb': 54, 'total_cr': 16}",
+    "computed_answer": "{'total_pb': '54', 'total_cr': '16'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The length of a swimming pool is 50 yards. The length of a hallway in the school gym is 40 feet. How many feet longer is the swimming pool than the hallway? (Hint: There are 3 feet in 1 yard.)",
+    "new_symbolic_struct": "[[var yard_to_feet = 3]][[var pool_length_yards = 50]][[var pool_length_feet = pool_length_yards * yard_to_feet]][[var hallway_length_feet = 40]][[var difference = pool_length_feet - hallway_length_feet]][[question difference = ['pool_length_yards', 'hallway_length_feet', 'yard_to_feet']]]",
+    "answer": "110",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-301-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var yard_to_feet = 3]][[var pool_length_yards = 50]][[var pool_length_feet = pool_length_yards * yard_to_feet]][[var hallway_length_feet = 40]][[var difference = pool_length_feet - hallway_length_feet]][[question difference = ['pool_length_yards', 'hallway_length_feet', 'yard_to_feet']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "yard_to_feet",
+          "expression": "3"
+        },
+        {
+          "name": "pool_length_yards",
+          "expression": "50"
+        },
+        {
+          "name": "pool_length_feet",
+          "expression": "pool_length_yards * yard_to_feet"
+        },
+        {
+          "name": "hallway_length_feet",
+          "expression": "40"
+        },
+        {
+          "name": "difference",
+          "expression": "pool_length_feet - hallway_length_feet"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "difference",
+        "depends_on": [
+          "pool_length_yards",
+          "hallway_length_feet",
+          "yard_to_feet"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"yard_to_feet\", \"expression\": \"3\"}, {\"name\": \"pool_length_yards\", \"expression\": \"50\"}, {\"name\": \"pool_length_feet\", \"expression\": \"pool_length_yards * yard_to_feet\"}, {\"name\": \"hallway_length_feet\", \"expression\": \"40\"}, {\"name\": \"difference\", \"expression\": \"pool_length_feet - hallway_length_feet\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"pool_length_yards\", \"hallway_length_feet\", \"yard_to_feet\"]}}",
+    "computed_answer_sympy": "{'pool_length_yards': 50, 'hallway_length_feet': 40, 'yard_to_feet': 3}",
+    "computed_answer": "{'pool_length_yards': '50', 'hallway_length_feet': '40', 'yard_to_feet': '3'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A recipe calls for 4 cups of flour. A cup holds 8 fluid ounces. How many fluid ounces of flour are needed?",
+    "new_symbolic_struct": "[[var cups = 4]]\n[[var oz_per_cup = 8]]\n[[var total_oz = cups * oz_per_cup]]\n[[question total_oz = ['cups', 'oz_per_cup']]]",
+    "answer": "32",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "float"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-302-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var cups = 4]]\n[[var oz_per_cup = 8]]\n[[var total_oz = cups * oz_per_cup]]\n[[question total_oz = ['cups', 'oz_per_cup']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "cups",
+          "expression": "4"
+        },
+        {
+          "name": "oz_per_cup",
+          "expression": "8"
+        },
+        {
+          "name": "total_oz",
+          "expression": "cups * oz_per_cup"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_oz",
+        "depends_on": [
+          "cups",
+          "oz_per_cup"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cups\", \"expression\": \"4\"}, {\"name\": \"oz_per_cup\", \"expression\": \"8\"}, {\"name\": \"total_oz\", \"expression\": \"cups * oz_per_cup\"}], \"equations\": [], \"question\": {\"target\": \"total_oz\", \"depends_on\": [\"cups\", \"oz_per_cup\"]}}",
+    "computed_answer_sympy": "{'cups': 4, 'oz_per_cup': 8}",
+    "computed_answer": "{'cups': '4', 'oz_per_cup': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A runner traveled a total distance of 4.8 kilometers. If she ran exactly 3.25 kilometers on Monday, how many kilometers did she run on Tuesday?",
+    "new_symbolic_struct": "[[var monday_distance = 3.25]][[var total_distance = 4.8]][[var tuesday_distance = total_distance - monday_distance]][[question tuesday_distance = ['monday_distance', 'total_distance']]]",
+    "answer": "1.55",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-303-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var monday_distance = 3.25]][[var total_distance = 4.8]][[var tuesday_distance = total_distance - monday_distance]][[question tuesday_distance = ['monday_distance', 'total_distance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "monday_distance",
+          "expression": "3.25"
+        },
+        {
+          "name": "total_distance",
+          "expression": "4.8"
+        },
+        {
+          "name": "tuesday_distance",
+          "expression": "total_distance - monday_distance"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "tuesday_distance",
+        "depends_on": [
+          "monday_distance",
+          "total_distance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday_distance\", \"expression\": \"3.25\"}, {\"name\": \"total_distance\", \"expression\": \"4.8\"}, {\"name\": \"tuesday_distance\", \"expression\": \"total_distance - monday_distance\"}], \"equations\": [], \"question\": {\"target\": \"tuesday_distance\", \"depends_on\": [\"monday_distance\", \"total_distance\"]}}",
+    "computed_answer_sympy": "{'monday_distance': 13/4, 'total_distance': 24/5}",
+    "computed_answer": "{'monday_distance': '13/4', 'total_distance': '24/5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A riverboat captain travels downstream for 3 hours at a speed of 15 miles per hour. Then, he travels upstream for 4 hours at a speed of 9 miles per hour. How many more miles did the captain travel downstream than upstream?",
+    "new_symbolic_struct": "[[var downstream_speed = 15]]\n[[var downstream_time = 3]]\n[[var upstream_speed = 9]]\n[[var upstream_time = 4]]\n[[var distance_downstream = downstream_speed * downstream_time]]\n[[var distance_upstream = upstream_speed * upstream_time]]\n[[var difference = distance_downstream - distance_upstream]]\n[[question difference = ['distance_downstream', 'distance_upstream']]]",
+    "answer": "27",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-304-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var downstream_speed = 15]]\n[[var downstream_time = 3]]\n[[var upstream_speed = 9]]\n[[var upstream_time = 4]]\n[[var distance_downstream = downstream_speed * downstream_time]]\n[[var distance_upstream = upstream_speed * upstream_time]]\n[[var difference = distance_downstream - distance_upstream]]\n[[question difference = ['distance_downstream', 'distance_upstream']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "downstream_speed",
+          "expression": "15"
+        },
+        {
+          "name": "downstream_time",
+          "expression": "3"
+        },
+        {
+          "name": "upstream_speed",
+          "expression": "9"
+        },
+        {
+          "name": "upstream_time",
+          "expression": "4"
+        },
+        {
+          "name": "distance_downstream",
+          "expression": "downstream_speed * downstream_time"
+        },
+        {
+          "name": "distance_upstream",
+          "expression": "upstream_speed * upstream_time"
+        },
+        {
+          "name": "difference",
+          "expression": "distance_downstream - distance_upstream"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "difference",
+        "depends_on": [
+          "distance_downstream",
+          "distance_upstream"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"downstream_speed\", \"expression\": \"15\"}, {\"name\": \"downstream_time\", \"expression\": \"3\"}, {\"name\": \"upstream_speed\", \"expression\": \"9\"}, {\"name\": \"upstream_time\", \"expression\": \"4\"}, {\"name\": \"distance_downstream\", \"expression\": \"downstream_speed * downstream_time\"}, {\"name\": \"distance_upstream\", \"expression\": \"upstream_speed * upstream_time\"}, {\"name\": \"difference\", \"expression\": \"distance_downstream - distance_upstream\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"distance_downstream\", \"distance_upstream\"]}}",
+    "computed_answer_sympy": "{'distance_downstream': 45, 'distance_upstream': 36}",
+    "computed_answer": "{'distance_downstream': '45', 'distance_upstream': '36'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A recipe calls for 3/4 of a cup of milk. Sarah wants to make 2 times this amount of the recipe. How many cups of milk will she need in total? Express your answer as a simplified mixed number.",
+    "new_symbolic_struct": "[[var base_fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_cups = base_fraction * multiplier]]\n[[question total_cups = ['base_fraction', 'multiplier']]]",
+    "answer": "1 1/2",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "decimal",
+      "improper_fraction",
+      "mixed_number"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-305-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var base_fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_cups = base_fraction * multiplier]]\n[[question total_cups = ['base_fraction', 'multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base_fraction",
+          "expression": "3/4"
+        },
+        {
+          "name": "multiplier",
+          "expression": "2"
+        },
+        {
+          "name": "total_cups",
+          "expression": "base_fraction * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_cups",
+        "depends_on": [
+          "base_fraction",
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_fraction\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_cups\", \"expression\": \"base_fraction * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"total_cups\", \"depends_on\": [\"base_fraction\", \"multiplier\"]}}",
+    "computed_answer_sympy": "{'base_fraction': 3/4, 'multiplier': 2}",
+    "computed_answer": "{'base_fraction': '3/4', 'multiplier': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A recipe calls for 2 cups of milk. If you want to make half of the recipe, how many cups of milk will you need?",
+    "new_symbolic_struct": "{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }",
+    "answer": "1",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "fraction: 1/1",
+      "decimal: 1.0",
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-306-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A farmer has a field that is 4 and 1/2 miles long and another field that is 3 and 1/4 miles long. If he wants to know the total length of both fields combined, how many miles is it in total? Express your answer as a mixed number.",
+    "new_symbolic_struct": "[[var field1 = '4.5']][[var field2 = '3.25']][[var total = field1 + field2]][[question total = ['field1', 'field2']]]",
+    "answer": "7 1/4",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "Fraction",
+      "Decimal",
+      "MixedNumber"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-307-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var field1 = '4.5']][[var field2 = '3.25']][[var total = field1 + field2]][[question total = ['field1', 'field2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "field1",
+          "expression": "'4.5'"
+        },
+        {
+          "name": "field2",
+          "expression": "'3.25'"
+        },
+        {
+          "name": "total",
+          "expression": "field1 + field2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total",
+        "depends_on": [
+          "field1",
+          "field2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"field1\", \"expression\": \"'4.5'\"}, {\"name\": \"field2\", \"expression\": \"'3.25'\"}, {\"name\": \"total\", \"expression\": \"field1 + field2\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"field1\", \"field2\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A recipe calls for 2 and 1/4 cups of flour. If you want to make half of this recipe, how much flour do you need? Write your answer as a mixed number.",
+    "new_symbolic_struct": "[[var whole = 2]]\n[[var fraction_numerator = 1]]\n[[var fraction_denominator = 4]]\n[[var total_mixed = {whole} + {fraction_numerator}/{fraction_denominator}]]\n[[var divisor = 2]]\n[[var result = {total_mixed} / {divisor}]]",
+    "answer": "1 and 1/8",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "Mixed Number",
+      "Improper Fraction",
+      "Decimal"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-308-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var whole = 2]]\n[[var fraction_numerator = 1]]\n[[var fraction_denominator = 4]]\n[[var total_mixed = {whole} + {fraction_numerator}/{fraction_denominator}]]\n[[var divisor = 2]]\n[[var result = {total_mixed} / {divisor}]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A recipe for chocolate chip cookies requires 1/2 cup of sugar. If you want to make 3 batches of cookies, how many cups of sugar do you need in total?",
+    "new_symbolic_struct": "[[var batch_size = 0.5]]\n[[var num_batches = 3]]\n[[var total_sugar = batch_size * num_batches]]\n[[question total_sugar = ['batch_size', 'num_batches']]]",
+    "answer": "1.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-309-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var batch_size = 0.5]]\n[[var num_batches = 3]]\n[[var total_sugar = batch_size * num_batches]]\n[[question total_sugar = ['batch_size', 'num_batches']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "batch_size",
+          "expression": "0.5"
+        },
+        {
+          "name": "num_batches",
+          "expression": "3"
+        },
+        {
+          "name": "total_sugar",
+          "expression": "batch_size * num_batches"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_sugar",
+        "depends_on": [
+          "batch_size",
+          "num_batches"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_size\", \"expression\": \"0.5\"}, {\"name\": \"num_batches\", \"expression\": \"3\"}, {\"name\": \"total_sugar\", \"expression\": \"batch_size * num_batches\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"batch_size\", \"num_batches\"]}}",
+    "computed_answer_sympy": "{'batch_size': 1/2, 'num_batches': 3}",
+    "computed_answer": "{'batch_size': '1/2', 'num_batches': '3'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A runner covers a distance of 12.5 kilometers in one week. Another runner covers a distance of 8.75 kilometers in the same time period. How much farther did the first runner run than the second runner?",
+    "new_symbolic_struct": "[[var d1 = 12.5]]\n[[var d2 = 8.75]]\n[[var diff = d1 - d2]]\n[[question diff = ['d1', 'd2']]]",
+    "answer": "3.75",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "4.MD.A.2",
+    "tag": "socratic original problem",
+    "id": "4.MD.A.2-310-0",
+    "standard_full": "4.MD.A.2",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var d1 = 12.5]]\n[[var d2 = 8.75]]\n[[var diff = d1 - d2]]\n[[question diff = ['d1', 'd2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d1",
+          "expression": "12.5"
+        },
+        {
+          "name": "d2",
+          "expression": "8.75"
+        },
+        {
+          "name": "diff",
+          "expression": "d1 - d2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "diff",
+        "depends_on": [
+          "d1",
+          "d2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d1\", \"expression\": \"12.5\"}, {\"name\": \"d2\", \"expression\": \"8.75\"}, {\"name\": \"diff\", \"expression\": \"d1 - d2\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"d1\", \"d2\"]}}",
+    "computed_answer_sympy": "{'d1': 25/2, 'd2': 35/4}",
+    "computed_answer": "{'d1': '25/2', 'd2': '35/4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

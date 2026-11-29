@@ -1,0 +1,658 @@
+[
+  {
+    "statement": "A rectangle has a length of 8 inches and a width of 3 inches. Another rectangle has a length of 5 inches and a width of 6 inches. Find the difference in perimeter between these two rectangles.",
+    "new_symbolic_struct": "[[var len1 = 8]]\n[[var wid1 = 3]]\n[[var p1 = (len1 + wid1) * 2]]\n[[var len2 = 5]]\n[[var wid2 = 6]]\n[[var p2 = (len2 + wid2) * 2]]\n[[var diff = p1 - p2]]\n[[question diff = ['p1', 'p2']]]",
+    "answer": "-2",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "-2"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-300-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len1 = 8]]\n[[var wid1 = 3]]\n[[var p1 = (len1 + wid1) * 2]]\n[[var len2 = 5]]\n[[var wid2 = 6]]\n[[var p2 = (len2 + wid2) * 2]]\n[[var diff = p1 - p2]]\n[[question diff = ['p1', 'p2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "len1",
+          "expression": "8"
+        },
+        {
+          "name": "wid1",
+          "expression": "3"
+        },
+        {
+          "name": "p1",
+          "expression": "(len1 + wid1) * 2"
+        },
+        {
+          "name": "len2",
+          "expression": "5"
+        },
+        {
+          "name": "wid2",
+          "expression": "6"
+        },
+        {
+          "name": "p2",
+          "expression": "(len2 + wid2) * 2"
+        },
+        {
+          "name": "diff",
+          "expression": "p1 - p2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "diff",
+        "depends_on": [
+          "p1",
+          "p2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"len1\", \"expression\": \"8\"}, {\"name\": \"wid1\", \"expression\": \"3\"}, {\"name\": \"p1\", \"expression\": \"(len1 + wid1) * 2\"}, {\"name\": \"len2\", \"expression\": \"5\"}, {\"name\": \"wid2\", \"expression\": \"6\"}, {\"name\": \"p2\", \"expression\": \"(len2 + wid2) * 2\"}, {\"name\": \"diff\", \"expression\": \"p1 - p2\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"p1\", \"p2\"]}}",
+    "computed_answer_sympy": "{'p1': 22, 'p2': 22}",
+    "computed_answer": "{'p1': '22', 'p2': '22'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A garden plot is a rectangle with side lengths of 5 meters and 7 meters. Another garden plot is a square with a perimeter of 24 meters. Which garden plot has the larger perimeter? What is that larger perimeter?",
+    "new_symbolic_struct": "[[var rect_side1 = 5]]\n[[var rect_side2 = 7]]\n[[var rect_perimeter = rect_side1 + rect_side2 + rect_side1 + rect_side2]]\n[[var sq_perimeter = 24]]\n[[var is_rect_larger = rect_perimeter > sq_perimeter]]\n[[var max_perimeter = if is_rect_larger then rect_perimeter else sq_perimeter]]\n[[question max_perimeter = ['rect_perimeter', 'sq_perimeter']]]",
+    "answer": "12",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-301-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var rect_side1 = 5]]\n[[var rect_side2 = 7]]\n[[var rect_perimeter = rect_side1 + rect_side2 + rect_side1 + rect_side2]]\n[[var sq_perimeter = 24]]\n[[var is_rect_larger = rect_perimeter > sq_perimeter]]\n[[var max_perimeter = if is_rect_larger then rect_perimeter else sq_perimeter]]\n[[question max_perimeter = ['rect_perimeter', 'sq_perimeter']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "rect_side1",
+          "expression": "5"
+        },
+        {
+          "name": "rect_side2",
+          "expression": "7"
+        },
+        {
+          "name": "rect_perimeter",
+          "expression": "rect_side1 + rect_side2 + rect_side1 + rect_side2"
+        },
+        {
+          "name": "sq_perimeter",
+          "expression": "24"
+        },
+        {
+          "name": "is_rect_larger",
+          "expression": "rect_perimeter > sq_perimeter"
+        },
+        {
+          "name": "max_perimeter",
+          "expression": "if is_rect_larger then rect_perimeter else sq_perimeter"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "max_perimeter",
+        "depends_on": [
+          "rect_perimeter",
+          "sq_perimeter"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rect_side1\", \"expression\": \"5\"}, {\"name\": \"rect_side2\", \"expression\": \"7\"}, {\"name\": \"rect_perimeter\", \"expression\": \"rect_side1 + rect_side2 + rect_side1 + rect_side2\"}, {\"name\": \"sq_perimeter\", \"expression\": \"24\"}, {\"name\": \"is_rect_larger\", \"expression\": \"rect_perimeter > sq_perimeter\"}, {\"name\": \"max_perimeter\", \"expression\": \"if is_rect_larger then rect_perimeter else sq_perimeter\"}], \"equations\": [], \"question\": {\"target\": \"max_perimeter\", \"depends_on\": [\"rect_perimeter\", \"sq_perimeter\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle has a length of 6 meters and a width of 4 meters. What is the perimeter of this rectangle? Remember that the perimeter is the total distance around the outside of the shape.",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var perimeter = length + width + length + width]]\n[[question perimeter = ['length', 'width']]]",
+    "answer": "20",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-302-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var perimeter = length + width + length + width]]\n[[question perimeter = ['length', 'width']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "6"
+        },
+        {
+          "name": "width",
+          "expression": "4"
+        },
+        {
+          "name": "perimeter",
+          "expression": "length + width + length + width"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "perimeter",
+        "depends_on": [
+          "length",
+          "width"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"perimeter\", \"expression\": \"length + width + length + width\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
+    "computed_answer_sympy": "{'length': 6, 'width': 4}",
+    "computed_answer": "{'length': '6', 'width': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. Another rectangular garden has a length of 7 meters and a width of 3 meters. Calculate the perimeter of each garden by adding the lengths of all four sides. Then, determine which of these two gardens has the greater perimeter.",
+    "new_symbolic_struct": "[[var side1_len = 6]]\n[[var side1_width = 4]]\n[[var side2_len = 7]]\n[[var side2_width = 3]]\n[[var perim1 = side1_len + side1_width + side1_len + side1_width]]\n[[var perim2 = side2_len + side2_width + side2_len + side2_width]]\n[[question target = max(perim1, perim2)]]",
+    "answer": "perim2",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-303-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var side1_len = 6]]\n[[var side1_width = 4]]\n[[var side2_len = 7]]\n[[var side2_width = 3]]\n[[var perim1 = side1_len + side1_width + side1_len + side1_width]]\n[[var perim2 = side2_len + side2_width + side2_len + side2_width]]\n[[question target = max(perim1, perim2)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: target = max(perim1, perim2)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. A second rectangular garden has a length of 5 meters and a width of 5 meters. Find the perimeter of each garden. Which statement correctly compares their perimeters?",
+    "new_symbolic_struct": "[[var l1 = 6]]\n[[var w1 = 4]]\n[[var p1 = 2 * (l1 + w1)]]\n[[var l2 = 5]]\n[[var w2 = 5]]\n[[var p2 = 2 * (l2 + w2)]]\n[[question comparison = ['p1', 'p2']]]",
+    "answer": "The perimeter of the first garden is 20 meters and the perimeter of the second garden is 20 meters. They have the same perimeter.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-304-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var l1 = 6]]\n[[var w1 = 4]]\n[[var p1 = 2 * (l1 + w1)]]\n[[var l2 = 5]]\n[[var w2 = 5]]\n[[var p2 = 2 * (l2 + w2)]]\n[[question comparison = ['p1', 'p2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l1",
+          "expression": "6"
+        },
+        {
+          "name": "w1",
+          "expression": "4"
+        },
+        {
+          "name": "p1",
+          "expression": "2 * (l1 + w1)"
+        },
+        {
+          "name": "l2",
+          "expression": "5"
+        },
+        {
+          "name": "w2",
+          "expression": "5"
+        },
+        {
+          "name": "p2",
+          "expression": "2 * (l2 + w2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "comparison",
+        "depends_on": [
+          "p1",
+          "p2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l1\", \"expression\": \"6\"}, {\"name\": \"w1\", \"expression\": \"4\"}, {\"name\": \"p1\", \"expression\": \"2 * (l1 + w1)\"}, {\"name\": \"l2\", \"expression\": \"5\"}, {\"name\": \"w2\", \"expression\": \"5\"}, {\"name\": \"p2\", \"expression\": \"2 * (l2 + w2)\"}], \"equations\": [], \"question\": {\"target\": \"comparison\", \"depends_on\": [\"p1\", \"p2\"]}}",
+    "computed_answer_sympy": "{'p1': 20, 'p2': 20}",
+    "computed_answer": "{'p1': '20', 'p2': '20'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you want to build a fence around the entire garden, how many meters of fencing do you need? Remember that the perimeter is the total distance around the outside of the shape.",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var perimeter = (length * 2) + (width * 2)]]\n[[question perimeter = ['length', 'width']]]",
+    "answer": "26",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number",
+      "rational_number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-305-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var perimeter = (length * 2) + (width * 2)]]\n[[question perimeter = ['length', 'width']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "8"
+        },
+        {
+          "name": "width",
+          "expression": "5"
+        },
+        {
+          "name": "perimeter",
+          "expression": "(length * 2) + (width * 2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "perimeter",
+        "depends_on": [
+          "length",
+          "width"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"perimeter\", \"expression\": \"(length * 2) + (width * 2)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
+    "computed_answer_sympy": "{'length': 8, 'width': 5}",
+    "computed_answer": "{'length': '8', 'width': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. Calculate the perimeter of the garden by adding the lengths of all four sides.",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var side1 = length]]\n[[var side2 = length]]\n[[var side3 = width]]\n[[var side4 = width]]\n[[var perimeter = side1 + side2 + side3 + side4]]\n[[question perimeter = ['length', 'width']]]",
+    "answer": "26",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-306-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var side1 = length]]\n[[var side2 = length]]\n[[var side3 = width]]\n[[var side4 = width]]\n[[var perimeter = side1 + side2 + side3 + side4]]\n[[question perimeter = ['length', 'width']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "8"
+        },
+        {
+          "name": "width",
+          "expression": "5"
+        },
+        {
+          "name": "side1",
+          "expression": "length"
+        },
+        {
+          "name": "side2",
+          "expression": "length"
+        },
+        {
+          "name": "side3",
+          "expression": "width"
+        },
+        {
+          "name": "side4",
+          "expression": "width"
+        },
+        {
+          "name": "perimeter",
+          "expression": "side1 + side2 + side3 + side4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "perimeter",
+        "depends_on": [
+          "length",
+          "width"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"side1\", \"expression\": \"length\"}, {\"name\": \"side2\", \"expression\": \"length\"}, {\"name\": \"side3\", \"expression\": \"width\"}, {\"name\": \"side4\", \"expression\": \"width\"}, {\"name\": \"perimeter\", \"expression\": \"side1 + side2 + side3 + side4\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
+    "computed_answer_sympy": "{'length': 8, 'width': 5}",
+    "computed_answer": "{'length': '8', 'width': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A garden is shaped like a rectangle with side lengths of 5 meters and 7 meters. A second garden is also rectangular with side lengths of 6 meters and 6 meters. Find the difference in the perimeter of these two gardens.",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"len1\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"width1\",\n      \"value\": \"7\"\n    },\n    {\n      \"name\": \"len2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"width2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"perim1\",\n      \"expression\": \"(len1 + width1) * 2\"\n    },\n    {\n      \"name\": \"perim2\",\n      \"expression\": \"(len2 + width2) * 2\"\n    },\n    {\n      \"name\": \"diff\",\n      \"expression\": \"perim1 - perim2\"\n    }\n  ],\n  \"question_target\": [\"diff\"]\n}",
+    "answer": "4",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-307-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"len1\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"width1\",\n      \"value\": \"7\"\n    },\n    {\n      \"name\": \"len2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"width2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"perim1\",\n      \"expression\": \"(len1 + width1) * 2\"\n    },\n    {\n      \"name\": \"perim2\",\n      \"expression\": \"(len2 + width2) * 2\"\n    },\n    {\n      \"name\": \"diff\",\n      \"expression\": \"perim1 - perim2\"\n    }\n  ],\n  \"question_target\": [\"diff\"]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"len1\",\\n      \"value\": \"5\"\\n    },\\n    {\\n      \"name\": \"width1\",\\n      \"value\": \"7\"\\n    },\\n    {\\n      \"name\": \"len2\",\\n      \"value\": \"6\"\\n    },\\n    {\\n      \"name\": \"width2\",\\n      \"value\": \"6\"\\n    },\\n    {\\n      \"name\": \"perim1\",\\n      \"expression\": \"(len1 + width1) * 2\"\\n    },\\n    {\\n      \"name\": \"perim2\",\\n      \"expression\": \"(len2 + width2) * 2\"\\n    },\\n    {\\n      \"name\": \"diff\",\\n      \"expression\": \"perim1 - perim2\"\\n    }\\n  ],\\n  \"question_target\": [\"diff\"]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. A fence is built around the entire perimeter of the garden. How many meters of fencing are needed to enclose the garden?",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var sides_a = 2]]\n[[var sides_b = 2]]\n[[var total_sides = sides_a + sides_b]]\n[[var perimeter = (length * sides_a) + (width * sides_b)]]\n[[question perimeter = ['length', 'width']]]",
+    "answer": "26",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-308-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var sides_a = 2]]\n[[var sides_b = 2]]\n[[var total_sides = sides_a + sides_b]]\n[[var perimeter = (length * sides_a) + (width * sides_b)]]\n[[question perimeter = ['length', 'width']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "8"
+        },
+        {
+          "name": "width",
+          "expression": "5"
+        },
+        {
+          "name": "sides_a",
+          "expression": "2"
+        },
+        {
+          "name": "sides_b",
+          "expression": "2"
+        },
+        {
+          "name": "total_sides",
+          "expression": "sides_a + sides_b"
+        },
+        {
+          "name": "perimeter",
+          "expression": "(length * sides_a) + (width * sides_b)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "perimeter",
+        "depends_on": [
+          "length",
+          "width"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"sides_a\", \"expression\": \"2\"}, {\"name\": \"sides_b\", \"expression\": \"2\"}, {\"name\": \"total_sides\", \"expression\": \"sides_a + sides_b\"}, {\"name\": \"perimeter\", \"expression\": \"(length * sides_a) + (width * sides_b)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
+    "computed_answer_sympy": "{'length': 8, 'width': 5}",
+    "computed_answer": "{'length': '8', 'width': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle has a length of 6 units and a width of 4 units. What is the perimeter of this rectangle?",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var side1 = length]]\n[[var side2 = width]]\n[[var side3 = width]]\n[[var side4 = length]]\n[[var perimeter = side1 + side2 + side3 + side4]]",
+    "answer": "20",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-309-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var side1 = length]]\n[[var side2 = width]]\n[[var side3 = width]]\n[[var side4 = length]]\n[[var perimeter = side1 + side2 + side3 + side4]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. A fence is built around the entire perimeter of the garden. How many meters of fencing are needed in total?",
+    "new_symbolic_struct": "[[var length = 8]][[var width = 5]][[var perimeter = (length + width) * 2]][[question perimeter = ['length', 'width']]]",
+    "answer": "26",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "8",
+    "standard": "3.MD.D.8",
+    "tag": "socratic original problem",
+    "id": "3.MD.D.8-310-0",
+    "standard_full": "3.MD.D.8",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 8]][[var width = 5]][[var perimeter = (length + width) * 2]][[question perimeter = ['length', 'width']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "8"
+        },
+        {
+          "name": "width",
+          "expression": "5"
+        },
+        {
+          "name": "perimeter",
+          "expression": "(length + width) * 2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "perimeter",
+        "depends_on": [
+          "length",
+          "width"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"perimeter\", \"expression\": \"(length + width) * 2\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
+    "computed_answer_sympy": "{'length': 8, 'width': 5}",
+    "computed_answer": "{'length': '8', 'width': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -1,0 +1,667 @@
+[
+  {
+    "statement": "A rectangular box has a length of 12 inches, a width of 9 inches, and a height of 5 inches. If you draw a diagonal line from one corner on the bottom face to the opposite corner on the top face, what is the length of this space diagonal in inches? Round your answer to the nearest tenth.",
+    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question round(space_diag, 1) = ['l', 'w', 'h']]]",
+    "answer": "16.8",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "16.8"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-300-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question round(space_diag, 1) = ['l', 'w', 'h']]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: round(space_diag, 1) = ['l', 'w', 'h']",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular box has a length of 12 inches, a width of 5 inches, and a height of 8 inches. What is the distance from one bottom corner of the box to the diagonally opposite top corner? Round your answer to the nearest tenth.",
+    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question d = ['l', 'w', 'h']]]",
+    "answer": "17.0",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-301-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question d = ['l', 'w', 'h']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "12"
+        },
+        {
+          "name": "w",
+          "expression": "5"
+        },
+        {
+          "name": "h",
+          "expression": "8"
+        },
+        {
+          "name": "base_diagonal_sq",
+          "expression": "l**2 + w**2"
+        },
+        {
+          "name": "total_distance_sq",
+          "expression": "base_diagonal_sq + h**2"
+        },
+        {
+          "name": "d",
+          "expression": "(total_distance_sq)**0.5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "d",
+        "depends_on": [
+          "l",
+          "w",
+          "h"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"w\", \"expression\": \"5\"}, {\"name\": \"h\", \"expression\": \"8\"}, {\"name\": \"base_diagonal_sq\", \"expression\": \"l**2 + w**2\"}, {\"name\": \"total_distance_sq\", \"expression\": \"base_diagonal_sq + h**2\"}, {\"name\": \"d\", \"expression\": \"(total_distance_sq)**0.5\"}], \"equations\": [], \"question\": {\"target\": \"d\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
+    "computed_answer_sympy": "{'l': 12, 'w': 5, 'h': 8}",
+    "computed_answer": "{'l': '12', 'w': '5', 'h': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet from the wall, and the top of the ladder reaches a window that is 8 feet above the ground. If the ladder forms the hypotenuse of this right triangle, what is the length of the ladder in feet? Round your answer to the nearest tenth if necessary.",
+    "new_symbolic_struct": "[[var leg1 = 6]]\n[[var leg2 = 8]]\n[[var hypotenuse_sq = leg1^2 + leg2^2]]\n[[var hypotenuse = sqrt(hypotenuse_sq)]]\n[[question hypotenuse = ['leg1', 'leg2']]]",
+    "answer": "10.0",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-302-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var leg1 = 6]]\n[[var leg2 = 8]]\n[[var hypotenuse_sq = leg1^2 + leg2^2]]\n[[var hypotenuse = sqrt(hypotenuse_sq)]]\n[[question hypotenuse = ['leg1', 'leg2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "leg1",
+          "expression": "6"
+        },
+        {
+          "name": "leg2",
+          "expression": "8"
+        },
+        {
+          "name": "hypotenuse_sq",
+          "expression": "leg1^2 + leg2^2"
+        },
+        {
+          "name": "hypotenuse",
+          "expression": "sqrt(hypotenuse_sq)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "hypotenuse",
+        "depends_on": [
+          "leg1",
+          "leg2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leg1\", \"expression\": \"6\"}, {\"name\": \"leg2\", \"expression\": \"8\"}, {\"name\": \"hypotenuse_sq\", \"expression\": \"leg1^2 + leg2^2\"}, {\"name\": \"hypotenuse\", \"expression\": \"sqrt(hypotenuse_sq)\"}], \"equations\": [], \"question\": {\"target\": \"hypotenuse\", \"depends_on\": [\"leg1\", \"leg2\"]}}",
+    "computed_answer_sympy": "{'leg1': 6, 'leg2': 8}",
+    "computed_answer": "{'leg1': '6', 'leg2': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet away from the wall, and the top of the ladder reaches 8 feet up the wall. Using the Pythagorean Theorem, calculate the length of the ladder in feet.",
+    "new_symbolic_struct": "[[var base = 6]][[var height = 8]][[var hypotenuse_sq = base**2 + height**2]][[var hypotenuse = hypotenuse_sq**(1/2)]]",
+    "answer": "10",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-303-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var base = 6]][[var height = 8]][[var hypotenuse_sq = base**2 + height**2]][[var hypotenuse = hypotenuse_sq**(1/2)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The space diagonal of the box (the line segment connecting opposite corners through the interior) is 15 inches long. What is the height of the box in inches?",
+    "new_symbolic_struct": "[[var w = 9]]\n[[var l = 12]]\n[[var d = 15]]\n[[var h_sq = d*d - l*l - w*w]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-304-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var w = 9]]\n[[var l = 12]]\n[[var d = 15]]\n[[var h_sq = d*d - l*l - w*w]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "w",
+          "expression": "9"
+        },
+        {
+          "name": "l",
+          "expression": "12"
+        },
+        {
+          "name": "d",
+          "expression": "15"
+        },
+        {
+          "name": "h_sq",
+          "expression": "d*d - l*l - w*w"
+        },
+        {
+          "name": "h",
+          "expression": "sqrt(h_sq)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "h",
+        "depends_on": [
+          "l",
+          "w",
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"w\", \"expression\": \"9\"}, {\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"d\", \"expression\": \"15\"}, {\"name\": \"h_sq\", \"expression\": \"d*d - l*l - w*w\"}, {\"name\": \"h\", \"expression\": \"sqrt(h_sq)\"}], \"equations\": [], \"question\": {\"target\": \"h\", \"depends_on\": [\"l\", \"w\", \"d\"]}}",
+    "computed_answer_sympy": "{'l': 12, 'w': 9, 'd': 15}",
+    "computed_answer": "{'l': '12', 'w': '9', 'd': '15'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The distance from one corner of the bottom face to the opposite corner on the top face (the space diagonal) is 15 inches. What is the height of the box in inches?",
+    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var d = 15]]\n[[var h_sq = d**2 - l**2 - w**2]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "float"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-305-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 9]]\n[[var d = 15]]\n[[var h_sq = d**2 - l**2 - w**2]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "12"
+        },
+        {
+          "name": "w",
+          "expression": "9"
+        },
+        {
+          "name": "d",
+          "expression": "15"
+        },
+        {
+          "name": "h_sq",
+          "expression": "d**2 - l**2 - w**2"
+        },
+        {
+          "name": "h",
+          "expression": "sqrt(h_sq)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "h",
+        "depends_on": [
+          "l",
+          "w",
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"w\", \"expression\": \"9\"}, {\"name\": \"d\", \"expression\": \"15\"}, {\"name\": \"h_sq\", \"expression\": \"d**2 - l**2 - w**2\"}, {\"name\": \"h\", \"expression\": \"sqrt(h_sq)\"}], \"equations\": [], \"question\": {\"target\": \"h\", \"depends_on\": [\"l\", \"w\", \"d\"]}}",
+    "computed_answer_sympy": "{'l': 12, 'w': 9, 'd': 15}",
+    "computed_answer": "{'l': '12', 'w': '9', 'd': '15'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet from the wall, and the top of the ladder touches the wall at a height of 8 feet. How long is the ladder? Round your answer to the nearest tenth if necessary.",
+    "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question c = ['a', 'b']]]",
+    "answer": "10",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-306-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question c = ['a', 'b']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "6"
+        },
+        {
+          "name": "b",
+          "expression": "8"
+        },
+        {
+          "name": "c_squared",
+          "expression": "a**2 + b**2"
+        },
+        {
+          "name": "c",
+          "expression": "c_squared**0.5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "c",
+        "depends_on": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"6\"}, {\"name\": \"b\", \"expression\": \"8\"}, {\"name\": \"c_squared\", \"expression\": \"a**2 + b**2\"}, {\"name\": \"c\", \"expression\": \"c_squared**0.5\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
+    "computed_answer_sympy": "{'a': 6, 'b': 8}",
+    "computed_answer": "{'a': '6', 'b': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The space diagonal (the distance from one corner of the box to the opposite corner through the interior) is 15 inches. Using the Pythagorean Theorem, determine the height of the box in inches.",
+    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 9]]\n[[var diagonal = 15]]\n[[var width_sq = width * width]]\n[[var length_sq = length * length]]\n[[var sum_squares = length_sq + width_sq]]\n[[var height_sq = diagonal * diagonal - sum_squares]]\n[[var height = Math.sqrt(height_sq)]]\n[[question height = ['length', 'width', 'diagonal']]]",
+    "answer": "5.0",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "integer",
+      "decimal"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-307-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 9]]\n[[var diagonal = 15]]\n[[var width_sq = width * width]]\n[[var length_sq = length * length]]\n[[var sum_squares = length_sq + width_sq]]\n[[var height_sq = diagonal * diagonal - sum_squares]]\n[[var height = Math.sqrt(height_sq)]]\n[[question height = ['length', 'width', 'diagonal']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "12"
+        },
+        {
+          "name": "width",
+          "expression": "9"
+        },
+        {
+          "name": "diagonal",
+          "expression": "15"
+        },
+        {
+          "name": "width_sq",
+          "expression": "width * width"
+        },
+        {
+          "name": "length_sq",
+          "expression": "length * length"
+        },
+        {
+          "name": "sum_squares",
+          "expression": "length_sq + width_sq"
+        },
+        {
+          "name": "height_sq",
+          "expression": "diagonal * diagonal - sum_squares"
+        },
+        {
+          "name": "height",
+          "expression": "Math.sqrt(height_sq)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "height",
+        "depends_on": [
+          "length",
+          "width",
+          "diagonal"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"9\"}, {\"name\": \"diagonal\", \"expression\": \"15\"}, {\"name\": \"width_sq\", \"expression\": \"width * width\"}, {\"name\": \"length_sq\", \"expression\": \"length * length\"}, {\"name\": \"sum_squares\", \"expression\": \"length_sq + width_sq\"}, {\"name\": \"height_sq\", \"expression\": \"diagonal * diagonal - sum_squares\"}, {\"name\": \"height\", \"expression\": \"Math.sqrt(height_sq)\"}], \"equations\": [], \"question\": {\"target\": \"height\", \"depends_on\": [\"length\", \"width\", \"diagonal\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'Symbol' object has no attribute 'sqrt'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A ladder leans against a vertical wall. The base of the ladder is 6 feet away from the wall, and the top of the ladder reaches 8 feet up the wall. Assuming the ladder, the wall, and the ground form a right triangle, what is the length of the ladder in feet?",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"base\", \"value\": \"6\"},\n    {\"name\": \"height\", \"value\": \"8\"}\n  ],\n  \"question_target\": \"hypotenuse\",\n  \"logic\": \"Find the square root of (6^2 + 8^2)\"\n}",
+    "answer": "10",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-308-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"base\", \"value\": \"6\"},\n    {\"name\": \"height\", \"value\": \"8\"}\n  ],\n  \"question_target\": \"hypotenuse\",\n  \"logic\": \"Find the square root of (6^2 + 8^2)\"\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"base\", \"value\": \"6\"},\\n    {\"name\": \"height\", \"value\": \"8\"}\\n  ],\\n  \"question_target\": \"hypotenuse\",\\n  \"logic\": \"Find the square root of (6^2 + 8^2)\"\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A right triangle has legs measuring 9 units and 12 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse. Round your answer to the nearest tenth if necessary.",
+    "new_symbolic_struct": "[[var a = 9]]\n[[var b = 12]]\n[[var c_sq = a * a + b * b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+    "answer": "15.0",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number",
+      "string"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-309-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 9]]\n[[var b = 12]]\n[[var c_sq = a * a + b * b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "9"
+        },
+        {
+          "name": "b",
+          "expression": "12"
+        },
+        {
+          "name": "c_sq",
+          "expression": "a * a + b * b"
+        },
+        {
+          "name": "c",
+          "expression": "sqrt(c_sq)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "c",
+        "depends_on": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"9\"}, {\"name\": \"b\", \"expression\": \"12\"}, {\"name\": \"c_sq\", \"expression\": \"a * a + b * b\"}, {\"name\": \"c\", \"expression\": \"sqrt(c_sq)\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
+    "computed_answer_sympy": "{'a': 9, 'b': 12}",
+    "computed_answer": "{'a': '9', 'b': '12'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular box has a length of 9 inches, a width of 40 inches, and a height of 9 inches. Calculate the length of the space diagonal (the straight line distance from one corner of the box to the opposite corner). Round your answer to the nearest hundredth if necessary.",
+    "new_symbolic_struct": "[[var l = 9]]\n[[var w = 40]]\n[[var h = 9]]\n[[var d_sq = w**2 + h**2]]\n[[var diagonal_bottom = sqrt(d_sq)]]\n[[var final_ans = sqrt(l**2 + diagonal_bottom**2)]]\n[[question final_ans = ['l', 'w', 'h']]]",
+    "answer": "41.36",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "B",
+    "standard_num": "7",
+    "standard": "8.G.B.7",
+    "tag": "socratic original problem",
+    "id": "8.G.B.7-310-0",
+    "standard_full": "8.G.B.7",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var l = 9]]\n[[var w = 40]]\n[[var h = 9]]\n[[var d_sq = w**2 + h**2]]\n[[var diagonal_bottom = sqrt(d_sq)]]\n[[var final_ans = sqrt(l**2 + diagonal_bottom**2)]]\n[[question final_ans = ['l', 'w', 'h']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "9"
+        },
+        {
+          "name": "w",
+          "expression": "40"
+        },
+        {
+          "name": "h",
+          "expression": "9"
+        },
+        {
+          "name": "d_sq",
+          "expression": "w**2 + h**2"
+        },
+        {
+          "name": "diagonal_bottom",
+          "expression": "sqrt(d_sq)"
+        },
+        {
+          "name": "final_ans",
+          "expression": "sqrt(l**2 + diagonal_bottom**2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "final_ans",
+        "depends_on": [
+          "l",
+          "w",
+          "h"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"9\"}, {\"name\": \"w\", \"expression\": \"40\"}, {\"name\": \"h\", \"expression\": \"9\"}, {\"name\": \"d_sq\", \"expression\": \"w**2 + h**2\"}, {\"name\": \"diagonal_bottom\", \"expression\": \"sqrt(d_sq)\"}, {\"name\": \"final_ans\", \"expression\": \"sqrt(l**2 + diagonal_bottom**2)\"}], \"equations\": [], \"question\": {\"target\": \"final_ans\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
+    "computed_answer_sympy": "{'l': 9, 'w': 40, 'h': 9}",
+    "computed_answer": "{'l': '9', 'w': '40', 'h': '9'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

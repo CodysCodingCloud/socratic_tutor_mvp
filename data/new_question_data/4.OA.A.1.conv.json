@@ -1,0 +1,666 @@
+[
+  {
+    "statement": "A library has 48 books on a shelf. Another shelf has 6 fewer books than the first shelf. If we have 3 such pairs of shelves, each with the same number of books as described, how many total books are there? First, determine the relationship between the number of books on the two shelves in one pair by interpreting the difference as a comparison.",
+    "new_symbolic_struct": "[[var shelf1 = 48]][[var shelf2 = shelf1 - 6]][[var diff = shelf1 - shelf2]][[var total_per_pair = shelf1 + shelf2]][[var num_pairs = 3]][[var total_books = num_pairs * total_per_pair]][[question total_books = ['shelf1', 'shelf2']]]",
+    "answer": "198",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-300-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var shelf1 = 48]][[var shelf2 = shelf1 - 6]][[var diff = shelf1 - shelf2]][[var total_per_pair = shelf1 + shelf2]][[var num_pairs = 3]][[var total_books = num_pairs * total_per_pair]][[question total_books = ['shelf1', 'shelf2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "shelf1",
+          "expression": "48"
+        },
+        {
+          "name": "shelf2",
+          "expression": "shelf1 - 6"
+        },
+        {
+          "name": "diff",
+          "expression": "shelf1 - shelf2"
+        },
+        {
+          "name": "total_per_pair",
+          "expression": "shelf1 + shelf2"
+        },
+        {
+          "name": "num_pairs",
+          "expression": "3"
+        },
+        {
+          "name": "total_books",
+          "expression": "num_pairs * total_per_pair"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_books",
+        "depends_on": [
+          "shelf1",
+          "shelf2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shelf1\", \"expression\": \"48\"}, {\"name\": \"shelf2\", \"expression\": \"shelf1 - 6\"}, {\"name\": \"diff\", \"expression\": \"shelf1 - shelf2\"}, {\"name\": \"total_per_pair\", \"expression\": \"shelf1 + shelf2\"}, {\"name\": \"num_pairs\", \"expression\": \"3\"}, {\"name\": \"total_books\", \"expression\": \"num_pairs * total_per_pair\"}], \"equations\": [], \"question\": {\"target\": \"total_books\", \"depends_on\": [\"shelf1\", \"shelf2\"]}}",
+    "computed_answer_sympy": "{'shelf1': 48, 'shelf2': 42}",
+    "computed_answer": "{'shelf1': '48', 'shelf2': '42'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A jar contains 48 marbles. The number of marbles in a smaller bag is 6 times the number of marbles in the jar divided by 2. How many marbles are in the bag?",
+    "new_symbolic_struct": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question bag_count = ['jar_count', 'divisor', 'multiplier']]]",
+    "answer": "144",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-301-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question bag_count = ['jar_count', 'divisor', 'multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "jar_count",
+          "expression": "48"
+        },
+        {
+          "name": "divisor",
+          "expression": "2"
+        },
+        {
+          "name": "multiplier",
+          "expression": "6"
+        },
+        {
+          "name": "intermediate",
+          "expression": "jar_count / divisor"
+        },
+        {
+          "name": "bag_count",
+          "expression": "multiplier * intermediate"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "bag_count",
+        "depends_on": [
+          "jar_count",
+          "divisor",
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"jar_count\", \"expression\": \"48\"}, {\"name\": \"divisor\", \"expression\": \"2\"}, {\"name\": \"multiplier\", \"expression\": \"6\"}, {\"name\": \"intermediate\", \"expression\": \"jar_count / divisor\"}, {\"name\": \"bag_count\", \"expression\": \"multiplier * intermediate\"}], \"equations\": [], \"question\": {\"target\": \"bag_count\", \"depends_on\": [\"jar_count\", \"divisor\", \"multiplier\"]}}",
+    "computed_answer_sympy": "{'jar_count': 48, 'divisor': 2, 'multiplier': 6}",
+    "computed_answer": "{'jar_count': '48', 'divisor': '2', 'multiplier': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A box contains 24 apples. There are 6 oranges in another box. How many times as many apples are there as oranges? Write your answer as a multiplication equation.",
+    "new_symbolic_struct": "[[var apples = 24]]\n[[var oranges = 6]]\n[[var factor = apples / oranges]]\n[[question target = 'factor * oranges = apples', dependencies = ['apples', 'oranges']]]",
+    "answer": "4 times as many (or 4 x 6 = 24)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "multiple_choice"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-302-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 24]]\n[[var oranges = 6]]\n[[var factor = apples / oranges]]\n[[question target = 'factor * oranges = apples', dependencies = ['apples', 'oranges']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "24"
+        },
+        {
+          "name": "oranges",
+          "expression": "6"
+        },
+        {
+          "name": "factor",
+          "expression": "apples / oranges"
+        }
+      ],
+      "equations": [
+        {
+          "lhs": "target",
+          "rhs": "'factor * oranges = apples', dependencies"
+        }
+      ],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "apples",
+          "oranges"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"24\"}, {\"name\": \"oranges\", \"expression\": \"6\"}, {\"name\": \"factor\", \"expression\": \"apples / oranges\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'factor * oranges = apples', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"apples\", \"oranges\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SympifyError: Sympify of expression 'could not parse 'factor * oranges = apples'' failed, because of exception being raised:\nSyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school library has 48 books on the history shelf. The number of books on the science shelf is 6 times the number of books on the history shelf. How many books are on the science shelf?",
+    "new_symbolic_struct": "[[var h = 48]]\n[[var multiplier = 6]]\n[[var s = h * multiplier]]\n[[question s = ['h', 'multiplier']]]",
+    "answer": "288",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-303-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var h = 48]]\n[[var multiplier = 6]]\n[[var s = h * multiplier]]\n[[question s = ['h', 'multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "h",
+          "expression": "48"
+        },
+        {
+          "name": "multiplier",
+          "expression": "6"
+        },
+        {
+          "name": "s",
+          "expression": "h * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "s",
+        "depends_on": [
+          "h",
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"48\"}, {\"name\": \"multiplier\", \"expression\": \"6\"}, {\"name\": \"s\", \"expression\": \"h * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"s\", \"depends_on\": [\"h\", \"multiplier\"]}}",
+    "computed_answer_sympy": "{'h': 48, 'multiplier': 6}",
+    "computed_answer": "{'h': '48', 'multiplier': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The number of students in Class A is 24. The number of students in Class B is 6. How many times as many students are in Class A compared to Class B?",
+    "new_symbolic_struct": "[[var classA = 24]]\n[[var classB = 6]]\n[[var ratio = classA / classB]]\n[[question ratio = ['classA', 'classB']]]",
+    "answer": "4",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-304-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var classA = 24]]\n[[var classB = 6]]\n[[var ratio = classA / classB]]\n[[question ratio = ['classA', 'classB']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "classA",
+          "expression": "24"
+        },
+        {
+          "name": "classB",
+          "expression": "6"
+        },
+        {
+          "name": "ratio",
+          "expression": "classA / classB"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "ratio",
+        "depends_on": [
+          "classA",
+          "classB"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"classA\", \"expression\": \"24\"}, {\"name\": \"classB\", \"expression\": \"6\"}, {\"name\": \"ratio\", \"expression\": \"classA / classB\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"classA\", \"classB\"]}}",
+    "computed_answer_sympy": "{'classA': 24, 'classB': 6}",
+    "computed_answer": "{'classA': '24', 'classB': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school has a collection of red pencils and blue pencils. There are 45 red pencils in total, and this amount is exactly 9 times the number of blue pencils. How many blue pencils are there?",
+    "new_symbolic_struct": "[[var red_pencils = 45]]\n[[var multiple = 9]]\n[[var equation = red_pencils / multiple]]\n[[question equation = ['red_pencils', 'multiple']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "fraction"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-305-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var red_pencils = 45]]\n[[var multiple = 9]]\n[[var equation = red_pencils / multiple]]\n[[question equation = ['red_pencils', 'multiple']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_pencils",
+          "expression": "45"
+        },
+        {
+          "name": "multiple",
+          "expression": "9"
+        },
+        {
+          "name": "equation",
+          "expression": "red_pencils / multiple"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "equation",
+        "depends_on": [
+          "red_pencils",
+          "multiple"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_pencils\", \"expression\": \"45\"}, {\"name\": \"multiple\", \"expression\": \"9\"}, {\"name\": \"equation\", \"expression\": \"red_pencils / multiple\"}], \"equations\": [], \"question\": {\"target\": \"equation\", \"depends_on\": [\"red_pencils\", \"multiple\"]}}",
+    "computed_answer_sympy": "{'red_pencils': 45, 'multiple': 9}",
+    "computed_answer": "{'red_pencils': '45', 'multiple': '9'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school has 64 students in the library on Friday. On Saturday, the number of students is 8 times as many as on Friday. How many students are in the library on Saturday?",
+    "new_symbolic_struct": "[[var friday_students = 64]]\n[[var multiplier = 8]]\n[[var saturday_students = friday_students * multiplier]]\n[[question saturday_students = ['friday_students', 'multiplier']]]",
+    "answer": "512",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "512",
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-306-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var friday_students = 64]]\n[[var multiplier = 8]]\n[[var saturday_students = friday_students * multiplier]]\n[[question saturday_students = ['friday_students', 'multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "friday_students",
+          "expression": "64"
+        },
+        {
+          "name": "multiplier",
+          "expression": "8"
+        },
+        {
+          "name": "saturday_students",
+          "expression": "friday_students * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "saturday_students",
+        "depends_on": [
+          "friday_students",
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"friday_students\", \"expression\": \"64\"}, {\"name\": \"multiplier\", \"expression\": \"8\"}, {\"name\": \"saturday_students\", \"expression\": \"friday_students * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"saturday_students\", \"depends_on\": [\"friday_students\", \"multiplier\"]}}",
+    "computed_answer_sympy": "{'friday_students': 64, 'multiplier': 8}",
+    "computed_answer": "{'friday_students': '64', 'multiplier': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 48 apples in a basket. If you divide these apples into equal groups of 6, how many groups will there be? Write this relationship as an equation where the number of groups is represented by 'g'.",
+    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_apples / group_size]]\n[[question num_groups = ['total_apples', 'group_size']]]",
+    "answer": "8",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "8",
+      "\"8\"",
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-307-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_apples / group_size]]\n[[question num_groups = ['total_apples', 'group_size']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_apples",
+          "expression": "48"
+        },
+        {
+          "name": "group_size",
+          "expression": "6"
+        },
+        {
+          "name": "num_groups",
+          "expression": "total_apples / group_size"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "num_groups",
+        "depends_on": [
+          "total_apples",
+          "group_size"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"group_size\", \"expression\": \"6\"}, {\"name\": \"num_groups\", \"expression\": \"total_apples / group_size\"}], \"equations\": [], \"question\": {\"target\": \"num_groups\", \"depends_on\": [\"total_apples\", \"group_size\"]}}",
+    "computed_answer_sympy": "{'total_apples': 48, 'group_size': 6}",
+    "computed_answer": "{'total_apples': '48', 'group_size': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 3 boxes of crayons. Each box contains 4 crayons. If she puts all the crayons into one long row, how many times as many crayons does she have in 3 boxes compared to just 1 box? Write your answer as a multiplication equation.",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"crayons_per_box\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"total_crayons\",\n      \"expression\": \"boxes * crayons_per_box\"\n    }\n  ],\n  \"question\": [\n    \"total_crayons / crayons_per_box = ?\",\n    \"? = boxes times as many as 1 box\"\n  ]\n}",
+    "answer": "35 = 5 x 7",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "equation",
+      "text"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-308-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"crayons_per_box\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"total_crayons\",\n      \"expression\": \"boxes * crayons_per_box\"\n    }\n  ],\n  \"question\": [\n    \"total_crayons / crayons_per_box = ?\",\n    \"? = boxes times as many as 1 box\"\n  ]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"boxes\",\\n      \"value\": \"3\"\\n    },\\n    {\\n      \"name\": \"crayons_per_box\",\\n      \"value\": \"4\"\\n    },\\n    {\\n      \"name\": \"total_crayons\",\\n      \"expression\": \"boxes * crayons_per_box\"\\n    }\\n  ],\\n  \"question\": [\\n    \"total_crayons / crayons_per_box = ?\",\\n    \"? = boxes times as many as 1 box\"\\n  ]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Interpret the equation 48 = 6 x 8 as a comparison. Complete the sentence: '48 is _ times as many as 8.'",
+    "new_symbolic_struct": "[[var total = 48]]\n[[var factor1 = 6]]\n[[var factor2 = 8]]\n[[var missing_factor = total / factor2]]\n[[question missing_factor = ['factor1', 'factor2']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-309-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total = 48]]\n[[var factor1 = 6]]\n[[var factor2 = 8]]\n[[var missing_factor = total / factor2]]\n[[question missing_factor = ['factor1', 'factor2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "48"
+        },
+        {
+          "name": "factor1",
+          "expression": "6"
+        },
+        {
+          "name": "factor2",
+          "expression": "8"
+        },
+        {
+          "name": "missing_factor",
+          "expression": "total / factor2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "missing_factor",
+        "depends_on": [
+          "factor1",
+          "factor2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"48\"}, {\"name\": \"factor1\", \"expression\": \"6\"}, {\"name\": \"factor2\", \"expression\": \"8\"}, {\"name\": \"missing_factor\", \"expression\": \"total / factor2\"}], \"equations\": [], \"question\": {\"target\": \"missing_factor\", \"depends_on\": [\"factor1\", \"factor2\"]}}",
+    "computed_answer_sympy": "{'factor1': 6, 'factor2': 8}",
+    "computed_answer": "{'factor1': '6', 'factor2': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 35 apples. She wants to pack them into boxes so that each box holds exactly 7 apples. How many times as many apples are in Sarah's total pile compared to one full box? Write your answer as an equation in the form: Total = (Factor) × One Box.",
+    "new_symbolic_struct": "[[var total_apples = 35]]\n[[var apples_per_box = 7]]\n[[var factor = total_apples / apples_per_box]]\n[[question factor = ['total_apples', 'apples_per_box']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "4.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "4.OA.A.1-310-0",
+    "standard_full": "4.OA.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_apples = 35]]\n[[var apples_per_box = 7]]\n[[var factor = total_apples / apples_per_box]]\n[[question factor = ['total_apples', 'apples_per_box']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_apples",
+          "expression": "35"
+        },
+        {
+          "name": "apples_per_box",
+          "expression": "7"
+        },
+        {
+          "name": "factor",
+          "expression": "total_apples / apples_per_box"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "factor",
+        "depends_on": [
+          "total_apples",
+          "apples_per_box"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"35\"}, {\"name\": \"apples_per_box\", \"expression\": \"7\"}, {\"name\": \"factor\", \"expression\": \"total_apples / apples_per_box\"}], \"equations\": [], \"question\": {\"target\": \"factor\", \"depends_on\": [\"total_apples\", \"apples_per_box\"]}}",
+    "computed_answer_sympy": "{'total_apples': 35, 'apples_per_box': 7}",
+    "computed_answer": "{'total_apples': '35', 'apples_per_box': '7'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

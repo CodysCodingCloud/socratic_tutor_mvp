@@ -1,0 +1,598 @@
+[
+  {
+    "statement": "Maria has 3 quarters, 2 dimes, and 1 nickel in her piggy bank. She wants to buy a toy that costs $0.75. Does she have enough money? If yes, how much change will she receive? If no, how much more money does she need?",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"quarters\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"dimes\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"nickels\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.75\n    },\n    {\n      \"name\": \"quarter_val\",\n      \"value\": 0.25\n    },\n    {\n      \"name\": \"dime_val\",\n      \"value\": 0.10\n    },\n    {\n      \"name\": \"nickel_val\",\n      \"value\": 0.05\n    },\n    {\n      \"name\": \"total_money\",\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\n    },\n    {\n      \"name\": \"is_enough\",\n      \"expression\": \"total_money >= cost\"\n    },\n    {\n      \"name\": \"change\",\n      \"expression\": \"total_money - cost\"\n    }\n  ],\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\n}",
+    "answer": "0.25",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-300-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"quarters\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"dimes\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"nickels\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.75\n    },\n    {\n      \"name\": \"quarter_val\",\n      \"value\": 0.25\n    },\n    {\n      \"name\": \"dime_val\",\n      \"value\": 0.10\n    },\n    {\n      \"name\": \"nickel_val\",\n      \"value\": 0.05\n    },\n    {\n      \"name\": \"total_money\",\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\n    },\n    {\n      \"name\": \"is_enough\",\n      \"expression\": \"total_money >= cost\"\n    },\n    {\n      \"name\": \"change\",\n      \"expression\": \"total_money - cost\"\n    }\n  ],\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"quarters\",\\n      \"value\": 3\\n    },\\n    {\\n      \"name\": \"dimes\",\\n      \"value\": 2\\n    },\\n    {\\n      \"name\": \"nickels\",\\n      \"value\": 1\\n    },\\n    {\\n      \"name\": \"cost\",\\n      \"value\": 0.75\\n    },\\n    {\\n      \"name\": \"quarter_val\",\\n      \"value\": 0.25\\n    },\\n    {\\n      \"name\": \"dime_val\",\\n      \"value\": 0.10\\n    },\\n    {\\n      \"name\": \"nickel_val\",\\n      \"value\": 0.05\\n    },\\n    {\\n      \"name\": \"total_money\",\\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\\n    },\\n    {\\n      \"name\": \"is_enough\",\\n      \"expression\": \"total_money >= cost\"\\n    },\\n    {\\n      \"name\": \"change\",\\n      \"expression\": \"total_money - cost\"\\n    }\\n  ],\\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 3 quarters. She finds 2 dimes in her pocket. How much money does she have in total? Use $ to represent dollars and c to represent cents.",
+    "new_symbolic_struct": "[[var quarters_count = 3]][[var dimes_count = 2]][[var quarter_value = 25]][[var dime_value = 10]][[var total_cents = (quarters_count * quarter_value) + (dimes_count * dime_value)]][[question total_cents = ['quarters_count', 'quarter_value', 'dimes_count', 'dime_value']]]",
+    "answer": "95c",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "95c",
+      "95 cents",
+      "string"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-301-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var quarters_count = 3]][[var dimes_count = 2]][[var quarter_value = 25]][[var dime_value = 10]][[var total_cents = (quarters_count * quarter_value) + (dimes_count * dime_value)]][[question total_cents = ['quarters_count', 'quarter_value', 'dimes_count', 'dime_value']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "quarters_count",
+          "expression": "3"
+        },
+        {
+          "name": "dimes_count",
+          "expression": "2"
+        },
+        {
+          "name": "quarter_value",
+          "expression": "25"
+        },
+        {
+          "name": "dime_value",
+          "expression": "10"
+        },
+        {
+          "name": "total_cents",
+          "expression": "(quarters_count * quarter_value) + (dimes_count * dime_value)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_cents",
+        "depends_on": [
+          "quarters_count",
+          "quarter_value",
+          "dimes_count",
+          "dime_value"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"quarters_count\", \"expression\": \"3\"}, {\"name\": \"dimes_count\", \"expression\": \"2\"}, {\"name\": \"quarter_value\", \"expression\": \"25\"}, {\"name\": \"dime_value\", \"expression\": \"10\"}, {\"name\": \"total_cents\", \"expression\": \"(quarters_count * quarter_value) + (dimes_count * dime_value)\"}], \"equations\": [], \"question\": {\"target\": \"total_cents\", \"depends_on\": [\"quarters_count\", \"quarter_value\", \"dimes_count\", \"dime_value\"]}}",
+    "computed_answer_sympy": "{'quarters_count': 3, 'quarter_value': 25, 'dimes_count': 2, 'dime_value': 10}",
+    "computed_answer": "{'quarters_count': '3', 'quarter_value': '25', 'dimes_count': '2', 'dime_value': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Liam has 2 dimes and 3 pennies in his pocket. His sister gives him 1 dime and 4 pennies. How much money does Liam have now? Show your answer using the $ sign for dollars and the c symbol for cents.",
+    "new_symbolic_struct": "[[var initial_dimes = 2]][[var initial_pennies = 3]][[var given_dimes = 1]][[var given_pennies = 4]][[var total_dimes = initial_dimes + given_dimes]][[var total_pennies = initial_pennies + given_pennies]][[question total_cents = (total_dimes * 10) + total_pennies]]",
+    "answer": "35",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole_number"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-302-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var initial_dimes = 2]][[var initial_pennies = 3]][[var given_dimes = 1]][[var given_pennies = 4]][[var total_dimes = initial_dimes + given_dimes]][[var total_pennies = initial_pennies + given_pennies]][[question total_cents = (total_dimes * 10) + total_pennies]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: total_cents = (total_dimes * 10) + total_pennies",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has a collection of coins. She has 2 quarters, 3 dimes, and 1 nickel. How much money does she have in total? Express your answer using the dollar sign ($).",
+    "new_symbolic_struct": "[[var q_count = 2]][[var d_count = 3]][[var n_count = 1]][[var q_value = 0.25]][[var d_value = 0.10]][[var n_value = 0.05]][[var total_quarters = q_count * q_value]][[var total_dimes = d_count * d_value]][[var total_nickels = n_count * n_value]][[var total_money = total_quarters + total_dimes + total_nickels]]",
+    "answer": "$0.95",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "$0.95",
+      "0.95",
+      "string"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-303-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var q_count = 2]][[var d_count = 3]][[var n_count = 1]][[var q_value = 0.25]][[var d_value = 0.10]][[var n_value = 0.05]][[var total_quarters = q_count * q_value]][[var total_dimes = d_count * d_value]][[var total_nickels = n_count * n_value]][[var total_money = total_quarters + total_dimes + total_nickels]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Liam has a jar of coins containing 3 dimes and 2 nickels. His sister gives him another 4 dimes and 1 nickel. How much money does Liam have now in total? Use the $ symbol for dollars.",
+    "new_symbolic_struct": "[[var dimes_initial = 3]]\n[[var nickels_initial = 2]]\n[[var dimes_added = 4]]\n[[var nickels_added = 1]]\n[[var dimes_total = dimes_initial + dimes_added]]\n[[var nickels_total = nickels_initial + nickels_added]]\n[[var amount_dimes = dimes_total * 0.10]]\n[[var amount_nickels = nickels_total * 0.05]]\n[[var total_cents = amount_dimes + amount_nickels]]\n[[question total_dollars = ['total_cents']]]",
+    "answer": "85",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-304-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var dimes_initial = 3]]\n[[var nickels_initial = 2]]\n[[var dimes_added = 4]]\n[[var nickels_added = 1]]\n[[var dimes_total = dimes_initial + dimes_added]]\n[[var nickels_total = nickels_initial + nickels_added]]\n[[var amount_dimes = dimes_total * 0.10]]\n[[var amount_nickels = nickels_total * 0.05]]\n[[var total_cents = amount_dimes + amount_nickels]]\n[[question total_dollars = ['total_cents']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "dimes_initial",
+          "expression": "3"
+        },
+        {
+          "name": "nickels_initial",
+          "expression": "2"
+        },
+        {
+          "name": "dimes_added",
+          "expression": "4"
+        },
+        {
+          "name": "nickels_added",
+          "expression": "1"
+        },
+        {
+          "name": "dimes_total",
+          "expression": "dimes_initial + dimes_added"
+        },
+        {
+          "name": "nickels_total",
+          "expression": "nickels_initial + nickels_added"
+        },
+        {
+          "name": "amount_dimes",
+          "expression": "dimes_total * 0.10"
+        },
+        {
+          "name": "amount_nickels",
+          "expression": "nickels_total * 0.05"
+        },
+        {
+          "name": "total_cents",
+          "expression": "amount_dimes + amount_nickels"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_dollars",
+        "depends_on": [
+          "total_cents"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dimes_initial\", \"expression\": \"3\"}, {\"name\": \"nickels_initial\", \"expression\": \"2\"}, {\"name\": \"dimes_added\", \"expression\": \"4\"}, {\"name\": \"nickels_added\", \"expression\": \"1\"}, {\"name\": \"dimes_total\", \"expression\": \"dimes_initial + dimes_added\"}, {\"name\": \"nickels_total\", \"expression\": \"nickels_initial + nickels_added\"}, {\"name\": \"amount_dimes\", \"expression\": \"dimes_total * 0.10\"}, {\"name\": \"amount_nickels\", \"expression\": \"nickels_total * 0.05\"}, {\"name\": \"total_cents\", \"expression\": \"amount_dimes + amount_nickels\"}], \"equations\": [], \"question\": {\"target\": \"total_dollars\", \"depends_on\": [\"total_cents\"]}}",
+    "computed_answer_sympy": "17/20",
+    "computed_answer": "17/20",
+    "computed_answer_fraction": "17/20",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Exact mismatch: source 85, computed 17/20",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Tom has 3 quarters in his pocket. He wants to buy a toy that costs $1.25. How much more money does Tom need to have exactly $1.25?",
+    "new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question needed_amount = ['current_money', 'target_amount']]]",
+    "answer": "0.00",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-305-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question needed_amount = ['current_money', 'target_amount']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "q_value",
+          "expression": "0.25"
+        },
+        {
+          "name": "num_quarters",
+          "expression": "3"
+        },
+        {
+          "name": "current_money",
+          "expression": "q_value * num_quarters"
+        },
+        {
+          "name": "target_amount",
+          "expression": "1.25"
+        },
+        {
+          "name": "needed_amount",
+          "expression": "target_amount - current_money"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "needed_amount",
+        "depends_on": [
+          "current_money",
+          "target_amount"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"q_value\", \"expression\": \"0.25\"}, {\"name\": \"num_quarters\", \"expression\": \"3\"}, {\"name\": \"current_money\", \"expression\": \"q_value * num_quarters\"}, {\"name\": \"target_amount\", \"expression\": \"1.25\"}, {\"name\": \"needed_amount\", \"expression\": \"target_amount - current_money\"}], \"equations\": [], \"question\": {\"target\": \"needed_amount\", \"depends_on\": [\"current_money\", \"target_amount\"]}}",
+    "computed_answer_sympy": "{'current_money': 3/4, 'target_amount': 5/4}",
+    "computed_answer": "{'current_money': '3/4', 'target_amount': '5/4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Liam has a nickel and a penny in his pocket. He goes to a store and buys a sticker that costs 6 cents. How much more money does Liam need to pay for the sticker?",
+    "new_symbolic_struct": "[[var nickel = 5]]\n[[var penny = 1]]\n[[var total_current = nickel + penny]]\n[[var sticker_cost = 6]]\n[[var needed_money = sticker_cost - total_current]]\n[[question needed_money = ['sticker_cost', 'total_current']]]",
+    "answer": "-0.05",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "integer",
+      "rational_number"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-306-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var nickel = 5]]\n[[var penny = 1]]\n[[var total_current = nickel + penny]]\n[[var sticker_cost = 6]]\n[[var needed_money = sticker_cost - total_current]]\n[[question needed_money = ['sticker_cost', 'total_current']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "nickel",
+          "expression": "5"
+        },
+        {
+          "name": "penny",
+          "expression": "1"
+        },
+        {
+          "name": "total_current",
+          "expression": "nickel + penny"
+        },
+        {
+          "name": "sticker_cost",
+          "expression": "6"
+        },
+        {
+          "name": "needed_money",
+          "expression": "sticker_cost - total_current"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "needed_money",
+        "depends_on": [
+          "sticker_cost",
+          "total_current"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"nickel\", \"expression\": \"5\"}, {\"name\": \"penny\", \"expression\": \"1\"}, {\"name\": \"total_current\", \"expression\": \"nickel + penny\"}, {\"name\": \"sticker_cost\", \"expression\": \"6\"}, {\"name\": \"needed_money\", \"expression\": \"sticker_cost - total_current\"}], \"equations\": [], \"question\": {\"target\": \"needed_money\", \"depends_on\": [\"sticker_cost\", \"total_current\"]}}",
+    "computed_answer_sympy": "{'sticker_cost': 6, 'total_current': 6}",
+    "computed_answer": "{'sticker_cost': '6', 'total_current': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Liam has 3 dimes and 2 nickels. How much money does he have in total? Use the symbol $ for dollars and c for cents in your answer.",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"dimes\",\n      \"value_expr\": \"3\"\n    },\n    {\n      \"name\": \"nickels\",\n      \"value_expr\": \"2\"\n    },\n    {\n      \"name\": \"value_dime\",\n      \"expr\": \"10\"\n    },\n    {\n      \"name\": \"value_nickel\",\n      \"expr\": \"5\"\n    },\n    {\n      \"name\": \"total_cents\",\n      \"expr\": \"dimes * value_dime + nickels * value_nickel\"\n    }\n  ],\n  \"question\": \"total_cents = ['dimes', 'nickels', 'value_dime', 'value_nickel']\"\n}",
+    "answer": "50",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "fraction"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-307-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"dimes\",\n      \"value_expr\": \"3\"\n    },\n    {\n      \"name\": \"nickels\",\n      \"value_expr\": \"2\"\n    },\n    {\n      \"name\": \"value_dime\",\n      \"expr\": \"10\"\n    },\n    {\n      \"name\": \"value_nickel\",\n      \"expr\": \"5\"\n    },\n    {\n      \"name\": \"total_cents\",\n      \"expr\": \"dimes * value_dime + nickels * value_nickel\"\n    }\n  ],\n  \"question\": \"total_cents = ['dimes', 'nickels', 'value_dime', 'value_nickel']\"\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"dimes\",\\n      \"value_expr\": \"3\"\\n    },\\n    {\\n      \"name\": \"nickels\",\\n      \"value_expr\": \"2\"\\n    },\\n    {\\n      \"name\": \"value_dime\",\\n      \"expr\": \"10\"\\n    },\\n    {\\n      \"name\": \"value_nickel\",\\n      \"expr\": \"5\"\\n    },\\n    {\\n      \"name\": \"total_cents\",\\n      \"expr\": \"dimes * value_dime + nickels * value_nickel\"\\n    }\\n  ],\\n  \"question\": \"total_cents = [\\'dimes\\', \\'nickels\\', \\'value_dime\\', \\'value_nickel\\']\"\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 2 quarters and 1 nickel in her piggy bank. Her brother gives her 3 more dimes. How much money does she have now? Write your answer using the $ symbol (e.g., $0.55).",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"quarters\", \"value\": 2},\n    {\"name\": \"nickel\", \"value\": 1},\n    {\"name\": \"dimes\", \"value\": 3},\n    {\"name\": \"total_cents\", \"expression\": \"(quarters * 25) + (nickel * 5) + (dimes * 10)\"}\n  ],\n  \"question\": {\n    \"target\": \"total_cents\",\n    \"dependencies\": [\"quarters\", \"nickel\", \"dimes\"]\n  }\n}",
+    "answer": "$0.70",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-308-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"quarters\", \"value\": 2},\n    {\"name\": \"nickel\", \"value\": 1},\n    {\"name\": \"dimes\", \"value\": 3},\n    {\"name\": \"total_cents\", \"expression\": \"(quarters * 25) + (nickel * 5) + (dimes * 10)\"}\n  ],\n  \"question\": {\n    \"target\": \"total_cents\",\n    \"dependencies\": [\"quarters\", \"nickel\", \"dimes\"]\n  }\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"quarters\", \"value\": 2},\\n    {\"name\": \"nickel\", \"value\": 1},\\n    {\"name\": \"dimes\", \"value\": 3},\\n    {\"name\": \"total_cents\", \"expression\": \"(quarters * 25) + (nickel * 5) + (dimes * 10)\"}\\n  ],\\n  \"question\": {\\n    \"target\": \"total_cents\",\\n    \"dependencies\": [\"quarters\", \"nickel\", \"dimes\"]\\n  }\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sam has $1.25 in his pocket. He wants to buy a toy that costs 95 cents. How much more money does Sam need to pay for the toy?",
+    "new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question needed = ['initial_money', 'cost']]]",
+    "answer": "-0.30",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "-0.30",
+      "-30/100",
+      "-3/10",
+      "decimal"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-309-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question needed = ['initial_money', 'cost']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_money",
+          "expression": "1.25"
+        },
+        {
+          "name": "cost",
+          "expression": "0.95"
+        },
+        {
+          "name": "needed",
+          "expression": "cost - initial_money"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "needed",
+        "depends_on": [
+          "initial_money",
+          "cost"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_money\", \"expression\": \"1.25\"}, {\"name\": \"cost\", \"expression\": \"0.95\"}, {\"name\": \"needed\", \"expression\": \"cost - initial_money\"}], \"equations\": [], \"question\": {\"target\": \"needed\", \"depends_on\": [\"initial_money\", \"cost\"]}}",
+    "computed_answer_sympy": "{'initial_money': 5/4, 'cost': 19/20}",
+    "computed_answer": "{'initial_money': '5/4', 'cost': '19/20'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Liam has 3 quarters in his pocket. Each quarter is worth $0.25. How much money, in dollars, does Liam have in total?",
+    "new_symbolic_struct": "[[var q = 3]][[var v = 0.25]][[var total = q * v]][[question total = ['q', 'v']]]",
+    "answer": "0.75",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "2.MD.C.8",
+    "tag": "socratic original problem",
+    "id": "2.MD.C.8-310-0",
+    "standard_full": "2.MD.C.8",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var q = 3]][[var v = 0.25]][[var total = q * v]][[question total = ['q', 'v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "q",
+          "expression": "3"
+        },
+        {
+          "name": "v",
+          "expression": "0.25"
+        },
+        {
+          "name": "total",
+          "expression": "q * v"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total",
+        "depends_on": [
+          "q",
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"q\", \"expression\": \"3\"}, {\"name\": \"v\", \"expression\": \"0.25\"}, {\"name\": \"total\", \"expression\": \"q * v\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"q\", \"v\"]}}",
+    "computed_answer_sympy": "{'q': 3, 'v': 1/4}",
+    "computed_answer": "{'q': '3', 'v': '1/4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

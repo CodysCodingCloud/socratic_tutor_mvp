@@ -1,0 +1,708 @@
+[
+  {
+    "statement": "A survey asked 10 students how many hours of homework they completed last week. The responses were: 2, 3, 4, 2, 5, 3, 2, 4, 3, and 5. Calculate the mean (average) number of hours of homework these students completed.",
+    "new_symbolic_struct": "[[var values = [2, 3, 4, 2, 5, 3, 2, 4, 3, 5]]]",
+    "answer": "3.3",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-300-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var values = [2, 3, 4, 2, 5, 3, 2, 4, 3, 5]]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The table below shows the number of books read by five students in their last month. \n\nStudent A: 12 books\nStudent B: 8 books\nStudent C: 15 books\nStudent D: 9 books\nStudent E: 10 books\n\nCalculate the mean (average) number of books read by these five students.",
+    "new_symbolic_struct": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question mean_books = ['sum_books', 'n_students']]]",
+    "answer": "10.8",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "fraction",
+      "mixed_number",
+      "decimal"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-301-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question mean_books = ['sum_books', 'n_students']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s1",
+          "expression": "12"
+        },
+        {
+          "name": "s2",
+          "expression": "8"
+        },
+        {
+          "name": "s3",
+          "expression": "15"
+        },
+        {
+          "name": "s4",
+          "expression": "9"
+        },
+        {
+          "name": "s5",
+          "expression": "10"
+        },
+        {
+          "name": "sum_books",
+          "expression": "s1 + s2 + s3 + s4 + s5"
+        },
+        {
+          "name": "n_students",
+          "expression": "5"
+        },
+        {
+          "name": "mean_books",
+          "expression": "sum_books / n_students"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "mean_books",
+        "depends_on": [
+          "sum_books",
+          "n_students"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s1\", \"expression\": \"12\"}, {\"name\": \"s2\", \"expression\": \"8\"}, {\"name\": \"s3\", \"expression\": \"15\"}, {\"name\": \"s4\", \"expression\": \"9\"}, {\"name\": \"s5\", \"expression\": \"10\"}, {\"name\": \"sum_books\", \"expression\": \"s1 + s2 + s3 + s4 + s5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_books\", \"expression\": \"sum_books / n_students\"}], \"equations\": [], \"question\": {\"target\": \"mean_books\", \"depends_on\": [\"sum_books\", \"n_students\"]}}",
+    "computed_answer_sympy": "{'sum_books': 54, 'n_students': 5}",
+    "computed_answer": "{'sum_books': '54', 'n_students': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The number of hours students spent studying for a math test is shown in the table below:\n\n| Hours Studied | Number of Students |\n| :---: | :---: |\n| 0-2 | 3 |\n| 3-5 | 8 |\n| 6-8 | 12 |\n| 9-11 | 5 |\n\nA student claims that the median number of hours studied is 7. Explain whether this claim is correct or incorrect based on the data in the table.",
+    "new_symbolic_struct": "[[var h_min_1 = 0]]\n[[var h_max_1 = 2]]\n[[var count_1 = 3]]\n[[var h_min_2 = 3]]\n[[var h_max_2 = 5]]\n[[var count_2 = 8]]\n[[var h_min_3 = 6]]\n[[var h_max_3 = 8]]\n[[var count_3 = 12]]\n[[var h_min_4 = 9]]\n[[var h_max_4 = 11]]\n[[var count_4 = 5]]\n[[var total_students = count_1 + count_2 + count_3 + count_4]]\n[[var median_pos = (total_students + 1) / 2]]\n[[question is_claim_correct = ['median_pos', 'count_1', 'count_2', 'count_3']]]",
+    "answer": "Incorrect. The total number of students is 28. The median position is the average of the 14th and 15th values. Since there are 3 students in the first group and 8 in the second, the 14th student is in the 6-8 hour group (cumulative count 11) and the 15th is also in the 6-8 hour group. The median is between 6 and 8 hours, not exactly 7.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-302-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var h_min_1 = 0]]\n[[var h_max_1 = 2]]\n[[var count_1 = 3]]\n[[var h_min_2 = 3]]\n[[var h_max_2 = 5]]\n[[var count_2 = 8]]\n[[var h_min_3 = 6]]\n[[var h_max_3 = 8]]\n[[var count_3 = 12]]\n[[var h_min_4 = 9]]\n[[var h_max_4 = 11]]\n[[var count_4 = 5]]\n[[var total_students = count_1 + count_2 + count_3 + count_4]]\n[[var median_pos = (total_students + 1) / 2]]\n[[question is_claim_correct = ['median_pos', 'count_1', 'count_2', 'count_3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "h_min_1",
+          "expression": "0"
+        },
+        {
+          "name": "h_max_1",
+          "expression": "2"
+        },
+        {
+          "name": "count_1",
+          "expression": "3"
+        },
+        {
+          "name": "h_min_2",
+          "expression": "3"
+        },
+        {
+          "name": "h_max_2",
+          "expression": "5"
+        },
+        {
+          "name": "count_2",
+          "expression": "8"
+        },
+        {
+          "name": "h_min_3",
+          "expression": "6"
+        },
+        {
+          "name": "h_max_3",
+          "expression": "8"
+        },
+        {
+          "name": "count_3",
+          "expression": "12"
+        },
+        {
+          "name": "h_min_4",
+          "expression": "9"
+        },
+        {
+          "name": "h_max_4",
+          "expression": "11"
+        },
+        {
+          "name": "count_4",
+          "expression": "5"
+        },
+        {
+          "name": "total_students",
+          "expression": "count_1 + count_2 + count_3 + count_4"
+        },
+        {
+          "name": "median_pos",
+          "expression": "(total_students + 1) / 2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "is_claim_correct",
+        "depends_on": [
+          "median_pos",
+          "count_1",
+          "count_2",
+          "count_3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h_min_1\", \"expression\": \"0\"}, {\"name\": \"h_max_1\", \"expression\": \"2\"}, {\"name\": \"count_1\", \"expression\": \"3\"}, {\"name\": \"h_min_2\", \"expression\": \"3\"}, {\"name\": \"h_max_2\", \"expression\": \"5\"}, {\"name\": \"count_2\", \"expression\": \"8\"}, {\"name\": \"h_min_3\", \"expression\": \"6\"}, {\"name\": \"h_max_3\", \"expression\": \"8\"}, {\"name\": \"count_3\", \"expression\": \"12\"}, {\"name\": \"h_min_4\", \"expression\": \"9\"}, {\"name\": \"h_max_4\", \"expression\": \"11\"}, {\"name\": \"count_4\", \"expression\": \"5\"}, {\"name\": \"total_students\", \"expression\": \"count_1 + count_2 + count_3 + count_4\"}, {\"name\": \"median_pos\", \"expression\": \"(total_students + 1) / 2\"}], \"equations\": [], \"question\": {\"target\": \"is_claim_correct\", \"depends_on\": [\"median_pos\", \"count_1\", \"count_2\", \"count_3\"]}}",
+    "computed_answer_sympy": "{'median_pos': 29/2, 'count_1': 3, 'count_2': 8, 'count_3': 12}",
+    "computed_answer": "{'median_pos': '29/2', 'count_1': '3', 'count_2': '8', 'count_3': '12'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A survey asked 20 students how many hours they spent on homework last week. The data set is: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. What is the median number of hours spent on homework?",
+    "new_symbolic_struct": "[[var data_set = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]]]",
+    "answer": "10.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-303-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var data_set = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A class surveyed students about how many hours they spent reading last weekend. The results are: 2, 3, 1, 4, 2, 3, 5, 2, 1, 3. If these data represent the number of hours read by each student in a group of 10 students, what is the mean (average) number of hours spent reading for this group?",
+    "new_symbolic_struct": "[[var data = [2, 3, 1, 4, 2, 3, 5, 2, 1, 3]]][[var n = 10]][[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]][[var mean = sum / n]][[question mean = ['sum', 'n']]]",
+    "answer": "2.6",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-304-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var data = [2, 3, 1, 4, 2, 3, 5, 2, 1, 3]]][[var n = 10]][[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]][[var mean = sum / n]][[question mean = ['sum', 'n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "data",
+          "expression": "[2, 3, 1, 4, 2, 3, 5, 2, 1, 3]"
+        },
+        {
+          "name": "n",
+          "expression": "10"
+        },
+        {
+          "name": "sum",
+          "expression": "2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3"
+        },
+        {
+          "name": "mean",
+          "expression": "sum / n"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "mean",
+        "depends_on": [
+          "sum",
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"data\", \"expression\": \"[2, 3, 1, 4, 2, 3, 5, 2, 1, 3]\"}, {\"name\": \"n\", \"expression\": \"10\"}, {\"name\": \"sum\", \"expression\": \"2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3\"}, {\"name\": \"mean\", \"expression\": \"sum / n\"}], \"equations\": [], \"question\": {\"target\": \"mean\", \"depends_on\": [\"sum\", \"n\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The table below shows the number of points scored by five different basketball teams in their first game.\n\nTeam A: 58 points\nTeam B: 62 points\nTeam C: 49 points\nTeam D: 60 points\nTeam E: 58 points\n\nFind the mean (average) number of points scored by these five teams.",
+    "new_symbolic_struct": "[[var teamA = 58]]\n[[var teamB = 62]]\n[[var teamC = 49]]\n[[var teamD = 60]]\n[[var teamE = 58]]\n[[var totalPoints = teamA + teamB + teamC + teamD + teamE]]\n[[var numTeams = 5]]\n[[question meanPoints = ['totalPoints', 'numTeams']]]",
+    "answer": "57.4",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "fraction",
+      "decimal"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-305-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var teamA = 58]]\n[[var teamB = 62]]\n[[var teamC = 49]]\n[[var teamD = 60]]\n[[var teamE = 58]]\n[[var totalPoints = teamA + teamB + teamC + teamD + teamE]]\n[[var numTeams = 5]]\n[[question meanPoints = ['totalPoints', 'numTeams']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "teamA",
+          "expression": "58"
+        },
+        {
+          "name": "teamB",
+          "expression": "62"
+        },
+        {
+          "name": "teamC",
+          "expression": "49"
+        },
+        {
+          "name": "teamD",
+          "expression": "60"
+        },
+        {
+          "name": "teamE",
+          "expression": "58"
+        },
+        {
+          "name": "totalPoints",
+          "expression": "teamA + teamB + teamC + teamD + teamE"
+        },
+        {
+          "name": "numTeams",
+          "expression": "5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "meanPoints",
+        "depends_on": [
+          "totalPoints",
+          "numTeams"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"teamA\", \"expression\": \"58\"}, {\"name\": \"teamB\", \"expression\": \"62\"}, {\"name\": \"teamC\", \"expression\": \"49\"}, {\"name\": \"teamD\", \"expression\": \"60\"}, {\"name\": \"teamE\", \"expression\": \"58\"}, {\"name\": \"totalPoints\", \"expression\": \"teamA + teamB + teamC + teamD + teamE\"}, {\"name\": \"numTeams\", \"expression\": \"5\"}], \"equations\": [], \"question\": {\"target\": \"meanPoints\", \"depends_on\": [\"totalPoints\", \"numTeams\"]}}",
+    "computed_answer_sympy": "{'totalPoints': 287, 'numTeams': 5}",
+    "computed_answer": "{'totalPoints': '287', 'numTeams': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A survey was conducted to find the number of students in a class who own pets. The results are shown in the table below:\n\n| Number of Pets | Number of Students |\n| :--- | :--- |\n| 0 | 12 |\n| 1 | 8 |\n| 2 | 5 |\n| 3 | 2 |\n\nWhat is the total number of students in the class?",
+    "new_symbolic_struct": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question total_students = ['students_0', 'students_1', 'students_2', 'students_3']]]",
+    "answer": "27",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-306-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question total_students = ['students_0', 'students_1', 'students_2', 'students_3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "students_0",
+          "expression": "12"
+        },
+        {
+          "name": "students_1",
+          "expression": "8"
+        },
+        {
+          "name": "students_2",
+          "expression": "5"
+        },
+        {
+          "name": "students_3",
+          "expression": "2"
+        },
+        {
+          "name": "total_students",
+          "expression": "students_0 + students_1 + students_2 + students_3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_students",
+        "depends_on": [
+          "students_0",
+          "students_1",
+          "students_2",
+          "students_3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"students_0\", \"expression\": \"12\"}, {\"name\": \"students_1\", \"expression\": \"8\"}, {\"name\": \"students_2\", \"expression\": \"5\"}, {\"name\": \"students_3\", \"expression\": \"2\"}, {\"name\": \"total_students\", \"expression\": \"students_0 + students_1 + students_2 + students_3\"}], \"equations\": [], \"question\": {\"target\": \"total_students\", \"depends_on\": [\"students_0\", \"students_1\", \"students_2\", \"students_3\"]}}",
+    "computed_answer_sympy": "{'students_0': 12, 'students_1': 8, 'students_2': 5, 'students_3': 2}",
+    "computed_answer": "{'students_0': '12', 'students_1': '8', 'students_2': '5', 'students_3': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The table below shows the number of minutes five students spent reading each day last week.\n\nStudent A: 45 minutes\nStudent B: 60 minutes\nStudent C: 30 minutes\nStudent D: 75 minutes\nStudent E: 90 minutes\n\nCalculate the mean (average) number of minutes these students spent reading. Round your answer to the nearest whole number if necessary.",
+    "new_symbolic_struct": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question meanMinutes = ['studentA', 'studentB', 'studentC', 'studentD', 'studentE']]]",
+    "answer": "60",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "decimal",
+      "integer"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-307-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question meanMinutes = ['studentA', 'studentB', 'studentC', 'studentD', 'studentE']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "studentA",
+          "expression": "45"
+        },
+        {
+          "name": "studentB",
+          "expression": "60"
+        },
+        {
+          "name": "studentC",
+          "expression": "30"
+        },
+        {
+          "name": "studentD",
+          "expression": "75"
+        },
+        {
+          "name": "studentE",
+          "expression": "90"
+        },
+        {
+          "name": "sumMinutes",
+          "expression": "studentA + studentB + studentC + studentD + studentE"
+        },
+        {
+          "name": "countStudents",
+          "expression": "5"
+        },
+        {
+          "name": "meanMinutes",
+          "expression": "sumMinutes / countStudents"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "meanMinutes",
+        "depends_on": [
+          "studentA",
+          "studentB",
+          "studentC",
+          "studentD",
+          "studentE"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"studentA\", \"expression\": \"45\"}, {\"name\": \"studentB\", \"expression\": \"60\"}, {\"name\": \"studentC\", \"expression\": \"30\"}, {\"name\": \"studentD\", \"expression\": \"75\"}, {\"name\": \"studentE\", \"expression\": \"90\"}, {\"name\": \"sumMinutes\", \"expression\": \"studentA + studentB + studentC + studentD + studentE\"}, {\"name\": \"countStudents\", \"expression\": \"5\"}, {\"name\": \"meanMinutes\", \"expression\": \"sumMinutes / countStudents\"}], \"equations\": [], \"question\": {\"target\": \"meanMinutes\", \"depends_on\": [\"studentA\", \"studentB\", \"studentC\", \"studentD\", \"studentE\"]}}",
+    "computed_answer_sympy": "{'studentA': 45, 'studentB': 60, 'studentC': 30, 'studentD': 75, 'studentE': 90}",
+    "computed_answer": "{'studentA': '45', 'studentB': '60', 'studentC': '30', 'studentD': '75', 'studentE': '90'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school collected data on the number of minutes students spent reading each day last week. The recorded times were: 25, 30, 45, 60, 75, and 90 minutes. What is the mean (average) amount of time the students spent reading?",
+    "new_symbolic_struct": "[[var times = [25, 30, 45, 60, 75, 90]]]",
+    "answer": "55",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "fraction",
+      "integer"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-308-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var times = [25, 30, 45, 60, 75, 90]]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A class recorded the number of minutes each student spent reading last week. The data set is: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Calculate the mean (average) amount of time, in minutes, that the students spent reading.",
+    "new_symbolic_struct": "[[var data_set = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]",
+    "answer": "37.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "fraction",
+      "decimal"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-309-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var data_set = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 45 minutes\nStudent B: 30 minutes\nStudent C: 60 minutes\nStudent D: 15 minutes\nStudent E: 75 minutes\n\nCalculate the mean (average) reading time for these five students. Round your answer to the nearest whole number if necessary.",
+    "new_symbolic_struct": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question mean_time = ['t1', 't2', 't3', 't4', 't5']]]",
+    "answer": "45",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "6",
+    "domain": "SP",
+    "cluster": "B",
+    "standard_num": "5",
+    "standard": "6.SP.B.5",
+    "tag": "socratic original problem",
+    "id": "6.SP.B.5-310-0",
+    "standard_full": "6.SP.B.5",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question mean_time = ['t1', 't2', 't3', 't4', 't5']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t1",
+          "expression": "45"
+        },
+        {
+          "name": "t2",
+          "expression": "30"
+        },
+        {
+          "name": "t3",
+          "expression": "60"
+        },
+        {
+          "name": "t4",
+          "expression": "15"
+        },
+        {
+          "name": "t5",
+          "expression": "75"
+        },
+        {
+          "name": "sum_time",
+          "expression": "t1 + t2 + t3 + t4 + t5"
+        },
+        {
+          "name": "n_students",
+          "expression": "5"
+        },
+        {
+          "name": "mean_time",
+          "expression": "sum_time / n_students"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "mean_time",
+        "depends_on": [
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t1\", \"expression\": \"45\"}, {\"name\": \"t2\", \"expression\": \"30\"}, {\"name\": \"t3\", \"expression\": \"60\"}, {\"name\": \"t4\", \"expression\": \"15\"}, {\"name\": \"t5\", \"expression\": \"75\"}, {\"name\": \"sum_time\", \"expression\": \"t1 + t2 + t3 + t4 + t5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_time\", \"expression\": \"sum_time / n_students\"}], \"equations\": [], \"question\": {\"target\": \"mean_time\", \"depends_on\": [\"t1\", \"t2\", \"t3\", \"t4\", \"t5\"]}}",
+    "computed_answer_sympy": "{'t1': 45, 't2': 30, 't3': 60, 't4': 15, 't5': 75}",
+    "computed_answer": "{'t1': '45', 't2': '30', 't3': '60', 't4': '15', 't5': '75'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

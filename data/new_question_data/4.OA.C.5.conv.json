@@ -1,0 +1,698 @@
+[
+  {
+    "statement": "Sarah starts with a collection of 3 blocks. Every day, she adds 4 more blocks to her collection. She makes this for 5 days.\n\na) Complete the pattern by listing the total number of blocks in Sarah's collection after Day 1, Day 2, and Day 3.\nb) How many blocks does Sarah have at the end of Day 5?",
+    "new_symbolic_struct": "[[var start = 3]][[var add = 4]][[var days = 5]][[var day1 = start + add]][[var day2 = start + (add * 2)]][[var day3 = start + (add * 3)]][[var day5 = start + (add * 5)]]",
+    "answer": "23",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-300-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]][[var add = 4]][[var days = 5]][[var day1 = start + add]][[var day2 = start + (add * 2)]][[var day3 = start + (add * 3)]][[var day5 = start + (add * 5)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 3. Add 5 to it repeatedly to create a pattern of numbers: 3, 8, 13, ... What is the 6th number in this sequence?",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var count = 6]]\n[[var term_2 = start + step]]\n[[var term_3 = term_2 + step]]\n[[var term_4 = term_3 + step]]\n[[var term_5 = term_4 + step]]\n[[var term_6 = term_5 + step]]\n[[question term_6 = ['start', 'step', 'count']]]",
+    "answer": "33",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-301-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var step = 5]]\n[[var count = 6]]\n[[var term_2 = start + step]]\n[[var term_3 = term_2 + step]]\n[[var term_4 = term_3 + step]]\n[[var term_5 = term_4 + step]]\n[[var term_6 = term_5 + step]]\n[[question term_6 = ['start', 'step', 'count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "step",
+          "expression": "5"
+        },
+        {
+          "name": "count",
+          "expression": "6"
+        },
+        {
+          "name": "term_2",
+          "expression": "start + step"
+        },
+        {
+          "name": "term_3",
+          "expression": "term_2 + step"
+        },
+        {
+          "name": "term_4",
+          "expression": "term_3 + step"
+        },
+        {
+          "name": "term_5",
+          "expression": "term_4 + step"
+        },
+        {
+          "name": "term_6",
+          "expression": "term_5 + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "term_6",
+        "depends_on": [
+          "start",
+          "step",
+          "count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"6\"}, {\"name\": \"term_2\", \"expression\": \"start + step\"}, {\"name\": \"term_3\", \"expression\": \"term_2 + step\"}, {\"name\": \"term_4\", \"expression\": \"term_3 + step\"}, {\"name\": \"term_5\", \"expression\": \"term_4 + step\"}, {\"name\": \"term_6\", \"expression\": \"term_5 + step\"}], \"equations\": [], \"question\": {\"target\": \"term_6\", \"depends_on\": [\"start\", \"step\", \"count\"]}}",
+    "computed_answer_sympy": "{'start': 3, 'step': 5, 'count': 6}",
+    "computed_answer": "{'start': '3', 'step': '5', 'count': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 3. Add 5 to each number in the sequence. List the first three numbers in this pattern.",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[question result = ['n1', 'n2', 'n3']]]",
+    "answer": "8, 13, 18",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list_of_integers"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-302-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var step = 5]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[question result = ['n1', 'n2', 'n3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "step",
+          "expression": "5"
+        },
+        {
+          "name": "n1",
+          "expression": "start + step"
+        },
+        {
+          "name": "n2",
+          "expression": "n1 + step"
+        },
+        {
+          "name": "n3",
+          "expression": "n2 + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n1",
+          "n2",
+          "n3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"n1\", \"expression\": \"start + step\"}, {\"name\": \"n2\", \"expression\": \"n1 + step\"}, {\"name\": \"n3\", \"expression\": \"n2 + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n1\", \"n2\", \"n3\"]}}",
+    "computed_answer_sympy": "{'n1': 8, 'n2': 13, 'n3': 18}",
+    "computed_answer": "{'n1': '8', 'n2': '13', 'n3': '18'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 5. Each time you move one step, add 4 to the current number. Write down the first 5 numbers in this pattern: 5, __, __, __, __.",
+    "new_symbolic_struct": "[[var start = 5]][[var rule = 4]][[var n1 = start + rule]][[var n2 = n1 + rule]][[var n3 = n2 + rule]][[var n4 = n3 + rule]][[question pattern = ['start', 'n1', 'n2', 'n3', 'n4']]]",
+    "answer": "[5, 9, 13, 17, 21]",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list_of_integers"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-303-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 5]][[var rule = 4]][[var n1 = start + rule]][[var n2 = n1 + rule]][[var n3 = n2 + rule]][[var n4 = n3 + rule]][[question pattern = ['start', 'n1', 'n2', 'n3', 'n4']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "5"
+        },
+        {
+          "name": "rule",
+          "expression": "4"
+        },
+        {
+          "name": "n1",
+          "expression": "start + rule"
+        },
+        {
+          "name": "n2",
+          "expression": "n1 + rule"
+        },
+        {
+          "name": "n3",
+          "expression": "n2 + rule"
+        },
+        {
+          "name": "n4",
+          "expression": "n3 + rule"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "pattern",
+        "depends_on": [
+          "start",
+          "n1",
+          "n2",
+          "n3",
+          "n4"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"rule\", \"expression\": \"4\"}, {\"name\": \"n1\", \"expression\": \"start + rule\"}, {\"name\": \"n2\", \"expression\": \"n1 + rule\"}, {\"name\": \"n3\", \"expression\": \"n2 + rule\"}, {\"name\": \"n4\", \"expression\": \"n3 + rule\"}], \"equations\": [], \"question\": {\"target\": \"pattern\", \"depends_on\": [\"start\", \"n1\", \"n2\", \"n3\", \"n4\"]}}",
+    "computed_answer_sympy": "{'start': 5, 'n1': 9, 'n2': 13, 'n3': 17, 'n4': 21}",
+    "computed_answer": "{'start': '5', 'n1': '9', 'n2': '13', 'n3': '17', 'n4': '21'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 3. Add 5 to the current number to get the next number in the pattern. Continue this rule until you reach a number greater than 20. What is the last number in your pattern?",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var target_limit = 20]]\n[[var current = start]]\n[[var next_val = current + step]]\n[[question last_number = ['current', 'next_val']]]",
+    "answer": "18",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-304-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var step = 5]]\n[[var target_limit = 20]]\n[[var current = start]]\n[[var next_val = current + step]]\n[[question last_number = ['current', 'next_val']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "step",
+          "expression": "5"
+        },
+        {
+          "name": "target_limit",
+          "expression": "20"
+        },
+        {
+          "name": "current",
+          "expression": "start"
+        },
+        {
+          "name": "next_val",
+          "expression": "current + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "last_number",
+        "depends_on": [
+          "current",
+          "next_val"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"target_limit\", \"expression\": \"20\"}, {\"name\": \"current\", \"expression\": \"start\"}, {\"name\": \"next_val\", \"expression\": \"current + step\"}], \"equations\": [], \"question\": {\"target\": \"last_number\", \"depends_on\": [\"current\", \"next_val\"]}}",
+    "computed_answer_sympy": "{'current': 3, 'next_val': 8}",
+    "computed_answer": "{'current': '3', 'next_val': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with a number pattern where you begin at 50 and add 8 to each number in the sequence. Write out the first four numbers of this pattern. Then, identify the rule for finding any number in the pattern based on its position (e.g., 1st number, 2nd number), and describe one feature of the numbers you notice that was not explicitly stated in the 'add 8' rule.",
+    "new_symbolic_struct": "[[var start = 50]]\n[[var step = 8]]\n[[var n1 = start + (1 - 1) * step]]\n[[var n2 = start + (2 - 1) * step]]\n[[var n3 = start + (3 - 1) * step]]\n[[var n4 = start + (4 - 1) * step]]\n[[question n4 = ['start', 'step']]]",
+    "answer": "59",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-305-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 50]]\n[[var step = 8]]\n[[var n1 = start + (1 - 1) * step]]\n[[var n2 = start + (2 - 1) * step]]\n[[var n3 = start + (3 - 1) * step]]\n[[var n4 = start + (4 - 1) * step]]\n[[question n4 = ['start', 'step']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "50"
+        },
+        {
+          "name": "step",
+          "expression": "8"
+        },
+        {
+          "name": "n1",
+          "expression": "start + (1 - 1) * step"
+        },
+        {
+          "name": "n2",
+          "expression": "start + (2 - 1) * step"
+        },
+        {
+          "name": "n3",
+          "expression": "start + (3 - 1) * step"
+        },
+        {
+          "name": "n4",
+          "expression": "start + (4 - 1) * step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "n4",
+        "depends_on": [
+          "start",
+          "step"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"50\"}, {\"name\": \"step\", \"expression\": \"8\"}, {\"name\": \"n1\", \"expression\": \"start + (1 - 1) * step\"}, {\"name\": \"n2\", \"expression\": \"start + (2 - 1) * step\"}, {\"name\": \"n3\", \"expression\": \"start + (3 - 1) * step\"}, {\"name\": \"n4\", \"expression\": \"start + (4 - 1) * step\"}], \"equations\": [], \"question\": {\"target\": \"n4\", \"depends_on\": [\"start\", \"step\"]}}",
+    "computed_answer_sympy": "{'start': 50, 'step': 8}",
+    "computed_answer": "{'start': '50', 'step': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 5. Apply the rule: 'Add 3 to the previous number.' Generate the first 6 terms of this pattern. The first term is 5. What is the value of the 6th term?",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term1 = start]]\n[[var term2 = term1 + step]]\n[[var term3 = term2 + step]]\n[[var term4 = term3 + step]]\n[[var term5 = term4 + step]]\n[[var term6 = term5 + step]]\n[[question answer = ['term6']]]",
+    "answer": "22",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-306-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term1 = start]]\n[[var term2 = term1 + step]]\n[[var term3 = term2 + step]]\n[[var term4 = term3 + step]]\n[[var term5 = term4 + step]]\n[[var term6 = term5 + step]]\n[[question answer = ['term6']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "5"
+        },
+        {
+          "name": "step",
+          "expression": "3"
+        },
+        {
+          "name": "count",
+          "expression": "6"
+        },
+        {
+          "name": "term1",
+          "expression": "start"
+        },
+        {
+          "name": "term2",
+          "expression": "term1 + step"
+        },
+        {
+          "name": "term3",
+          "expression": "term2 + step"
+        },
+        {
+          "name": "term4",
+          "expression": "term3 + step"
+        },
+        {
+          "name": "term5",
+          "expression": "term4 + step"
+        },
+        {
+          "name": "term6",
+          "expression": "term5 + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "term6"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"3\"}, {\"name\": \"count\", \"expression\": \"6\"}, {\"name\": \"term1\", \"expression\": \"start\"}, {\"name\": \"term2\", \"expression\": \"term1 + step\"}, {\"name\": \"term3\", \"expression\": \"term2 + step\"}, {\"name\": \"term4\", \"expression\": \"term3 + step\"}, {\"name\": \"term5\", \"expression\": \"term4 + step\"}, {\"name\": \"term6\", \"expression\": \"term5 + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"term6\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Exact mismatch: source 22, computed 20",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with 2 and add 5 to make the next number in a pattern. The rule is 'add 5'. Write the first three numbers in this pattern. What is the third number?",
+    "new_symbolic_struct": "[[var start = 2]]\n[[var rule = 5]]\n[[var num1 = start + rule]]\n[[var num2 = num1 + rule]]\n[[var num3 = num2 + rule]]\n[[question target = 'num3']] ",
+    "answer": "17",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-307-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 2]]\n[[var rule = 5]]\n[[var num1 = start + rule]]\n[[var num2 = num1 + rule]]\n[[var num3 = num2 + rule]]\n[[question target = 'num3']] ",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: target = 'num3'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with the number 100. Every time you go to the next step in the pattern, add 25. Generate the first four numbers in this pattern after the starting number (do not include the starting number 100). What is the difference between the second number and the third number in your list?",
+    "new_symbolic_struct": "[[var start = 100]]\n[[var rule = 25]]\n[[var term2 = start + rule]]\n[[var term3 = term2 + rule]]\n[[var diff = term3 - term2]]\n[[question diff]]",
+    "answer": "25",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal",
+      "fraction",
+      "number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-308-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 100]]\n[[var rule = 25]]\n[[var term2 = start + rule]]\n[[var term3 = term2 + rule]]\n[[var diff = term3 - term2]]\n[[question diff]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: diff",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Elena starts a number pattern starting at 3. She adds 4 to each number to get the next one. What are the first three numbers in her pattern?",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var step = 4]]\n[[var n1 = start]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[question answer = ['n1', 'n2', 'n3']]]",
+    "answer": "3, 7, 11",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list of integers"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-309-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var step = 4]]\n[[var n1 = start]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[question answer = ['n1', 'n2', 'n3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "step",
+          "expression": "4"
+        },
+        {
+          "name": "n1",
+          "expression": "start"
+        },
+        {
+          "name": "n2",
+          "expression": "n1 + step"
+        },
+        {
+          "name": "n3",
+          "expression": "n2 + step"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "n1",
+          "n2",
+          "n3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"step\", \"expression\": \"4\"}, {\"name\": \"n1\", \"expression\": \"start\"}, {\"name\": \"n2\", \"expression\": \"n1 + step\"}, {\"name\": \"n3\", \"expression\": \"n2 + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"n1\", \"n2\", \"n3\"]}}",
+    "computed_answer_sympy": "{'n1': 3, 'n2': 7, 'n3': 11}",
+    "computed_answer": "{'n1': '3', 'n2': '7', 'n3': '11'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Start with 3 and keep adding 4 to find the next three numbers in the pattern: 3, 7, 11, ... What is the sum of these next three numbers?",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var step = 4]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[var sum = n1 + n2 + n3]]\n[[question sum = ['n1', 'n2', 'n3']]]",
+    "answer": "24",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "4",
+    "domain": "OA",
+    "cluster": "C",
+    "standard_num": "5",
+    "standard": "4.OA.C.5",
+    "tag": "socratic original problem",
+    "id": "4.OA.C.5-310-0",
+    "standard_full": "4.OA.C.5",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var step = 4]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[var sum = n1 + n2 + n3]]\n[[question sum = ['n1', 'n2', 'n3']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "step",
+          "expression": "4"
+        },
+        {
+          "name": "n1",
+          "expression": "start + step"
+        },
+        {
+          "name": "n2",
+          "expression": "n1 + step"
+        },
+        {
+          "name": "n3",
+          "expression": "n2 + step"
+        },
+        {
+          "name": "sum",
+          "expression": "n1 + n2 + n3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "sum",
+        "depends_on": [
+          "n1",
+          "n2",
+          "n3"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"step\", \"expression\": \"4\"}, {\"name\": \"n1\", \"expression\": \"start + step\"}, {\"name\": \"n2\", \"expression\": \"n1 + step\"}, {\"name\": \"n3\", \"expression\": \"n2 + step\"}, {\"name\": \"sum\", \"expression\": \"n1 + n2 + n3\"}], \"equations\": [], \"question\": {\"target\": \"sum\", \"depends_on\": [\"n1\", \"n2\", \"n3\"]}}",
+    "computed_answer_sympy": "{'n1': 7, 'n2': 11, 'n3': 15}",
+    "computed_answer": "{'n1': '7', 'n2': '11', 'n3': '15'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -1,0 +1,625 @@
+[
+  {
+    "statement": "Add the fractions $\\frac{3}{8}$ and $\\frac{1}{6}$. To solve, find a common denominator for 8 and 6, rewrite the fractions as equivalent fractions with that common denominator, and then add them. What is the sum?",
+    "new_symbolic_struct": "[[var denom1 = 8]]\n[[var denom2 = 6]]\n[[var lcm_val = 24]]\n[[var frac1 = 3 / denom1]]\n[[var frac2 = 1 / denom2]]\n[[var equiv_frac1_num = frac1 * (lcm_val / denom1)]]\n[[var equiv_frac2_num = frac2 * (lcm_val / denom2)]]\n[[var sum = equiv_frac1_num + equiv_frac2_num]]",
+    "answer": "7/8",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "fraction",
+      "decimal"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-300-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var denom1 = 8]]\n[[var denom2 = 6]]\n[[var lcm_val = 24]]\n[[var frac1 = 3 / denom1]]\n[[var frac2 = 1 / denom2]]\n[[var equiv_frac1_num = frac1 * (lcm_val / denom1)]]\n[[var equiv_frac2_num = frac2 * (lcm_val / denom2)]]\n[[var sum = equiv_frac1_num + equiv_frac2_num]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the fractions 2/5 and 3/10 by finding equivalent fractions with like denominators. What is the sum of 2/5 and 3/10?",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 5]]\n[[var c = 3]]\n[[var d = 10]]\n[[var lcm = 10]]\n[[var num1 = (a * (lcm / b))]]\n[[var num2 = c]]\n[[var total_num = num1 + num2]]\n[[var total_den = lcm]]\n[[question total = ['total_num', 'total_den']]]",
+    "answer": "7/10",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "improper_fraction",
+      "mixed_number",
+      "proper_fraction"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-301-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 5]]\n[[var c = 3]]\n[[var d = 10]]\n[[var lcm = 10]]\n[[var num1 = (a * (lcm / b))]]\n[[var num2 = c]]\n[[var total_num = num1 + num2]]\n[[var total_den = lcm]]\n[[question total = ['total_num', 'total_den']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "2"
+        },
+        {
+          "name": "b",
+          "expression": "5"
+        },
+        {
+          "name": "c",
+          "expression": "3"
+        },
+        {
+          "name": "d",
+          "expression": "10"
+        },
+        {
+          "name": "lcm",
+          "expression": "10"
+        },
+        {
+          "name": "num1",
+          "expression": "(a * (lcm / b))"
+        },
+        {
+          "name": "num2",
+          "expression": "c"
+        },
+        {
+          "name": "total_num",
+          "expression": "num1 + num2"
+        },
+        {
+          "name": "total_den",
+          "expression": "lcm"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total",
+        "depends_on": [
+          "total_num",
+          "total_den"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"c\", \"expression\": \"3\"}, {\"name\": \"d\", \"expression\": \"10\"}, {\"name\": \"lcm\", \"expression\": \"10\"}, {\"name\": \"num1\", \"expression\": \"(a * (lcm / b))\"}, {\"name\": \"num2\", \"expression\": \"c\"}, {\"name\": \"total_num\", \"expression\": \"num1 + num2\"}, {\"name\": \"total_den\", \"expression\": \"lcm\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"total_num\", \"total_den\"]}}",
+    "computed_answer_sympy": "{'total_num': 7, 'total_den': 10}",
+    "computed_answer": "{'total_num': '7', 'total_den': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Find the difference between $\\frac{5}{6}$ of a pizza and $\\frac{2}{3}$ of a pizza. First, rename $\\frac{2}{3}$ as an equivalent fraction with a denominator of 6, then subtract to find the remaining amount.",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"num1\", \"expr\": \"5\"},\n    {\"name\": \"den1\", \"expr\": \"6\"},\n    {\"name\": \"num2\", \"expr\": \"2\"},\n    {\"name\": \"den2\", \"expr\": \"3\"},\n    {\"name\": \"equivalent_den2\", \"expr\": \"4\"},\n    {\"name\": \"equivalent_num2\", \"expr\": \"8\"},\n    {\"name\": \"result\", \"expr\": \"num1 - equivalent_num2\"}\n  ],\n  \"question_target\": [\"result\"]\n}",
+    "answer": "-1/6",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "-0.16666666666666666",
+      "-0.17",
+      "fraction"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-302-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"num1\", \"expr\": \"5\"},\n    {\"name\": \"den1\", \"expr\": \"6\"},\n    {\"name\": \"num2\", \"expr\": \"2\"},\n    {\"name\": \"den2\", \"expr\": \"3\"},\n    {\"name\": \"equivalent_den2\", \"expr\": \"4\"},\n    {\"name\": \"equivalent_num2\", \"expr\": \"8\"},\n    {\"name\": \"result\", \"expr\": \"num1 - equivalent_num2\"}\n  ],\n  \"question_target\": [\"result\"]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"num1\", \"expr\": \"5\"},\\n    {\"name\": \"den1\", \"expr\": \"6\"},\\n    {\"name\": \"num2\", \"expr\": \"2\"},\\n    {\"name\": \"den2\", \"expr\": \"3\"},\\n    {\"name\": \"equivalent_den2\", \"expr\": \"4\"},\\n    {\"name\": \"equivalent_num2\", \"expr\": \"8\"},\\n    {\"name\": \"result\", \"expr\": \"num1 - equivalent_num2\"}\\n  ],\\n  \"question_target\": [\"result\"]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the mixed numbers $2 \\frac{1}{3}$ and $3 \\frac{5}{6}$. First, replace each fraction with an equivalent fraction that has a common denominator. Then, write the final answer as a simplified mixed number.",
+    "new_symbolic_struct": "[[var num1 = 2]]\n[[var den1 = 1]]\n[[var frac1_num = 1]]\n[[var frac1_den = 3]]\n[[var num2 = 3]]\n[[var frac2_num = 5]]\n[[var frac2_den = 6]]\n[[var lcm = 6]]\n[[var equiv_frac1_num = 2]]\n[[var equiv_frac1_den = 6]]\n[[var equiv_frac2_num = 5]]\n[[var equiv_frac2_den = 6]]\n[[var sum_whole = num1 + num2]]\n[[var sum_fractions = (equiv_frac1_num + equiv_frac2_num) / equiv_frac2_den]]\n[[var total_sum = sum_whole + sum_fractions]]\n[[question total_sum = ['sum_whole', 'sum_fractions']]]",
+    "answer": "5 \\frac{7}{6}",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "mixed_number",
+      "improper_fraction"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-303-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var num1 = 2]]\n[[var den1 = 1]]\n[[var frac1_num = 1]]\n[[var frac1_den = 3]]\n[[var num2 = 3]]\n[[var frac2_num = 5]]\n[[var frac2_den = 6]]\n[[var lcm = 6]]\n[[var equiv_frac1_num = 2]]\n[[var equiv_frac1_den = 6]]\n[[var equiv_frac2_num = 5]]\n[[var equiv_frac2_den = 6]]\n[[var sum_whole = num1 + num2]]\n[[var sum_fractions = (equiv_frac1_num + equiv_frac2_num) / equiv_frac2_den]]\n[[var total_sum = sum_whole + sum_fractions]]\n[[question total_sum = ['sum_whole', 'sum_fractions']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "num1",
+          "expression": "2"
+        },
+        {
+          "name": "den1",
+          "expression": "1"
+        },
+        {
+          "name": "frac1_num",
+          "expression": "1"
+        },
+        {
+          "name": "frac1_den",
+          "expression": "3"
+        },
+        {
+          "name": "num2",
+          "expression": "3"
+        },
+        {
+          "name": "frac2_num",
+          "expression": "5"
+        },
+        {
+          "name": "frac2_den",
+          "expression": "6"
+        },
+        {
+          "name": "lcm",
+          "expression": "6"
+        },
+        {
+          "name": "equiv_frac1_num",
+          "expression": "2"
+        },
+        {
+          "name": "equiv_frac1_den",
+          "expression": "6"
+        },
+        {
+          "name": "equiv_frac2_num",
+          "expression": "5"
+        },
+        {
+          "name": "equiv_frac2_den",
+          "expression": "6"
+        },
+        {
+          "name": "sum_whole",
+          "expression": "num1 + num2"
+        },
+        {
+          "name": "sum_fractions",
+          "expression": "(equiv_frac1_num + equiv_frac2_num) / equiv_frac2_den"
+        },
+        {
+          "name": "total_sum",
+          "expression": "sum_whole + sum_fractions"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_sum",
+        "depends_on": [
+          "sum_whole",
+          "sum_fractions"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"2\"}, {\"name\": \"den1\", \"expression\": \"1\"}, {\"name\": \"frac1_num\", \"expression\": \"1\"}, {\"name\": \"frac1_den\", \"expression\": \"3\"}, {\"name\": \"num2\", \"expression\": \"3\"}, {\"name\": \"frac2_num\", \"expression\": \"5\"}, {\"name\": \"frac2_den\", \"expression\": \"6\"}, {\"name\": \"lcm\", \"expression\": \"6\"}, {\"name\": \"equiv_frac1_num\", \"expression\": \"2\"}, {\"name\": \"equiv_frac1_den\", \"expression\": \"6\"}, {\"name\": \"equiv_frac2_num\", \"expression\": \"5\"}, {\"name\": \"equiv_frac2_den\", \"expression\": \"6\"}, {\"name\": \"sum_whole\", \"expression\": \"num1 + num2\"}, {\"name\": \"sum_fractions\", \"expression\": \"(equiv_frac1_num + equiv_frac2_num) / equiv_frac2_den\"}, {\"name\": \"total_sum\", \"expression\": \"sum_whole + sum_fractions\"}], \"equations\": [], \"question\": {\"target\": \"total_sum\", \"depends_on\": [\"sum_whole\", \"sum_fractions\"]}}",
+    "computed_answer_sympy": "{'sum_whole': 5, 'sum_fractions': 7/6}",
+    "computed_answer": "{'sum_whole': '5', 'sum_fractions': '7/6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the mixed numbers $3 \\frac{1}{4}$ and $2 \\frac{2}{5}$. To solve, first find equivalent fractions so that both denominators are the same, then add them. What is the sum?",
+    "new_symbolic_struct": "[[var num1 = 3 + 1/4]]\n[[var num2 = 2 + 2/5]]\n[[var lcm = 20]]\n[[var frac1 = (1*5)/lcm]]\n[[var frac2 = (2*4)/lcm]]\n[[var sum_int = 3 + 2]]\n[[var sum_frac_num = frac1 + frac2]]\n[[var sum_frac_denom = lcm]]\n[[var mixed_sum_int = sum_int]]\n[[var mixed_sum_frac = sum_frac_num / sum_frac_denom]]\n[[question result = ['mixed_sum_int', 'mixed_sum_frac']]]",
+    "answer": "5 \\frac{13}{20}",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-304-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var num1 = 3 + 1/4]]\n[[var num2 = 2 + 2/5]]\n[[var lcm = 20]]\n[[var frac1 = (1*5)/lcm]]\n[[var frac2 = (2*4)/lcm]]\n[[var sum_int = 3 + 2]]\n[[var sum_frac_num = frac1 + frac2]]\n[[var sum_frac_denom = lcm]]\n[[var mixed_sum_int = sum_int]]\n[[var mixed_sum_frac = sum_frac_num / sum_frac_denom]]\n[[question result = ['mixed_sum_int', 'mixed_sum_frac']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "num1",
+          "expression": "3 + 1/4"
+        },
+        {
+          "name": "num2",
+          "expression": "2 + 2/5"
+        },
+        {
+          "name": "lcm",
+          "expression": "20"
+        },
+        {
+          "name": "frac1",
+          "expression": "(1*5)/lcm"
+        },
+        {
+          "name": "frac2",
+          "expression": "(2*4)/lcm"
+        },
+        {
+          "name": "sum_int",
+          "expression": "3 + 2"
+        },
+        {
+          "name": "sum_frac_num",
+          "expression": "frac1 + frac2"
+        },
+        {
+          "name": "sum_frac_denom",
+          "expression": "lcm"
+        },
+        {
+          "name": "mixed_sum_int",
+          "expression": "sum_int"
+        },
+        {
+          "name": "mixed_sum_frac",
+          "expression": "sum_frac_num / sum_frac_denom"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "mixed_sum_int",
+          "mixed_sum_frac"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"3 + 1/4\"}, {\"name\": \"num2\", \"expression\": \"2 + 2/5\"}, {\"name\": \"lcm\", \"expression\": \"20\"}, {\"name\": \"frac1\", \"expression\": \"(1*5)/lcm\"}, {\"name\": \"frac2\", \"expression\": \"(2*4)/lcm\"}, {\"name\": \"sum_int\", \"expression\": \"3 + 2\"}, {\"name\": \"sum_frac_num\", \"expression\": \"frac1 + frac2\"}, {\"name\": \"sum_frac_denom\", \"expression\": \"lcm\"}, {\"name\": \"mixed_sum_int\", \"expression\": \"sum_int\"}, {\"name\": \"mixed_sum_frac\", \"expression\": \"sum_frac_num / sum_frac_denom\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mixed_sum_int\", \"mixed_sum_frac\"]}}",
+    "computed_answer_sympy": "{'mixed_sum_int': 5, 'mixed_sum_frac': 13/400}",
+    "computed_answer": "{'mixed_sum_int': '5', 'mixed_sum_frac': '13/400'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the fractions 2/3 and 5/6 by first finding equivalent fractions with a common denominator. What is the sum of 2/3 and 5/6 written as an improper fraction in simplest form?",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 6]]\n[[var e = 1]]\n[[var common_denom = (a * d) / gcd(a, d) : integer]]\n[[var term1_num = a * (common_denom / b)]]\n[[var term2_num = c * (common_denom / d)]]\n[[var sum_num = term1_num + term2_num]]\n[[var sum_denom = common_denom]]\n[[question sum_num / sum_denom = ['a', 'b', 'c', 'd']]]",
+    "answer": "3/2",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "fraction",
+      "improper_fraction",
+      "mixed_number"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-305-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 6]]\n[[var e = 1]]\n[[var common_denom = (a * d) / gcd(a, d) : integer]]\n[[var term1_num = a * (common_denom / b)]]\n[[var term2_num = c * (common_denom / d)]]\n[[var sum_num = term1_num + term2_num]]\n[[var sum_denom = common_denom]]\n[[question sum_num / sum_denom = ['a', 'b', 'c', 'd']]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: sum_num / sum_denom = ['a', 'b', 'c', 'd']",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Find the sum of 3/8 and 1/6 by rewriting each fraction with an equivalent denominator of 24, then simplify your answer to lowest terms.",
+    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 8]]\n[[var c = 1]]\n[[var d = 6]]\n[[var common_denominator = 24]]\n[[var num1 = (a * (common_denominator / b))]]\n[[var num2 = (c * (common_denominator / d))]]\n[[var sum_raw = (num1 + num2)]]\n[[var answer = (sum_raw / 3)]]",
+    "answer": "13/24",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-306-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 8]]\n[[var c = 1]]\n[[var d = 6]]\n[[var common_denominator = 24]]\n[[var num1 = (a * (common_denominator / b))]]\n[[var num2 = (c * (common_denominator / d))]]\n[[var sum_raw = (num1 + num2)]]\n[[var answer = (sum_raw / 3)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the fractions 3/8 and 5/6 by replacing them with equivalent fractions that have like denominators. What is the resulting sum written in simplest form?",
+    "new_symbolic_struct": "{\n  \"var1\": {\"NAME\": \"denom_a\", \"EXPRESSION\": \"8\"},\n  \"var2\": {\"NAME\": \"denom_b\", \"EXPRESSION\": \"6\"},\n  \"var3\": {\"NAME\": \"lcm\", \"EXPRESSION\": \"24\"},\n  \"var4\": {\"NAME\": \"equiv_a\", \"EXPRESSION\": \"9/24\"},\n  \"var5\": {\"NAME\": \"equiv_b\", \"EXPRESSION\": \"20/24\"},\n  \"var6\": {\"NAME\": \"sum_numerator\", \"EXPRESSION\": \"29\"},\n  \"var7\": {\"NAME\": \"sum_denominator\", \"EXPRESSION\": \"24\"},\n  \"question\": {\"TARGET\": [\"sum_fraction\"], \"DEPENDENCY\": [\"equiv_a\", \"equiv_b\"]}\n}",
+    "answer": "29/24",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "fraction",
+      "mixed_number"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-307-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"var1\": {\"NAME\": \"denom_a\", \"EXPRESSION\": \"8\"},\n  \"var2\": {\"NAME\": \"denom_b\", \"EXPRESSION\": \"6\"},\n  \"var3\": {\"NAME\": \"lcm\", \"EXPRESSION\": \"24\"},\n  \"var4\": {\"NAME\": \"equiv_a\", \"EXPRESSION\": \"9/24\"},\n  \"var5\": {\"NAME\": \"equiv_b\", \"EXPRESSION\": \"20/24\"},\n  \"var6\": {\"NAME\": \"sum_numerator\", \"EXPRESSION\": \"29\"},\n  \"var7\": {\"NAME\": \"sum_denominator\", \"EXPRESSION\": \"24\"},\n  \"question\": {\"TARGET\": [\"sum_fraction\"], \"DEPENDENCY\": [\"equiv_a\", \"equiv_b\"]}\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var1\": {\"NAME\": \"denom_a\", \"EXPRESSION\": \"8\"},\\n  \"var2\": {\"NAME\": \"denom_b\", \"EXPRESSION\": \"6\"},\\n  \"var3\": {\"NAME\": \"lcm\", \"EXPRESSION\": \"24\"},\\n  \"var4\": {\"NAME\": \"equiv_a\", \"EXPRESSION\": \"9/24\"},\\n  \"var5\": {\"NAME\": \"equiv_b\", \"EXPRESSION\": \"20/24\"},\\n  \"var6\": {\"NAME\": \"sum_numerator\", \"EXPRESSION\": \"29\"},\\n  \"var7\": {\"NAME\": \"sum_denominator\", \"EXPRESSION\": \"24\"},\\n  \"question\": {\"TARGET\": [\"sum_fraction\"], \"DEPENDENCY\": [\"equiv_a\", \"equiv_b\"]}\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Calculate the difference between $3 \\frac{1}{4}$ and $1 \\frac{5}{8}$. First, find equivalent fractions so that both denominators are the same, then perform the subtraction.",
+    "new_symbolic_struct": "[[var mixed1 = 3.25]]\n[[var mixed2 = 1.625]]\n[[var frac1 = 1/4]]\n[[var frac2 = 5/8]]\n[[var denom1 = 4]]\n[[var denom2 = 8]]\n[[var lcm = 8]]\n[[var equiv_frac1 = (frac1 * (lcm / denom1))]]\n[[var equiv_frac2 = frac2]]\n[[var total_frac1 = 3 + equiv_frac1]]\n[[var total_frac2 = 1 + equiv_frac2]]\n[[var result = total_frac1 - total_frac2]]",
+    "answer": "1 \\frac{3}{8}",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "mixed_number",
+      "decimal",
+      "fraction"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-308-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var mixed1 = 3.25]]\n[[var mixed2 = 1.625]]\n[[var frac1 = 1/4]]\n[[var frac2 = 5/8]]\n[[var denom1 = 4]]\n[[var denom2 = 8]]\n[[var lcm = 8]]\n[[var equiv_frac1 = (frac1 * (lcm / denom1))]]\n[[var equiv_frac2 = frac2]]\n[[var total_frac1 = 3 + equiv_frac1]]\n[[var total_frac2 = 1 + equiv_frac2]]\n[[var result = total_frac1 - total_frac2]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Calculate the difference between the fraction representing three-fourths of a pizza and the fraction representing one-third of the same pizza. Express your final answer as an irreducible fraction with a positive denominator.",
+    "new_symbolic_struct": "[[var num1 = 3]]\n[[var den1 = 4]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var common_den = 12]]\n[[var equiv_num1 = 9]]\n[[var equiv_num2 = 4]]\n[[var result = 5]]\n[[question result = ['common_den', 'equiv_num1', 'equiv_num2']]]",
+    "answer": "5/12",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "fraction",
+      "decimal"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-309-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var num1 = 3]]\n[[var den1 = 4]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var common_den = 12]]\n[[var equiv_num1 = 9]]\n[[var equiv_num2 = 4]]\n[[var result = 5]]\n[[question result = ['common_den', 'equiv_num1', 'equiv_num2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "num1",
+          "expression": "3"
+        },
+        {
+          "name": "den1",
+          "expression": "4"
+        },
+        {
+          "name": "num2",
+          "expression": "1"
+        },
+        {
+          "name": "den2",
+          "expression": "3"
+        },
+        {
+          "name": "common_den",
+          "expression": "12"
+        },
+        {
+          "name": "equiv_num1",
+          "expression": "9"
+        },
+        {
+          "name": "equiv_num2",
+          "expression": "4"
+        },
+        {
+          "name": "result",
+          "expression": "5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "common_den",
+          "equiv_num1",
+          "equiv_num2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"3\"}, {\"name\": \"den1\", \"expression\": \"4\"}, {\"name\": \"num2\", \"expression\": \"1\"}, {\"name\": \"den2\", \"expression\": \"3\"}, {\"name\": \"common_den\", \"expression\": \"12\"}, {\"name\": \"equiv_num1\", \"expression\": \"9\"}, {\"name\": \"equiv_num2\", \"expression\": \"4\"}, {\"name\": \"result\", \"expression\": \"5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"common_den\", \"equiv_num1\", \"equiv_num2\"]}}",
+    "computed_answer_sympy": "{'common_den': 12, 'equiv_num1': 9, 'equiv_num2': 4}",
+    "computed_answer": "{'common_den': '12', 'equiv_num1': '9', 'equiv_num2': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Add the fractions \\( \\frac{2}{3} \\) and \\( \\frac{1}{4} \\). First, find equivalent fractions with like denominators, then calculate the sum.",
+    "new_symbolic_struct": "[[var a = 2/3]][[var b = 1/4]][[var lcm = 12]][[var c = (a*4)/lcm]][[var d = (b*3)/lcm]][[var answer = c + d]]",
+    "answer": "1 1/12",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "improper_fraction",
+      "decimal",
+      "mixed_number"
+    ],
+    "grade": "5",
+    "domain": "NF",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.NF.A.1",
+    "tag": "socratic original problem",
+    "id": "5.NF.A.1-310-0",
+    "standard_full": "5.NF.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 2/3]][[var b = 1/4]][[var lcm = 12]][[var c = (a*4)/lcm]][[var d = (b*3)/lcm]][[var answer = c + d]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -1,0 +1,670 @@
+[
+  {
+    "statement": "The class surveyed 15 students about their favorite fruit. The results are shown in the data set below:\n- Apples: 4\n- Bananas: 6\n- Grapes: 3\n- Oranges: 2\nIf you were to draw a bar graph with a single-unit scale (one square equals one student), how many squares should be drawn for the Bar labeled 'Bananas'?",
+    "new_symbolic_struct": "[[var apples = 4]]\n[[var bananas = 6]]\n[[var grapes = 3]]\n[[var oranges = 2]]\n[[question target = ['bananas']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-300-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 4]]\n[[var bananas = 6]]\n[[var grapes = 3]]\n[[var oranges = 2]]\n[[question target = ['bananas']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "4"
+        },
+        {
+          "name": "bananas",
+          "expression": "6"
+        },
+        {
+          "name": "grapes",
+          "expression": "3"
+        },
+        {
+          "name": "oranges",
+          "expression": "2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "bananas"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"4\"}, {\"name\": \"bananas\", \"expression\": \"6\"}, {\"name\": \"grapes\", \"expression\": \"3\"}, {\"name\": \"oranges\", \"expression\": \"2\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"bananas\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Survey your classmates to find out their favorite fruit: Apples, Bananas, Oranges, or Grapes. Suppose you get the following results: 3 students like Apples, 5 students like Bananas, 2 students like Oranges, and 4 students like Grapes. Draw a bar graph with a single-unit scale to represent this data. How many more students chose Bananas than Oranges?",
+    "new_symbolic_struct": "[[var apples = 3]]\n[[var bananas = 5]]\n[[var oranges = 2]]\n[[var grapes = 4]]\n[[var difference = bananas - oranges]]\n[[question difference = ['bananas', 'oranges']]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-301-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 3]]\n[[var bananas = 5]]\n[[var oranges = 2]]\n[[var grapes = 4]]\n[[var difference = bananas - oranges]]\n[[question difference = ['bananas', 'oranges']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "3"
+        },
+        {
+          "name": "bananas",
+          "expression": "5"
+        },
+        {
+          "name": "oranges",
+          "expression": "2"
+        },
+        {
+          "name": "grapes",
+          "expression": "4"
+        },
+        {
+          "name": "difference",
+          "expression": "bananas - oranges"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "difference",
+        "depends_on": [
+          "bananas",
+          "oranges"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"3\"}, {\"name\": \"bananas\", \"expression\": \"5\"}, {\"name\": \"oranges\", \"expression\": \"2\"}, {\"name\": \"grapes\", \"expression\": \"4\"}, {\"name\": \"difference\", \"expression\": \"bananas - oranges\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"bananas\", \"oranges\"]}}",
+    "computed_answer_sympy": "{'bananas': 5, 'oranges': 2}",
+    "computed_answer": "{'bananas': '5', 'oranges': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The class surveyed their pets. The results are: 3 dogs, 5 cats, 2 hamsters, and 1 fish. Draw a bar graph to represent this data using a single-unit scale where each block represents one pet. How many more cats than hamsters were there?",
+    "new_symbolic_struct": "[[var dogs = 3]][[var cats = 5]][[var hamsters = 2]][[var fish = 1]][[var diff = cats - hamsters]][[question diff]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-302-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var dogs = 3]][[var cats = 5]][[var hamsters = 2]][[var fish = 1]][[var diff = cats - hamsters]][[question diff]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: diff",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "In a survey about favorite fruits, 4 students chose apples, 6 students chose bananas, 2 students chose cherries, and 5 students chose dates. Draw a bar graph to represent this data where each bar's height corresponds to the number of votes. How many more students chose bananas than apples?",
+    "new_symbolic_struct": "[[var apple_votes = 4]]\n[[var banana_votes = 6]]\n[[var cherry_votes = 2]]\n[[var date_votes = 5]]\n[[var difference = banana_votes - apple_votes]]\n[[question difference = ['apple_votes', 'banana_votes']]]",
+    "answer": "2",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-303-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apple_votes = 4]]\n[[var banana_votes = 6]]\n[[var cherry_votes = 2]]\n[[var date_votes = 5]]\n[[var difference = banana_votes - apple_votes]]\n[[question difference = ['apple_votes', 'banana_votes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apple_votes",
+          "expression": "4"
+        },
+        {
+          "name": "banana_votes",
+          "expression": "6"
+        },
+        {
+          "name": "cherry_votes",
+          "expression": "2"
+        },
+        {
+          "name": "date_votes",
+          "expression": "5"
+        },
+        {
+          "name": "difference",
+          "expression": "banana_votes - apple_votes"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "difference",
+        "depends_on": [
+          "apple_votes",
+          "banana_votes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_votes\", \"expression\": \"4\"}, {\"name\": \"banana_votes\", \"expression\": \"6\"}, {\"name\": \"cherry_votes\", \"expression\": \"2\"}, {\"name\": \"date_votes\", \"expression\": \"5\"}, {\"name\": \"difference\", \"expression\": \"banana_votes - apple_votes\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"apple_votes\", \"banana_votes\"]}}",
+    "computed_answer_sympy": "{'apple_votes': 4, 'banana_votes': 6}",
+    "computed_answer": "{'apple_votes': '4', 'banana_votes': '6'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A class surveyed students about their favorite fruit. The results are: Apples: 4, Bananas: 3, Cherries: 5, Dates: 2. Draw a bar graph to represent this data where each bar represents the count of that fruit.",
+    "new_symbolic_struct": "[[var apples = 4]]\n[[var bananas = 3]]\n[[var cherries = 5]]\n[[var dates = 2]]\n[[question graph = ['apples', 'bananas', 'cherries', 'dates']]]",
+    "answer": "graph",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "object"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-304-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 4]]\n[[var bananas = 3]]\n[[var cherries = 5]]\n[[var dates = 2]]\n[[question graph = ['apples', 'bananas', 'cherries', 'dates']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "4"
+        },
+        {
+          "name": "bananas",
+          "expression": "3"
+        },
+        {
+          "name": "cherries",
+          "expression": "5"
+        },
+        {
+          "name": "dates",
+          "expression": "2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "graph",
+        "depends_on": [
+          "apples",
+          "bananas",
+          "cherries",
+          "dates"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"4\"}, {\"name\": \"bananas\", \"expression\": \"3\"}, {\"name\": \"cherries\", \"expression\": \"5\"}, {\"name\": \"dates\", \"expression\": \"2\"}], \"equations\": [], \"question\": {\"target\": \"graph\", \"depends_on\": [\"apples\", \"bananas\", \"cherries\", \"dates\"]}}",
+    "computed_answer_sympy": "{'apples': 4, 'bananas': 3, 'cherries': 5, 'dates': 2}",
+    "computed_answer": "{'apples': '4', 'bananas': '3', 'cherries': '5', 'dates': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The class surveyed 15 students about their favorite fruit. The results were: 4 students chose apples, 6 students chose bananas, 3 students chose oranges, and 2 students chose grapes. Draw a bar graph to represent this data using single-unit blocks. How many students chose bananas?",
+    "new_symbolic_struct": "[[var apples = 4]]\n[[var bananas = 6]]\n[[var oranges = 3]]\n[[var grapes = 2]]\n[[var total_students = apples + bananas + oranges + grapes]]\n[[question target = bananas]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-305-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 4]]\n[[var bananas = 6]]\n[[var oranges = 3]]\n[[var grapes = 2]]\n[[var total_students = apples + bananas + oranges + grapes]]\n[[question target = bananas]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "4"
+        },
+        {
+          "name": "bananas",
+          "expression": "6"
+        },
+        {
+          "name": "oranges",
+          "expression": "3"
+        },
+        {
+          "name": "grapes",
+          "expression": "2"
+        },
+        {
+          "name": "total_students",
+          "expression": "apples + bananas + oranges + grapes"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "bananas"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"4\"}, {\"name\": \"bananas\", \"expression\": \"6\"}, {\"name\": \"oranges\", \"expression\": \"3\"}, {\"name\": \"grapes\", \"expression\": \"2\"}, {\"name\": \"total_students\", \"expression\": \"apples + bananas + oranges + grapes\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"bananas\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The class surveyed how many students prefer each fruit for a snack: 3 like apples, 5 like bananas, 2 like grapes, and 4 like oranges. Draw a bar graph to represent this data using a single-unit scale where each block represents one student.",
+    "new_symbolic_struct": "",
+    "answer": "bar_graph",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "graphical_representation"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-306-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The class surveyed students about their favorite fruit. 5 students chose apples, 3 students chose bananas, 8 students chose oranges, and 2 students chose grapes. Draw a bar graph to represent this data using a single-unit scale (where each block represents 1 student). If the tallest bar in your graph represents oranges, how many blocks should be stacked for that category?",
+    "new_symbolic_struct": "[[var apples = 5]]\n[[var bananas = 3]]\n[[var oranges = 8]]\n[[var grapes = 2]]\n[[question target = oranges]]",
+    "answer": "8",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-307-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 5]]\n[[var bananas = 3]]\n[[var oranges = 8]]\n[[var grapes = 2]]\n[[question target = oranges]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "5"
+        },
+        {
+          "name": "bananas",
+          "expression": "3"
+        },
+        {
+          "name": "oranges",
+          "expression": "8"
+        },
+        {
+          "name": "grapes",
+          "expression": "2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "oranges"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"5\"}, {\"name\": \"bananas\", \"expression\": \"3\"}, {\"name\": \"oranges\", \"expression\": \"8\"}, {\"name\": \"grapes\", \"expression\": \"2\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"oranges\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A class surveyed students about their favorite fruit. The results are: Apples: 3, Bananas: 5, Grapes: 2, Oranges: 4. Draw a bar graph with a single-unit scale to represent this data. How many more students chose Bananas than Grapes?",
+    "new_symbolic_struct": "[[var apples = 3]][[var bananas = 5]][[var grapes = 2]][[var oranges = 4]][[var diff = bananas - grapes]][[question diff = ['bananas', 'grapes']]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-308-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 3]][[var bananas = 5]][[var grapes = 2]][[var oranges = 4]][[var diff = bananas - grapes]][[question diff = ['bananas', 'grapes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "3"
+        },
+        {
+          "name": "bananas",
+          "expression": "5"
+        },
+        {
+          "name": "grapes",
+          "expression": "2"
+        },
+        {
+          "name": "oranges",
+          "expression": "4"
+        },
+        {
+          "name": "diff",
+          "expression": "bananas - grapes"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "diff",
+        "depends_on": [
+          "bananas",
+          "grapes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"3\"}, {\"name\": \"bananas\", \"expression\": \"5\"}, {\"name\": \"grapes\", \"expression\": \"2\"}, {\"name\": \"oranges\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"bananas - grapes\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"bananas\", \"grapes\"]}}",
+    "computed_answer_sympy": "{'bananas': 5, 'grapes': 2}",
+    "computed_answer": "{'bananas': '5', 'grapes': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The class counted how many pets each student has. The results are shown in the table below:\n\n- Cats: 5 students\n- Dogs: 3 students\n- Fish: 2 students\n- Birds: 4 students\n\nDraw a bar graph to represent this data. Each bar must be one unit tall for every student. How many bars should be drawn in total?",
+    "new_symbolic_struct": "[[var cats = 5]]\n[[var dogs = 3]]\n[[var fish = 2]]\n[[var birds = 4]]\n[[var total_students = cats + dogs + fish + birds]]\n[[question total_students = ['cats', 'dogs', 'fish', 'birds']]]",
+    "answer": "14",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-309-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var cats = 5]]\n[[var dogs = 3]]\n[[var fish = 2]]\n[[var birds = 4]]\n[[var total_students = cats + dogs + fish + birds]]\n[[question total_students = ['cats', 'dogs', 'fish', 'birds']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "cats",
+          "expression": "5"
+        },
+        {
+          "name": "dogs",
+          "expression": "3"
+        },
+        {
+          "name": "fish",
+          "expression": "2"
+        },
+        {
+          "name": "birds",
+          "expression": "4"
+        },
+        {
+          "name": "total_students",
+          "expression": "cats + dogs + fish + birds"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total_students",
+        "depends_on": [
+          "cats",
+          "dogs",
+          "fish",
+          "birds"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cats\", \"expression\": \"5\"}, {\"name\": \"dogs\", \"expression\": \"3\"}, {\"name\": \"fish\", \"expression\": \"2\"}, {\"name\": \"birds\", \"expression\": \"4\"}, {\"name\": \"total_students\", \"expression\": \"cats + dogs + fish + birds\"}], \"equations\": [], \"question\": {\"target\": \"total_students\", \"depends_on\": [\"cats\", \"dogs\", \"fish\", \"birds\"]}}",
+    "computed_answer_sympy": "{'cats': 5, 'dogs': 3, 'fish': 2, 'birds': 4}",
+    "computed_answer": "{'cats': '5', 'dogs': '3', 'fish': '2', 'birds': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A class survey asked students which fruit they like best: apples, bananas, oranges, or grapes. The results are: 5 students like apples, 3 like bananas, 7 like oranges, and 2 like grapes.\nDraw a bar graph to represent this data. Each square on the graph represents 1 student.\nHow many more students like oranges than grapes?",
+    "new_symbolic_struct": "[[var apples = 5]]\n[[var bananas = 3]]\n[[var oranges = 7]]\n[[var grapes = 2]]\n[[var difference = oranges - grapes]]\n[[question difference = ['oranges', 'grapes']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "5",
+      "integer"
+    ],
+    "grade": "2",
+    "domain": "MD",
+    "cluster": "D",
+    "standard_num": "10",
+    "standard": "2.MD.D.10",
+    "tag": "socratic original problem",
+    "id": "2.MD.D.10-310-0",
+    "standard_full": "2.MD.D.10",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 5]]\n[[var bananas = 3]]\n[[var oranges = 7]]\n[[var grapes = 2]]\n[[var difference = oranges - grapes]]\n[[question difference = ['oranges', 'grapes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "5"
+        },
+        {
+          "name": "bananas",
+          "expression": "3"
+        },
+        {
+          "name": "oranges",
+          "expression": "7"
+        },
+        {
+          "name": "grapes",
+          "expression": "2"
+        },
+        {
+          "name": "difference",
+          "expression": "oranges - grapes"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "difference",
+        "depends_on": [
+          "oranges",
+          "grapes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"5\"}, {\"name\": \"bananas\", \"expression\": \"3\"}, {\"name\": \"oranges\", \"expression\": \"7\"}, {\"name\": \"grapes\", \"expression\": \"2\"}, {\"name\": \"difference\", \"expression\": \"oranges - grapes\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"oranges\", \"grapes\"]}}",
+    "computed_answer_sympy": "{'oranges': 7, 'grapes': 2}",
+    "computed_answer": "{'oranges': '7', 'grapes': '2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

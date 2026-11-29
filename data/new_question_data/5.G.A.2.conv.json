@@ -1,0 +1,687 @@
+[
+  {
+    "statement": "A bird feeder is located at point H (2, 4) on a coordinate grid where the x-axis represents feet east of a tree and the y-axis represents feet north of a tree. A squirrel starts at the base of the tree at point T (0, 0). The squirrel runs directly to the bird feeder. How many total feet does the squirrel run?",
+    "new_symbolic_struct": "",
+    "answer": "2",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-300-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A park is laid out on a coordinate plane where the x-axis represents distance in meters east from the entrance and the y-axis represents distance in meters north from the entrance. The slide is located at point (3, 5) and the sandbox is located at point (8, 5). If a child walks directly from the slide to the sandbox along a straight path, how many meters does the child walk?",
+    "new_symbolic_struct": "[[var x1 = 3]][[var y1 = 5]][[var x2 = 8]][[var y2 = 5]][[var distance = x2 - x1]][[question distance = ['x1', 'x2']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-301-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x1 = 3]][[var y1 = 5]][[var x2 = 8]][[var y2 = 5]][[var distance = x2 - x1]][[question distance = ['x1', 'x2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "3"
+        },
+        {
+          "name": "y1",
+          "expression": "5"
+        },
+        {
+          "name": "x2",
+          "expression": "8"
+        },
+        {
+          "name": "y2",
+          "expression": "5"
+        },
+        {
+          "name": "distance",
+          "expression": "x2 - x1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "distance",
+        "depends_on": [
+          "x1",
+          "x2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"distance\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"distance\", \"depends_on\": [\"x1\", \"x2\"]}}",
+    "computed_answer_sympy": "{'x1': 3, 'x2': 8}",
+    "computed_answer": "{'x1': '3', 'x2': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A toy store uses a grid map where the x-axis represents street numbers (0 to 10) and the y-axis represents avenue numbers (0 to 10). The entrance to the store is located at point E(2, 4). The main display case is located at point D(8, 6). If a student walks from the entrance directly east to the edge of the grid, then turns north, how many blocks must they walk to reach an intersection that is exactly 3 units away horizontally from the display case? Provide the coordinates of this new intersection.",
+    "new_symbolic_struct": "[[var x_axis_max = 10]]\n[[var y_axis_max = 10]]\n[[var point_E_x = 2]]\n[[var point_E_y = 4]]\n[[var point_D_x = 8]]\n[[var point_D_y = 6]]\n[[var horizontal_distance_to_display = point_D_x - point_E_x]]\n[[var target_horizontal_offset = 3]]\n[[var new_intersection_x = point_D_x - target_horizontal_offset]]\n[[var new_intersection_y = point_E_y]]\n[[question result = ['new_intersection_x', 'new_intersection_y']]]",
+    "answer": "[5, 4]",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list of two integers",
+      "ordered pair"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-302-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x_axis_max = 10]]\n[[var y_axis_max = 10]]\n[[var point_E_x = 2]]\n[[var point_E_y = 4]]\n[[var point_D_x = 8]]\n[[var point_D_y = 6]]\n[[var horizontal_distance_to_display = point_D_x - point_E_x]]\n[[var target_horizontal_offset = 3]]\n[[var new_intersection_x = point_D_x - target_horizontal_offset]]\n[[var new_intersection_y = point_E_y]]\n[[question result = ['new_intersection_x', 'new_intersection_y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x_axis_max",
+          "expression": "10"
+        },
+        {
+          "name": "y_axis_max",
+          "expression": "10"
+        },
+        {
+          "name": "point_E_x",
+          "expression": "2"
+        },
+        {
+          "name": "point_E_y",
+          "expression": "4"
+        },
+        {
+          "name": "point_D_x",
+          "expression": "8"
+        },
+        {
+          "name": "point_D_y",
+          "expression": "6"
+        },
+        {
+          "name": "horizontal_distance_to_display",
+          "expression": "point_D_x - point_E_x"
+        },
+        {
+          "name": "target_horizontal_offset",
+          "expression": "3"
+        },
+        {
+          "name": "new_intersection_x",
+          "expression": "point_D_x - target_horizontal_offset"
+        },
+        {
+          "name": "new_intersection_y",
+          "expression": "point_E_y"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "new_intersection_x",
+          "new_intersection_y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_axis_max\", \"expression\": \"10\"}, {\"name\": \"y_axis_max\", \"expression\": \"10\"}, {\"name\": \"point_E_x\", \"expression\": \"2\"}, {\"name\": \"point_E_y\", \"expression\": \"4\"}, {\"name\": \"point_D_x\", \"expression\": \"8\"}, {\"name\": \"point_D_y\", \"expression\": \"6\"}, {\"name\": \"horizontal_distance_to_display\", \"expression\": \"point_D_x - point_E_x\"}, {\"name\": \"target_horizontal_offset\", \"expression\": \"3\"}, {\"name\": \"new_intersection_x\", \"expression\": \"point_D_x - target_horizontal_offset\"}, {\"name\": \"new_intersection_y\", \"expression\": \"point_E_y\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"new_intersection_x\", \"new_intersection_y\"]}}",
+    "computed_answer_sympy": "{'new_intersection_x': 5, 'new_intersection_y': 4}",
+    "computed_answer": "{'new_intersection_x': '5', 'new_intersection_y': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A map of a city park uses a coordinate plane where the x-axis represents distance in meters east from the entrance and the y-axis represents distance in meters north from the entrance. The fountain is located at point F(4, 2) and the playground is located at point P(7, 5). What is the difference between the x-coordinate of the playground and the x-coordinate of the fountain?",
+    "new_symbolic_struct": "[[var fx = 4]]\n[[var fy = 2]]\n[[var px = 7]]\n[[var py = 5]]\n[[var diff_x = px - fx]]\n[[question diff_x = ['fx', 'px']]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole_number"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-303-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var fx = 4]]\n[[var fy = 2]]\n[[var px = 7]]\n[[var py = 5]]\n[[var diff_x = px - fx]]\n[[question diff_x = ['fx', 'px']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "fx",
+          "expression": "4"
+        },
+        {
+          "name": "fy",
+          "expression": "2"
+        },
+        {
+          "name": "px",
+          "expression": "7"
+        },
+        {
+          "name": "py",
+          "expression": "5"
+        },
+        {
+          "name": "diff_x",
+          "expression": "px - fx"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "diff_x",
+        "depends_on": [
+          "fx",
+          "px"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fx\", \"expression\": \"4\"}, {\"name\": \"fy\", \"expression\": \"2\"}, {\"name\": \"px\", \"expression\": \"7\"}, {\"name\": \"py\", \"expression\": \"5\"}, {\"name\": \"diff_x\", \"expression\": \"px - fx\"}], \"equations\": [], \"question\": {\"target\": \"diff_x\", \"depends_on\": [\"fx\", \"px\"]}}",
+    "computed_answer_sympy": "{'fx': 4, 'px': 7}",
+    "computed_answer": "{'fx': '4', 'px': '7'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangular garden is located on a coordinate plane where one corner is at point (0, 0). The length of the garden along the x-axis extends to 8 meters, and the width along the y-axis extends to 5 meters. What are the coordinates of the opposite corner from the origin?",
+    "new_symbolic_struct": "[[var x_len = 8]]\n[[var y_len = 5]]\n[[var point_x = x_len]]\n[[var point_y = y_len]]\n[[question answer = ['point_x', 'point_y']]]",
+    "answer": "(8, 5)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "(8, 5)",
+      "\"(8, 5)\"",
+      "coordinate_pair"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-304-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x_len = 8]]\n[[var y_len = 5]]\n[[var point_x = x_len]]\n[[var point_y = y_len]]\n[[question answer = ['point_x', 'point_y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x_len",
+          "expression": "8"
+        },
+        {
+          "name": "y_len",
+          "expression": "5"
+        },
+        {
+          "name": "point_x",
+          "expression": "x_len"
+        },
+        {
+          "name": "point_y",
+          "expression": "y_len"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "point_x",
+          "point_y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_len\", \"expression\": \"8\"}, {\"name\": \"y_len\", \"expression\": \"5\"}, {\"name\": \"point_x\", \"expression\": \"x_len\"}, {\"name\": \"point_y\", \"expression\": \"y_len\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"point_x\", \"point_y\"]}}",
+    "computed_answer_sympy": "{'point_x': 8, 'point_y': 5}",
+    "computed_answer": "{'point_x': '8', 'point_y': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A treasure map uses a coordinate grid where the x-axis represents feet east and the y-axis represents feet north of the starting point. The starting point is at (0, 0). One landmark, an old oak tree, is located at (3, 4). Another landmark, a stone well, is located at (7, 2). If a third landmark, a hidden cave, is exactly 5 units directly east of the old oak tree and at the same north-south position, what are the coordinates of the hidden cave?",
+    "new_symbolic_struct": "[[var oak_x = 3]]\n[[var oak_y = 4]]\n[[var cave_x_offset = 5]]\n[[var cave_x = oak_x + cave_x_offset]]\n[[var cave_y = oak_y]]\n[[question cave_x = ['oak_x', 'cave_x_offset'], cave_y = ['oak_y']]]",
+    "answer": "(8, 4)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "tuple",
+      "list"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-305-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var oak_x = 3]]\n[[var oak_y = 4]]\n[[var cave_x_offset = 5]]\n[[var cave_x = oak_x + cave_x_offset]]\n[[var cave_y = oak_y]]\n[[question cave_x = ['oak_x', 'cave_x_offset'], cave_y = ['oak_y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "oak_x",
+          "expression": "3"
+        },
+        {
+          "name": "oak_y",
+          "expression": "4"
+        },
+        {
+          "name": "cave_x_offset",
+          "expression": "5"
+        },
+        {
+          "name": "cave_x",
+          "expression": "oak_x + cave_x_offset"
+        },
+        {
+          "name": "cave_y",
+          "expression": "oak_y"
+        }
+      ],
+      "equations": [
+        {
+          "lhs": "cave_x",
+          "rhs": "['oak_x', 'cave_x_offset'], cave_y"
+        }
+      ],
+      "question": {
+        "target": "cave_x",
+        "depends_on": [
+          "oak_y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"oak_x\", \"expression\": \"3\"}, {\"name\": \"oak_y\", \"expression\": \"4\"}, {\"name\": \"cave_x_offset\", \"expression\": \"5\"}, {\"name\": \"cave_x\", \"expression\": \"oak_x + cave_x_offset\"}, {\"name\": \"cave_y\", \"expression\": \"oak_y\"}], \"equations\": [{\"lhs\": \"cave_x\", \"rhs\": \"['oak_x', 'cave_x_offset'], cave_y\"}], \"question\": {\"target\": \"cave_x\", \"depends_on\": [\"oak_y\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school garden is located on a coordinate plane where the x-axis represents feet East of the school entrance and the y-axis represents feet North of the school entrance. The vegetable patch starts at point V(3, 2) and ends at point E(8, 6). If each grid unit represents exactly 1 foot, what is the horizontal distance in feet between the vegetable patch's starting position and ending position?",
+    "new_symbolic_struct": "[[var x_start = 3]]\n[[var y_start = 2]]\n[[var x_end = 8]]\n[[var y_end = 6]]\n[[var distance = x_end - x_start]]\n[[question distance = ['x_start', 'x_end']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "float"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-306-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x_start = 3]]\n[[var y_start = 2]]\n[[var x_end = 8]]\n[[var y_end = 6]]\n[[var distance = x_end - x_start]]\n[[question distance = ['x_start', 'x_end']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x_start",
+          "expression": "3"
+        },
+        {
+          "name": "y_start",
+          "expression": "2"
+        },
+        {
+          "name": "x_end",
+          "expression": "8"
+        },
+        {
+          "name": "y_end",
+          "expression": "6"
+        },
+        {
+          "name": "distance",
+          "expression": "x_end - x_start"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "distance",
+        "depends_on": [
+          "x_start",
+          "x_end"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_start\", \"expression\": \"3\"}, {\"name\": \"y_start\", \"expression\": \"2\"}, {\"name\": \"x_end\", \"expression\": \"8\"}, {\"name\": \"y_end\", \"expression\": \"6\"}, {\"name\": \"distance\", \"expression\": \"x_end - x_start\"}], \"equations\": [], \"question\": {\"target\": \"distance\", \"depends_on\": [\"x_start\", \"x_end\"]}}",
+    "computed_answer_sympy": "{'x_start': 3, 'x_end': 8}",
+    "computed_answer": "{'x_start': '3', 'x_end': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A map of a park uses a coordinate plane where the x-axis represents distance in meters east of the entrance and the y-axis represents distance in meters north of the entrance. The center of the playground is located at point P(3, 5) and the center of the sandbox is located at point S(7, 2). What is the total horizontal distance between the playground and the sandbox?",
+    "new_symbolic_struct": "[[var x_p = 3]][[var y_p = 5]][[var x_s = 7]][[var y_s = 2]][[var horizontal_distance = x_s - x_p]][[question horizontal_distance = ['x_s', 'x_p']]]",
+    "answer": "4",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-307-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x_p = 3]][[var y_p = 5]][[var x_s = 7]][[var y_s = 2]][[var horizontal_distance = x_s - x_p]][[question horizontal_distance = ['x_s', 'x_p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x_p",
+          "expression": "3"
+        },
+        {
+          "name": "y_p",
+          "expression": "5"
+        },
+        {
+          "name": "x_s",
+          "expression": "7"
+        },
+        {
+          "name": "y_s",
+          "expression": "2"
+        },
+        {
+          "name": "horizontal_distance",
+          "expression": "x_s - x_p"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "horizontal_distance",
+        "depends_on": [
+          "x_s",
+          "x_p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_p\", \"expression\": \"3\"}, {\"name\": \"y_p\", \"expression\": \"5\"}, {\"name\": \"x_s\", \"expression\": \"7\"}, {\"name\": \"y_s\", \"expression\": \"2\"}, {\"name\": \"horizontal_distance\", \"expression\": \"x_s - x_p\"}], \"equations\": [], \"question\": {\"target\": \"horizontal_distance\", \"depends_on\": [\"x_s\", \"x_p\"]}}",
+    "computed_answer_sympy": "{'x_s': 7, 'x_p': 3}",
+    "computed_answer": "{'x_s': '7', 'x_p': '3'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A city park is located at coordinate (3, 4) on a map where the x-axis represents the distance east in blocks and the y-axis represents the distance north in blocks. A community center is located at coordinate (7, 1). How many total blocks does a person walk if they travel directly from the park to the community center? Round your answer to the nearest whole number.",
+    "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 7]]\n[[var y2 = 1]]\n[[var diffX = x2 - x1]]\n[[var diffY = y1 - y2]]\n[[var distance = Math.sqrt((diffX * diffX) + (diffY * diffY))]]\n[[question roundedDistance = Math.round(distance)]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-308-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 7]]\n[[var y2 = 1]]\n[[var diffX = x2 - x1]]\n[[var diffY = y1 - y2]]\n[[var distance = Math.sqrt((diffX * diffX) + (diffY * diffY))]]\n[[question roundedDistance = Math.round(distance)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: roundedDistance = Math.round(distance)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school store sells stickers in a grid layout. The distance between adjacent vertical columns is 1 foot, and the distance between adjacent horizontal rows is 0.5 foot. Column A is at x = 0. If a sticker is placed in Column C and Row 4, what are the coordinates of that sticker? (Note: Columns increase by 1 unit to the right starting from Column A as x=0. Rows start at y=0 for Row 1).",
+    "new_symbolic_struct": "[[var col_index = 2]][[var row_num = 4]][[var x_coord = col_index * 1]][[var y_coord = (row_num - 1) * 0.5]][[question point_coords = ['x_coord', 'y_coord']]]",
+    "answer": "[2, 1.5]",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list",
+      "[2, 1.5]"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-309-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var col_index = 2]][[var row_num = 4]][[var x_coord = col_index * 1]][[var y_coord = (row_num - 1) * 0.5]][[question point_coords = ['x_coord', 'y_coord']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "col_index",
+          "expression": "2"
+        },
+        {
+          "name": "row_num",
+          "expression": "4"
+        },
+        {
+          "name": "x_coord",
+          "expression": "col_index * 1"
+        },
+        {
+          "name": "y_coord",
+          "expression": "(row_num - 1) * 0.5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "point_coords",
+        "depends_on": [
+          "x_coord",
+          "y_coord"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"col_index\", \"expression\": \"2\"}, {\"name\": \"row_num\", \"expression\": \"4\"}, {\"name\": \"x_coord\", \"expression\": \"col_index * 1\"}, {\"name\": \"y_coord\", \"expression\": \"(row_num - 1) * 0.5\"}], \"equations\": [], \"question\": {\"target\": \"point_coords\", \"depends_on\": [\"x_coord\", \"y_coord\"]}}",
+    "computed_answer_sympy": "{'x_coord': 2, 'y_coord': 3/2}",
+    "computed_answer": "{'x_coord': '2', 'y_coord': '3/2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A garden plot is located on a coordinate grid where the x-axis represents feet east of a tree and the y-axis represents feet north of a tree. The corner of the garden is at the point (3, 4). How many feet east of the tree is this corner?",
+    "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4]]\n[[question x = []]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "5",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "5.G.A.2",
+    "tag": "socratic original problem",
+    "id": "5.G.A.2-310-0",
+    "standard_full": "5.G.A.2",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x = 3]]\n[[var y = 4]]\n[[question x = []]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x",
+          "expression": "3"
+        },
+        {
+          "name": "y",
+          "expression": "4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "x",
+        "depends_on": []
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y\", \"expression\": \"4\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": []}}",
+    "computed_answer_sympy": "{}",
+    "computed_answer": "{}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

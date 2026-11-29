@@ -1,0 +1,540 @@
+[
+  {
+    "statement": "Three pencils are lined up to compare their lengths. Pencil A is 8 inches long. Pencil B is 10 inches long. Pencil C is 6 inches long. Which pencil is the longest, and which pencil is the shortest?",
+    "new_symbolic_struct": "[[var len_a = 8]]\n[[var len_b = 10]]\n[[var len_c = 6]]\n[[var max_len = max(len_a, len_b, len_c)]]\n[[var min_len = min(len_a, len_b, len_c)]]\n[[question target = 'max_len', dependencies = ['len_a', 'len_b', 'len_c']]]",
+    "answer": "10",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "string",
+      "integer"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-300-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_a = 8]]\n[[var len_b = 10]]\n[[var len_c = 6]]\n[[var max_len = max(len_a, len_b, len_c)]]\n[[var min_len = min(len_a, len_b, len_c)]]\n[[question target = 'max_len', dependencies = ['len_a', 'len_b', 'len_c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "len_a",
+          "expression": "8"
+        },
+        {
+          "name": "len_b",
+          "expression": "10"
+        },
+        {
+          "name": "len_c",
+          "expression": "6"
+        },
+        {
+          "name": "max_len",
+          "expression": "max(len_a, len_b, len_c)"
+        },
+        {
+          "name": "min_len",
+          "expression": "min(len_a, len_b, len_c)"
+        }
+      ],
+      "equations": [
+        {
+          "lhs": "target",
+          "rhs": "'max_len', dependencies"
+        }
+      ],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "len_a",
+          "len_b",
+          "len_c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"len_a\", \"expression\": \"8\"}, {\"name\": \"len_b\", \"expression\": \"10\"}, {\"name\": \"len_c\", \"expression\": \"6\"}, {\"name\": \"max_len\", \"expression\": \"max(len_a, len_b, len_c)\"}, {\"name\": \"min_len\", \"expression\": \"min(len_a, len_b, len_c)\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'max_len', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"len_a\", \"len_b\", \"len_c\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are placed on a desk: Pencil A is 10 cm long, Pencil B is 15 cm long, and Pencil C is 8 cm long. Order these three pencils by length from shortest to longest.",
+    "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]][[var order = \"C, A, B\"]]",
+    "answer": "C, A, B",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-301-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]][[var order = \"C, A, B\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are measured: a red pencil is 12 cm long, a blue pencil is 8 cm long, and a green pencil is 15 cm long. Order these three pencils from shortest to longest.",
+    "new_symbolic_struct": "[[var r = 12]][[var b = 8]][[var g = 15]]",
+    "answer": "b < r < g",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "ordered_list"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-302-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var r = 12]][[var b = 8]][[var g = 15]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three snakes are lined up to compare their lengths. Snake A is 12 centimeters long. Snake B is 9 centimeters long. Snake C is 15 centimeters long.\n\nWhich snake is the longest? Which snake is the shortest?\n\nNow, imagine you cannot see Snake C directly. You know Snake A is 12 cm and Snake B is 9 cm. If you place Snake B next to Snake A, you can see how much longer Snake A is than Snake B.\n\nUsing this idea of comparing lengths indirectly or directly:\nIf you had a third snake (Snake D) that was exactly as long as the difference between Snake A and Snake B, would Snake D be longer than Snake C?\n\nAnswer: Is a snake with length equal to the difference between 12 cm and 9 cm longer than a snake with length 15 cm? Yes or No?",
+    "new_symbolic_struct": "[[var len_A = 12]][[var len_B = 9]][[var len_C = 15]][[var diff_AB = len_A - len_B]][[var comparison_result = (diff_AB > len_C) ? \"No\" : \"Yes\"]][[question answer = ['comparison_result']]]",
+    "answer": "No",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-303-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_A = 12]][[var len_B = 9]][[var len_C = 15]][[var diff_AB = len_A - len_B]][[var comparison_result = (diff_AB > len_C) ? \"No\" : \"Yes\"]][[question answer = ['comparison_result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "len_A",
+          "expression": "12"
+        },
+        {
+          "name": "len_B",
+          "expression": "9"
+        },
+        {
+          "name": "len_C",
+          "expression": "15"
+        },
+        {
+          "name": "diff_AB",
+          "expression": "len_A - len_B"
+        },
+        {
+          "name": "comparison_result",
+          "expression": "(diff_AB > len_C) ? \"No\" : \"Yes\""
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "comparison_result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"len_A\", \"expression\": \"12\"}, {\"name\": \"len_B\", \"expression\": \"9\"}, {\"name\": \"len_C\", \"expression\": \"15\"}, {\"name\": \"diff_AB\", \"expression\": \"len_A - len_B\"}, {\"name\": \"comparison_result\", \"expression\": \"(diff_AB > len_C) ? \\\"No\\\" : \\\"Yes\\\"\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"comparison_result\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are measured in inches: Pencil A is 4 inches long, Pencil B is 6 inches long, and Pencil C is 3 inches long.\n\nFirst, order the three pencils from shortest to longest length.\nSecond, compare Pencil A and Pencil C indirectly. Use Pencil B as the intermediate object. Explain how many times the length of Pencil C fits into Pencil B, and how many times the length of Pencil B fits into Pencil A.",
+    "new_symbolic_struct": "[[var pencil_A = 4]]\n[[var pencil_B = 6]]\n[[var pencil_C = 3]]\n[[var question_target = \"Order pencils A, B, C from shortest to longest and describe the indirect comparison of A and C using B.\"]]]",
+    "answer": "Shortest to Longest: C, A, B. Indirect Comparison: Pencil C (3 inches) fits into Pencil B (6 inches) exactly 2 times. Pencil B (6 inches) fits into Pencil A (4 inches) less than 2 times but more than 1 time.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-304-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var pencil_A = 4]]\n[[var pencil_B = 6]]\n[[var pencil_C = 3]]\n[[var question_target = \"Order pencils A, B, C from shortest to longest and describe the indirect comparison of A and C using B.\"]]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are placed in a line: Pencil A is 10 cm long, Pencil B is 8 cm long, and Pencil C is 12 cm long. Order the three pencils from shortest to longest.",
+    "new_symbolic_struct": "[[var len_A = 10]]\n[[var len_B = 8]]\n[[var len_C = 12]]\n[[question order = ['len_B', 'len_A', 'len_C']]]",
+    "answer": "Pencil B, Pencil A, Pencil C",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list_of_strings"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-305-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_A = 10]]\n[[var len_B = 8]]\n[[var len_C = 12]]\n[[question order = ['len_B', 'len_A', 'len_C']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "len_A",
+          "expression": "10"
+        },
+        {
+          "name": "len_B",
+          "expression": "8"
+        },
+        {
+          "name": "len_C",
+          "expression": "12"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "order",
+        "depends_on": [
+          "len_B",
+          "len_A",
+          "len_C"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"len_A\", \"expression\": \"10\"}, {\"name\": \"len_B\", \"expression\": \"8\"}, {\"name\": \"len_C\", \"expression\": \"12\"}], \"equations\": [], \"question\": {\"target\": \"order\", \"depends_on\": [\"len_B\", \"len_A\", \"len_C\"]}}",
+    "computed_answer_sympy": "{'len_B': 8, 'len_A': 10, 'len_C': 12}",
+    "computed_answer": "{'len_B': '8', 'len_A': '10', 'len_C': '12'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils have the following lengths: Pencil A is 10 centimeters long, Pencil B is 15 centimeters long, and Pencil C is 8 centimeters long. Order the three pencils from shortest to longest.",
+    "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+    "answer": "Pencil C, Pencil A, Pencil B",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-306-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Rita has three ribbons: a Red ribbon that is 12 inches long, a Blue ribbon that is 9 inches long, and a Green ribbon that is 15 inches long.\n\nTask A: Order the ribbons from shortest to longest length.\nTask B: Compare the lengths of the Red ribbon and the Blue ribbon indirectly by using the Green ribbon as a reference. Explain how you can tell if one ribbon is longer than the other without directly placing them side-by-side.",
+    "new_symbolic_struct": "[[var red = 12]][[var blue = 9]][[var green = 15]][[question order = ['red', 'blue', 'green']]]",
+    "answer": "Blue, Red, Green",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "text_string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-307-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var red = 12]][[var blue = 9]][[var green = 15]][[question order = ['red', 'blue', 'green']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red",
+          "expression": "12"
+        },
+        {
+          "name": "blue",
+          "expression": "9"
+        },
+        {
+          "name": "green",
+          "expression": "15"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "order",
+        "depends_on": [
+          "red",
+          "blue",
+          "green"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"12\"}, {\"name\": \"blue\", \"expression\": \"9\"}, {\"name\": \"green\", \"expression\": \"15\"}], \"equations\": [], \"question\": {\"target\": \"order\", \"depends_on\": [\"red\", \"blue\", \"green\"]}}",
+    "computed_answer_sympy": "{'red': 12, 'blue': 9, 'green': 15}",
+    "computed_answer": "{'red': '12', 'blue': '9', 'green': '15'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are lined up on a desk. Pencil A is 12 cm long. Pencil B is 8 cm long. Pencil C is 15 cm long. Order the pencils from shortest to longest length.",
+    "new_symbolic_struct": "[[var lenA = 12]]\n[[var lenB = 8]]\n[[var lenC = 15]]\n[[question order = ['lenB', 'lenA', 'lenC']]]",
+    "answer": "Pencil B, Pencil A, Pencil C",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string",
+      "list"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-308-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var lenA = 12]]\n[[var lenB = 8]]\n[[var lenC = 15]]\n[[question order = ['lenB', 'lenA', 'lenC']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "lenA",
+          "expression": "12"
+        },
+        {
+          "name": "lenB",
+          "expression": "8"
+        },
+        {
+          "name": "lenC",
+          "expression": "15"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "order",
+        "depends_on": [
+          "lenB",
+          "lenA",
+          "lenC"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"lenA\", \"expression\": \"12\"}, {\"name\": \"lenB\", \"expression\": \"8\"}, {\"name\": \"lenC\", \"expression\": \"15\"}], \"equations\": [], \"question\": {\"target\": \"order\", \"depends_on\": [\"lenB\", \"lenA\", \"lenC\"]}}",
+    "computed_answer_sympy": "{'lenB': 8, 'lenA': 12, 'lenC': 15}",
+    "computed_answer": "{'lenB': '8', 'lenA': '12', 'lenC': '15'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are placed on a table. Pencil A is 10 cm long, Pencil B is 15 cm long, and Pencil C is 8 cm long. Order the three pencils from shortest to longest by length.",
+    "new_symbolic_struct": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+    "answer": "Pencil C, Pencil A, Pencil B",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-309-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var len_A = 10]][[var len_B = 15]][[var len_C = 8]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Three pencils are shown: Red, Blue, and Green. The Red pencil is 10 cm long. The Blue pencil is 8 cm long. The Green pencil is 9 cm long. Order these three pencils from shortest to longest by length.",
+    "new_symbolic_struct": "Let red_len = 10, blue_len = 8, green_len = 9. Let min_len be the minimum of the three lengths (Blue). Let max_len be the maximum of the three lengths (Red). The order is Blue, Green, Red.",
+    "answer": "Blue, Green, Red",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "list_order",
+      "text_sequence"
+    ],
+    "grade": "1",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "1.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "1.MD.A.1-310-0",
+    "standard_full": "1.MD.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "Let red_len = 10, blue_len = 8, green_len = 9. Let min_len be the minimum of the three lengths (Blue). Let max_len be the maximum of the three lengths (Red). The order is Blue, Green, Red.",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: 'Let red_len = 10, blue_len = 8, green_len = 9. Let min_len be the minimum of the three lengths (Blue). Let max_len be the maximum of the three lengths (Red). The order is Blue, Green, Red.'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -121,10 +121,10 @@ if __name__ == "__main__":
     if len(sys.argv)>1:
         test_enum = int(sys.argv[1])
     payload = {
-        "grade": "5",
-        # "domain": "NS",
-        # "cluster": "A",
-        # "standard_num": "2",
+        "grade": "3",
+        "domain": None,
+        "cluster": None,
+        "standard_num": None,
         "question_sub_num_id": None,
         "question_order": None,
         "get_follow_up": None

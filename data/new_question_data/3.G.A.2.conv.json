@@ -1,0 +1,555 @@
+[
+  {
+    "statement": "A rectangle has an area of 12 square units. If you divide this rectangle into 4 equal parts, what unit fraction represents the area of one part?",
+    "new_symbolic_struct": "[[var total_area = 12]]\n[[var num_parts = 4]]\n[[var question_target = 'total_area / num_parts']]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "fraction",
+      "decimal",
+      "integer"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-300-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_area = 12]]\n[[var num_parts = 4]]\n[[var question_target = 'total_area / num_parts']]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A square shape has a total area of 12 square units. If you divide this shape into 4 equal parts, what unit fraction represents the area of one part? Express your answer as a unit fraction.",
+    "new_symbolic_struct": "[[var whole_area = 12]]\n[[var num_parts = 4]]\n[[var unit_fraction_num = 1]]\n[[var unit_fraction_denom = num_parts]]\n[[question target = \"unit_fraction\" = [\"unit_fraction_num\", \"unit_fraction_denom\"]]]",
+    "answer": "1/4",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/4",
+      "one-fourth",
+      "fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-301-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var whole_area = 12]]\n[[var num_parts = 4]]\n[[var unit_fraction_num = 1]]\n[[var unit_fraction_denom = num_parts]]\n[[question target = \"unit_fraction\" = [\"unit_fraction_num\", \"unit_fraction_denom\"]]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole_area",
+          "expression": "12"
+        },
+        {
+          "name": "num_parts",
+          "expression": "4"
+        },
+        {
+          "name": "unit_fraction_num",
+          "expression": "1"
+        },
+        {
+          "name": "unit_fraction_denom",
+          "expression": "num_parts"
+        }
+      ],
+      "equations": [
+        {
+          "lhs": "target",
+          "rhs": "\"unit_fraction\""
+        }
+      ],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "unit_fraction_num",
+          "unit_fraction_denom"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_area\", \"expression\": \"12\"}, {\"name\": \"num_parts\", \"expression\": \"4\"}, {\"name\": \"unit_fraction_num\", \"expression\": \"1\"}, {\"name\": \"unit_fraction_denom\", \"expression\": \"num_parts\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"\\\"unit_fraction\\\"\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"unit_fraction_num\", \"unit_fraction_denom\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SympifyError: SympifyError: 'unit_fraction'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into two equal parts by a line down the middle. If the area of the whole rectangle is 1 square unit, what unit fraction represents the area of one of the parts?",
+    "new_symbolic_struct": "[[var whole_area = 1]]\n[[var parts_count = 2]]\n[[var part_fraction = '1/' + str(parts_count)]]\n[[question part_fraction = ['whole_area', 'parts_count']]]",
+    "answer": "1/2",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/2",
+      "0.5",
+      "rational_number"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-302-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var whole_area = 1]]\n[[var parts_count = 2]]\n[[var part_fraction = '1/' + str(parts_count)]]\n[[question part_fraction = ['whole_area', 'parts_count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole_area",
+          "expression": "1"
+        },
+        {
+          "name": "parts_count",
+          "expression": "2"
+        },
+        {
+          "name": "part_fraction",
+          "expression": "'1/' + str(parts_count)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "part_fraction",
+        "depends_on": [
+          "whole_area",
+          "parts_count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_area\", \"expression\": \"1\"}, {\"name\": \"parts_count\", \"expression\": \"2\"}, {\"name\": \"part_fraction\", \"expression\": \"'1/' + str(parts_count)\"}], \"equations\": [], \"question\": {\"target\": \"part_fraction\", \"depends_on\": [\"whole_area\", \"parts_count\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "TypeError: can only concatenate str (not \"str\") to str",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into 8 equal parts. If one part represents a unit fraction of the whole area, what fraction of the whole area is represented by 3 of these parts? Express your answer as a unit fraction if possible, or as a simplified fraction.",
+    "new_symbolic_struct": "[[var total_parts = 8]]\n[[var selected_parts = 3]]\n[[var fraction_numerator = selected_parts]]\n[[var fraction_denominator = total_parts]]",
+    "answer": "3/8",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "3/8",
+      "three eighths",
+      "fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-303-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_parts = 8]]\n[[var selected_parts = 3]]\n[[var fraction_numerator = selected_parts]]\n[[var fraction_denominator = total_parts]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into 4 equal parts. If the area of the whole rectangle is 1, what unit fraction represents the area of one part?",
+    "new_symbolic_struct": "\n[[var total_parts = 4]]\n[[var whole_area = 1]]\n[[var fraction_numerator = 1]]\n[[var fraction_denominator = total_parts]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
+    "answer": "1/4",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-304-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "\n[[var total_parts = 4]]\n[[var whole_area = 1]]\n[[var fraction_numerator = 1]]\n[[var fraction_denominator = total_parts]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_parts",
+          "expression": "4"
+        },
+        {
+          "name": "whole_area",
+          "expression": "1"
+        },
+        {
+          "name": "fraction_numerator",
+          "expression": "1"
+        },
+        {
+          "name": "fraction_denominator",
+          "expression": "total_parts"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "fraction_numerator",
+          "fraction_denominator"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"4\"}, {\"name\": \"whole_area\", \"expression\": \"1\"}, {\"name\": \"fraction_numerator\", \"expression\": \"1\"}, {\"name\": \"fraction_denominator\", \"expression\": \"total_parts\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction_numerator\", \"fraction_denominator\"]}}",
+    "computed_answer_sympy": "{'fraction_numerator': 1, 'fraction_denominator': 4}",
+    "computed_answer": "{'fraction_numerator': '1', 'fraction_denominator': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A square piece of paper has an area of 120 square inches. If you cut the paper into 4 equal parts, what unit fraction of the whole paper does each part represent? Express your answer as a fraction.",
+    "new_symbolic_struct": "[[var total_area = 120]]\n[[var num_parts = 4]]\n[[var fraction_numerator = 1]]\n[[var question_target = \"fraction_numerator / num_parts\"]]",
+    "answer": "1/4",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/4",
+      "0.25",
+      "fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-305-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_area = 120]]\n[[var num_parts = 4]]\n[[var fraction_numerator = 1]]\n[[var question_target = \"fraction_numerator / num_parts\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A square tile has an area of 1 whole unit. If you divide this square tile into 4 equal smaller squares, what fraction of the whole tile does one small square represent? Express your answer as a unit fraction.",
+    "new_symbolic_struct": "",
+    "answer": "1/4",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/4",
+      "one-fourth",
+      "unit_fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-306-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into 8 equal smaller rectangles. One of these smaller rectangles is shaded. If the area of the entire large rectangle is considered to be the whole (1), what unit fraction represents the area of the shaded part?",
+    "new_symbolic_struct": "var parts = 8, var shaded_part = 1, var unit_fraction = \"1/\" + parts, [[question unit_fraction = ['parts']]]",
+    "answer": "1/8",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/8",
+      "one-eighth",
+      "fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-307-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "var parts = 8, var shaded_part = 1, var unit_fraction = \"1/\" + parts, [[question unit_fraction = ['parts']]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected text before directive: 'var parts = 8, var shaded_part = 1, var unit_fraction = \"1/\" + parts, '",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A square tile has an area of 12 square inches. If you divide this tile into two equal parts, what unit fraction represents the area of one part? (Note: The whole is 1, so express your answer as a unit fraction of the whole tile.",
+    "new_symbolic_struct": "[[var whole = 1]]\n[[var part_value = 0.5]]\n[[question target = \"part_value\"]]",
+    "answer": "1/2",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/2",
+      "one half",
+      "unit_fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-308-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var whole = 1]]\n[[var part_value = 0.5]]\n[[question target = \"part_value\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: target = \"part_value\"",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into 4 equal parts. If the area of one part is $\\frac{1}{4}$ of the whole rectangle, what fraction of the whole rectangle is represented by 2 of these parts?",
+    "new_symbolic_struct": "[[var whole_parts = 4]]\n[[var unit_fraction = \"1/4\"]]\n[[var target_parts = 2]]\n[[var numerator = target_parts]]\n[[var denominator = whole_parts]]\n[[question result = [\"numerator\", \"denominator\"]]]",
+    "answer": "2/4",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "2/4",
+      "1/2",
+      "fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-309-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var whole_parts = 4]]\n[[var unit_fraction = \"1/4\"]]\n[[var target_parts = 2]]\n[[var numerator = target_parts]]\n[[var denominator = whole_parts]]\n[[question result = [\"numerator\", \"denominator\"]]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole_parts",
+          "expression": "4"
+        },
+        {
+          "name": "unit_fraction",
+          "expression": "\"1/4\""
+        },
+        {
+          "name": "target_parts",
+          "expression": "2"
+        },
+        {
+          "name": "numerator",
+          "expression": "target_parts"
+        },
+        {
+          "name": "denominator",
+          "expression": "whole_parts"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "numerator",
+          "denominator"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_parts\", \"expression\": \"4\"}, {\"name\": \"unit_fraction\", \"expression\": \"\\\"1/4\\\"\"}, {\"name\": \"target_parts\", \"expression\": \"2\"}, {\"name\": \"numerator\", \"expression\": \"target_parts\"}, {\"name\": \"denominator\", \"expression\": \"whole_parts\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"numerator\", \"denominator\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A rectangle is divided into 8 equal parts. If one of these parts is shaded, what unit fraction represents the area of the shaded part compared to the whole rectangle?",
+    "new_symbolic_struct": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question fraction = ['shaded_parts', 'total_parts']]]",
+    "answer": "1/8",
+    "answer_type": "fraction",
+    "accepted_answer_types": [
+      "1/8",
+      "\"one-eighth\"",
+      "\"1 over 8\"",
+      "unit_fraction"
+    ],
+    "grade": "3",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "3.G.A.2",
+    "tag": "socratic original problem",
+    "id": "3.G.A.2-310-0",
+    "standard_full": "3.G.A.2",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question fraction = ['shaded_parts', 'total_parts']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_parts",
+          "expression": "8"
+        },
+        {
+          "name": "shaded_parts",
+          "expression": "1"
+        },
+        {
+          "name": "fraction",
+          "expression": "shaded_parts / total_parts"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "fraction",
+        "depends_on": [
+          "shaded_parts",
+          "total_parts"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"8\"}, {\"name\": \"shaded_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"shaded_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"fraction\", \"depends_on\": [\"shaded_parts\", \"total_parts\"]}}",
+    "computed_answer_sympy": "{'shaded_parts': 1, 'total_parts': 8}",
+    "computed_answer": "{'shaded_parts': '1', 'total_parts': '8'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

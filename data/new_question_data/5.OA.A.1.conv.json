@@ -1,0 +1,537 @@
+[
+  {
+    "statement": "Evaluate the expression 2 + (3 × 4) - 5.\nFirst, multiply 3 by 4 inside the parentheses. Then, add 2 to the result. Finally, subtract 5 from that sum.",
+    "new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var step2 = 2 + part1]]\n[[var answer = step2 - 5]]\n[[question answer = ['part1', 'step2']]]",
+    "answer": "7",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-300-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 3 * 4]]\n[[var step2 = 2 + part1]]\n[[var answer = step2 - 5]]\n[[question answer = ['part1', 'step2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "3 * 4"
+        },
+        {
+          "name": "step2",
+          "expression": "2 + part1"
+        },
+        {
+          "name": "answer",
+          "expression": "step2 - 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "part1",
+          "step2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"3 * 4\"}, {\"name\": \"step2\", \"expression\": \"2 + part1\"}, {\"name\": \"answer\", \"expression\": \"step2 - 5\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"part1\", \"step2\"]}}",
+    "computed_answer_sympy": "{'part1': 12, 'step2': 14}",
+    "computed_answer": "{'part1': '12', 'step2': '14'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression (12 + 8) × 3 - 5.",
+    "new_symbolic_struct": "[[var part1 = 12 + 8]][[var product = part1 * 3]][[var result = product - 5]][[question result]]",
+    "answer": "45",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-301-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 12 + 8]][[var product = part1 * 3]][[var result = product - 5]][[question result]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: result",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the numerical expression using the correct order of operations: 2 × (5 + 3) - 4.",
+    "new_symbolic_struct": "[[var part1 = 5 + 3]]\n[[var part2 = 2 * part1]]\n[[var result = part2 - 4]]\n[[question result = ['part1', 'part2']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "6",
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-302-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 5 + 3]]\n[[var part2 = 2 * part1]]\n[[var result = part2 - 4]]\n[[question result = ['part1', 'part2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "5 + 3"
+        },
+        {
+          "name": "part2",
+          "expression": "2 * part1"
+        },
+        {
+          "name": "result",
+          "expression": "part2 - 4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "part1",
+          "part2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"5 + 3\"}, {\"name\": \"part2\", \"expression\": \"2 * part1\"}, {\"name\": \"result\", \"expression\": \"part2 - 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"part1\", \"part2\"]}}",
+    "computed_answer_sympy": "{'part1': 8, 'part2': 16}",
+    "computed_answer": "{'part1': '8', 'part2': '16'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the numerical expression: (12 + 5) × 3 - 8.",
+    "new_symbolic_struct": "[[var part1 = 12 + 5]]\n[[var part2 = part1 * 3]]\n[[var answer = part2 - 8]]\n[[question answer = ['part1', 'part2']]]",
+    "answer": "49",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-303-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 12 + 5]]\n[[var part2 = part1 * 3]]\n[[var answer = part2 - 8]]\n[[question answer = ['part1', 'part2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "12 + 5"
+        },
+        {
+          "name": "part2",
+          "expression": "part1 * 3"
+        },
+        {
+          "name": "answer",
+          "expression": "part2 - 8"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "part1",
+          "part2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"12 + 5\"}, {\"name\": \"part2\", \"expression\": \"part1 * 3\"}, {\"name\": \"answer\", \"expression\": \"part2 - 8\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"part1\", \"part2\"]}}",
+    "computed_answer_sympy": "{'part1': 17, 'part2': 51}",
+    "computed_answer": "{'part1': '17', 'part2': '51'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression 3 + (12 - 4) * 2. First, identify the operations inside the parentheses, then perform multiplication, and finally addition to find the result.",
+    "new_symbolic_struct": "[[var part1 = 12 - 4]][[var part2 = part1 * 2]][[var answer = 3 + part2]]",
+    "answer": "19",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "19"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-304-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 12 - 4]][[var part2 = part1 * 2]][[var answer = 3 + part2]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the numerical expression: 12 + (8 - 3) x 4.",
+    "new_symbolic_struct": "[[var part1 = 8 - 3]]\n[[var part2 = part1 * 4]]\n[[var result = 12 + part2]]",
+    "answer": "40",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-305-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 8 - 3]]\n[[var part2 = part1 * 4]]\n[[var result = 12 + part2]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression by adding 12 to the product of 3 and 4, then subtracting that sum from 50.",
+    "new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]",
+    "answer": "26",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-306-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression: [ ( -8 + 3 ) × 4 ]. Show your steps by first calculating the value inside the parentheses, then multiplying the result by 4.",
+    "new_symbolic_struct": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
+    "answer": "-20",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "-20"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-307-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "step1",
+          "expression": "-8 + 3"
+        },
+        {
+          "name": "final_expr",
+          "expression": "step1 * 4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "final_expr",
+        "depends_on": [
+          "step1"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step1\", \"expression\": \"-8 + 3\"}, {\"name\": \"final_expr\", \"expression\": \"step1 * 4\"}], \"equations\": [], \"question\": {\"target\": \"final_expr\", \"depends_on\": [\"step1\"]}}",
+    "computed_answer_sympy": "-5",
+    "computed_answer": "-5",
+    "computed_answer_fraction": "-5",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Exact mismatch: source -20, computed -5",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression (12 + 4) × 3 - 5. Use parentheses to group the addition first, then multiply by 3, and finally subtract 5.",
+    "new_symbolic_struct": "[[var part1 = 12 + 4]]\n[[var part2 = part1 * 3]]\n[[var final_answer = part2 - 5]]\n[[question final_answer = ['part1', 'part2']]]",
+    "answer": "49",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-308-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 12 + 4]]\n[[var part2 = part1 * 3]]\n[[var final_answer = part2 - 5]]\n[[question final_answer = ['part1', 'part2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "12 + 4"
+        },
+        {
+          "name": "part2",
+          "expression": "part1 * 3"
+        },
+        {
+          "name": "final_answer",
+          "expression": "part2 - 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "final_answer",
+        "depends_on": [
+          "part1",
+          "part2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"12 + 4\"}, {\"name\": \"part2\", \"expression\": \"part1 * 3\"}, {\"name\": \"final_answer\", \"expression\": \"part2 - 5\"}], \"equations\": [], \"question\": {\"target\": \"final_answer\", \"depends_on\": [\"part1\", \"part2\"]}}",
+    "computed_answer_sympy": "{'part1': 16, 'part2': 48}",
+    "computed_answer": "{'part1': '16', 'part2': '48'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression by following the order of operations: first multiply 4 by 2, then subtract that result from 15, and finally add 3. Write your final answer as a whole number.\n\nThe expression is: 15 - (4 * 2) + 3",
+    "new_symbolic_struct": "[[var part1 = 4 * 2]]\n[[var part2 = 15 - part1]]\n[[var result = part2 + 3]]\n[[question result = ['part1', 'part2']]]",
+    "answer": "14",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-309-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var part1 = 4 * 2]]\n[[var part2 = 15 - part1]]\n[[var result = part2 + 3]]\n[[question result = ['part1', 'part2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "4 * 2"
+        },
+        {
+          "name": "part2",
+          "expression": "15 - part1"
+        },
+        {
+          "name": "result",
+          "expression": "part2 + 3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "part1",
+          "part2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"4 * 2\"}, {\"name\": \"part2\", \"expression\": \"15 - part1\"}, {\"name\": \"result\", \"expression\": \"part2 + 3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"part1\", \"part2\"]}}",
+    "computed_answer_sympy": "{'part1': 8, 'part2': 7}",
+    "computed_answer": "{'part1': '8', 'part2': '7'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Evaluate the expression by adding parentheses to group the multiplication before the addition: (2 × 3) + 4.",
+    "new_symbolic_struct": "[[var term1 = 2 * 3]][[var result = term1 + 4]][[question result]]",
+    "answer": "10",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "5",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "5.OA.A.1",
+    "tag": "socratic original problem",
+    "id": "5.OA.A.1-310-0",
+    "standard_full": "5.OA.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var term1 = 2 * 3]][[var result = term1 + 4]][[question result]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: result",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

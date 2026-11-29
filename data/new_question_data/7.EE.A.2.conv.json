@@ -1,0 +1,622 @@
+[
+  {
+    "statement": "A gym membership costs a $50 start-up fee plus $20 for each month of membership. Write an expression to represent the total cost, in dollars, for m months of membership. Then, rewrite this expression by factoring out the greatest common factor. Compare the two expressions and explain what the coefficient of m represents in the context of the gym membership.",
+    "new_symbolic_struct": "[[var fee = 50]]\n[[var rate = 20]]\n[[var expr1 = fee + (rate * 'm')]]\n[[var factor = rate]]\n[[var expr2 = factor * ('m' + (fee / factor))]]\n[[question expr2 = ['expr1']]]",
+    "answer": "20(m + 2.5)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "20(m + 2.5)",
+      "20 * (m + 2.5)",
+      "expression"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-300-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var fee = 50]]\n[[var rate = 20]]\n[[var expr1 = fee + (rate * 'm')]]\n[[var factor = rate]]\n[[var expr2 = factor * ('m' + (fee / factor))]]\n[[question expr2 = ['expr1']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "fee",
+          "expression": "50"
+        },
+        {
+          "name": "rate",
+          "expression": "20"
+        },
+        {
+          "name": "expr1",
+          "expression": "fee + (rate * 'm')"
+        },
+        {
+          "name": "factor",
+          "expression": "rate"
+        },
+        {
+          "name": "expr2",
+          "expression": "factor * ('m' + (fee / factor))"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "expr2",
+        "depends_on": [
+          "expr1"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fee\", \"expression\": \"50\"}, {\"name\": \"rate\", \"expression\": \"20\"}, {\"name\": \"expr1\", \"expression\": \"fee + (rate * 'm')\"}, {\"name\": \"factor\", \"expression\": \"rate\"}, {\"name\": \"expr2\", \"expression\": \"factor * ('m' + (fee / factor))\"}], \"equations\": [], \"question\": {\"target\": \"expr2\", \"depends_on\": [\"expr1\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "TypeError: unsupported operand type(s) for +: 'Integer' and 'str'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school fundraiser sells two types of cookies: chocolate chip and oatmeal raisin. The total number of cookies sold is represented by the expression $5x + 30$, where $x$ represents the number of dozen packs of chocolate chip cookies sold, and $30$ represents the fixed number of individual oatmeal raisin cookies sold.\n\nIf the school sells 12 dozen packs of chocolate chip cookies ($x = 12$), how many total cookies were sold?\n\nCalculate the value of the expression when $x = 12$. Show your work by first substituting the value into the expression, then simplifying.",
+    "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+    "answer": "90",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-301-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x_value",
+          "expression": "12"
+        },
+        {
+          "name": "chocolate_chip_dozen",
+          "expression": "5"
+        },
+        {
+          "name": "oatmeal_fixed",
+          "expression": "30"
+        },
+        {
+          "name": "expression_total",
+          "expression": "chocolate_chip_dozen * x_value + oatmeal_fixed"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "expression_total",
+        "depends_on": [
+          "x_value",
+          "chocolate_chip_dozen",
+          "oatmeal_fixed"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_value\", \"expression\": \"12\"}, {\"name\": \"chocolate_chip_dozen\", \"expression\": \"5\"}, {\"name\": \"oatmeal_fixed\", \"expression\": \"30\"}, {\"name\": \"expression_total\", \"expression\": \"chocolate_chip_dozen * x_value + oatmeal_fixed\"}], \"equations\": [], \"question\": {\"target\": \"expression_total\", \"depends_on\": [\"x_value\", \"chocolate_chip_dozen\", \"oatmeal_fixed\"]}}",
+    "computed_answer_sympy": "{'x_value': 12, 'chocolate_chip_dozen': 5, 'oatmeal_fixed': 30}",
+    "computed_answer": "{'x_value': '12', 'chocolate_chip_dozen': '5', 'oatmeal_fixed': '30'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The total cost to rent a kayak is calculated by the expression $15 + 4h$, where $h$ represents the number of hours rented. Another rental shop charges a flat fee of $20$ plus $3$ dollars per hour, represented by the expression $20 + 3h$. If you rent for exactly 5 hours, calculate the total cost at both shops and determine which one is cheaper.",
+    "new_symbolic_struct": "[[var h = 5]]\n[[var cost1_expr = 15 + 4*h]]\n[[var cost2_expr = 20 + 3*h]]\n[[var cost1 = 15 + (4 * h)]]\n[[var cost2 = 20 + (3 * h)]]\n[[question target = 'cost1 - cost2', dependencies = ['cost1', 'cost2']]]",
+    "answer": "-5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "-5",
+      "integer"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-302-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var h = 5]]\n[[var cost1_expr = 15 + 4*h]]\n[[var cost2_expr = 20 + 3*h]]\n[[var cost1 = 15 + (4 * h)]]\n[[var cost2 = 20 + (3 * h)]]\n[[question target = 'cost1 - cost2', dependencies = ['cost1', 'cost2']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "h",
+          "expression": "5"
+        },
+        {
+          "name": "cost1_expr",
+          "expression": "15 + 4*h"
+        },
+        {
+          "name": "cost2_expr",
+          "expression": "20 + 3*h"
+        },
+        {
+          "name": "cost1",
+          "expression": "15 + (4 * h)"
+        },
+        {
+          "name": "cost2",
+          "expression": "20 + (3 * h)"
+        }
+      ],
+      "equations": [
+        {
+          "lhs": "target",
+          "rhs": "'cost1 - cost2', dependencies"
+        }
+      ],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "cost1",
+          "cost2"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"cost1_expr\", \"expression\": \"15 + 4*h\"}, {\"name\": \"cost2_expr\", \"expression\": \"20 + 3*h\"}, {\"name\": \"cost1\", \"expression\": \"15 + (4 * h)\"}, {\"name\": \"cost2\", \"expression\": \"20 + (3 * h)\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'cost1 - cost2', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"cost1\", \"cost2\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has a collection of stickers. She bought 12 packs of blue stickers, where each pack contains x stickers. Then, she found an old box containing 45 red stickers. The total number of stickers she has now is represented by the expression 12x + 45.\n\nRewrite this expression as a single equivalent expression in terms of (x + 4) to see how the blue packs and red stickers relate to groups of (one pack plus 4 extra stickers).\n\nWhat is the new expression?",
+    "new_symbolic_struct": "[[var x = 'x']]\n[[var term1 = 12 * x]]\n[[var term2 = 45]]\n[[var original_expr = term1 + term2]]\n[[var factor = 12]]\n[[var adjustment = 4 * factor]]\n[[var new_expr = factor * (x + 4) + adjustment]]",
+    "answer": "12(x + 4) + 3",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "12(x + 4) + 3",
+      "12x + 48 + 3",
+      "algebraic_expression"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-303-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x = 'x']]\n[[var term1 = 12 * x]]\n[[var term2 = 45]]\n[[var original_expr = term1 + term2]]\n[[var factor = 12]]\n[[var adjustment = 4 * factor]]\n[[var new_expr = factor * (x + 4) + adjustment]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school fundraiser raised money by selling cookies for $2 each and lemonade for $1.50 each. The total money raised can be represented by the expression $2c + 1.5l$, where $c$ is the number of cookie boxes sold and $l$ is the number of lemonades sold. If the school sells 40 boxes of cookies and 30 glasses of lemonade, rewrite the expression to show the total earnings as a single value.",
+    "new_symbolic_struct": "[[var c = 40]][[var l = 30]][[var coeff_c = 2]][[var coeff_l = 1.5]][[var term_c = coeff_c * c]][[var term_l = coeff_l * l]][[var total = term_c + term_l]][[question total = ['c', 'l', 'coeff_c', 'coeff_l']]]",
+    "answer": "135",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-304-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var c = 40]][[var l = 30]][[var coeff_c = 2]][[var coeff_l = 1.5]][[var term_c = coeff_c * c]][[var term_l = coeff_l * l]][[var total = term_c + term_l]][[question total = ['c', 'l', 'coeff_c', 'coeff_l']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "c",
+          "expression": "40"
+        },
+        {
+          "name": "l",
+          "expression": "30"
+        },
+        {
+          "name": "coeff_c",
+          "expression": "2"
+        },
+        {
+          "name": "coeff_l",
+          "expression": "1.5"
+        },
+        {
+          "name": "term_c",
+          "expression": "coeff_c * c"
+        },
+        {
+          "name": "term_l",
+          "expression": "coeff_l * l"
+        },
+        {
+          "name": "total",
+          "expression": "term_c + term_l"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total",
+        "depends_on": [
+          "c",
+          "l",
+          "coeff_c",
+          "coeff_l"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"40\"}, {\"name\": \"l\", \"expression\": \"30\"}, {\"name\": \"coeff_c\", \"expression\": \"2\"}, {\"name\": \"coeff_l\", \"expression\": \"1.5\"}, {\"name\": \"term_c\", \"expression\": \"coeff_c * c\"}, {\"name\": \"term_l\", \"expression\": \"coeff_l * l\"}, {\"name\": \"total\", \"expression\": \"term_c + term_l\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"c\", \"l\", \"coeff_c\", \"coeff_l\"]}}",
+    "computed_answer_sympy": "{'c': 40, 'l': 30, 'coeff_c': 2, 'coeff_l': 3/2}",
+    "computed_answer": "{'c': '40', 'l': '30', 'coeff_c': '2', 'coeff_l': '3/2'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The price of a video game is $50. The store offers a discount represented by the expression (3/4)(p) - 10, where p is the original price in dollars. Another student suggests the expression (3/4)p - 20 + 10 as an equivalent way to calculate the final price. If you substitute the value of p = 50 into both expressions, what is the resulting numerical value for each? How does comparing these two results help you understand if the students' methods yield the same discount amount?",
+    "new_symbolic_struct": "",
+    "answer": "25",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "number",
+      "integer"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-305-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The total cost of a school trip is given by the expression $150 + 8n$, where $n$ is the number of students attending. Another student writes the same cost as $2(75 + 4n)$. Explain how rewriting the expression from the first form to the second form helps you understand the relationship between the fixed cost and the cost per student more clearly.",
+    "new_symbolic_struct": "",
+    "answer": "The two expressions are equivalent because $150 + 8n = 2(75) + 2(4n)$. Rewriting the expression as $2(75 + 4n)$ shows that the total cost is exactly twice the sum of a base fee of 75 and a per-student cost of 4. This reveals that the original fixed cost of 150 consists of two parts of 75 each, and the variable cost of 8 per student is composed of two parts of 4 each, implying a scenario where there might be two identical groups or a scaling factor of 2 applied to a smaller model.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "explanation"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-306-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school library currently has 140 books in its fiction section. The librarian plans to add a new batch of books, represented by the variable b. After adding the new batch, the total number of fiction books will be expressed as (140 + b). If the librarian decides to rearrange the shelves and express the total number of books as (b + 140), explain how the two expressions relate to each other in terms of the value of the total number of books. Then, calculate the specific numerical value of the total number of books if the new batch contains 85 books.",
+    "new_symbolic_struct": "",
+    "answer": "225",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-307-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school library has a budget of $120 to buy books. They spent $45 on fiction books and $35 on non-fiction books. How much more money did they spend on fiction books than on non-fiction books? After finding the difference, calculate how much money remains in the budget.",
+    "new_symbolic_struct": "[[var fiction_cost = 45]]\n[[var nonfiction_cost = 35]]\n[[var total_budget = 120]]\n[[var difference = fiction_cost - nonfiction_cost]]\n[[var remaining_budget = total_budget - (fiction_cost + nonfiction_cost)]]",
+    "answer": "45",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-308-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var fiction_cost = 45]]\n[[var nonfiction_cost = 35]]\n[[var total_budget = 120]]\n[[var difference = fiction_cost - nonfiction_cost]]\n[[var remaining_budget = total_budget - (fiction_cost + nonfiction_cost)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A car rental company charges a flat fee of $50 plus $25 for every mile driven. A second company charges a flat fee of $30 plus $30 for every mile driven.\n\na) Write an expression for the total cost (in dollars) to drive x miles with the first company.\nb) Write an expression for the total cost (in dollars) to drive x miles with the second company.\nc) Rewrite the difference between the two costs as a single simplified expression in terms of x. Explain what this simplified expression tells you about how the cost difference changes as the number of miles driven increases.",
+    "new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+    "answer": "-5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "-5",
+      "integer"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-309-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "flat1",
+          "expression": "50"
+        },
+        {
+          "name": "rate1",
+          "expression": "25"
+        },
+        {
+          "name": "flat2",
+          "expression": "30"
+        },
+        {
+          "name": "rate2",
+          "expression": "30"
+        },
+        {
+          "name": "x",
+          "expression": "\"number_of_miles\""
+        },
+        {
+          "name": "cost1",
+          "expression": "flat1 + rate1 * x"
+        },
+        {
+          "name": "cost2",
+          "expression": "flat2 + rate2 * x"
+        },
+        {
+          "name": "diff_expr",
+          "expression": "cost1 - cost2"
+        },
+        {
+          "name": "simplified_diff",
+          "expression": "rate1 - rate2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "simplified_diff"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flat1\", \"expression\": \"50\"}, {\"name\": \"rate1\", \"expression\": \"25\"}, {\"name\": \"flat2\", \"expression\": \"30\"}, {\"name\": \"rate2\", \"expression\": \"30\"}, {\"name\": \"x\", \"expression\": \"\\\"number_of_miles\\\"\"}, {\"name\": \"cost1\", \"expression\": \"flat1 + rate1 * x\"}, {\"name\": \"cost2\", \"expression\": \"flat2 + rate2 * x\"}, {\"name\": \"diff_expr\", \"expression\": \"cost1 - cost2\"}, {\"name\": \"simplified_diff\", \"expression\": \"rate1 - rate2\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"simplified_diff\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A school is planning a fundraiser. They have raised $150 so far. They need to raise a total of $480. The expression (480 - 150) / 24 represents the amount each of the 24 remaining students needs to contribute equally. What is the value of this expression, and what does it represent in the context of the fundraiser?",
+    "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+    "answer": "13.75",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "7",
+    "domain": "EE",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "7.EE.A.2",
+    "tag": "socratic original problem",
+    "id": "7.EE.A.2-310-0",
+    "standard_full": "7.EE.A.2",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "raised",
+          "expression": "150"
+        },
+        {
+          "name": "goal",
+          "expression": "480"
+        },
+        {
+          "name": "students",
+          "expression": "24"
+        },
+        {
+          "name": "remaining_amount",
+          "expression": "goal - raised"
+        },
+        {
+          "name": "contribution_per_student",
+          "expression": "remaining_amount / students"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "contribution_per_student",
+        "depends_on": [
+          "raised",
+          "goal",
+          "students"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"raised\", \"expression\": \"150\"}, {\"name\": \"goal\", \"expression\": \"480\"}, {\"name\": \"students\", \"expression\": \"24\"}, {\"name\": \"remaining_amount\", \"expression\": \"goal - raised\"}, {\"name\": \"contribution_per_student\", \"expression\": \"remaining_amount / students\"}], \"equations\": [], \"question\": {\"target\": \"contribution_per_student\", \"depends_on\": [\"raised\", \"goal\", \"students\"]}}",
+    "computed_answer_sympy": "{'raised': 150, 'goal': 480, 'students': 24}",
+    "computed_answer": "{'raised': '150', 'goal': '480', 'students': '24'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

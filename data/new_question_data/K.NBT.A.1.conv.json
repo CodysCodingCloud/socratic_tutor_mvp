@@ -1,0 +1,620 @@
+[
+  {
+    "statement": "Use objects or drawings to show that the number 15 is composed of ten ones and some further ones. Record your composition as an equation. What is the equation for 15?",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"total\",\n      \"value\": \"15\"\n    },\n    {\n      \"name\": \"tens\",\n      \"value\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"value\": \"5\",\n      \"description\": \"further ones\",\n      \"calculation\": \"total - tens\"\n    }\n  ],\n  \"equation\": \"tens + ones = total\",\n  \"question_target\": \"equation_result\",\n  \"accepted_answer_types\": [\n    \"10 + 5 = 15\",\n    \"10+5=15\"\n  ]\n}",
+    "answer": "10 + 5 = 15",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "10 + 5 = 15",
+      "10+5=15",
+      "equation"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-300-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"total\",\n      \"value\": \"15\"\n    },\n    {\n      \"name\": \"tens\",\n      \"value\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"value\": \"5\",\n      \"description\": \"further ones\",\n      \"calculation\": \"total - tens\"\n    }\n  ],\n  \"equation\": \"tens + ones = total\",\n  \"question_target\": \"equation_result\",\n  \"accepted_answer_types\": [\n    \"10 + 5 = 15\",\n    \"10+5=15\"\n  ]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"total\",\\n      \"value\": \"15\"\\n    },\\n    {\\n      \"name\": \"tens\",\\n      \"value\": \"10\"\\n    },\\n    {\\n      \"name\": \"ones\",\\n      \"value\": \"5\",\\n      \"description\": \"further ones\",\\n      \"calculation\": \"total - tens\"\\n    }\\n  ],\\n  \"equation\": \"tens + ones = total\",\\n  \"question_target\": \"equation_result\",\\n  \"accepted_answer_types\": [\\n    \"10 + 5 = 15\",\\n    \"10+5=15\"\\n  ]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "You have a number made of 1 ten-block and 4 one-blocks. If you separate the ones from the ten, how many total blocks do you have in the group of ones? Record your answer as an equation in the form: 14 = 10 + [?] .",
+    "new_symbolic_struct": "[[var total_number = 14]]\n[[var tens = 10]]\n[[var ones = total_number - tens]]\n[[question target = ['total_number', 'tens', 'ones']]]",
+    "answer": "4",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-301-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_number = 14]]\n[[var tens = 10]]\n[[var ones = total_number - tens]]\n[[question target = ['total_number', 'tens', 'ones']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_number",
+          "expression": "14"
+        },
+        {
+          "name": "tens",
+          "expression": "10"
+        },
+        {
+          "name": "ones",
+          "expression": "total_number - tens"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "target",
+        "depends_on": [
+          "total_number",
+          "tens",
+          "ones"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_number\", \"expression\": \"14\"}, {\"name\": \"tens\", \"expression\": \"10\"}, {\"name\": \"ones\", \"expression\": \"total_number - tens\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"total_number\", \"tens\", \"ones\"]}}",
+    "computed_answer_sympy": "{'total_number': 14, 'tens': 10, 'ones': 4}",
+    "computed_answer": "{'total_number': '14', 'tens': '10', 'ones': '4'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Count the objects in the equation to find the missing number. If you have one group of ten blocks and eight single blocks, how many blocks do you have in total? Write the equation that shows this: 10 + [?] = [total].",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"tens\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"expression\": \"8\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"tens + ones\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"question_dependencies\": [\"tens\", \"ones\"]\n}",
+    "answer": "18",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-302-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"tens\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"expression\": \"8\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"tens + ones\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"question_dependencies\": [\"tens\", \"ones\"]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"tens\",\\n      \"expression\": \"10\"\\n    },\\n    {\\n      \"name\": \"ones\",\\n      \"expression\": \"8\"\\n    },\\n    {\\n      \"name\": \"total\",\\n      \"expression\": \"tens + ones\"\\n    }\\n  ],\\n  \"question_target\": \"total\",\\n  \"question_dependencies\": [\"tens\", \"ones\"]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Decompose the number 15 into ten ones and some further ones. Write this as an equation in the form of 15 = 10 + __.",
+    "new_symbolic_struct": "[[var target_number = 15]]\n[[var tens_part = 10]]\n[[var ones_part = 5]]\n[[var equation_result = tens_part + ones_part]]\n[[question equation_result = ['tens_part', 'ones_part']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-303-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var target_number = 15]]\n[[var tens_part = 10]]\n[[var ones_part = 5]]\n[[var equation_result = tens_part + ones_part]]\n[[question equation_result = ['tens_part', 'ones_part']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "target_number",
+          "expression": "15"
+        },
+        {
+          "name": "tens_part",
+          "expression": "10"
+        },
+        {
+          "name": "ones_part",
+          "expression": "5"
+        },
+        {
+          "name": "equation_result",
+          "expression": "tens_part + ones_part"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "equation_result",
+        "depends_on": [
+          "tens_part",
+          "ones_part"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_number\", \"expression\": \"15\"}, {\"name\": \"tens_part\", \"expression\": \"10\"}, {\"name\": \"ones_part\", \"expression\": \"5\"}, {\"name\": \"equation_result\", \"expression\": \"tens_part + ones_part\"}], \"equations\": [], \"question\": {\"target\": \"equation_result\", \"depends_on\": [\"tens_part\", \"ones_part\"]}}",
+    "computed_answer_sympy": "{'tens_part': 10, 'ones_part': 5}",
+    "computed_answer": "{'tens_part': '10', 'ones_part': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "You have a collection of blocks. You place 10 blocks in a group to make one 'ten'. Then you place 5 more blocks by themselves. How many ones are there in total besides the ten? Write an equation like 15 = 10 + [?] to show this.",
+    "new_symbolic_struct": "[[var target_number = 15]]\n[[var tens_part = 10]]\n[[var ones_part = 5]]\n[[var check_sum = tens_part + ones_part]]\n[[question ones_part = ['target_number', 'tens_part']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-304-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var target_number = 15]]\n[[var tens_part = 10]]\n[[var ones_part = 5]]\n[[var check_sum = tens_part + ones_part]]\n[[question ones_part = ['target_number', 'tens_part']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "target_number",
+          "expression": "15"
+        },
+        {
+          "name": "tens_part",
+          "expression": "10"
+        },
+        {
+          "name": "ones_part",
+          "expression": "5"
+        },
+        {
+          "name": "check_sum",
+          "expression": "tens_part + ones_part"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "ones_part",
+        "depends_on": [
+          "target_number",
+          "tens_part"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_number\", \"expression\": \"15\"}, {\"name\": \"tens_part\", \"expression\": \"10\"}, {\"name\": \"ones_part\", \"expression\": \"5\"}, {\"name\": \"check_sum\", \"expression\": \"tens_part + ones_part\"}], \"equations\": [], \"question\": {\"target\": \"ones_part\", \"depends_on\": [\"target_number\", \"tens_part\"]}}",
+    "computed_answer_sympy": "{'target_number': 15, 'tens_part': 10}",
+    "computed_answer": "{'target_number': '15', 'tens_part': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A box contains a group of 10 red blocks and a separate group of 5 blue blocks. If you put all the blocks together to make one big pile, how many blocks are there in total? Write the equation that shows the number as ten ones plus some more ones.",
+    "new_symbolic_struct": "[[var tens = 10]]\n[[var ones = 5]]\n[[var total = tens + ones]]\n[[question total = ['tens', 'ones']]]",
+    "answer": "15",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-305-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var tens = 10]]\n[[var ones = 5]]\n[[var total = tens + ones]]\n[[question total = ['tens', 'ones']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "tens",
+          "expression": "10"
+        },
+        {
+          "name": "ones",
+          "expression": "5"
+        },
+        {
+          "name": "total",
+          "expression": "tens + ones"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "total",
+        "depends_on": [
+          "tens",
+          "ones"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens\", \"expression\": \"10\"}, {\"name\": \"ones\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"tens + ones\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"tens\", \"ones\"]}}",
+    "computed_answer_sympy": "{'tens': 10, 'ones': 5}",
+    "computed_answer": "{'tens': '10', 'ones': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "You have 15 blocks. You want to show that this number is made of one group of ten and some extra ones. If you build one tower of 10 blocks, how many individual blocks are left over? Write your answer as an addition equation like 15 = 10 + ?",
+    "new_symbolic_struct": "[[var total_blocks = 15]]\n[[var ten_group = 10]]\n[[var extra_ones = total_blocks - ten_group]]\n[[question extra_ones = ['total_blocks', 'ten_group']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-306-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_blocks = 15]]\n[[var ten_group = 10]]\n[[var extra_ones = total_blocks - ten_group]]\n[[question extra_ones = ['total_blocks', 'ten_group']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_blocks",
+          "expression": "15"
+        },
+        {
+          "name": "ten_group",
+          "expression": "10"
+        },
+        {
+          "name": "extra_ones",
+          "expression": "total_blocks - ten_group"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "extra_ones",
+        "depends_on": [
+          "total_blocks",
+          "ten_group"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_blocks\", \"expression\": \"15\"}, {\"name\": \"ten_group\", \"expression\": \"10\"}, {\"name\": \"extra_ones\", \"expression\": \"total_blocks - ten_group\"}], \"equations\": [], \"question\": {\"target\": \"extra_ones\", \"depends_on\": [\"total_blocks\", \"ten_group\"]}}",
+    "computed_answer_sympy": "{'total_blocks': 15, 'ten_group': 10}",
+    "computed_answer": "{'total_blocks': '15', 'ten_group': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "You have a group of 15 blocks. You separate these blocks into one group of 10 blocks and another group of some number of blocks. How many blocks are in the second group? Write your answer as an addition equation that shows how 15 is made.",
+    "new_symbolic_struct": "[[var total = 15]]\n[[var tens_group = 10]]\n[[var ones_group = total - tens_group]]\n[[question result = ['total', 'tens_group']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-307-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total = 15]]\n[[var tens_group = 10]]\n[[var ones_group = total - tens_group]]\n[[question result = ['total', 'tens_group']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "15"
+        },
+        {
+          "name": "tens_group",
+          "expression": "10"
+        },
+        {
+          "name": "ones_group",
+          "expression": "total - tens_group"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total",
+          "tens_group"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"15\"}, {\"name\": \"tens_group\", \"expression\": \"10\"}, {\"name\": \"ones_group\", \"expression\": \"total - tens_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\", \"tens_group\"]}}",
+    "computed_answer_sympy": "{'total': 15, 'tens_group': 10}",
+    "computed_answer": "{'total': '15', 'tens_group': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Use ten-frames or drawings to show how to compose the number 15. Write an equation that shows that 15 is made of one ten and five ones.",
+    "new_symbolic_struct": "[[var target_number = 15]]\n[[var tens_count = 1]]\n[[var ones_count = 5]]\n[[var decomposition = tens_count + ones_count]]\n[[question decomposition = ['target_number']]]",
+    "answer": "10 + 5",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "expression"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-308-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var target_number = 15]]\n[[var tens_count = 1]]\n[[var ones_count = 5]]\n[[var decomposition = tens_count + ones_count]]\n[[question decomposition = ['target_number']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "target_number",
+          "expression": "15"
+        },
+        {
+          "name": "tens_count",
+          "expression": "1"
+        },
+        {
+          "name": "ones_count",
+          "expression": "5"
+        },
+        {
+          "name": "decomposition",
+          "expression": "tens_count + ones_count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "decomposition",
+        "depends_on": [
+          "target_number"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_number\", \"expression\": \"15\"}, {\"name\": \"tens_count\", \"expression\": \"1\"}, {\"name\": \"ones_count\", \"expression\": \"5\"}, {\"name\": \"decomposition\", \"expression\": \"tens_count + ones_count\"}], \"equations\": [], \"question\": {\"target\": \"decomposition\", \"depends_on\": [\"target_number\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Non-numeric string answer",
+    "answer_verification_method": "unparsed_string",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Write an equation to show that 16 ones can be grouped into one group of ten ones and a remaining group of ones. How many ones are in the remaining group? Record your thinking with an equation like 16 = 10 + ?.",
+    "new_symbolic_struct": "[[var total_ones = 16]][[var tens_group = 10]][[var ones_remainder = total_ones - tens_group]][[question answer = ['total_ones', 'tens_group']]]",
+    "answer": "6",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-309-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var total_ones = 16]][[var tens_group = 10]][[var ones_remainder = total_ones - tens_group]][[question answer = ['total_ones', 'tens_group']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_ones",
+          "expression": "16"
+        },
+        {
+          "name": "tens_group",
+          "expression": "10"
+        },
+        {
+          "name": "ones_remainder",
+          "expression": "total_ones - tens_group"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "total_ones",
+          "tens_group"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_ones\", \"expression\": \"16\"}, {\"name\": \"tens_group\", \"expression\": \"10\"}, {\"name\": \"ones_remainder\", \"expression\": \"total_ones - tens_group\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"total_ones\", \"tens_group\"]}}",
+    "computed_answer_sympy": "{'total_ones': 16, 'tens_group': 10}",
+    "computed_answer": "{'total_ones': '16', 'tens_group': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Show that the number 14 can be written as a sum of ten ones and some extra ones. If you have 14 blocks, take away 10 blocks to leave 4 blocks. Write the equation: 14 = 10 + ?",
+    "new_symbolic_struct": "[[var target = 14]]\n[[var ten = 10]]\n[[var remainder = 4]]\n[[question remainder = ['target', 'ten']]]",
+    "answer": "4",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "K",
+    "domain": "NBT",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "K.NBT.A.1",
+    "tag": "socratic original problem",
+    "id": "K.NBT.A.1-310-0",
+    "standard_full": "K.NBT.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var target = 14]]\n[[var ten = 10]]\n[[var remainder = 4]]\n[[question remainder = ['target', 'ten']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "target",
+          "expression": "14"
+        },
+        {
+          "name": "ten",
+          "expression": "10"
+        },
+        {
+          "name": "remainder",
+          "expression": "4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "remainder",
+        "depends_on": [
+          "target",
+          "ten"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target\", \"expression\": \"14\"}, {\"name\": \"ten\", \"expression\": \"10\"}, {\"name\": \"remainder\", \"expression\": \"4\"}], \"equations\": [], \"question\": {\"target\": \"remainder\", \"depends_on\": [\"target\", \"ten\"]}}",
+    "computed_answer_sympy": "{'target': 14, 'ten': 10}",
+    "computed_answer": "{'target': '14', 'ten': '10'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

@@ -1,0 +1,510 @@
+[
+  {
+    "statement": "The cost to rent a bike is $15 plus $4 per hour, and the cost to rent a scooter is $20 plus $3 per hour. How many hours must you rent the bike so that the total cost equals the total cost of renting the scooter for the same number of hours?",
+    "new_symbolic_struct": "[[var h = 'hours_rented']][[var b_cost_fixed = 15]][[var b_cost_hourly = 4]][[var s_cost_fixed = 20]][[var s_cost_hourly = 3]][[var eqn = 'b_cost_fixed + b_cost_hourly * h = s_cost_fixed + s_cost_hourly * h']][[question h = ['eqn']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "decimal"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-300-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var h = 'hours_rented']][[var b_cost_fixed = 15]][[var b_cost_hourly = 4]][[var s_cost_fixed = 20]][[var s_cost_hourly = 3]][[var eqn = 'b_cost_fixed + b_cost_hourly * h = s_cost_fixed + s_cost_hourly * h']][[question h = ['eqn']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "h",
+          "expression": "'hours_rented'"
+        },
+        {
+          "name": "b_cost_fixed",
+          "expression": "15"
+        },
+        {
+          "name": "b_cost_hourly",
+          "expression": "4"
+        },
+        {
+          "name": "s_cost_fixed",
+          "expression": "20"
+        },
+        {
+          "name": "s_cost_hourly",
+          "expression": "3"
+        },
+        {
+          "name": "eqn",
+          "expression": "'b_cost_fixed + b_cost_hourly * h = s_cost_fixed + s_cost_hourly * h'"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "h",
+        "depends_on": [
+          "eqn"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"'hours_rented'\"}, {\"name\": \"b_cost_fixed\", \"expression\": \"15\"}, {\"name\": \"b_cost_hourly\", \"expression\": \"4\"}, {\"name\": \"s_cost_fixed\", \"expression\": \"20\"}, {\"name\": \"s_cost_hourly\", \"expression\": \"3\"}, {\"name\": \"eqn\", \"expression\": \"'b_cost_fixed + b_cost_hourly * h = s_cost_fixed + s_cost_hourly * h'\"}], \"equations\": [], \"question\": {\"target\": \"h\", \"depends_on\": [\"eqn\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A hardware store sells hammers for $12 each and screwdrivers for $8 each. If a customer buys a total of 25 tools and spends exactly $240, how many more hammers did the customer buy than screwdrivers?",
+    "new_symbolic_struct": "[[var x = 12]]\n[[var y = 8]]\n[[var total_items = 25]]\n[[var total_cost = 240]]\n[[var hammers = (total_cost - y * total_items) / (x - y)]]\n[[var screwdrivers = total_items - hammers]]\n[[var difference = hammers - screwdrivers]]\n[[question difference]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-301-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var x = 12]]\n[[var y = 8]]\n[[var total_items = 25]]\n[[var total_cost = 240]]\n[[var hammers = (total_cost - y * total_items) / (x - y)]]\n[[var screwdrivers = total_items - hammers]]\n[[var difference = hammers - screwdrivers]]\n[[question difference]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: difference",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A farmer has two types of cornfields. Field A produces $x$ bushels per acre and Field B produces $y$ bushels per acre. If 2 acres of Field A and 3 acres of Field B produce a total of 180 bushels, and 4 acres of Field A and 2 acres of Field B produce a total of 220 bushels, what is the value of $x + y$?",
+    "new_symbolic_struct": "[[var eq1 = 2*x + 3*y = 180]][[var eq2 = 4*x + 2*y = 220]][[var x_val = 40]][[var y_val = 20]][[var sum_xy = x_val + y_val]]",
+    "answer": "60",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "real number"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-302-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var eq1 = 2*x + 3*y = 180]][[var eq2 = 4*x + 2*y = 220]][[var x_val = 40]][[var y_val = 20]][[var sum_xy = x_val + y_val]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Find the solution (x, y) to the pair of simultaneous linear equations: x + 2y = 10 and 3x - y = 5.",
+    "new_symbolic_struct": "[[var eq1 = \"x + 2y = 10\"]]",
+    "answer": "(3, 3.5)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "(3, 3.5)",
+      "3, 3.5",
+      "tuple"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-303-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var eq1 = \"x + 2y = 10\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A coffee shop sells small cups of coffee for $3.50 each and large cups for $4.75 each. On Monday, the shop sold a total of 120 cups and made $486.50 in revenue. How many small cups were sold?",
+    "new_symbolic_struct": "[[var s = 3.50]]\n[[var l = 4.75]]\n[[var total_cups = 120]]\n[[var total_revenue = 486.50]]\n[[var n_s = ?]]\n[[var n_l = 120 - n_s]]\n[[var revenue_eq = s * n_s + l * n_l]]\n[[question n_s = ['s', 'l', 'total_cups', 'total_revenue']]]",
+    "answer": "50",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-304-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var s = 3.50]]\n[[var l = 4.75]]\n[[var total_cups = 120]]\n[[var total_revenue = 486.50]]\n[[var n_s = ?]]\n[[var n_l = 120 - n_s]]\n[[var revenue_eq = s * n_s + l * n_l]]\n[[question n_s = ['s', 'l', 'total_cups', 'total_revenue']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s",
+          "expression": "3.50"
+        },
+        {
+          "name": "l",
+          "expression": "4.75"
+        },
+        {
+          "name": "total_cups",
+          "expression": "120"
+        },
+        {
+          "name": "total_revenue",
+          "expression": "486.50"
+        },
+        {
+          "name": "n_s",
+          "expression": "?"
+        },
+        {
+          "name": "n_l",
+          "expression": "120 - n_s"
+        },
+        {
+          "name": "revenue_eq",
+          "expression": "s * n_s + l * n_l"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "n_s",
+        "depends_on": [
+          "s",
+          "l",
+          "total_cups",
+          "total_revenue"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"3.50\"}, {\"name\": \"l\", \"expression\": \"4.75\"}, {\"name\": \"total_cups\", \"expression\": \"120\"}, {\"name\": \"total_revenue\", \"expression\": \"486.50\"}, {\"name\": \"n_s\", \"expression\": \"?\"}, {\"name\": \"n_l\", \"expression\": \"120 - n_s\"}, {\"name\": \"revenue_eq\", \"expression\": \"s * n_s + l * n_l\"}], \"equations\": [], \"question\": {\"target\": \"n_s\", \"depends_on\": [\"s\", \"l\", \"total_cups\", \"total_revenue\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A store sells notebooks for $1.50 each and pens for $2.25 each. If a student buys a total of 7 items (notebooks and pens combined) and spends exactly $14.25, how many notebooks did the student buy?",
+    "new_symbolic_struct": "[[var notebook_price = 1.50]]\n[[var pen_price = 2.25]]\n[[var total_items = 7]]\n[[var total_cost = 14.25]]\n[[var n = notebook_count]]\n[[var p = pen_count]]\n[[eq1 = notebook_price * n + pen_price * p = total_cost]]\n[[eq2 = n + p = total_items]]\n[[question p = ['n', 'p']]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-305-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var notebook_price = 1.50]]\n[[var pen_price = 2.25]]\n[[var total_items = 7]]\n[[var total_cost = 14.25]]\n[[var n = notebook_count]]\n[[var p = pen_count]]\n[[eq1 = notebook_price * n + pen_price * p = total_cost]]\n[[eq2 = n + p = total_items]]\n[[question p = ['n', 'p']]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected text before directive: '\\n[[eq1 = notebook_price * n + pen_price * p = total_cost]]\\n[[eq2 = n + p = total_items]]\\n'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A gym club charges a $50 membership fee plus $12 per month for access. A local fitness studio charges no membership fee but costs $20 per month. Find the number of months after which the total cost to join and maintain membership at both places is exactly the same.",
+    "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = (fee1) / (rate2 - rate1)]]\n[[question answer = ['months']]]",
+    "answer": "2.5",
+    "answer_type": "decimal",
+    "accepted_answer_types": [
+      "decimal",
+      "fraction"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-306-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = (fee1) / (rate2 - rate1)]]\n[[question answer = ['months']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "fee1",
+          "expression": "50"
+        },
+        {
+          "name": "rate1",
+          "expression": "12"
+        },
+        {
+          "name": "rate2",
+          "expression": "20"
+        },
+        {
+          "name": "months",
+          "expression": "(fee1) / (rate2 - rate1)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "months"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fee1\", \"expression\": \"50\"}, {\"name\": \"rate1\", \"expression\": \"12\"}, {\"name\": \"rate2\", \"expression\": \"20\"}, {\"name\": \"months\", \"expression\": \"(fee1) / (rate2 - rate1)\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"months\"]}}",
+    "computed_answer_sympy": "25/4",
+    "computed_answer": "6.25",
+    "computed_answer_fraction": "25/4",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Decimal mismatch: source 5/2, computed 25/4, difference 15/4 > tolerance 1/2",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Find the solution to the system of linear equations: y = 2x - 5 and y = -x + 4.",
+    "new_symbolic_struct": "[[var eq1_expr = '2*x - 5']]\n[[var eq2_expr = '-x + 4']]\n[[var x_val = (-9)/3]]\n[[var y_val = 7]]",
+    "answer": "(-3, 7)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "(-3, 7)",
+      "x = -3, y = 7",
+      "coordinate_pair"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-307-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var eq1_expr = '2*x - 5']]\n[[var eq2_expr = '-x + 4']]\n[[var x_val = (-9)/3]]\n[[var y_val = 7]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The equation of a line is given by y = 2x + 1. Which of the following points lies on this line? (A) (-1, -1), (B) (0, 1), (C) (1, 3), or (D) (2, 5)?",
+    "new_symbolic_struct": "[[var m = 2]][[var b = 1]][[var x_test_a = -1]][[var y_calc_a = m * x_test_a + b]][[var x_test_b = 0]][[var y_calc_b = m * x_test_b + b]][[var x_test_c = 1]][[var y_calc_c = m * x_test_c + b]][[var x_test_d = 2]][[var y_calc_d = m * x_test_d + b]][[question target = ",
+    "answer": "B",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "B",
+      "string"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-308-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var m = 2]][[var b = 1]][[var x_test_a = -1]][[var y_calc_a = m * x_test_a + b]][[var x_test_b = 0]][[var y_calc_b = m * x_test_b + b]][[var x_test_c = 1]][[var y_calc_c = m * x_test_c + b]][[var x_test_d = 2]][[var y_calc_d = m * x_test_d + b]][[question target = ",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '[[question target = '",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Find the solution to the system of equations: 3x + y = 10 and 2x - y = 5. What is the value of x?",
+    "new_symbolic_struct": "[[var eq1 = '3x + y = 10']][[var eq2 = '2x - y = 5']][[var sol_x = 3]]",
+    "answer": "3",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "float"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-309-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var eq1 = '3x + y = 10']][[var eq2 = '2x - y = 5']][[var sol_x = 3]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The equation y = 2x + 1 represents a line on a coordinate plane. Which of the following equations represents a line that is parallel to this line? A) y = 2x - 3 B) y = 0.5x + 1 C) y = -2x + 4 D) y = 2x^2 + 1",
+    "new_symbolic_struct": "[[var slope_original = 2]][[var intercept_original = 1]][[var option_a_slope = 2]][[var option_b_slope = 0.5]][[var option_c_slope = -2]][[var option_d_slope_expression = \"x^2\"]]",
+    "answer": "A",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "8",
+    "domain": "EE",
+    "cluster": "C",
+    "standard_num": "8",
+    "standard": "8.EE.C.8",
+    "tag": "socratic original problem",
+    "id": "8.EE.C.8-310-0",
+    "standard_full": "8.EE.C.8",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var slope_original = 2]][[var intercept_original = 1]][[var option_a_slope = 2]][[var option_b_slope = 0.5]][[var option_c_slope = -2]][[var option_d_slope_expression = \"x^2\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

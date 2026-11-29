@@ -1,0 +1,535 @@
+[
+  {
+    "statement": "Count the number of stars in the first box and the number of moons in the second box. The first box has 4 stars. The second box has 2 moons. Is the number of stars greater than, less than, or equal to the number of moons?",
+    "new_symbolic_struct": "[[var s = 4]][[var m = 2]]",
+    "answer": "greater",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-300-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var s = 4]][[var m = 2]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 4 apples in a basket and 7 oranges on the table. Is the number of apples greater than, less than, or equal to the number of oranges?",
+    "new_symbolic_struct": "[[var apples = 4]]\n[[var oranges = 7]]\n[[var comparison = 'less than']]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less than",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-301-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 4]]\n[[var oranges = 7]]\n[[var comparison = 'less than']]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 3 red apples and 5 green apples in a basket. Which symbol correctly compares the number of red apples to the number of green apples? <, >, or =",
+    "new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 5]]\n[[var comparison_target = red_apples < green_apples]]\n[[question comparison_target = ['red_apples', 'green_apples']]]",
+    "answer": "<",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "<",
+      "symbol_inequality"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-302-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var red_apples = 3]]\n[[var green_apples = 5]]\n[[var comparison_target = red_apples < green_apples]]\n[[question comparison_target = ['red_apples', 'green_apples']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_apples",
+          "expression": "3"
+        },
+        {
+          "name": "green_apples",
+          "expression": "5"
+        },
+        {
+          "name": "comparison_target",
+          "expression": "red_apples < green_apples"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "comparison_target",
+        "depends_on": [
+          "red_apples",
+          "green_apples"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"3\"}, {\"name\": \"green_apples\", \"expression\": \"5\"}, {\"name\": \"comparison_target\", \"expression\": \"red_apples < green_apples\"}], \"equations\": [], \"question\": {\"target\": \"comparison_target\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
+    "computed_answer_sympy": "{'red_apples': 3, 'green_apples': 5}",
+    "computed_answer": "{'red_apples': '3', 'green_apples': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 5 red apples on a table and 3 green apples on the same table. Compare the number of red apples to the number of green apples by determining if the number of red apples is greater than, less than, or equal to the number of green apples.",
+    "new_symbolic_struct": "[[var red_apples = 5]]\n[[var green_apples = 3]]\n[[question comparison_result = ['red_apples', 'green_apples']]]",
+    "answer": "greater than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "greater than",
+      ">",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-303-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var red_apples = 5]]\n[[var green_apples = 3]]\n[[question comparison_result = ['red_apples', 'green_apples']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_apples",
+          "expression": "5"
+        },
+        {
+          "name": "green_apples",
+          "expression": "3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "comparison_result",
+        "depends_on": [
+          "red_apples",
+          "green_apples"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"5\"}, {\"name\": \"green_apples\", \"expression\": \"3\"}], \"equations\": [], \"question\": {\"target\": \"comparison_result\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
+    "computed_answer_sympy": "{'red_apples': 5, 'green_apples': 3}",
+    "computed_answer": "{'red_apples': '5', 'green_apples': '3'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 3 apples in one basket and 5 oranges in another basket. Which group has more objects? Is the number of apples greater than, less than, or equal to the number of oranges?",
+    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 5]]\n[[question target = 'comparison_a_to_b', dependencies = ['a', 'b'], expected_result = 'less_than']] ",
+    "answer": "less_than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less_than",
+      "<",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-304-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 5]]\n[[question target = 'comparison_a_to_b', dependencies = ['a', 'b'], expected_result = 'less_than']] ",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: target = 'comparison_a_to_b', dependencies = ['a', 'b'], expected_result = 'less_than'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 5 apples in a basket. There are 8 oranges in another basket. Which statement is true: Is the number of apples less than, greater than, or equal to the number of oranges?",
+    "new_symbolic_struct": "[[var apples = 5]]\n[[var oranges = 8]]\n[[var answer = 'less_than']]\n[[question answer = ['apples', 'oranges']]]",
+    "answer": "less_than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less_than",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-305-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 5]]\n[[var oranges = 8]]\n[[var answer = 'less_than']]\n[[question answer = ['apples', 'oranges']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "5"
+        },
+        {
+          "name": "oranges",
+          "expression": "8"
+        },
+        {
+          "name": "answer",
+          "expression": "'less_than'"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "apples",
+          "oranges"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"5\"}, {\"name\": \"oranges\", \"expression\": \"8\"}, {\"name\": \"answer\", \"expression\": \"'less_than'\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"apples\", \"oranges\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Count the apples in Group A (3 apples) and the apples in Group B (5 apples). Is the number of apples in Group A greater than, less than, or equal to the number of apples in Group B?",
+    "new_symbolic_struct": "[[var groupA = 3]]\n[[var groupB = 5]]\n[[question comparison = ['groupA', 'groupB']]]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less than",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-306-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var groupA = 3]]\n[[var groupB = 5]]\n[[question comparison = ['groupA', 'groupB']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "groupA",
+          "expression": "3"
+        },
+        {
+          "name": "groupB",
+          "expression": "5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "comparison",
+        "depends_on": [
+          "groupA",
+          "groupB"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groupA\", \"expression\": \"3\"}, {\"name\": \"groupB\", \"expression\": \"5\"}], \"equations\": [], \"question\": {\"target\": \"comparison\", \"depends_on\": [\"groupA\", \"groupB\"]}}",
+    "computed_answer_sympy": "{'groupA': 3, 'groupB': 5}",
+    "computed_answer": "{'groupA': '3', 'groupB': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 3 red apples in one basket and 5 green apples in another basket. Count the apples in each group to determine if the number of red apples is greater than, less than, or equal to the number of green apples.",
+    "new_symbolic_struct": "[[var r = 3]][[var g = 5]][[question compare_r_g = ['r', 'g']]]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less than",
+      "<",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-307-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var r = 3]][[var g = 5]][[question compare_r_g = ['r', 'g']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "3"
+        },
+        {
+          "name": "g",
+          "expression": "5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "compare_r_g",
+        "depends_on": [
+          "r",
+          "g"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"3\"}, {\"name\": \"g\", \"expression\": \"5\"}], \"equations\": [], \"question\": {\"target\": \"compare_r_g\", \"depends_on\": [\"r\", \"g\"]}}",
+    "computed_answer_sympy": "{'r': 3, 'g': 5}",
+    "computed_answer": "{'r': '3', 'g': '5'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 5 apples in a basket and 7 oranges in another basket. Is the number of apples greater than, less than, or equal to the number of oranges?",
+    "new_symbolic_struct": "[[var apples = 5]]\n[[var oranges = 7]]\n[[var comparison_result = (apples < oranges) ? \"less than\" : ((apples > oranges) ? \"greater than\" : \"equal to\")]]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less than",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-308-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 5]]\n[[var oranges = 7]]\n[[var comparison_result = (apples < oranges) ? \"less than\" : ((apples > oranges) ? \"greater than\" : \"equal to\")]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 4 apples in one basket and 6 oranges in another basket. Compare the number of apples to the number of oranges by filling in the blank: The number of apples is [blank] the number of oranges (circle 'less than', 'equal to', or 'greater than').",
+    "new_symbolic_struct": "[[var apples = 4]]\n[[var oranges = 6]]\n[[var comparison_result = \"less than\"]]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "less than",
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-309-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var apples = 4]]\n[[var oranges = 6]]\n[[var comparison_result = \"less than\"]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "There are 4 apples in one basket and 6 oranges in another basket. Which statement is true? (A) The number of apples is greater than the number of oranges. (B) The number of apples is less than the number of oranges. (C) The number of apples is equal to the number of oranges.",
+    "new_symbolic_struct": "[[var a_count = 4]][[var b_count = 6]][[var relation = \"less than\"]][[question answer = ['relation']]]",
+    "answer": "less than",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "K",
+    "domain": "CC",
+    "cluster": "C",
+    "standard_num": "6",
+    "standard": "K.CC.C.6",
+    "tag": "socratic original problem",
+    "id": "K.CC.C.6-310-0",
+    "standard_full": "K.CC.C.6",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a_count = 4]][[var b_count = 6]][[var relation = \"less than\"]][[question answer = ['relation']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a_count",
+          "expression": "4"
+        },
+        {
+          "name": "b_count",
+          "expression": "6"
+        },
+        {
+          "name": "relation",
+          "expression": "\"less than\""
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "relation"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a_count\", \"expression\": \"4\"}, {\"name\": \"b_count\", \"expression\": \"6\"}, {\"name\": \"relation\", \"expression\": \"\\\"less than\\\"\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"relation\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]

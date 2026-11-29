@@ -1,0 +1,547 @@
+[
+  {
+    "statement": "Kara starts her homework at 3:15 p.m. She spends 45 minutes doing math, then 20 minutes reading, and finally 35 minutes writing an essay. How many minutes after 3:15 p.m. does she finish all her work?",
+    "new_symbolic_struct": "[[var start_time_minutes = 15]]\n[[var time_math = 45]]\n[[var time_reading = 20]]\n[[var time_writing = 35]]\n[[var total_time = time_math + time_reading + time_writing]]",
+    "answer": "100",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-300-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 300,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_time_minutes = 15]]\n[[var time_math = 45]]\n[[var time_reading = 20]]\n[[var time_writing = 35]]\n[[var total_time = time_math + time_reading + time_writing]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah starts her homework at 4:15. She works for 40 minutes. What time does she finish her homework?",
+    "new_symbolic_struct": "null",
+    "answer": "4:55",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "time"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-301-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "null",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: 'null'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah spends 45 minutes reading her book and then watches a movie for 30 minutes. If she starts at 1:00 p.m., what time will it be when both activities are finished? First, calculate the total number of minutes she spent on these activities, then add that amount to the start time.",
+    "new_symbolic_struct": "[[var read_time = 45]]\n[[var movie_time = 30]]\n[[var total_minutes = read_time + movie_time]]\n[[var start_hour = 1]]\n[[var start_minute = 0]]\n[[var end_hour = start_hour + (total_minutes / 60)]]\n[[var final_time = end_hour * 60 + start_minute - (total_minutes % 60) + (total_minutes // 60 * 60)]]",
+    "answer": "2:15 p.m.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "time_string",
+      "decimal_number"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-302-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var read_time = 45]]\n[[var movie_time = 30]]\n[[var total_minutes = read_time + movie_time]]\n[[var start_hour = 1]]\n[[var start_minute = 0]]\n[[var end_hour = start_hour + (total_minutes / 60)]]\n[[var final_time = end_hour * 60 + start_minute - (total_minutes % 60) + (total_minutes // 60 * 60)]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A movie starts at 2:15 and lasts for 1 hour and 40 minutes. What time does the movie end? Express your answer in hours and minutes.",
+    "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hour = 1]]\n[[var duration_minute = 40]]\n[[var end_minute = start_minute + duration_minute]]\n[[var total_minutes_added = duration_hour * 60 + duration_minute]]\n[[var extra_hours = total_minutes_added // 60]]\n[[var remaining_minutes = total_minutes_added % 60]]\n[[var end_hour = start_hour + extra_hours]]\n[[question answer_hour_and_minute = ['end_hour', 'remaining_minutes']]]",
+    "answer": "4:55",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-303-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hour = 1]]\n[[var duration_minute = 40]]\n[[var end_minute = start_minute + duration_minute]]\n[[var total_minutes_added = duration_hour * 60 + duration_minute]]\n[[var extra_hours = total_minutes_added // 60]]\n[[var remaining_minutes = total_minutes_added % 60]]\n[[var end_hour = start_hour + extra_hours]]\n[[question answer_hour_and_minute = ['end_hour', 'remaining_minutes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_hour",
+          "expression": "2"
+        },
+        {
+          "name": "start_minute",
+          "expression": "15"
+        },
+        {
+          "name": "duration_hour",
+          "expression": "1"
+        },
+        {
+          "name": "duration_minute",
+          "expression": "40"
+        },
+        {
+          "name": "end_minute",
+          "expression": "start_minute + duration_minute"
+        },
+        {
+          "name": "total_minutes_added",
+          "expression": "duration_hour * 60 + duration_minute"
+        },
+        {
+          "name": "extra_hours",
+          "expression": "total_minutes_added // 60"
+        },
+        {
+          "name": "remaining_minutes",
+          "expression": "total_minutes_added % 60"
+        },
+        {
+          "name": "end_hour",
+          "expression": "start_hour + extra_hours"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer_hour_and_minute",
+        "depends_on": [
+          "end_hour",
+          "remaining_minutes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_hour\", \"expression\": \"2\"}, {\"name\": \"start_minute\", \"expression\": \"15\"}, {\"name\": \"duration_hour\", \"expression\": \"1\"}, {\"name\": \"duration_minute\", \"expression\": \"40\"}, {\"name\": \"end_minute\", \"expression\": \"start_minute + duration_minute\"}, {\"name\": \"total_minutes_added\", \"expression\": \"duration_hour * 60 + duration_minute\"}, {\"name\": \"extra_hours\", \"expression\": \"total_minutes_added // 60\"}, {\"name\": \"remaining_minutes\", \"expression\": \"total_minutes_added % 60\"}, {\"name\": \"end_hour\", \"expression\": \"start_hour + extra_hours\"}], \"equations\": [], \"question\": {\"target\": \"answer_hour_and_minute\", \"depends_on\": [\"end_hour\", \"remaining_minutes\"]}}",
+    "computed_answer_sympy": "{'end_hour': 3, 'remaining_minutes': 40}",
+    "computed_answer": "{'end_hour': '3', 'remaining_minutes': '40'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Katie starts her homework at 4:15 p.m. She studies for 30 minutes, takes a 15-minute break, and then studies for another 25 minutes. At what time does she finish her homework? Express your answer as a time to the nearest minute.",
+    "new_symbolic_struct": "[[var start_time = \"4:15\"]]\n[[var study_1 = 30]]\n[[var break_time = 15]]\n[[var study_2 = 25]]\n[[var total_minutes = study_1 + break_time + study_2]]\n[[var minutes_part = ((start_time * 60) - 4 * 60) + total_minutes]]\n[[var finish_hour = (minutes_part // 60) % 12]]\n[[var finish_minute = minutes_part % 60]]\n[[question time = ['finish_hour', 'finish_minute']]]",
+    "answer": "5:35",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-304-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 304,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_time = \"4:15\"]]\n[[var study_1 = 30]]\n[[var break_time = 15]]\n[[var study_2 = 25]]\n[[var total_minutes = study_1 + break_time + study_2]]\n[[var minutes_part = ((start_time * 60) - 4 * 60) + total_minutes]]\n[[var finish_hour = (minutes_part // 60) % 12]]\n[[var finish_minute = minutes_part % 60]]\n[[question time = ['finish_hour', 'finish_minute']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_time",
+          "expression": "\"4:15\""
+        },
+        {
+          "name": "study_1",
+          "expression": "30"
+        },
+        {
+          "name": "break_time",
+          "expression": "15"
+        },
+        {
+          "name": "study_2",
+          "expression": "25"
+        },
+        {
+          "name": "total_minutes",
+          "expression": "study_1 + break_time + study_2"
+        },
+        {
+          "name": "minutes_part",
+          "expression": "((start_time * 60) - 4 * 60) + total_minutes"
+        },
+        {
+          "name": "finish_hour",
+          "expression": "(minutes_part // 60) % 12"
+        },
+        {
+          "name": "finish_minute",
+          "expression": "minutes_part % 60"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "time",
+        "depends_on": [
+          "finish_hour",
+          "finish_minute"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_time\", \"expression\": \"\\\"4:15\\\"\"}, {\"name\": \"study_1\", \"expression\": \"30\"}, {\"name\": \"break_time\", \"expression\": \"15\"}, {\"name\": \"study_2\", \"expression\": \"25\"}, {\"name\": \"total_minutes\", \"expression\": \"study_1 + break_time + study_2\"}, {\"name\": \"minutes_part\", \"expression\": \"((start_time * 60) - 4 * 60) + total_minutes\"}, {\"name\": \"finish_hour\", \"expression\": \"(minutes_part // 60) % 12\"}, {\"name\": \"finish_minute\", \"expression\": \"minutes_part % 60\"}], \"equations\": [], \"question\": {\"target\": \"time\", \"depends_on\": [\"finish_hour\", \"finish_minute\"]}}",
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Kara started her homework at 3:15 and finished at 3:40. How many minutes did she spend on her homework?",
+    "new_symbolic_struct": "[[var start_time_minutes = 3 * 60 + 15]]\n[[var end_time_minutes = 3 * 60 + 40]]\n[[var duration_minutes = end_time_minutes - start_time_minutes]]\n[[question duration_minutes = ['start_time_minutes', 'end_time_minutes']]]",
+    "answer": "25",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "25",
+      "integer"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-305-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 305,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_time_minutes = 3 * 60 + 15]]\n[[var end_time_minutes = 3 * 60 + 40]]\n[[var duration_minutes = end_time_minutes - start_time_minutes]]\n[[question duration_minutes = ['start_time_minutes', 'end_time_minutes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_time_minutes",
+          "expression": "3 * 60 + 15"
+        },
+        {
+          "name": "end_time_minutes",
+          "expression": "3 * 60 + 40"
+        },
+        {
+          "name": "duration_minutes",
+          "expression": "end_time_minutes - start_time_minutes"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "duration_minutes",
+        "depends_on": [
+          "start_time_minutes",
+          "end_time_minutes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_time_minutes\", \"expression\": \"3 * 60 + 15\"}, {\"name\": \"end_time_minutes\", \"expression\": \"3 * 60 + 40\"}, {\"name\": \"duration_minutes\", \"expression\": \"end_time_minutes - start_time_minutes\"}], \"equations\": [], \"question\": {\"target\": \"duration_minutes\", \"depends_on\": [\"start_time_minutes\", \"end_time_minutes\"]}}",
+    "computed_answer_sympy": "{'start_time_minutes': 195, 'end_time_minutes': 220}",
+    "computed_answer": "{'start_time_minutes': '195', 'end_time_minutes': '220'}",
+    "computed_answer_fraction": null,
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
+    "answer_verification_method": "unparsed_mapping",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "The school day starts at 8:15 and lasts for 340 minutes. What time does the school day end? Write your answer in hours and minutes.",
+    "new_symbolic_struct": "[[var start_hour = 8]]\n[[var start_minute = 15]]\n[[var duration_minutes = 340]]\n[[var total_minutes = start_hour * 60 + start_minute]]\n[[var end_total_minutes = total_minutes + duration_minutes]]\n[[var end_hour = floor(end_total_minutes / 60)]]\n[[var end_minute = end_total_minutes % 60]]",
+    "answer": "13:55",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "time_string",
+      "mixed_number_string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-306-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 306,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_hour = 8]]\n[[var start_minute = 15]]\n[[var duration_minutes = 340]]\n[[var total_minutes = start_hour * 60 + start_minute]]\n[[var end_total_minutes = total_minutes + duration_minutes]]\n[[var end_hour = floor(end_total_minutes / 60)]]\n[[var end_minute = end_total_minutes % 60]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A movie starts at 2:15 P.M. The movie is 1 hour and 30 minutes long. What time does the movie end? Write your answer using a colon (:) to separate hours and minutes.",
+    "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hours = 1]]\n[[var duration_minutes = 30]]\n[[var total_duration_minutes = duration_hours * 60 + duration_minutes]]\n[[var end_total_minutes = start_hour * 60 + start_minute + total_duration_minutes]]\n[[var end_hour = end_total_minutes / 60]]\n[[var end_minute = end_total_minutes % 60]]\n[[question \"2:\" + end_minute = ['end_hour', 'end_minute']]]",
+    "answer": "4:45",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-307-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 307,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hours = 1]]\n[[var duration_minutes = 30]]\n[[var total_duration_minutes = duration_hours * 60 + duration_minutes]]\n[[var end_total_minutes = start_hour * 60 + start_minute + total_duration_minutes]]\n[[var end_hour = end_total_minutes / 60]]\n[[var end_minute = end_total_minutes % 60]]\n[[question \"2:\" + end_minute = ['end_hour', 'end_minute']]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Invalid question: \"2:\" + end_minute = ['end_hour', 'end_minute']",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A movie starts at 2:45 p.m. The movie lasts for 1 hour and 30 minutes. What time does the movie end? Write your answer using a.m. or p.m.",
+    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"start_hour\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"start_minute\",\n      \"expression\": \"45\"\n    },\n    {\n      \"name\": \"duration_hours\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"duration_minutes\",\n      \"expression\": \"30\"\n    }\n  ],\n  \"question_target\": \"end_time_minutes_from_12\",\n  \"dependencies\": [\n    \"start_hour\",\n    \"start_minute\",\n    \"duration_hours\",\n    \"duration_minutes\"\n  ]\n}",
+    "answer": "4:15 p.m.",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "4:15 p.m.",
+      "time"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-308-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 308,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"start_hour\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"start_minute\",\n      \"expression\": \"45\"\n    },\n    {\n      \"name\": \"duration_hours\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"duration_minutes\",\n      \"expression\": \"30\"\n    }\n  ],\n  \"question_target\": \"end_time_minutes_from_12\",\n  \"dependencies\": [\n    \"start_hour\",\n    \"start_minute\",\n    \"duration_hours\",\n    \"duration_minutes\"\n  ]\n}",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"start_hour\",\\n      \"expression\": \"2\"\\n    },\\n    {\\n      \"name\": \"start_minute\",\\n      \"expression\": \"45\"\\n    },\\n    {\\n      \"name\": \"duration_hours\",\\n      \"expression\": \"1\"\\n    },\\n    {\\n      \"name\": \"duration_minutes\",\\n      \"expression\": \"30\"\\n    }\\n  ],\\n  \"question_target\": \"end_time_minutes_from_12\",\\n  \"dependencies\": [\\n    \"start_hour\",\\n    \"start_minute\",\\n    \"duration_hours\",\\n    \"duration_minutes\"\\n  ]\\n}'",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Kara starts her science experiment at 2:15 p.m. She works on the experiment for 40 minutes. What time does she finish the experiment?",
+    "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration = 40]]\n[[var total_minutes_start = start_hour * 60 + start_minute]]\n[[var finish_minutes = total_minutes_start + duration]]\n[[var finish_hour = math.floor(finish_minutes / 60)]]\n[[var finish_minute = finish_minutes % 60]]",
+    "answer": "3:55",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "time_string",
+      "3:55 p.m."
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-309-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "inferred",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration = 40]]\n[[var total_minutes_start = start_hour * 60 + start_minute]]\n[[var finish_minutes = total_minutes_start + duration]]\n[[var finish_hour = math.floor(finish_minutes / 60)]]\n[[var finish_minute = finish_minutes % 60]]",
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "A student starts a timer at 2:15. The timer runs for exactly 40 minutes. What time will the timer show when it stops?",
+    "new_symbolic_struct": "[[var start_time = 2*60 + 15]]\n[[var duration = 40]]\n[[var end_time_minutes = start_time + duration]]\n[[var end_hours = floor(end_time_minutes / 60)]]\n[[var end_mins = end_time_minutes % 60]]\n[[question answer = end_mins]]",
+    "answer": "35",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "3",
+    "domain": "MD",
+    "cluster": "A",
+    "standard_num": "1",
+    "standard": "3.MD.A.1",
+    "tag": "socratic original problem",
+    "id": "3.MD.A.1-310-0",
+    "standard_full": "3.MD.A.1",
+    "question_sub_num_id": 310,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var start_time = 2*60 + 15]]\n[[var duration = 40]]\n[[var end_time_minutes = start_time + duration]]\n[[var end_hours = floor(end_time_minutes / 60)]]\n[[var end_mins = end_time_minutes % 60]]\n[[question answer = end_mins]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_time",
+          "expression": "2*60 + 15"
+        },
+        {
+          "name": "duration",
+          "expression": "40"
+        },
+        {
+          "name": "end_time_minutes",
+          "expression": "start_time + duration"
+        },
+        {
+          "name": "end_hours",
+          "expression": "floor(end_time_minutes / 60)"
+        },
+        {
+          "name": "end_mins",
+          "expression": "end_time_minutes % 60"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "answer",
+        "depends_on": [
+          "end_mins"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_time\", \"expression\": \"2*60 + 15\"}, {\"name\": \"duration\", \"expression\": \"40\"}, {\"name\": \"end_time_minutes\", \"expression\": \"start_time + duration\"}, {\"name\": \"end_hours\", \"expression\": \"floor(end_time_minutes / 60)\"}, {\"name\": \"end_mins\", \"expression\": \"end_time_minutes % 60\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"end_mins\"]}}",
+    "computed_answer_sympy": "55",
+    "computed_answer": "55",
+    "computed_answer_fraction": "55",
+    "answer_verification_status": "fail",
+    "answer_verification_detail": "Exact mismatch: source 35, computed 55",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  }
+]
