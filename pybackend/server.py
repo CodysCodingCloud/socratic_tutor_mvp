@@ -455,6 +455,10 @@ class Server:
         lines.append("</turn_context>")
 
         header = "\n".join(lines)
+        # DEBUG: Inspect context sent to the LLM
+        print(f"\n--- TURN CONTEXT ---\n{header}", flush=True)
+        print(f"Student input: {user_input}\n", flush=True)
+
         return f"{header}\n\n{user_input}"
 
     async def send_message(
@@ -502,6 +506,17 @@ class Server:
                 raise RateLimitExceeded(self.limiter.retry_after())
 
             history = _history_messages(conversation, stored_images)
+            # DEBUG: Inspect conversation history
+            print("\n--- CONVERSATION HISTORY ---", flush=True)
+
+            for message in history:
+                content = message.get("content")
+                if isinstance(content, str):
+                    print(f"{message.get('role')}: {content}", flush=True)
+                else:
+                    print(f"{message.get('role')}: [Multimodal content]", flush=True)
+
+            print("--- END OF HISTORY ---\n", flush=True)            
             turn_text = self._format_user_turn(
                 conversation, user_text, question
             )
@@ -540,6 +555,7 @@ class Server:
             if turn is None:
                 raise AgentFailure("The model returned no structured output.")
             turn = cast(TutorTurn, turn)
+            print("TutorTurn output:", turn.model_dump_json(indent=2), flush=True)
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
