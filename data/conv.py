@@ -5,7 +5,7 @@ import re
 import os
 from typing import Any, Iterable
 import glob
-
+import traceback
 import pandas as pd
 import sympy as sp
 from sympy.parsing.sympy_parser import (
@@ -43,15 +43,23 @@ def covnert_evaluate_and_save(file,type="json"):
         export_converted_data(validation_sum, json_path= f"{file}.validation.{type}")
 
 def normalize_data(fn):
-    questions_array=None
-    with open(f"{fn}.json", "r", encoding="utf-8") as f:
-        questions_array = json.load(f)
-        for i, q_set in enumerate(questions_array):
-            for j, item in enumerate(q_set):
-                item["id"]=f"{fn}-{i+300}-{j}"
-    if questions_array:
-        with open(f"{fn}.json",'w',encoding='utf-8') as f:
-            json.dump(questions_array,f,indent=2,ensure_ascii=False,default=str)
+    try:
+        questions_array=None
+        full_fn= f"{fn}.json"
+        with open(full_fn, "r", encoding="utf-8") as f:
+            questions_array = json.load(f)
+            for i, q_set in enumerate(questions_array):
+                for j, item in enumerate(q_set):
+                    print("item:",item,q_set)
+                    standard_prefix = os.path.splitext(os.path.basename(full_fn))[0]
+                    item["id"] = f"{standard_prefix}-{i+300}-{j}"
+        if questions_array:
+            with open(full_fn,'w',encoding='utf-8') as f:
+                json.dump(questions_array,f,indent=2,ensure_ascii=False,default=str)
+    except Exception as e:
+        print(f"Error: {e}")
+        traceback.print_exc()
+        raise Exception
 
 def iterate_files():
     base_data_fldr="mathcamps_data"
@@ -69,7 +77,7 @@ def iterate_new_files():
         fn_p=fn[:-5]
         print(fn_p)
         normalize_data(fn_p)
-        covnert_evaluate_and_save(fn_p)
+        # covnert_evaluate_and_save(fn_p)
 
 
 if __name__ == "__main__":
@@ -79,3 +87,4 @@ if __name__ == "__main__":
         iterate_new_files()
     except Exception as e:
         print(e)
+        traceback.print_exc()

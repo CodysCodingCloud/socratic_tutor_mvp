@@ -1,15 +1,16 @@
+from env_setup import *
 import os
 import csv
 import json
 import glob
+import traceback
 from pymongo import MongoClient, ASCENDING, database, UpdateOne
 from dotenv import load_dotenv
 load_dotenv()
-from env_setup import *
 
-csv_path="common_cores_w_descriptions.csv"
-json_glob_pattern="./mathcamps_data/*.conv.json"
-json_glob_pattern_2="./new_question_data/*.conv.json"
+csv_path = "common_cores_w_descriptions.csv"
+json_glob_pattern = "./mathcamps_data/*.conv.json"
+json_glob_pattern_2 = "./new_converted_data_folder/*.conv.json"
 
 user_validator = {
     "$jsonSchema": {
@@ -256,15 +257,17 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
                         "standardCode": row.get("Standard ID"),
                         "standardLearningObjectiveText": row.get("Standard Learning Objective Text")
                     }
-                    if doc["standardCode"]:  
+                    if doc["standardCode"]:
                         info_docs.append(doc)
 
             if info_docs:
                 cc_db.common_core_info.insert_many(info_docs)
-                print(f" -> Successfully loaded {len(info_docs)} structural standards benchmarks.")
+                print(
+                    f" -> Successfully loaded {len(info_docs)} structural standards benchmarks.")
 
         else:
-            print(f"\nProcessing CSV metadata definitions and nesting by Grade Tree: {csv_path}...")
+            print(
+                f"\nProcessing CSV metadata definitions and nesting by Grade Tree: {csv_path}...")
             tree = {}
             with open(csv_path, mode="r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
@@ -276,7 +279,8 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
                     cluster_id = row.get("Cluster ID")
                     cluster_name = row.get("Cluster Name")
                     standard_code = row.get("Standard ID")
-                    objective_text = row.get("Standard Learning Objective Text")
+                    objective_text = row.get(
+                        "Standard Learning Objective Text")
 
                     if not standard_code or not grade:
                         continue
@@ -304,17 +308,17 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
             final_documents = []
             for grade, domains_dict in tree.items():
                 formatted_domains = []
-                
+
                 for d_id, d_data in domains_dict.items():
                     formatted_clusters = []
-                    
+
                     for c_id, c_data in d_data["clusters"].items():
                         formatted_clusters.append({
                             "clusterId": c_id,
                             "clusterName": c_data["clusterName"],
                             "standards": c_data["standards"]
                         })
-                    
+
                     formatted_domains.append({
                         "domainId": d_id,
                         "domainName": d_data["domainName"],
@@ -329,18 +333,21 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
 
             if final_documents:
                 cc_db.common_core_info.insert_many(final_documents)
-                print(f" -> Successfully consolidated curriculum data into {len(final_documents)} grade-level tree documents.")
+                print(
+                    f" -> Successfully consolidated curriculum data into {len(final_documents)} grade-level tree documents.")
     else:
-        print(f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
-
-
+        print(
+            f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
 
 
 def init_data_questions(
     cc_db: database.Database,
     json_glob_pattern=json_glob_pattern
 ):
-    json_files = glob.glob(json_glob_pattern)
+    json_files = (
+        glob.glob(json_glob_pattern)
+        + glob.glob(json_glob_pattern_2)
+    )
 
     if not json_files:
         print(
@@ -351,7 +358,6 @@ def init_data_questions(
 
     collection = cc_db["common_core_questions"]
 
-    # Prevent duplicate question IDs.
     collection.create_index(
         [("id", ASCENDING)],
         unique=True
@@ -362,6 +368,7 @@ def init_data_questions(
     )
 
     total_questions = 0
+    failed_questions = 0
 
     for file_path in json_files:
 
@@ -372,103 +379,264 @@ def init_data_questions(
                 print(f" -> Skipping invalid JSON: {file_path}")
                 continue
 
+        if not isinstance(questions_array, list):
+            print(f" -> Skipping non-list JSON file: {file_path}")
+            continue
+
         operations = []
 
-        for q in questions_array:
+        for index, q in enumerate(questions_array):
 
-            # Extract answer type and normalize standard number.
-            raw_standard_num = str(q.get("standard_num", ""))
+            try:
+                if not isinstance(q, dict):
+                    raise ValueError(
+                        f"Expected question dictionary, got "
+                        f"{type(q).__name__}"
+                    )
 
-            if "-" in raw_standard_num:
-                standard_num, inferred_type = (
-                    raw_standard_num.split("-", 1)
+                # --------------------------------------------------
+                # Standard and answer type normalization
+                # --------------------------------------------------
+
+                raw_standard_num = str(
+                    q.get("standard_num") or ""
                 )
-            else:
-                standard_num = raw_standard_num
-                inferred_type = None
 
-            answer_type = (
-                q.get("answer_type")
-                or inferred_type
-            )
+                if "-" in raw_standard_num:
+                    standard_num, inferred_type = (
+                        raw_standard_num.split("-", 1)
+                    )
+                else:
+                    standard_num = raw_standard_num
+                    inferred_type = None
 
-            # Normalize the standard code.
-            standard_code = q.get("standard")
+                answer_type = (
+                    q.get("answer_type")
+                    or inferred_type
+                )
 
-            if standard_code and answer_type:
-                suffix = f"-{answer_type}"
+                standard_code = q.get("standard")
 
-                if standard_code.endswith(suffix):
-                    standard_code = standard_code[:-len(suffix)]
+                if standard_code and answer_type:
+                    suffix = f"-{answer_type}"
 
-            # Extract parsed symbolic structure.
-            raw_struct = q.get("parsed_symbolic_struct", {})
+                    if standard_code.endswith(suffix):
+                        standard_code = standard_code[:-len(suffix)]
 
-            raw_question_meta = raw_struct.get("question", {})
+                # --------------------------------------------------
+                # Parsed symbolic structure normalization
+                # --------------------------------------------------
 
-            parsed_struct = {
-                "variables": raw_struct.get("variables", []),
+                raw_struct = q.get("parsed_symbolic_struct")
 
-                "equations": [
-                    {
-                        "lhs": str(eq.get("lhs")),
-                        "rhs": str(eq.get("rhs"))
+                if not isinstance(raw_struct, dict):
+                    raw_struct = {}
+
+                # Variables
+                raw_variables = raw_struct.get("variables") or []
+                variables = []
+
+                for var in raw_variables:
+                    if not isinstance(var, dict):
+                        continue
+
+                    variables.append({
+                        "name": str(var.get("name") or ""),
+                        "expression": str(var.get("expression") or "")
+                    })
+
+                # Equations
+                raw_equations = raw_struct.get("equations") or []
+                equations = []
+
+                for eq in raw_equations:
+                    if not isinstance(eq, dict):
+                        continue
+
+                    equations.append({
+                        "lhs": str(eq.get("lhs") or ""),
+                        "rhs": str(eq.get("rhs") or "")
+                    })
+
+                # Question metadata
+                raw_question_meta = raw_struct.get("question") or {}
+
+                if not isinstance(raw_question_meta, dict):
+                    raw_question_meta = {}
+
+                target = raw_question_meta.get("target") or ""
+
+                depends_on = (
+                    raw_question_meta.get("depends_on")
+                    or raw_question_meta.get("dependsOn")
+                    or []
+                )
+
+                if not isinstance(depends_on, list):
+                    depends_on = []
+
+                parsed_struct = {
+                    "variables": variables,
+                    "equations": equations,
+                    "question": {
+                        "target": str(target),
+                        "dependsOn": depends_on
                     }
-                    for eq in raw_struct.get("equations", [])
-                ],
+                }
 
-                "question": {
-                    "target": str(
-                        raw_question_meta.get("target", "x")
-                    ),
-                    "dependsOn": raw_question_meta.get(
+                # Normalize variables.
+                variables = []
+
+                for var in raw_variables:
+                    if not isinstance(var, dict):
+                        raise ValueError(
+                            f"Invalid variable definition: {var!r}"
+                        )
+
+                    name = var.get("name")
+                    expression = var.get("expression")
+
+                    if not name or expression is None:
+                        raise ValueError(
+                            f"Variable missing name or expression: {var}"
+                        )
+
+                    variables.append({
+                        "name": str(name),
+                        "expression": str(expression)
+                    })
+
+                # Normalize equations.
+                equations = []
+
+                for eq in raw_equations:
+                    if not isinstance(eq, dict):
+                        raise ValueError(
+                            f"Invalid equation definition: {eq!r}"
+                        )
+
+                    lhs = eq.get("lhs")
+                    rhs = eq.get("rhs")
+
+                    if lhs is None or rhs is None:
+                        raise ValueError(
+                            f"Equation missing lhs or rhs: {eq}"
+                        )
+
+                    equations.append({
+                        "lhs": str(lhs),
+                        "rhs": str(rhs)
+                    })
+
+                # Normalize question metadata.
+                #
+                # A variable-only symbolic structure is permitted.
+                # Do not fabricate a question target.
+                if raw_question_meta is None:
+                    question_meta = {
+                        "target": None,
+                        "dependsOn": []
+                    }
+
+                else:
+                    if not isinstance(raw_question_meta, dict):
+                        raise ValueError(
+                            "Question metadata must be a dictionary"
+                        )
+
+                    target = raw_question_meta.get("target")
+
+                    depends_on = raw_question_meta.get(
                         "depends_on",
                         raw_question_meta.get("dependsOn", [])
                     )
+
+                    if depends_on is None:
+                        depends_on = []
+
+                    if not isinstance(depends_on, list) or not all(
+                        isinstance(x, str) for x in depends_on
+                    ):
+                        raise ValueError(
+                            "Question dependencies must be a list of strings"
+                        )
+
+                    question_meta = {
+                        "target": str(target) if target is not None else None,
+                        "dependsOn": depends_on
+                    }
+
+                parsed_struct = {
+                    "variables": variables,
+                    "equations": equations,
+                    "question": question_meta
                 }
-            }
 
-            clean_q = {
-                "id": q.get("id"),
+                # --------------------------------------------------
+                # Build MongoDB document
+                # --------------------------------------------------
 
-                "grade": str(q.get("grade")),
-                "domain": q.get("domain"),
-                "cluster": q.get("cluster"),
+                clean_q = {
+                    "id": q.get("id") or "",
+                    "grade": q.get("grade") or "",
+                    "domain": q.get("domain") or "",
+                    "cluster": q.get("cluster") or "",
+                    "standard_num": standard_num,
+                    "answer_type": answer_type or "",
+                    "question_sub_num_id": (
+                        q.get("question_sub_num_id")
+                        if q.get("question_sub_num_id") is not None
+                        else 0
+                    ),
+                    "question_order": (
+                        q.get("question_order")
+                        if q.get("question_order") is not None
+                        else 0
+                    ),
+                    "standardCode": standard_code or "",
+                    "statement": q.get("statement") or "",
+                    "answer": q.get("answer") or "",
+                    "answerVerificationStatus": (
+                        q.get("answerVerificationStatus") or "unchecked"
+                    ),
+                    "equationCount": (
+                        q.get("equationCount")
+                        if q.get("equationCount") is not None
+                        else len(equations)
+                    ),
+                    "parsedSymbolicStruct": parsed_struct
+                }
+                if not clean_q["id"]:
+                    raise ValueError("Missing question ID")
 
-                "standard_num": standard_num,
-                "answer_type": answer_type,
-
-                "question_sub_num_id": int(
-                    q.get("question_sub_num_id", 0)
-                ),
-                "question_order": int(
-                    q.get("question_order", 0)
-                ),
-
-                "standardCode": standard_code,
-
-                "statement": q.get("statement"),
-                "answer": q.get("answer"),
-
-                "answerVerificationStatus": q.get(
-                    "answer_verification_status",
-                    "unchecked"
-                ),
-
-                "equationCount": int(
-                    q.get("equation_count", 0)
-                ),
-
-                "parsedSymbolicStruct": parsed_struct
-            }
-
-            operations.append(
-                UpdateOne(
-                    {"id": clean_q["id"]},
-                    {"$set": clean_q},
-                    upsert=True
+                operations.append(
+                    UpdateOne(
+                        {"id": clean_q["id"]},
+                        {"$set": clean_q},
+                        upsert=True
+                    )
                 )
-            )
+
+            except Exception as e:
+                failed_questions += 1
+
+                print("\n" + "=" * 70)
+                print(f"FAILED QUESTION")
+                print(f"File: {file_path}")
+                print(f"Index: {index}")
+                print(
+                    f"ID: {q.get('id') if isinstance(q, dict) else 'Unknown'}")
+                print(f"Error: {e}")
+                print(f"Question: {q}")
+                traceback.print_exc()
+                print("=" * 70)
+
+                # Stop instead of silently inserting incomplete data.
+                raise
+
+        # ----------------------------------------------------------
+        # Insert/update batch
+        # ----------------------------------------------------------
 
         if operations:
             result = collection.bulk_write(
@@ -480,17 +648,22 @@ def init_data_questions(
 
             print(
                 f" -> Processed {len(operations)} questions "
-                f"from {file_path}"
+                f"from {file_path} "
+                f"(inserted: {result.upserted_count}, "
+                f"modified: {result.modified_count})"
             )
 
     print(
-        f"\nPipeline finished. Processed "
-        f"{total_questions} questions."
+        f"\nPipeline finished."
+        f"\nProcessed: {total_questions}"
+        f"\nFailed: {failed_questions}"
     )
 
-def init_data(app_db:database.Database,cc_db:database.Database):
+
+def init_data(app_db: database.Database, cc_db: database.Database):
     init_data_cc(cc_db)
     init_data_questions(cc_db)
+
 
 def init_databases():
     # Connect to MongoDB
@@ -523,7 +696,9 @@ def init_databases():
                             validator=cc_questions_validator)
     cc_db.common_core_questions.create_index([("standardCode", ASCENDING)])
     print(" -> Validation boundaries and lookup optimization indexes established successfully.")
-    init_data(app_db,cc_db)
+    init_data(app_db, cc_db)
+
+
 if __name__ == "__main__":
     init_databases()
     # check_data()

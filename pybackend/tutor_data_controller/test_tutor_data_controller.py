@@ -7,7 +7,7 @@ from tutor_data_controller import TutorDataController
 dc = TutorDataController()
 
 
-def test_get_data():
+def test_get_data(payload):
     dat = dc.get_cc_data()
     print(json.dumps(dat))
     pass
@@ -66,7 +66,7 @@ def test_create_conversation(payload={}):
     print(conversation["answer_status"] == "incorrect")
 
 
-def test_count_performance():
+def test_count_performance(payload):
     print("test_count_performance")
     user_id = str(ObjectId())
     question = dc.get_question("7")
@@ -99,7 +99,7 @@ test_list = [
 ]
 
 
-def tests(test_enum: int = 0):
+def tests(test_enum: int = 0, payload={}):
     if test_enum == 0:
         print("--- Executing ALL tests ---")
         for t in test_list():
@@ -111,7 +111,7 @@ def tests(test_enum: int = 0):
         test_index = test_enum-1
         test_func = test_list[test_index]
         print(f"Running test_index: {test_index}\n{test_func}")
-        test_func()
+        test_func(payload)
     pass
 
 
@@ -120,4 +120,13 @@ if __name__ == "__main__":
     test_enum = 4
     if len(sys.argv)>1:
         test_enum = int(sys.argv[1])
-    tests(test_enum)
+    payload = {
+        "grade": "5",
+        # "domain": "NS",
+        # "cluster": "A",
+        # "standard_num": "2",
+        "question_sub_num_id": None,
+        "question_order": None,
+        "get_follow_up": None
+    }
+    tests(test_enum, payload)
