@@ -10,7 +10,7 @@ load_dotenv()
 
 csv_path = "common_cores_w_descriptions.csv"
 json_glob_pattern = "./mathcamps_data/*.conv.json"
-json_glob_pattern_2 = "./new_converted_data_folder/*.conv.json"
+json_glob_pattern_2 = "./new_question_data/*.conv.json"
 
 user_validator = {
     "$jsonSchema": {
@@ -340,6 +340,7 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
             f"\n[Warning] CSV file target reference omitted or not found at path: {csv_path}")
 
 
+
 def init_data_questions(
     cc_db: database.Database,
     json_glob_pattern=json_glob_pattern
@@ -434,57 +435,12 @@ def init_data_questions(
 
                 # Variables
                 raw_variables = raw_struct.get("variables") or []
-                variables = []
 
-                for var in raw_variables:
-                    if not isinstance(var, dict):
-                        continue
+                if not isinstance(raw_variables, list):
+                    raise ValueError(
+                        "Variables must be a list"
+                    )
 
-                    variables.append({
-                        "name": str(var.get("name") or ""),
-                        "expression": str(var.get("expression") or "")
-                    })
-
-                # Equations
-                raw_equations = raw_struct.get("equations") or []
-                equations = []
-
-                for eq in raw_equations:
-                    if not isinstance(eq, dict):
-                        continue
-
-                    equations.append({
-                        "lhs": str(eq.get("lhs") or ""),
-                        "rhs": str(eq.get("rhs") or "")
-                    })
-
-                # Question metadata
-                raw_question_meta = raw_struct.get("question") or {}
-
-                if not isinstance(raw_question_meta, dict):
-                    raw_question_meta = {}
-
-                target = raw_question_meta.get("target") or ""
-
-                depends_on = (
-                    raw_question_meta.get("depends_on")
-                    or raw_question_meta.get("dependsOn")
-                    or []
-                )
-
-                if not isinstance(depends_on, list):
-                    depends_on = []
-
-                parsed_struct = {
-                    "variables": variables,
-                    "equations": equations,
-                    "question": {
-                        "target": str(target),
-                        "dependsOn": depends_on
-                    }
-                }
-
-                # Normalize variables.
                 variables = []
 
                 for var in raw_variables:
@@ -506,7 +462,14 @@ def init_data_questions(
                         "expression": str(expression)
                     })
 
-                # Normalize equations.
+                # Equations
+                raw_equations = raw_struct.get("equations") or []
+
+                if not isinstance(raw_equations, list):
+                    raise ValueError(
+                        "Equations must be a list"
+                    )
+
                 equations = []
 
                 for eq in raw_equations:
@@ -528,43 +491,38 @@ def init_data_questions(
                         "rhs": str(rhs)
                     })
 
-                # Normalize question metadata.
-                #
-                # A variable-only symbolic structure is permitted.
-                # Do not fabricate a question target.
+                # Question metadata
+                raw_question_meta = raw_struct.get("question")
+
                 if raw_question_meta is None:
-                    question_meta = {
-                        "target": None,
-                        "dependsOn": []
-                    }
+                    raw_question_meta = {}
 
-                else:
-                    if not isinstance(raw_question_meta, dict):
-                        raise ValueError(
-                            "Question metadata must be a dictionary"
-                        )
-
-                    target = raw_question_meta.get("target")
-
-                    depends_on = raw_question_meta.get(
-                        "depends_on",
-                        raw_question_meta.get("dependsOn", [])
+                if not isinstance(raw_question_meta, dict):
+                    raise ValueError(
+                        "Question metadata must be a dictionary"
                     )
 
-                    if depends_on is None:
-                        depends_on = []
+                target = raw_question_meta.get("target")
 
-                    if not isinstance(depends_on, list) or not all(
-                        isinstance(x, str) for x in depends_on
-                    ):
-                        raise ValueError(
-                            "Question dependencies must be a list of strings"
-                        )
+                depends_on = raw_question_meta.get(
+                    "depends_on",
+                    raw_question_meta.get("dependsOn", [])
+                )
 
-                    question_meta = {
-                        "target": str(target) if target is not None else None,
-                        "dependsOn": depends_on
-                    }
+                if depends_on is None:
+                    depends_on = []
+
+                if not isinstance(depends_on, list) or not all(
+                    isinstance(x, str) for x in depends_on
+                ):
+                    raise ValueError(
+                        "Question dependencies must be a list of strings"
+                    )
+
+                question_meta = {
+                    "target": str(target) if target is not None else "",
+                    "dependsOn": depends_on
+                }
 
                 parsed_struct = {
                     "variables": variables,
@@ -583,29 +541,36 @@ def init_data_questions(
                     "cluster": q.get("cluster") or "",
                     "standard_num": standard_num,
                     "answer_type": answer_type or "",
+
                     "question_sub_num_id": (
                         q.get("question_sub_num_id")
                         if q.get("question_sub_num_id") is not None
                         else 0
                     ),
+
                     "question_order": (
                         q.get("question_order")
                         if q.get("question_order") is not None
                         else 0
                     ),
+
                     "standardCode": standard_code or "",
                     "statement": q.get("statement") or "",
                     "answer": q.get("answer") or "",
+
                     "answerVerificationStatus": (
                         q.get("answerVerificationStatus") or "unchecked"
                     ),
+
                     "equationCount": (
                         q.get("equationCount")
                         if q.get("equationCount") is not None
                         else len(equations)
                     ),
+
                     "parsedSymbolicStruct": parsed_struct
                 }
+
                 if not clean_q["id"]:
                     raise ValueError("Missing question ID")
 
@@ -621,11 +586,12 @@ def init_data_questions(
                 failed_questions += 1
 
                 print("\n" + "=" * 70)
-                print(f"FAILED QUESTION")
+                print("FAILED QUESTION")
                 print(f"File: {file_path}")
                 print(f"Index: {index}")
                 print(
-                    f"ID: {q.get('id') if isinstance(q, dict) else 'Unknown'}")
+                    f"ID: {q.get('id') if isinstance(q, dict) else 'Unknown'}"
+                )
                 print(f"Error: {e}")
                 print(f"Question: {q}")
                 traceback.print_exc()
@@ -658,6 +624,7 @@ def init_data_questions(
         f"\nProcessed: {total_questions}"
         f"\nFailed: {failed_questions}"
     )
+
 
 
 def init_data(app_db: database.Database, cc_db: database.Database):

@@ -77,7 +77,7 @@ def iterate_new_files():
         fn_p=fn[:-5]
         print(fn_p)
         normalize_data(fn_p)
-        # covnert_evaluate_and_save(fn_p)
+        covnert_evaluate_and_save(fn_p)
 
 
 if __name__ == "__main__":
