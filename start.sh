@@ -8,7 +8,7 @@ read -r -a COMPOSE_ARGS <<< "$COMPOSE_CMD"
 
 if [[ ! -f .env ]]; then
   cp .env.example .env
-  echo 'Created .env; set OPENAI_MODEL and OPENAI_API_KEY before starting.'
+  echo 'Created .env; set OPENAI_API_KEY before starting.'
 fi
 
 "${COMPOSE_ARGS[@]}" build

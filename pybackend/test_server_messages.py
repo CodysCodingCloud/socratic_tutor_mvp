@@ -12,7 +12,7 @@ from openai.types.chat.parsed_chat_completion import (
 from openai.types.completion_usage import CompletionUsage
 from rate_limiter import RateLimiter
 from request_types import SendMessageRequest
-from server import Server
+from server import MAX_TURNS, ConversationClosed, Server, _next_answer_status
 from tutor_turn import TutorTurn
 
 
@@ -63,7 +63,9 @@ class _FakeController:
         self.conversations: dict[tuple[str, str], dict] = {}
         self.images: dict[tuple[str, str], list[dict]] = {}
 
-    def add_conversation(self, conversation_id: str, user_id: str) -> None:
+    def add_conversation(
+        self, conversation_id: str, user_id: str, **fields
+    ) -> None:
         self.conversations[(conversation_id, user_id)] = {
             "_id": conversation_id,
             "userId": user_id,
@@ -74,6 +76,7 @@ class _FakeController:
             "answer_status": "unanswered",
             "messages": [],
             "version": 0,
+            **fields,
         }
         self.images[(conversation_id, user_id)] = []
 
@@ -145,6 +148,20 @@ class _FakeController:
         )
         return {"problemsTried": tried, "solvedCorrectly": solved}
 
+    def list_conversations(self, user_id: str) -> list[dict]:
+        """List the user's conversations that have a message, as stored."""
+        return [
+            {
+                "conversationId": conversation_id,
+                "questionId": record["questionId"],
+                "answer_status": record["answer_status"],
+                "chat_attempt_num": record["chat_attempt_num"],
+                "updatedAt": None,
+            }
+            for (conversation_id, owner_id), record in self.conversations.items()
+            if owner_id == user_id and record["chat_attempt_num"] > 0
+        ]
+
 
 class _FakeBackend:
     def __init__(self, turns: list[TutorTurn]) -> None:
@@ -160,11 +177,27 @@ class _FakeBackend:
         return _make_completion(turn)
 
 
+def _turn(**overrides) -> TutorTurn:
+    """Return a turn that changes no state, with the given fields replaced."""
+    values = {
+        "misconception": "",
+        "answer_attempted": False,
+        "correct": False,
+        "ready_to_move_on": False,
+        "response_text": "Reply.",
+        "response_is_hint": False,
+    }
+    values.update(overrides)
+    return TutorTurn(**values)
+
+
+def _png(data: bytes) -> str:
+    """Return one image as the data URL that a request accepts."""
+    return "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+
+
 def _build_server(controller: _FakeController, backend: _FakeBackend) -> Server:
-    with (
-        patch.dict("os.environ", {"OPENAI_MODEL": "test-model"}),
-        patch("server.TutorDataController", return_value=controller),
-    ):
+    with patch("server.TutorDataController", return_value=controller):
         srv = Server()
     srv._backend = backend  # type: ignore[assignment]
     srv.limiter = RateLimiter(requests_per_minute=100)
@@ -381,6 +414,11 @@ class ServerMessageTests(unittest.TestCase):
         self.assertEqual(fetched["messages"][2]["images"], [])
         self.assertEqual(len(fetched["messages"][4]["images"]), 1)
         self.assertEqual(fetched["messages"][4]["images"][0]["dataUrl"], img3)
+        # The stored text is the student's own text. The server adds no marker.
+        stored = controller.get_conversation("c1", "u1")
+        assert stored is not None
+        self.assertEqual(stored["messages"][0]["content"], "My first step")
+        self.assertEqual(stored["messages"][4]["content"], "Finished work")
 
     def test_get_stats_counts_only_conversations_with_messages(self) -> None:
         controller = _FakeController(_sample_question())
@@ -473,6 +511,245 @@ class ServerMessageTests(unittest.TestCase):
             srv.get_stats("u1")["performance"],
             {"problemsTried": 1, "solvedCorrectly": 1},
         )
+
+    def test_turn_limit_rejects_a_turn_and_calls_no_model(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("c1", "u1", chat_attempt_num=MAX_TURNS)
+        backend = _FakeBackend([])
+        srv = _build_server(controller, backend)
+
+        with self.assertRaises(ConversationClosed) as caught:
+            asyncio.run(
+                srv.send_message(
+                    "u1",
+                    SendMessageRequest(conversationId="c1", message="Again?"),
+                )
+            )
+
+        self.assertEqual(caught.exception.reason, "turn_limit_reached")
+        self.assertEqual(backend.calls, [])
+        stored = controller.get_conversation("c1", "u1")
+        assert stored is not None
+        self.assertEqual(stored["messages"], [])
+        self.assertEqual(stored["chat_attempt_num"], MAX_TURNS)
+
+    def test_last_allowed_turn_reports_the_limit(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation(
+            "c1", "u1", chat_attempt_num=MAX_TURNS - 1
+        )
+        backend = _FakeBackend([_turn()])
+        srv = _build_server(controller, backend)
+
+        result = asyncio.run(
+            srv.send_message(
+                "u1", SendMessageRequest(conversationId="c1", message="Step?")
+            )
+        )
+
+        self.assertEqual(result["chatAttemptNum"], MAX_TURNS)
+        # The tutor did not conclude, so the limit closes the conversation.
+        self.assertEqual(result["answerStatus"], "unanswered")
+        self.assertEqual(result["closedReason"], "turn_limit_reached")
+        fetched = srv.fetch_conversation("u1", "c1")
+        self.assertEqual(fetched["closedReason"], "turn_limit_reached")
+
+    def test_completed_conversation_rejects_further_turns(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("c1", "u1")
+        backend = _FakeBackend(
+            [_turn(answer_attempted=True, correct=True, ready_to_move_on=True)]
+        )
+        srv = _build_server(controller, backend)
+
+        first = asyncio.run(
+            srv.send_message(
+                "u1", SendMessageRequest(conversationId="c1", message="Is x = 4?")
+            )
+        )
+        self.assertEqual(first["answerStatus"], "completed")
+        self.assertEqual(first["closedReason"], "completed")
+
+        with self.assertRaises(ConversationClosed) as caught:
+            asyncio.run(
+                srv.send_message(
+                    "u1",
+                    SendMessageRequest(conversationId="c1", message="I added 3."),
+                )
+            )
+
+        self.assertEqual(caught.exception.reason, "completed")
+        self.assertEqual(len(backend.calls), 1)
+        stored = controller.get_conversation("c1", "u1")
+        assert stored is not None
+        self.assertEqual(len(stored["messages"]), 2)
+        self.assertEqual(stored["answer_status"], "completed")
+        fetched = srv.fetch_conversation("u1", "c1")
+        self.assertEqual(fetched["answerStatus"], "completed")
+        self.assertEqual(fetched["closedReason"], "completed")
+
+    def test_next_answer_status_never_leaves_completed(self) -> None:
+        turns = [
+            _turn(),
+            _turn(response_is_hint=True),
+            _turn(answer_attempted=True),
+            _turn(correct=True),
+            _turn(ready_to_move_on=True),
+        ]
+        for turn in turns:
+            self.assertEqual(_next_answer_status("completed", turn), "completed")
+
+        # Transitions out of the other states are unchanged.
+        self.assertEqual(_next_answer_status("unanswered", _turn()), "unanswered")
+        self.assertEqual(
+            _next_answer_status("unanswered", _turn(correct=True)),
+            "correct_unverified",
+        )
+        self.assertEqual(
+            _next_answer_status("correct_unverified", _turn(answer_attempted=True)),
+            "incorrect",
+        )
+        self.assertEqual(
+            _next_answer_status("incorrect", _turn(ready_to_move_on=True)),
+            "completed",
+        )
+
+    def test_fetch_conversation_returns_every_message_and_image(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation(
+            "c1",
+            "u1",
+            chat_attempt_num=3,
+            messages=[
+                {"role": "user", "content": "My first step"},
+                {"role": "assistant", "content": "Good first step."},
+                {"role": "user", "content": ""},
+                {"role": "assistant", "content": "Keep going."},
+                {"role": "user", "content": "Is x = 4?"},
+                {"role": "assistant", "content": "Nice work."},
+            ],
+        )
+        # Each image is linked to its message by the message index only.
+        # The second student message is an image without text.
+        controller.images[("c1", "u1")] = [
+            {"mimeType": "image/png", "data": b"img-one", "messageIndex": 0},
+            {"mimeType": "image/jpeg", "data": b"img-two", "messageIndex": 2},
+        ]
+        srv = _build_server(controller, _FakeBackend([]))
+
+        fetched = srv.fetch_conversation("u1", "c1")
+
+        self.assertEqual(len(fetched["messages"]), 6)
+        self.assertEqual(
+            [message["sender"] for message in fetched["messages"]],
+            ["student", "tutor"] * 3,
+        )
+        students = fetched["messages"][0::2]
+        tutors = fetched["messages"][1::2]
+        # Every student message carries a text and an image list. Tutor
+        # messages carry a text only.
+        for message in students:
+            self.assertIn("images", message)
+        for message in tutors:
+            self.assertNotIn("images", message)
+        self.assertEqual(students[1]["text"], "")
+        self.assertEqual(students[2]["text"], "Is x = 4?")
+        self.assertEqual(students[2]["images"], [])
+        returned = [
+            image for message in students for image in message["images"]
+        ]
+        self.assertEqual(
+            returned,
+            [
+                {
+                    "mimeType": "image/png",
+                    "dataUrl": "data:image/png;base64,"
+                    + base64.b64encode(b"img-one").decode("ascii"),
+                },
+                {
+                    "mimeType": "image/jpeg",
+                    "dataUrl": "data:image/jpeg;base64,"
+                    + base64.b64encode(b"img-two").decode("ascii"),
+                },
+            ],
+        )
+        self.assertIsNone(fetched["closedReason"])
+        self.assertEqual(fetched["chatAttemptNum"], 3)
+
+    def test_image_only_message_sends_no_text_part(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("c1", "u1")
+        backend = _FakeBackend([_turn(), _turn()])
+        srv = _build_server(controller, backend)
+
+        asyncio.run(
+            srv.send_message(
+                "u1",
+                SendMessageRequest(
+                    conversationId="c1", message="", image=_png(b"work")
+                ),
+            )
+        )
+        asyncio.run(
+            srv.send_message(
+                "u1", SendMessageRequest(conversationId="c1", message="What next?")
+            )
+        )
+
+        # The stored message has no text. The server adds no marker.
+        stored = controller.get_conversation("c1", "u1")
+        assert stored is not None
+        self.assertEqual(stored["messages"][0]["content"], "")
+        # The current turn always has the context block before the image.
+        self.assertEqual(backend.calls[0][1]["content"][0]["type"], "text")
+        # In the history, the image-only message is one image part.
+        first_user_message = backend.calls[1][1]["content"]
+        self.assertEqual(len(first_user_message), 1)
+        self.assertEqual(first_user_message[0]["type"], "image_url")
+
+    def test_image_must_have_a_supported_type(self) -> None:
+        for mime_type in ("image/png", "image/jpeg", "image/webp", "image/gif"):
+            SendMessageRequest(
+                conversationId="c1",
+                message="look",
+                image=f"data:{mime_type};base64,AAAA",
+            )
+        for mime_type in ("image/svg+xml", "text/html", "application/pdf"):
+            with self.assertRaises(ValueError):
+                SendMessageRequest(
+                    conversationId="c1",
+                    message="look",
+                    image=f"data:{mime_type};base64,AAAA",
+                )
+
+    def test_list_conversations_returns_summaries(self) -> None:
+        controller = _FakeController(_sample_question())
+        controller.add_conversation("used", "u1")
+        controller.add_conversation("empty", "u1")  # no message, so not listed
+        controller.add_conversation("other", "u2")
+        srv = _build_server(controller, _FakeBackend([_turn()]))
+        asyncio.run(
+            srv.send_message(
+                "u1", SendMessageRequest(conversationId="used", message="Help.")
+            )
+        )
+
+        self.assertEqual(
+            srv.list_conversations("u1"),
+            [
+                {
+                    "conversationId": "used",
+                    "statement": "Solve for x: 2 * x + 3 = 11",
+                    "grade": "7",
+                    "standardCode": "7.EE.B.4",
+                    "answerStatus": "unanswered",
+                    "chatAttemptNum": 1,
+                    "updatedAt": None,
+                    "closedReason": None,
+                }
+            ],
+        )
+        self.assertEqual(srv.list_conversations("u2"), [])
 
 
 if __name__ == "__main__":

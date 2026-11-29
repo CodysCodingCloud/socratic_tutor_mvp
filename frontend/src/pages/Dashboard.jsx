@@ -1,10 +1,43 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SideMenu from '../components/SideMenu'
+import { listConversations } from '../services/conversationService'
 import './Dashboard.css'
+
+// Describe one conversation in the list: its end state, or its turn count.
+function describeConversation(item) {
+  if (item.closedReason === 'completed') return 'Completed'
+  if (item.closedReason === 'turn_limit_reached') return 'Turn limit reached'
+
+  if (!Number.isInteger(item.chatAttemptNum)) return ''
+
+  return `${item.chatAttemptNum} turn${item.chatAttemptNum === 1 ? '' : 's'}`
+}
 
 function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false)
+  // null while the list loads.
+  const [conversations, setConversations] = useState(null)
+  const [conversationsError, setConversationsError] = useState('')
+
+  // Load the earlier conversations of the user.
+  useEffect(() => {
+    let cancelled = false
+
+    listConversations()
+      .then((data) => {
+        if (!cancelled) setConversations(data.conversations ?? [])
+      })
+      .catch((err) => {
+        if (cancelled) return
+        setConversations([])
+        setConversationsError(err.message || 'Could not load your conversations.')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   return (
     <div className="page-bg dashboard-page">
@@ -25,6 +58,37 @@ function Dashboard() {
         <h2>⭐ Your progress</h2>
         <p>Progress tracking is coming soon!</p>
       </div>
+
+      <section className="conversation-list" aria-labelledby="conversation-list-heading">
+        <h2 id="conversation-list-heading">Your conversations</h2>
+
+        {conversations === null ? (
+          <p role="status">Loading your conversations...</p>
+        ) : conversations.length === 0 ? (
+          <p>Start a problem, and it appears here.</p>
+        ) : (
+          <ul>
+            {conversations.map((item) => (
+              <li key={item.conversationId}>
+                <Link to={`/conversation/${item.conversationId}`}>
+                  <span className="conversation-list-statement">
+                    {item.statement}
+                  </span>
+                  <span className="conversation-list-meta">
+                    Grade {item.grade} · {describeConversation(item)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {conversationsError && (
+          <p className="conversation-list-error" role="alert">
+            {conversationsError}
+          </p>
+        )}
+      </section>
     </div>
     </div>
   )

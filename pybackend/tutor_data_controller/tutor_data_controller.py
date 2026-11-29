@@ -1,5 +1,6 @@
 import os
 import hashlib
+import logging
 import secrets
 import bcrypt  # pip install bcrypt
 from datetime import datetime, timedelta, timezone
@@ -9,6 +10,8 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 from bson import Binary, ObjectId
 from bson.errors import InvalidId
 from typing import List, Union
+
+logger = logging.getLogger(__name__)
 
 load_dotenv()
 # This matches data/docker-compose.yaml. Set MONGO_URI to override it.
@@ -278,8 +281,10 @@ class TutorDataController:
             images = self.get_conversation_images(conversation_id, user_id)
             if images:
                 conversation["images"] = images
-        except Exception as e:
-            print("error retrieving images")
+        except Exception:
+            logger.exception(
+                "Could not read images for conversation %s", conversation_id
+            )
         return conversation
 
     def get_conversation_images(
@@ -310,18 +315,34 @@ class TutorDataController:
             for document in cursor
         ]
 
-    def list_conversations(self, user_id: str) -> list[str]:
-        """Return the ids of all conversations that belong to the user."""
+    def list_conversations(self, user_id: str, limit: int = 20) -> list[dict]:
+        """Return the newest conversations of the user that have a message.
+
+        Messages and usage data are left out, so that the result stays small.
+        """
         user_object_id = self._to_object_id(user_id)
         if user_object_id is None:
             return []
 
         cursor = (
             self.app_db["conversations"]
-            .find({"userId": user_object_id}, {"_id": 1})
+            .find(
+                {"userId": user_object_id, "chat_attempt_num": {"$gt": 0}},
+                {"messages": 0, "usage": 0},
+            )
             .sort("updatedAt", -1)
+            .limit(limit)
         )
-        return [str(document["_id"]) for document in cursor]
+        return [
+            {
+                "conversationId": str(document["_id"]),
+                "questionId": str(document["questionId"]),
+                "answer_status": document.get("answer_status", "unanswered"),
+                "chat_attempt_num": int(document.get("chat_attempt_num", 0)),
+                "updatedAt": document.get("updatedAt"),
+            }
+            for document in cursor
+        ]
 
     def count_performance(self, user_id: str) -> dict:
         """
@@ -473,49 +494,44 @@ class TutorDataController:
                 }
             else:
                 match_filter[field] = cast(value)
-        try:
-            # Curriculum filters
-            add_filter("grade", grade)
-            add_filter("domain", domain)
-            add_filter("cluster", cluster)
-            add_filter("standard_num", standard_num)
-            add_filter("standardCode", standardCode)
+        # Curriculum filters
+        add_filter("grade", grade)
+        add_filter("domain", domain)
+        add_filter("cluster", cluster)
+        add_filter("standard_num", standard_num)
+        add_filter("standardCode", standardCode)
 
-            # Question metadata filters
-            add_filter("question_sub_num_id", question_sub_num_id, int)
-            add_filter("answer_type", answer_type)
+        # Question metadata filters
+        add_filter("question_sub_num_id", question_sub_num_id, int)
+        add_filter("answer_type", answer_type)
 
-            # Follow-up selection
-            if question_order is not None:
-                add_filter("question_order", question_order, int)
+        # Follow-up selection
+        if question_order is not None:
+            add_filter("question_order", question_order, int)
 
-            elif get_follow_up:
-                match_filter["question_order"] = {"$gt": 0}
+        elif get_follow_up:
+            match_filter["question_order"] = {"$gt": 0}
 
-            else:
-                match_filter["question_order"] = 0
+        else:
+            match_filter["question_order"] = 0
 
-            # Retrieve one random matching question
-            pipeline = [
-                {"$match": match_filter},
-                {"$sample": {"size": 1}},
-            ]
+        # Retrieve one random matching question
+        pipeline = [
+            {"$match": match_filter},
+            {"$sample": {"size": 1}},
+        ]
 
-            result = list(
-                self.cc_db["common_core_questions"].aggregate(pipeline)
-            )
-            if not result:
-                return None
+        result = list(
+            self.cc_db["common_core_questions"].aggregate(pipeline)
+        )
+        if not result:
+            return None
 
-            question = result[0]
-            # Return the id as a string so the client can use it to link a
-            # conversation to this question.
-            question["_id"] = str(question["_id"])
-            return question
-        
-        except Exception as e:
-            print(e)
-            raise
+        question = result[0]
+        # Return the id as a string so the client can use it to link a
+        # conversation to this question.
+        question["_id"] = str(question["_id"])
+        return question
 
     def get_question_by_id(self, question_id: str) -> dict | None:
         """Return one question by its id, or None when it does not exist."""

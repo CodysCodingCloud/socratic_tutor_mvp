@@ -7,7 +7,7 @@ import './Profile.css'
 
 function Profile() {
   const user = JSON.parse(
-  sessionStorage.getItem('user') || 'null'
+  localStorage.getItem('user') || 'null'
   )
   const grade =
     user?.grade_level == null

@@ -33,6 +33,8 @@ Password = Annotated[str, AfterValidator(_check_password)]
 
 IMAGE_MAX_BYTES = 5 * 1024 * 1024
 IMAGE_MAX_LENGTH = 8_000_000
+# The image types that a request can carry.
+IMAGE_MIME_TYPES = ("image/png", "image/jpeg", "image/webp", "image/gif")
 
 _IMAGE_DATA_URL = re.compile(
     r"^data:([A-Za-z0-9.+-]+/[A-Za-z0-9.+-]+);base64,([A-Za-z0-9+/]+={0,2})$"
@@ -46,6 +48,8 @@ def decode_image_data_url(value: str) -> tuple[str, bytes]:
         raise ValueError("Image must be a base64 data URL")
 
     mime_type = match.group(1)
+    if mime_type not in IMAGE_MIME_TYPES:
+        raise ValueError("Image must be a PNG, JPEG, WebP, or GIF file")
     try:
         data = base64.b64decode(match.group(2), validate=True)
     except (binascii.Error, ValueError) as error:

@@ -18,6 +18,7 @@ from server import (
     AccountIncomplete,
     AgentFailure,
     ConversationBusy,
+    ConversationClosed,
     ConversationNotFound,
     MessageSaveFailed,
     QuestionNotFound,
@@ -69,7 +70,10 @@ def create_conversation(
 
 @app.get("/conversations")
 def list_conversations(user_id: str = Depends(get_user_id)):
-    return {"conversationIds": server.list_conversations(user_id)}
+    try:
+        return {"conversations": server.list_conversations(user_id)}
+    except PyMongoError:
+        raise HTTPException(status_code=500, detail="Database operation failed")
 
 
 @app.get("/fetch_conversation/{conversation_id}")
@@ -102,6 +106,11 @@ async def send_message(
         raise HTTPException(
             status_code=409,
             detail="A turn for this conversation is already in progress",
+        )
+    except ConversationClosed:
+        raise HTTPException(
+            status_code=409,
+            detail="This conversation accepts no more turns",
         )
     except RateLimitExceeded as error:
         retry_after = max(1, math.ceil(error.retry_after))
@@ -164,8 +173,8 @@ def get_stats(user_id: str = Depends(get_user_id)):
 async def get_common_core():
     try:
         data = await run_in_threadpool(server.get_common_core)
-    except Exception as e:
-        print(e)
+    except Exception:
+        logger.exception("Could not read the common core data")
         raise HTTPException(
             status_code=500, detail="common core data could not be retrieved")
     return data
@@ -174,10 +183,9 @@ async def get_common_core():
 @app.post("/get_question_data", status_code=201)
 async def get_question(payload:QuestionPayload):
     try:
-        print(payload)
         data = await run_in_threadpool(server.get_question, payload)
-    except Exception as e:
-        print(e)
+    except Exception:
+        logger.exception("Could not read question data for %s", payload)
         raise HTTPException(
             status_code=500, detail="common core data could not be retrieved")
     return data

@@ -20,8 +20,8 @@ function Login() {
     try {
     const data = await loginUser(email, password);
 
-    sessionStorage.setItem('token', data.token);
-    sessionStorage.setItem('user', JSON.stringify(data.user));
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
 
     const destination = location.state?.from
 

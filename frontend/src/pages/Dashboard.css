@@ -5,3 +5,37 @@
 .dashboard-start { margin: 1.2rem auto; }
 .progress-preview { margin-top: 1.5rem; padding: 1.2rem; background: var(--color-surface-muted); border: 2px dashed var(--color-border); border-radius: 20px; }
 .progress-preview h2 { margin-top: 0; }
+
+/* List of the earlier conversations of the user */
+.conversation-list {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  text-align: left;
+  background: var(--color-surface-muted);
+  border: 2px dashed var(--color-border);
+  border-radius: 20px;
+}
+.conversation-list h2 { margin-top: 0; }
+.conversation-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.conversation-list a {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem .9rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  text-decoration: none;
+}
+.conversation-list a:hover { border-color: var(--color-accent); }
+.conversation-list-statement { font-weight: 700; }
+.conversation-list-meta { color: var(--color-text-muted); font-size: .85rem; }
+.conversation-list-error { color: var(--color-error); font-size: .85rem; }

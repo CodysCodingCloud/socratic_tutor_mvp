@@ -61,6 +61,14 @@ class ConversationBusy(Exception):
     """A turn for this conversation is already in progress."""
 
 
+class ConversationClosed(Exception):
+    """The conversation is completed or reached its turn limit."""
+
+    def __init__(self, reason: str) -> None:
+        self.reason = reason
+        super().__init__(reason)
+
+
 class RateLimitExceeded(Exception):
     """The provider requests-per-minute limit is reached."""
 
@@ -70,7 +78,10 @@ class RateLimitExceeded(Exception):
 
 
 HINT_LIMIT = 3
-IMAGE_ATTACHMENT_MARKER = "[image attached]"
+# Rule 3 in sysprompt.md tells the tutor to conclude at this turn number.
+MAX_TURNS = 10
+# The tutor model. OPENAI_BASE_URL must point at a provider that knows this id.
+TUTOR_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 # Placeholder until streak days are recorded.
 DUMMY_STREAK = {"current": 0, "longest": 0}
 SYSTEM_PROMPT_PATH = (
@@ -102,6 +113,9 @@ def _load_system_prompt(sysprompt_enum=0) -> str:
 
 def _next_answer_status(current: str, turn: TutorTurn) -> str:
     """Return the answer status to store after one turn."""
+    if current == "completed":
+        # Completion is final. A later turn cannot reopen the problem.
+        return current
     if turn.ready_to_move_on:
         return "completed"
     if turn.correct:
@@ -109,6 +123,15 @@ def _next_answer_status(current: str, turn: TutorTurn) -> str:
     if turn.answer_attempted:
         return "incorrect"
     return current
+
+
+def _closed_reason(conversation: dict) -> str | None:
+    """Return why the conversation accepts no further turn, or None."""
+    if conversation.get("answer_status") == "completed":
+        return "completed"
+    if int(conversation.get("chat_attempt_num", 0)) >= MAX_TURNS:
+        return "turn_limit_reached"
+    return None
 
 
 def _image_content_part(
@@ -178,36 +201,16 @@ def _format_symbolic_struct(struct: dict) -> list[str]:
 def _pair_images_by_message(
     messages: list[dict], images: list[dict]
 ) -> dict[int, list[dict]]:
-    """Map user message indexes to their stored image records in order."""
-    user_texts: dict[int, str] = {}
+    """Group the stored images under the index of their user message."""
     paired: dict[int, list[dict]] = {}
     for index, message in enumerate(messages):
         if message.get("role") == "user":
-            user_texts[index] = str(message.get("content", ""))
             paired[index] = []
 
-    pending: list[dict] = []
     for image in images:
         target = paired.get(image.get("messageIndex"))
-        if target is None:
-            pending.append(image)
-        else:
+        if target is not None:
             target.append(image)
-
-    # Images stored before message indexes existed have no direct link.
-    # Pair them with unused attachment markers in order.
-    slots = [
-        index
-        for index, text in user_texts.items()
-        for _ in range(
-            max(
-                0,
-                text.count(IMAGE_ATTACHMENT_MARKER) - len(paired[index]),
-            )
-        )
-    ]
-    for index, image in zip(slots, pending):
-        paired[index].append(image)
 
     return paired
 
@@ -252,21 +255,23 @@ def _history_messages(
         text = str(message.get("content", ""))
         if role == "user":
             turn_images = paired.get(index, [])
-            if turn_images:
+            parts: list[ChatCompletionContentPartParam] = []
+            # A message can hold an image without text. Send a text part only
+            # when there is text, because some providers reject an empty one.
+            if text:
                 text_part: ChatCompletionContentPartTextParam = {
                     "type": "text",
                     "text": text,
                 }
-                parts: list[ChatCompletionContentPartParam] = [
-                    text_part,
-                    *[
-                        _image_content_part(image["mimeType"], image["data"])
-                        for image in turn_images
-                    ],
-                ]
-                history.append({"role": "user", "content": parts})
-            else:
-                history.append({"role": "user", "content": text})
+                parts.append(text_part)
+            parts.extend(
+                _image_content_part(image["mimeType"], image["data"])
+                for image in turn_images
+            )
+            content: str | list[ChatCompletionContentPartParam] = (
+                parts if turn_images else text
+            )
+            history.append({"role": "user", "content": content})
         elif role == "assistant":
             history.append({"role": "assistant", "content": text})
 
@@ -275,18 +280,11 @@ def _history_messages(
 
 class Server:
     def __init__(self):
-        model = os.getenv("OPENAI_MODEL")
-        if not model:
-            raise RuntimeError(
-                "OPENAI_MODEL is not set. Configure the model explicitly; "
-                "there is no default."
-            )
-
         self.controller = TutorDataController()
         self.system_prompt = _load_system_prompt()
         self.question_generator_system_prompt = _load_system_prompt(1)
         self.options: AgentOptions = {
-            "model": model,
+            "model": TUTOR_MODEL,
             "reasoning_effort": "high",
         }
         self._backend: AsyncOpenAI | None = None
@@ -377,9 +375,27 @@ class Server:
             raise QuestionNotFound()
         return self.controller.create_conversation(user_id, question_id)
 
-    def list_conversations(self, user_id: str) -> list[str]:
-        """Return the ids of all conversations that belong to the user."""
-        return self.controller.list_conversations(user_id)
+    def list_conversations(self, user_id: str) -> list[dict]:
+        """Return the newest conversations of the user, without messages."""
+        summaries: list[dict] = []
+        for record in self.controller.list_conversations(user_id):
+            question = self.controller.get_question_by_id(record["questionId"])
+            if question is None:
+                # The conversation cannot be opened without its question.
+                continue
+            summaries.append(
+                {
+                    "conversationId": record["conversationId"],
+                    "statement": question.get("statement", ""),
+                    "grade": question.get("grade", ""),
+                    "standardCode": question.get("standardCode", ""),
+                    "answerStatus": record["answer_status"],
+                    "chatAttemptNum": record["chat_attempt_num"],
+                    "updatedAt": record["updatedAt"],
+                    "closedReason": _closed_reason(record),
+                }
+            )
+        return summaries
 
     def get_conversation_full(self, conversation_id: str, user_id: str) -> dict | None:
         """Return a full conversation by id"""
@@ -411,6 +427,7 @@ class Server:
             "hintsReceived": int(conversation.get("hints_received", 0)),
             "chatAttemptNum": int(conversation.get("chat_attempt_num", 0)),
             "answerAttemptNum": int(conversation.get("answer_attempt_num", 0)),
+            "closedReason": _closed_reason(conversation),
         }
 
     def get_stats(self, user_id: str) -> dict:
@@ -455,10 +472,6 @@ class Server:
         lines.append("</turn_context>")
 
         header = "\n".join(lines)
-        # DEBUG: Inspect context sent to the LLM
-        print(f"\n--- TURN CONTEXT ---\n{header}", flush=True)
-        print(f"Student input: {user_input}\n", flush=True)
-
         return f"{header}\n\n{user_input}"
 
     async def send_message(
@@ -475,6 +488,10 @@ class Server:
             )
             if conversation is None:
                 raise ConversationNotFound()
+
+            closed_reason = _closed_reason(conversation)
+            if closed_reason is not None:
+                raise ConversationClosed(closed_reason)
 
             question = await run_in_threadpool(
                 self.controller.get_question_by_id,
@@ -493,8 +510,6 @@ class Server:
                 }
 
             user_text = payload.message
-            if new_image is not None:
-                user_text = f"{payload.message}\n[image attached]".strip()
 
             stored_images = await run_in_threadpool(
                 self.controller.get_conversation_images,
@@ -506,17 +521,6 @@ class Server:
                 raise RateLimitExceeded(self.limiter.retry_after())
 
             history = _history_messages(conversation, stored_images)
-            # DEBUG: Inspect conversation history
-            print("\n--- CONVERSATION HISTORY ---", flush=True)
-
-            for message in history:
-                content = message.get("content")
-                if isinstance(content, str):
-                    print(f"{message.get('role')}: {content}", flush=True)
-                else:
-                    print(f"{message.get('role')}: [Multimodal content]", flush=True)
-
-            print("--- END OF HISTORY ---\n", flush=True)            
             turn_text = self._format_user_turn(
                 conversation, user_text, question
             )
@@ -555,7 +559,6 @@ class Server:
             if turn is None:
                 raise AgentFailure("The model returned no structured output.")
             turn = cast(TutorTurn, turn)
-            print("TutorTurn output:", turn.model_dump_json(indent=2), flush=True)
 
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
@@ -603,6 +606,12 @@ class Server:
             if not saved:
                 raise MessageSaveFailed()
 
+            closed_after_turn = _closed_reason(
+                {
+                    "answer_status": answer_status,
+                    "chat_attempt_num": chat_attempt_num,
+                }
+            )
             return {
                 "id": uuid.uuid4().hex,
                 "sender": "tutor",
@@ -612,6 +621,7 @@ class Server:
                 "answerAttemptNum": answer_attempt_num,
                 "chatAttemptNum": chat_attempt_num,
                 "hintsReceived": hints_received,
+                "closedReason": closed_after_turn,
             }
 
     def get_common_core(self):
@@ -626,7 +636,6 @@ class Server:
         return result
 
     def get_question(self, payload):
-        print(payload)
         grade = payload.grade
         domain = payload.domain
         cluster = payload.cluster
@@ -643,7 +652,6 @@ class Server:
             question_order=question_order,
             get_follow_up=bool(get_follow_up),
         )
-        print(result)
         return result
 
     async def _gen_new_question(self, standard):

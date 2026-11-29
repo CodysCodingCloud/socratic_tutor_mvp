@@ -238,20 +238,6 @@ class Agent(Generic[B]):
         if tools:
             options["tools"] = list(tools)
 
-        # DEBUG: Inspect final API messages
-        print("\n--- FINAL API MESSAGES ---", flush=True)
-
-        for i, message in enumerate(self.messages()):
-            content = message.get("content")
-            print(f"Message {i} | Role: {message.get('role')}", flush=True)
-
-            if isinstance(content, str):
-                print(content, flush=True)
-            else:
-                print("[Multimodal content]", flush=True)
-
-        print("--- END OF API MESSAGES ---\n", flush=True)
-        
         response: Coroutine[Any, Any, ChatCompletion]
         if response_format is None:
             response = self._backend.chat.completions.create(

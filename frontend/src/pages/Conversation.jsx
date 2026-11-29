@@ -1,6 +1,5 @@
-
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useState, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './Conversation.css'
 
 import {
@@ -10,15 +9,35 @@ import {
 
 import {
   createConversation,
+  fetchConversation,
   sendMessage
 } from '../services/conversationService'
+
+// The image types and the size that the backend accepts.
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
+const IMAGE_MAX_BYTES = 5 * 1024 * 1024
+
+// Read one image file as the data URL that the backend accepts.
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(new Error('Could not read the image file.'))
+    reader.readAsDataURL(file)
+  })
+}
 
 function Conversation() {
   // --------------------
   // Chat state
   // --------------------
+  // Each message is { id, sender, text, images }, where images is a list of
+  // { dataUrl }.
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
+  // The image that the student attached and did not send yet: { dataUrl, name }.
+  const [image, setImage] = useState(null)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const bottomRef = useRef(null)
@@ -28,11 +47,13 @@ function Conversation() {
   const MAX_ATTEMPTS = 5
   const [answerStatus, setAnswerStatus] = useState('unanswered')
   const [attemptCount, setAttemptCount] = useState(0)
+  // null, 'completed', or 'turn_limit_reached'. The server sets this value.
+  const [closedReason, setClosedReason] = useState(null)
 
   const isCompleted = answerStatus === 'completed'
   const reachedAttemptLimit = attemptCount >= MAX_ATTEMPTS
 
-  const isChatFinished = isCompleted || reachedAttemptLimit
+  const isChatFinished = closedReason !== null || reachedAttemptLimit
 
 
   // --------------------
@@ -44,7 +65,7 @@ function Conversation() {
   const [selectedGrade, setSelectedGrade] = useState(() => {
     try {
       const user = JSON.parse(
-        sessionStorage.getItem('user') || 'null'
+        localStorage.getItem('user') || 'null'
       )
 
       return user?.grade_level != null
@@ -60,6 +81,10 @@ function Conversation() {
   const [selectedDomain, setSelectedDomain] = useState('')
   const [selectedProblem, setSelectedProblem] = useState(null)
   const [conversationId, setConversationId] = useState(null)
+
+  // A conversation is shown only when it is the one that the URL names.
+  const showsConversation =
+    selectedProblem !== null && conversationId === routeConversationId
 
   // --------------------
   // Curriculum
@@ -92,6 +117,92 @@ function Conversation() {
   // Get available domains
   const availableDomains = gradeData?.domains ?? []
 
+  // --------------------
+  // Conversation state from the server
+  // --------------------
+
+  // Copy the progress fields of one server response into the page state.
+  const applyProgress = useCallback((data) => {
+    if (typeof data.answerStatus === 'string') {
+      setAnswerStatus(data.answerStatus)
+    }
+
+    if (
+      Number.isInteger(data.answerAttemptNum) &&
+      data.answerAttemptNum >= 0
+    ) {
+      setAttemptCount(data.answerAttemptNum)
+    }
+
+    setClosedReason(
+      typeof data.closedReason === 'string' ? data.closedReason : null
+    )
+  }, [])
+
+  // Show one conversation in the shape that GET /fetch_conversation returns.
+  const applyConversation = useCallback((data, id) => {
+    setConversationId(id)
+    setSelectedProblem(data.question)
+    setMessages(
+      (data.messages ?? []).map((message) => ({
+        id: crypto.randomUUID(),
+        sender: message.sender,
+        text: message.text,
+        images: message.images ?? [],
+      }))
+    )
+    applyProgress(data)
+  }, [applyProgress])
+
+  function resetConversation() {
+    setSelectedProblem(null)
+    setConversationId(null)
+    setMessages([])
+    setInput('')
+    setImage(null)
+    setAnswerStatus('unanswered')
+    setAttemptCount(0)
+    setClosedReason(null)
+  }
+
+  // The URL names the conversation. Load it from there, so that a refresh or
+  // a link to /conversation/{id} returns to the same conversation.
+  useEffect(() => {
+    if (!routeConversationId) return
+
+    let cancelled = false
+
+    async function loadConversation() {
+      setError('')
+
+      try {
+        const data = await fetchConversation(routeConversationId)
+        if (!cancelled) applyConversation(data, routeConversationId)
+      } catch (err) {
+        if (cancelled) return
+
+        if (err.status === 401) {
+          navigate('/login', { replace: true })
+        } else {
+          // The conversation is unknown, belongs to another user, or its
+          // question is gone. Return to the problem selection.
+          navigate('/conversation', { replace: true })
+          setError(
+            err.status === 404
+              ? 'This conversation is no longer available.'
+              : err.message || 'Could not load the conversation.'
+          )
+        }
+      }
+    }
+
+    loadConversation()
+
+    return () => {
+      cancelled = true
+    }
+  }, [routeConversationId, applyConversation, navigate])
+
   // Scroll to the newest message
   useEffect(() => {
     const chat = chatRef.current
@@ -101,7 +212,7 @@ function Conversation() {
   // --------------------
   // Find a math problem
   // --------------------
-  
+
   async function handleFindProblem(e) {
     e.preventDefault()
 
@@ -140,24 +251,43 @@ function Conversation() {
         )
       }
 
-      // Save problem and conversation
-      setConversationId(newConversationId)
-      setSelectedProblem(problem)
-      setMessages([])
-      setInput('')
-      setAnswerStatus('unanswered')
-      setAttemptCount(0)
-
-      // Update the URL with the conversation ID
+      // The URL names the new conversation. The page loads it from there.
       navigate(`/conversation/${newConversationId}`)
-
-      console.log('Conversation created:', newConversationId)
-
     } catch (err) {
       console.error('Problem selection error:', err)
       setError(err.message || 'Could not retrieve a problem.')
     } finally {
       setIsLoading(false)
+    }
+  }
+
+
+  // --------------------
+  // Attach an image
+  // --------------------
+  async function handleImageSelected(e) {
+    const file = e.target.files?.[0]
+    // Clear the input, so that the same file can be selected again.
+    e.target.value = ''
+
+    if (!file) return
+
+    setError('')
+
+    if (!IMAGE_TYPES.includes(file.type)) {
+      setError('Please choose a PNG, JPEG, WebP, or GIF image.')
+      return
+    }
+
+    if (file.size > IMAGE_MAX_BYTES) {
+      setError('The image must be at most 5 MB.')
+      return
+    }
+
+    try {
+      setImage({ dataUrl: await readImage(file), name: file.name })
+    } catch (err) {
+      setError(err.message || 'Could not read the image.')
     }
   }
 
@@ -170,8 +300,8 @@ function Conversation() {
 
     const text = input.trim()
 
-    if (!text) {
-      setError('Please type a message before sending.')
+    if (!text && !image) {
+      setError('Please type a message or attach an image before sending.')
       return
     }
 
@@ -180,24 +310,25 @@ function Conversation() {
     setError('')
     setIsLoading(true)
 
-    // Display student message
+    // Display the student message
     const studentMessage = {
       id: crypto.randomUUID(),
       sender: 'student',
-      text
+      text,
+      images: image ? [image] : []
     }
 
     setMessages((prev) => [...prev, studentMessage])
     setInput('')
+    setImage(null)
 
     try {
       // Send message to FastAPI
       const response = await sendMessage(
         conversationId,
-        text
+        text,
+        image ? image.dataUrl : null
       )
-
-      console.log('Tutor response:', response)
 
       // Extract tutor's reply
       const replyText = response.text
@@ -211,42 +342,39 @@ function Conversation() {
       const tutorMessage = {
         id: crypto.randomUUID(),
         sender: 'tutor',
-        text: replyText
+        text: replyText,
+        images: []
       }
 
       setMessages((prev) => [...prev, tutorMessage])
-      if (typeof response.answerStatus === 'string') {
-        setAnswerStatus(response.answerStatus)
-      }
-
-      if (
-        Number.isInteger(response.answerAttemptNum) &&
-        response.answerAttemptNum >= 0
-      ) {
-        setAttemptCount(response.answerAttemptNum)
-      }
-
+      applyProgress(response)
     } catch (err) {
-      console.error('Message error:', err)
-      setError(err.message || "The tutor couldn't respond.")
+      if (err.status === 409) {
+        // The server refused the turn. The conversation is closed, or a turn
+        // is in progress in another tab. Show the state that the server has.
+        await showSavedConversation()
+      } else {
+        console.error('Message error:', err)
+        setError(err.message || "The tutor couldn't respond.")
+      }
     } finally {
       setIsLoading(false)
     }
   }
 
+  // Replace the page state with the stored conversation.
+  async function showSavedConversation() {
+    try {
+      const data = await fetchConversation(conversationId)
+      applyConversation(data, conversationId)
+    } catch (err) {
+      setError(err.message || 'Could not refresh the conversation.')
+    }
+  }
+
   function handleNewProblem() {
-    // Clear the current problem
-    setSelectedProblem(null)
-    setConversationId(null)
-
-    // Reset chat
-    setMessages([])
-    setInput('')
+    resetConversation()
     setError('')
-
-    // Reset progress
-    setAnswerStatus('unanswered')
-    setAttemptCount(0)
 
     // Return to the problem selection page
     navigate('/conversation')
@@ -268,87 +396,94 @@ function Conversation() {
         </nav>
       </header>
 
-      {!selectedProblem ? (
-        <div className="problem-selection">
+      {!showsConversation ? (
+        routeConversationId ? (
+          // The URL names a conversation that is not loaded yet.
+          <div className="problem-selection">
+            <p className="status" role="status">Loading your conversation...</p>
+          </div>
+        ) : (
+          <div className="problem-selection">
 
-          <h2>⭐ Pick your next challenge!</h2>
-          <p>Select a grade and math topic to get started.</p>
+            <h2>⭐ Pick your next challenge!</h2>
+            <p>Select a grade and math topic to get started.</p>
 
-          {curriculumLoading ? (
-            <p>Loading curriculum...</p>
-          ) : (
-            <form onSubmit={handleFindProblem}>
+            {curriculumLoading ? (
+              <p>Loading curriculum...</p>
+            ) : (
+              <form onSubmit={handleFindProblem}>
 
-              {/* Grade selection */}
-              <label htmlFor="grade">Grade</label>
+                {/* Grade selection */}
+                <label htmlFor="grade">Grade</label>
 
-              <select
-                id="grade"
-                value={selectedGrade}
-                disabled={isLoading}
-                onChange={(e) => {
-                  setSelectedGrade(e.target.value)
-                  setSelectedDomain('')
-                  setError('')
-                }}
-              >
-                <option value="">Select a grade</option>
+                <select
+                  id="grade"
+                  value={selectedGrade}
+                  disabled={isLoading}
+                  onChange={(e) => {
+                    setSelectedGrade(e.target.value)
+                    setSelectedDomain('')
+                    setError('')
+                  }}
+                >
+                  <option value="">Select a grade</option>
 
-                {curriculum.map((item) => (
-                  <option
-                    key={item.gradeLevel}
-                    value={String(item.gradeLevel)}
-                  >
-                    Grade {item.gradeLevel}
-                  </option>
-                ))}
-              </select>
+                  {curriculum.map((item) => (
+                    <option
+                      key={item.gradeLevel}
+                      value={String(item.gradeLevel)}
+                    >
+                      Grade {item.gradeLevel}
+                    </option>
+                  ))}
+                </select>
 
-              {/* Domain selection */}
-              <label htmlFor="domain">Math domain</label>
+                {/* Domain selection */}
+                <label htmlFor="domain">Math domain</label>
 
-              <select
-                id="domain"
-                value={selectedDomain}
-                disabled={!selectedGrade || isLoading}
-                onChange={(e) => {
-                  setSelectedDomain(e.target.value)
-                  setError('')
-                }}
-              >
-                <option value="">Select a domain</option>
+                <select
+                  id="domain"
+                  value={selectedDomain}
+                  disabled={!selectedGrade || isLoading}
+                  onChange={(e) => {
+                    setSelectedDomain(e.target.value)
+                    setError('')
+                  }}
+                >
+                  <option value="">Select a domain</option>
 
-                {availableDomains.map((domain) => (
-                  <option
-                    key={domain.domainId}
-                    value={domain.domainId}
-                  >
-                    {domain.domainName}
-                  </option>
-                ))}
-              </select>
+                  {availableDomains.map((domain) => (
+                    <option
+                      key={domain.domainId}
+                      value={domain.domainId}
+                    >
+                      {domain.domainName}
+                    </option>
+                  ))}
+                </select>
 
-              <button
-                type="submit"
-                disabled={
-                  !selectedGrade ||
-                  !selectedDomain ||
-                  isLoading
-                }
-              >
-                {isLoading
-                  ? 'Finding problem...'
-                  : 'Find a Problem'}
-              </button>
+                <button
+                  type="submit"
+                  disabled={
+                    !selectedGrade ||
+                    !selectedDomain ||
+                    isLoading
+                  }
+                >
+                  {isLoading
+                    ? 'Finding problem...'
+                    : 'Find a Problem'}
+                </button>
 
-            </form>
-          )}
+              </form>
+            )}
 
-          {error && (
-            <p className="status error">{error}</p>
-          )}
+            {error && (
+              <p className="status error">{error}</p>
+            )}
 
-        </div>
+          </div>
+        )
       ) : (
         <>
           {/* Selected problem */}
@@ -370,13 +505,20 @@ function Conversation() {
                 className={`message ${message.sender}`}
               >
                 {message.text}
+                {message.images.map((picture, index) => (
+                  <img
+                    key={index}
+                    src={picture.dataUrl}
+                    alt="Uploaded image"
+                  />
+                ))}
               </div>
             ))}
 
             <div ref={bottomRef} />
           </div>
 
-          {isLoading && selectedProblem && (
+          {isLoading && (
             <p className="status" role="status">Tutor is responding...</p>
           )}
 
@@ -403,6 +545,14 @@ function Conversation() {
                     explained your reasoning.
                   </p>
                 </>
+              ) : closedReason === 'turn_limit_reached' ? (
+                <>
+                  <h3>Time to Try Something New</h3>
+                  <p>
+                    You reached the turn limit on this problem.
+                    You can try another problem or return to your dashboard.
+                  </p>
+                </>
               ) : (
                 <>
                   <h3>Time to Try Something New</h3>
@@ -422,28 +572,52 @@ function Conversation() {
             </div>
           ) : (
             <form className="chat-input" onSubmit={handleSubmit}>
-              <input
-                aria-label="Your message"
-                type="text"
-                placeholder="Type your message..."
-                value={input}
-                disabled={isLoading}
-                onChange={(e) => {
-                  setInput(e.target.value)
-                  setError('')
-                }}
-              />
+              <div className="chat-input-row">
+                <input
+                  aria-label="Your message"
+                  className="chat-text"
+                  type="text"
+                  placeholder="Type your message..."
+                  value={input}
+                  disabled={isLoading}
+                  onChange={(e) => {
+                    setInput(e.target.value)
+                    setError('')
+                  }}
+                />
 
-              <button
-                type="submit"
-                disabled={
-                  isLoading ||
-                  !conversationId ||
-                  !input.trim()
-                }
-              >
-                {isLoading ? 'Sending...' : 'Send'}
-              </button>
+                <button
+                  type="submit"
+                  disabled={
+                    isLoading ||
+                    !conversationId ||
+                    (!input.trim() && !image)
+                  }
+                >
+                  {isLoading ? 'Sending...' : 'Send'}
+                </button>
+              </div>
+
+              <div className="chat-input-row chat-input-tools">
+                <label className="image-attach">
+                  <input
+                    type="file"
+                    accept={IMAGE_TYPES.join(',')}
+                    disabled={isLoading}
+                    onChange={handleImageSelected}
+                  />
+                  Attach image
+                </label>
+
+                {image && (
+                  <div className="image-preview">
+                    <img src={image.dataUrl} alt="Image ready to send" />
+                    <button type="button" onClick={() => setImage(null)}>
+                      Remove image
+                    </button>
+                  </div>
+                )}
+              </div>
             </form>
           )}
         </>
