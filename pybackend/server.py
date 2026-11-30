@@ -37,6 +37,7 @@ from tutor_data_controller import (
     gen_question_prompt,
     user_question_prompt,
 )
+from tutor_data_controller.symbolic_validation import infer_answer_type
 from tutor_turn import TutorTurn
 
 
@@ -63,7 +64,8 @@ class AgentFailure(Exception):
 class QuestionValidationFailed(Exception):
     """
     A generated question cannot be stored. The statement or answer is
-    empty, the standard is not known, or the answer check failed.
+    empty, the standard is not known, the answer check failed, or a
+    concept question has a numeric answer.
     """
 
 
@@ -830,6 +832,13 @@ class Server:
         if not generated.answer.strip():
             raise QuestionValidationFailed("Generated question has no answer.")
         if generated.is_concept_question:
+            # An answer that is only a number has a calculation. As a
+            # concept question it would skip the answer check.
+            if infer_answer_type(generated.answer) != "string":
+                raise QuestionValidationFailed(
+                    "Concept question has a numeric answer: "
+                    f"{generated.answer!r}"
+                )
             # There is no calculation, so there is nothing to parse.
             generated.new_symbolic_struct = ""
             generated.answer_type = "string"
