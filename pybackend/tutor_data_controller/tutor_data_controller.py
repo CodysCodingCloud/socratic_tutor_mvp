@@ -4,12 +4,14 @@ import logging
 import secrets
 import bcrypt  # pip install bcrypt
 from datetime import datetime, timedelta, timezone
-from pymongo import MongoClient, ASCENDING
+from pymongo import MongoClient, ASCENDING, ReturnDocument
 from dotenv import load_dotenv
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from bson import Binary, ObjectId
 from bson.errors import InvalidId
 from typing import List, Union
+
+from .symbolic_validation import check_question
 
 logger = logging.getLogger(__name__)
 
@@ -55,6 +57,11 @@ class TutorDataController:
                 ("createdAt", ASCENDING),
             ],
             name="conversation_images",
+        )
+        # A unique id stops two questions from getting the same id.
+        # data/createdb.py makes the same index when it seeds the database.
+        self.cc_db["common_core_questions"].create_index(
+            [("id", ASCENDING)], unique=True
         )
 
     def sign_in(self, email: str, plain_password: str) -> dict | None:
@@ -553,120 +560,131 @@ class TutorDataController:
         dat = self.cc_db.common_core_questions.find_one()
         print(dat)
 
-    def insert_new_question(self,question_data:dict):
-        collection = self.cc_db["common_core_questions"]
+    def build_question_doc(self, generated, standard: dict, tag: str) -> dict:
+        """
+        Make a question document from a generated question.
+        Parse or verification failures do not stop the question.
+        Raises ValueError only if the statement or the standard
+        information (grade, domain, cluster, standard_num) is missing.
+        """
+        if not (generated.statement or "").strip():
+            raise ValueError("Generated question has no statement.")
+        missing = [
+            key
+            for key in ("grade", "domain", "cluster", "standard_num")
+            if not str(standard.get(key) or "").strip()
+        ]
+        if missing:
+            raise ValueError(
+                f"Standard information is missing: {', '.join(missing)}"
+            )
 
-        result = collection.update_one(
-            {"id": question_data["id"]},
-            {"$set": question_data},
-            upsert=True
+        checked = check_question(
+            statement=generated.statement,
+            symbolic_struct=generated.new_symbolic_struct,
+            answer=generated.answer,
+            answer_type=generated.answer_type,
+            accepted_answer_types=list(generated.accepted_answer_types),
         )
 
-        return {
-            "id": question_data["id"],
-            "inserted": result.upserted_id is not None,
-            "modified": result.modified_count > 0
+        grade = str(standard["grade"])
+        domain = str(standard["domain"])
+        cluster = str(standard["cluster"])
+        standard_num = str(standard["standard_num"])
+        standard_code = f"{grade}.{domain}.{cluster}.{standard_num}"
+
+        accepted = list(generated.accepted_answer_types)
+        if checked["answer_type"] not in accepted:
+            accepted.append(checked["answer_type"])
+
+        doc = {
+            "standardCode": standard_code,
+            "grade": grade,
+            "domain": domain,
+            "cluster": cluster,
+            "standard_num": standard_num,
+            # There is no method to make follow-up questions yet.
+            "question_order": 0,
+            "statement": generated.statement,
+            "answer": generated.answer,
+            "new_symbolic_struct": generated.new_symbolic_struct,
+            "answer_type": checked["answer_type"],
+            "accepted_answer_types": accepted,
+            "answerVerificationStatus": checked["answerVerificationStatus"],
+            "answerVerificationDetail": checked["answerVerificationDetail"],
+            "tag": tag,
+            "createdAt": datetime.now(timezone.utc),
         }
-    
-    def validate_question(
-        self,
-        generated,
-        standard,
-        question_sub_num_id=0
-    ):
-        return generated
-    
-    # def validate_question(
-    #     self,
-    #     generated,
-    #     payload,
-    #     question_sub_num_id=0
-    # ):
-    #     # 1. Validate generated question fields
-    #     math_problem = MathProblemSchema.model_validate(generated)
+        # These fields exist only when the symbolic structure was parsed.
+        for key in ("equationCount", "parsedSymbolicStruct"):
+            if key in checked:
+                doc[key] = checked[key]
+        return doc
 
-    #     # 2. Parse symbolic structure using existing parser
-    #     parsed = self.parse_symbolic_struct(
-    #         math_problem.new_symbolic_struct
-    #     )
+    def _next_question_sub_num_id(self, standard_code: str) -> int:
+        """
+        Return the next free question_sub_num_id for a standard.
 
-    #     parsed = ParsedSymbolicStruct.model_validate(parsed)
+        A counter document for each standard holds the last number used.
+        Before each increment, the counter is raised to the largest number
+        already in common_core_questions, so seeded questions are never
+        reused. Both updates are atomic, so concurrent calls get different
+        numbers.
+        """
+        questions = self.cc_db["common_core_questions"]
+        counters = self.cc_db["question_sub_num_counters"]
 
-    #     # 3. Convert parsed structure to MongoDB format
-    #     parsed_data = parsed.model_dump()
+        highest = next(
+            questions.aggregate([
+                {"$match": {"standardCode": standard_code}},
+                {"$group": {"_id": None, "max": {"$max": "$question_sub_num_id"}}},
+            ]),
+            None,
+        )
+        current_max = int(highest["max"]) if highest and highest["max"] is not None else -1
 
-    #     # Convert depends_on to dependsOn
-    #     parsed_data["question"]["dependsOn"] = (
-    #         parsed_data["question"].pop("depends_on")
-    #     )
+        counters.update_one(
+            {"_id": standard_code},
+            {"$max": {"seq": current_max}},
+            upsert=True,
+        )
+        counter = counters.find_one_and_update(
+            {"_id": standard_code},
+            {"$inc": {"seq": 1}},
+            return_document=ReturnDocument.AFTER,
+        )
+        return int(counter["seq"])
 
-    #     # 4. Verify mathematical answer
-    #     answer_is_correct = self.verify_answer(
-    #         parsed,
-    #         math_problem.answer
-    #     )
+    def insert_new_question(self, question_doc: dict, max_attempts: int = 3) -> dict:
+        """
+        Give the question a new question_sub_num_id and id, then insert it.
 
-    #     if not answer_is_correct:
-    #         raise ValueError(
-    #             "Generated answer does not match symbolic evaluation."
-    #         )
+        This never replaces a question that already exists. If the id is
+        already used, it tries again with the next number.
+        """
+        collection = self.cc_db["common_core_questions"]
+        standard_code = question_doc["standardCode"]
 
-    #     # 5. Populate metadata and defaults
-    #     standard_code = payload["standard"]
-    #     answer_type = math_problem.answer_type
+        for _ in range(max_attempts):
+            sub_num_id = self._next_question_sub_num_id(standard_code)
+            doc = {
+                **question_doc,
+                "question_sub_num_id": sub_num_id,
+                "id": (
+                    f"{standard_code}-{question_doc['answer_type']}-"
+                    f"{sub_num_id}-{question_doc['question_order']}"
+                ),
+            }
+            try:
+                result = collection.insert_one(doc)
+            except DuplicateKeyError:
+                logger.warning("Question id %s already exists; trying again", doc["id"])
+                continue
 
-    #     question_order = 0
+            doc["_id"] = str(result.inserted_id)
+            return doc
 
-    #     question_id = (
-    #         f"{standard_code}-{answer_type}-"
-    #         f"{question_sub_num_id}-{question_order}"
-    #     )
-
-    #     question_doc = {
-    #         # Identifiers
-    #         "id": question_id,
-    #         "standardCode": standard_code,
-
-    #         # Curriculum metadata
-    #         "grade": payload["grade"],
-    #         "domain": payload["domain"],
-    #         "cluster": payload["cluster"],
-    #         "standard_num": payload["standard_num"],
-
-    #         # Question ordering
-    #         "question_sub_num_id": question_sub_num_id,
-    #         "question_order": question_order,
-
-    #         # Generated content
-    #         "statement": math_problem.statement,
-    #         "answer": math_problem.answer,
-    #         "new_symbolic_struct": math_problem.new_symbolic_struct,
-
-    #         # Answer metadata
-    #         "answer_type": answer_type,
-    #         "accepted_answer_types": (
-    #             math_problem.accepted_answer_types
-    #         ),
-
-    #         # Validation metadata
-    #         "answerVerificationStatus": "pass",
-    #         "equationCount": len(parsed.equations),
-
-    #         # Parsed symbolic structure
-    #         "parsedSymbolicStruct": parsed_data,
-
-    #         # Defaults
-    #         "tag": getattr(
-    #             math_problem,
-    #             "tag",
-    #             "socratic original problem"
-    #         )
-    #     }
-
-    #     # 6. Validate final MongoDB document
-    #     validated_doc = MongoMathProblemSchema.model_validate(
-    #         question_doc
-    #     )
-
-    #     return validated_doc.model_dump()
-
+        raise RuntimeError(
+            f"Could not find a free question id for {standard_code} "
+            f"after {max_attempts} attempts."
+        )

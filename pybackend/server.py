@@ -53,6 +53,10 @@ class AgentFailure(Exception):
     """The AI backend did not return a usable answer."""
 
 
+class QuestionValidationFailed(Exception):
+    """A generated question has no statement, or its standard information is missing."""
+
+
 class MessageSaveFailed(Exception):
     """The generated conversation state could not be stored."""
 
@@ -82,6 +86,10 @@ HINT_LIMIT = 3
 MAX_TURNS = 10
 # The tutor model. OPENAI_BASE_URL must point at a provider that knows this id.
 TUTOR_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# The model that generates new questions
+QUESTION_GENERATION_MODEL = (
+    os.getenv("QUESTION_GENERATION_MODEL", TUTOR_MODEL) or "qwen3.5:14b"
+)
 # Placeholder until streak days are recorded.
 DUMMY_STREAK = {"current": 0, "longest": 0}
 SYSTEM_PROMPT_PATH = (
@@ -555,7 +563,8 @@ class Server:
             if isinstance(event, StepEventError):
                 raise AgentFailure(str(event.error))
 
-            turn = event.result if isinstance(event, StepEventFinished) else None
+            turn = event.result if isinstance(
+                event, StepEventFinished) else None
             if turn is None:
                 raise AgentFailure("The model returned no structured output.")
             turn = cast(TutorTurn, turn)
@@ -654,17 +663,15 @@ class Server:
         )
         return result
 
-    async def _gen_new_question(self, standard):
-        options: AgentOptions = {
-            "model": "qwen3.5:14b",
-            # "reasoning_effort": "medium"
-        },
+    async def _gen_new_question(self, standard: dict) -> MathProblemSchema:
+        """Ask the model for one question for a standard. Does not store it."""
+        options: AgentOptions = {"model": QUESTION_GENERATION_MODEL}
         cc_standard_prompt = gen_question_prompt.replace(
             "{standard_info}", json.dumps(standard, indent=2)
         )
-        messages = [
+        messages: list[Message] = [
             {"role": "system", "content": self.question_generator_system_prompt},
-            {"role": "user", "content": cc_standard_prompt}
+            {"role": "user", "content": cc_standard_prompt},
         ]
         agent = Agent.with_messages(
             self.backend,
@@ -673,51 +680,36 @@ class Server:
         )
         event = await agent.step([], MathProblemSchema)
 
-
-        # Check whether generation succeeded.
         if isinstance(event, StepEventError):
-            raise RuntimeError(
-                f"Question generation failed: {event.error}"
-            )
-
+            raise AgentFailure(f"Question generation failed: {event.error}")
         if not isinstance(event, StepEventFinished):
-            raise RuntimeError(
-                f"Unexpected agent event: {event}"
+            raise AgentFailure(f"Unexpected agent event: {event}")
+        if event.result is None:
+            raise AgentFailure(
+                "Agent finished without returning a parsed result.")
+
+        # Validate again so the return type is always MathProblemSchema.
+        return MathProblemSchema.model_validate(event.result.model_dump())
+
+    async def generate_new_question(self, standard: dict) -> dict:
+        """
+        Generate a question for a standard, validate it, and insert it.
+        Returns the stored question document.
+        """
+        generated = await self._gen_new_question(standard)
+
+        try:
+            question_doc = await run_in_threadpool(
+                self.controller.build_question_doc,
+                generated,
+                standard,
+                QUESTION_GENERATION_MODEL,
             )
+        except ValueError as error:
+            # Only a missing statement or missing standard information
+            # gets here. Parse and verification failures do not.
+            raise QuestionValidationFailed(str(error)) from error
 
-        generated = event.result
-
-        if generated is None:
-            raise ValueError(
-                "Agent finished without returning a parsed result."
-            )
-
-        # Convert the generated Pydantic model into a dictionary.
-        question_data = generated.model_dump()
-
-        # Restore standard metadata from the original payload.
-        question_data.update({
-            "grade": standard["grade"],
-            "domain": standard["domain"],
-            "cluster": standard["cluster"],
-            "standard_num": standard["standard_num"],
-            "standard": standard["standard"]
-        })
-
-        # Validate against the complete question schema.
-        math_problem = MathProblemSchema.model_validate(
-            question_data
+        return await run_in_threadpool(
+            self.controller.insert_new_question, question_doc
         )
-
-        return math_problem
-
-    async def generate_new_question(self, payload):
-        """
-        gneerate and insert new question to db
-        """
-        new_question = self._gen_new_question(self, payload)
-        
-        formatted_question = self.controller.insert_new_question(new_question)
-        self.controller.insert_new_question(new_question, standard = payload)
-        return formatted_question
-        

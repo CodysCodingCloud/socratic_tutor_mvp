@@ -128,9 +128,10 @@ cc_questions_validator = {
             "question_order",
             "statement",
             "answer",
-            "answerVerificationStatus",
-            "equationCount",
-            "parsedSymbolicStruct"
+            "answerVerificationStatus"
+            # "equationCount",
+            # "parsedSymbolicStruct"
+            # equationCount and parsedSymbolicStruct are optional so parsing does not affect insertion
         ],
         "properties": {
             # Unique question identifier
