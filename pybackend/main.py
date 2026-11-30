@@ -12,7 +12,8 @@ from request_types import (
     LoginRequest,
     RegisterRequest,
     SendMessageRequest,
-    QuestionPayload
+    QuestionPayload,
+    UserQuestionRequest,
 )
 from server import (
     AccountIncomplete,
@@ -21,7 +22,9 @@ from server import (
     ConversationClosed,
     ConversationNotFound,
     MessageSaveFailed,
+    NotAcademicQuestion,
     QuestionNotFound,
+    QuestionValidationFailed,
     RateLimitExceeded,
     RegistrationFailed,
     Server,
@@ -189,6 +192,44 @@ async def get_question(payload:QuestionPayload):
         raise HTTPException(
             status_code=500, detail="common core data could not be retrieved")
     return data
+
+
+@app.post("/user_question", status_code=201)
+async def user_question(
+    payload: UserQuestionRequest,
+    user_id: str = Depends(get_user_id),
+):
+    """Store a math question from the user. The answer is not returned."""
+    try:
+        return await server.user_posed_academic_question(
+            user_id, payload.message
+        )
+    except NotAcademicQuestion:
+        raise HTTPException(
+            status_code=422,
+            detail="The message is not a math question",
+        )
+    except QuestionValidationFailed as error:
+        logger.warning("User question failed validation: %s", error)
+        raise HTTPException(
+            status_code=422,
+            detail="The question could not be validated",
+        )
+    except RateLimitExceeded as error:
+        retry_after = max(1, math.ceil(error.retry_after))
+        raise HTTPException(
+            status_code=429,
+            detail="The backend is busy. Please try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    except AgentFailure as error:
+        logger.exception("Question backend failed: %s", error)
+        raise HTTPException(status_code=502, detail="The backend could not respond")
+    except (PyMongoError, RuntimeError):
+        logger.exception("Could not store the user question")
+        raise HTTPException(status_code=500, detail="Could not store the question")
+
+
 # @app.post("/get_random_question_for_user", status_code=201)
 
 if __name__ == "__main__":

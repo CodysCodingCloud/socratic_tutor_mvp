@@ -137,3 +137,15 @@ class QuestionPayload(BaseModel):
 
     # Boolean flag defaulting to False
     get_follow_up: bool = False
+
+
+class UserQuestionRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=8192)
+
+    @field_validator("message")
+    @classmethod
+    def strip_message(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Message cannot be blank")
+        return value
