@@ -632,21 +632,40 @@ def init_data(app_db: database.Database, cc_db: database.Database):
     init_data_questions(cc_db)
 
 
-def init_databases():
+def init_app_db(app_db: database.Database, reset_all=False):
+    """Set up the users and credentials collections.
+
+    With reset_all=True, drop them first: this deletes all user accounts.
+    Otherwise, create only the collections that do not exist yet.
+    """
+    if reset_all:
+        print("Resetting app_db: deleting all users and credentials.")
+        app_db.drop_collection("users")
+        app_db.drop_collection("credentials")
+
+    existing = set(app_db.list_collection_names())
+
+    if "users" not in existing:
+        app_db.create_collection("users", validator=user_validator)
+    app_db.users.create_index([("email", ASCENDING)], unique=True)
+
+    if "credentials" not in existing:
+        app_db.create_collection("credentials", validator=credential_validator)
+    app_db.credentials.create_index([("userId", ASCENDING)], unique=True)
+
+
+def init_databases(reset_all=False):
+    """Rebuild the common_core database.
+
+    The users and credentials in app_db are kept, unless reset_all is True.
+    """
     # Connect to MongoDB
     client = MongoClient(MONGO_URI)
     print("Initializing schemas and indexes...")
 
     # --- APP_DB SETUP ---
     app_db = client["app_db"]
-    app_db.drop_collection("users")
-    app_db.drop_collection("credentials")
-
-    app_db.create_collection("users", validator=user_validator)
-    app_db.users.create_index([("email", ASCENDING)], unique=True)
-
-    app_db.create_collection("credentials", validator=credential_validator)
-    app_db.credentials.create_index([("userId", ASCENDING)], unique=True)
+    init_app_db(app_db, reset_all=reset_all)
 
     # --- COMMON_CORE SETUP ---
     cc_db = client["common_core"]
@@ -667,5 +686,19 @@ def init_databases():
 
 
 if __name__ == "__main__":
-    init_databases()
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description=(
+            "Rebuild the common_core database (standards and questions). "
+            "User accounts are kept unless --reset-all is given."
+        )
+    )
+    parser.add_argument(
+        "--reset-all",
+        action="store_true",
+        help="also delete and recreate the users and credentials collections",
+    )
+    args = parser.parse_args()
+    init_databases(reset_all=args.reset_all)
     # check_data()

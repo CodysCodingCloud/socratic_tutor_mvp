@@ -16,10 +16,13 @@ elif [ "$STEP" = "3" ]; then
     # source .venv/bin/activate
     python -m pip install -r requirements.txt
 elif [ "$STEP" = "4" ]; then
-    echo set up db
+    echo set up db: rebuild questions and standards, keep users
     # source .venv/bin/activate
     python createdb.py
 elif [ "$STEP" = "5" ]; then
+    echo set up db: rebuild everything, including users and credentials
+    python createdb.py --reset-all
+elif [ "$STEP" = "6" ]; then
     echo check db contents
     # source .venv/bin/activate
     python testdb.py
