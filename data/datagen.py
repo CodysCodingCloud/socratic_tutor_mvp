@@ -175,14 +175,17 @@ A statement about adding rational numbers generally is NOT sufficient.
 Use ONLY this existing syntax:
 
 [[var NAME = EXPRESSION]]
-[[question TARGET = ['DEPENDENCY1', 'DEPENDENCY2']]]
+[[question result = ['ANSWER_VARIABLE']]]
+
+The list in the question declaration must contain ONLY the name of the variable
+that holds the final answer. Do NOT list the input variables in it.
 
 Example:
 
 [[var a = -4.5]]
 [[var b = 7.25]]
 [[var c = a + b]]
-[[question c = ['a', 'b']]]
+[[question result = ['c']]]
 
 Do not use braces, single assignments, alternative syntax, or plain mathematical expressions outside these declarations.
 

@@ -50,14 +50,20 @@ A statement about adding rational numbers generally is NOT sufficient.
 Use ONLY this existing syntax:
 
 [[var NAME = EXPRESSION]]
-[[question TARGET = ['DEPENDENCY1', 'DEPENDENCY2']]]
+[[question result = ['ANSWER_VARIABLE']]]
+
+The list in the question declaration must contain ONLY the name of the variable
+that holds the final answer. Do NOT list the input variables in it.
 
 Example:
 
 [[var a = -4.5]]
 [[var b = 7.25]]
 [[var c = a + b]]
-[[question c = ['a', 'b']]]
+[[question result = ['c']]]
+
+Use a list with more than one name only for a system of equations, where each
+name is an unknown that the student must find.
 
 Do not use braces, single assignments, alternative syntax, or plain mathematical expressions outside these declarations.
 

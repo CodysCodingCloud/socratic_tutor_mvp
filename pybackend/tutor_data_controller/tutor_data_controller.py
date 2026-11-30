@@ -567,6 +567,7 @@ class TutorDataController:
             "inserted": result.upserted_id is not None,
             "modified": result.modified_count > 0
         }
+    
     def validate_question(
         self,
         generated,
@@ -574,6 +575,7 @@ class TutorDataController:
         question_sub_num_id=0
     ):
         return generated
+    
     # def validate_question(
     #     self,
     #     generated,
