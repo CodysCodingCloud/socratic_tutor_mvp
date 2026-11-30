@@ -61,7 +61,7 @@
   [
     {
       "statement": "Convert the repeating decimal $0.\\overline{6}$ (which represents $0.666...$) into a rational number in simplest form.",
-      "new_symbolic_struct": "[[var decimal_part = 6]]\n[[var fraction_numerator = decimal_part]]\n[[var fraction_denominator = 9]]\n[[var result = fraction_numerator / fraction_denominator]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
+      "new_symbolic_struct": "[[var decimal_part = 6]]\n[[var fraction_numerator = decimal_part]]\n[[var fraction_denominator = 9]]\n[[var result = fraction_numerator / fraction_denominator]]\n[[question result = ['result']]]",
       "answer": "2/3",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -75,7 +75,9 @@
       "standard_num": "1",
       "standard": "8.NS.A.1",
       "tag": "socratic original problem",
-      "id": "8.NS.A.1-303-0"
+      "id": "8.NS.A.1-303-0",
+      "original_new_symbolic_struct": "[[var decimal_part = 6]]\n[[var fraction_numerator = decimal_part]]\n[[var fraction_denominator = 9]]\n[[var result = fraction_numerator / fraction_denominator]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
@@ -119,7 +121,7 @@
   [
     {
       "statement": "Convert the repeating decimal $0.\\overline{2}$ (which equals $0.2222...$) into a simplified fraction in the form $\\frac{a}{b}$. Find the value of $a + b$.",
-      "new_symbolic_struct": "[[var decimal_part = 2]]\n[[var repeating_decimal = \"0.\" + decimal_part + \"(repeating)\"]]\n[[var x = repeating_decimal]]\n[[var fraction_numerator = 2]]\n[[var fraction_denominator = 9]]\n[[var sum_ab = fraction_numerator + fraction_denominator]]\n[[question answer = ['sum_ab']]]",
+      "new_symbolic_struct": "[[var fraction_numerator = 2]]\n[[var fraction_denominator = 9]]\n[[var sum_ab = fraction_numerator + fraction_denominator]]\n[[question result = ['sum_ab']]]",
       "answer": "11",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -132,7 +134,9 @@
       "standard_num": "1",
       "standard": "8.NS.A.1",
       "tag": "socratic original problem",
-      "id": "8.NS.A.1-306-0"
+      "id": "8.NS.A.1-306-0",
+      "original_new_symbolic_struct": "[[var decimal_part = 2]]\n[[var repeating_decimal = \"0.\" + decimal_part + \"(repeating)\"]]\n[[var x = repeating_decimal]]\n[[var fraction_numerator = 2]]\n[[var fraction_denominator = 9]]\n[[var sum_ab = fraction_numerator + fraction_denominator]]\n[[question answer = ['sum_ab']]]",
+      "repair_note": "answer variable set to 'sum_ab' (question dependency; source format: directive)"
     }
   ],
   [

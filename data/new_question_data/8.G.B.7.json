@@ -2,7 +2,7 @@
   [
     {
       "statement": "A rectangular box has a length of 12 inches, a width of 9 inches, and a height of 5 inches. If you draw a diagonal line from one corner on the bottom face to the opposite corner on the top face, what is the length of this space diagonal in inches? Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question round(space_diag, 1) = ['l', 'w', 'h']]]",
+      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question result = ['space_diag']]]",
       "answer": "16.8",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-300-0"
+      "id": "8.G.B.7-300-0",
+      "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question round(space_diag, 1) = ['l', 'w', 'h']]]",
+      "repair_note": "answer variable set to 'space_diag' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangular box has a length of 12 inches, a width of 5 inches, and a height of 8 inches. What is the distance from one bottom corner of the box to the diagonally opposite top corner? Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question d = ['l', 'w', 'h']]]",
+      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question result = ['d']]]",
       "answer": "17.0",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -33,13 +35,15 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-301-0"
+      "id": "8.G.B.7-301-0",
+      "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question d = ['l', 'w', 'h']]]",
+      "repair_note": "answer variable set to 'd' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet from the wall, and the top of the ladder reaches a window that is 8 feet above the ground. If the ladder forms the hypotenuse of this right triangle, what is the length of the ladder in feet? Round your answer to the nearest tenth if necessary.",
-      "new_symbolic_struct": "[[var leg1 = 6]]\n[[var leg2 = 8]]\n[[var hypotenuse_sq = leg1^2 + leg2^2]]\n[[var hypotenuse = sqrt(hypotenuse_sq)]]\n[[question hypotenuse = ['leg1', 'leg2']]]",
+      "new_symbolic_struct": "[[var leg1 = 6]]\n[[var leg2 = 8]]\n[[var hypotenuse_sq = leg1^2 + leg2^2]]\n[[var hypotenuse = sqrt(hypotenuse_sq)]]\n[[question result = ['hypotenuse']]]",
       "answer": "10.0",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -52,13 +56,15 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-302-0"
+      "id": "8.G.B.7-302-0",
+      "original_new_symbolic_struct": "[[var leg1 = 6]]\n[[var leg2 = 8]]\n[[var hypotenuse_sq = leg1^2 + leg2^2]]\n[[var hypotenuse = sqrt(hypotenuse_sq)]]\n[[question hypotenuse = ['leg1', 'leg2']]]",
+      "repair_note": "answer variable set to 'hypotenuse' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet away from the wall, and the top of the ladder reaches 8 feet up the wall. Using the Pythagorean Theorem, calculate the length of the ladder in feet.",
-      "new_symbolic_struct": "[[var base = 6]][[var height = 8]][[var hypotenuse_sq = base**2 + height**2]][[var hypotenuse = hypotenuse_sq**(1/2)]]",
+      "new_symbolic_struct": "[[var base = 6]]\n[[var height = 8]]\n[[var hypotenuse_sq = base**2 + height**2]]\n[[var hypotenuse = hypotenuse_sq**(1/2)]]\n[[question result = ['hypotenuse']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -71,7 +77,9 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-303-0"
+      "id": "8.G.B.7-303-0",
+      "original_new_symbolic_struct": "[[var base = 6]][[var height = 8]][[var hypotenuse_sq = base**2 + height**2]][[var hypotenuse = hypotenuse_sq**(1/2)]]",
+      "repair_note": "answer variable set to 'hypotenuse' (source format: directive)"
     }
   ],
   [
@@ -114,7 +122,7 @@
   [
     {
       "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet from the wall, and the top of the ladder touches the wall at a height of 8 feet. How long is the ladder? Round your answer to the nearest tenth if necessary.",
-      "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question result = ['c']]]",
       "answer": "10",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -126,7 +134,9 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-306-0"
+      "id": "8.G.B.7-306-0",
+      "original_new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
@@ -171,7 +181,7 @@
   [
     {
       "statement": "A right triangle has legs measuring 9 units and 12 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse. Round your answer to the nearest tenth if necessary.",
-      "new_symbolic_struct": "[[var a = 9]]\n[[var b = 12]]\n[[var c_sq = a * a + b * b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 9]]\n[[var b = 12]]\n[[var c_sq = a * a + b * b]]\n[[var c = sqrt(c_sq)]]\n[[question result = ['c']]]",
       "answer": "15.0",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -184,7 +194,9 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-309-0"
+      "id": "8.G.B.7-309-0",
+      "original_new_symbolic_struct": "[[var a = 9]]\n[[var b = 12]]\n[[var c_sq = a * a + b * b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [

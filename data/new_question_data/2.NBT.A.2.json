@@ -39,7 +39,7 @@
   [
     {
       "statement": "Sarah has a jar of marbles. She counts them by skipping every 50 marbles. After counting 4 times, how many marbles are in the jar?",
-      "new_symbolic_struct": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+      "new_symbolic_struct": "[[var count_per_step = 50]]\n[[var num_steps = 4]]\n[[var total_marbles = count_per_step * num_steps]]\n[[question result = ['total_marbles']]]",
       "answer": "200",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -51,7 +51,9 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-302-0"
+      "id": "2.NBT.A.2-302-0",
+      "original_new_symbolic_struct": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+      "repair_note": "answer variable set to 'total_marbles' (source format: directive)"
     }
   ],
   [
@@ -75,7 +77,7 @@
   [
     {
       "statement": "Count by 10s starting from 340. What is the number you land on after counting 7 times?",
-      "new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+      "new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question result = ['final_number']]]",
       "answer": "410",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -87,7 +89,9 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-304-0"
+      "id": "2.NBT.A.2-304-0",
+      "original_new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+      "repair_note": "answer variable set to 'final_number' (source format: directive)"
     }
   ],
   [
@@ -129,7 +133,7 @@
   [
     {
       "statement": "Skip-count by 10s starting at 250. What is the number you land on after counting exactly 4 times?",
-      "new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+      "new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question result = ['final_answer']]]",
       "answer": "290",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -141,13 +145,15 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-307-0"
+      "id": "2.NBT.A.2-307-0",
+      "original_new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+      "repair_note": "answer variable set to 'final_answer' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Skip-count by 5s starting from 0. What is the number in the 20th position of this counting sequence?",
-      "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+      "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['result']]]",
       "answer": "100",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -160,13 +166,15 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-308-0"
+      "id": "2.NBT.A.2-308-0",
+      "original_new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Start at the number 200. Count forward by 50s three times. What is the final number you land on?",
-      "new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+      "new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['result']]]",
       "answer": "350",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -178,7 +186,9 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-309-0"
+      "id": "2.NBT.A.2-309-0",
+      "original_new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [

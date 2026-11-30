@@ -153,7 +153,7 @@
   [
     {
       "statement": "Look at a regular hexagon. How many equal sides does it have?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"shape_name\",\n      \"value\": \"hexagon\"\n    },\n    {\n      \"name\": \"equal_sides_count\",\n      \"value\": \"6\"\n    }\n  ],\n  \"question_target\": \"equal_sides_count\",\n  \"dependencies\": []\n}",
+      "new_symbolic_struct": "[[var equal_sides_count = 6]]\n[[var question_target = equal_sides_count]]\n[[question result = ['question_target']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -165,7 +165,9 @@
       "standard_num": "1",
       "standard": "2.G.A.1",
       "tag": "socratic original problem",
-      "id": "2.G.A.1-308-0"
+      "id": "2.G.A.1-308-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"shape_name\",\n      \"value\": \"hexagon\"\n    },\n    {\n      \"name\": \"equal_sides_count\",\n      \"value\": \"6\"\n    }\n  ],\n  \"question_target\": \"equal_sides_count\",\n  \"dependencies\": []\n}",
+      "repair_note": "answer variable set to 'question_target' (last calculated variable; source format: json)"
     }
   ],
   [

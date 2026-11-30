@@ -2,7 +2,7 @@
   [
     {
       "statement": "A rectangle has a length of 4 units and a width of 3 units. If you cover the entire rectangle with square tiles that are each 1 unit by 1 unit, how many tiles will you need to cover the whole rectangle?",
-      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question total_tiles = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question result = ['total_tiles']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,13 +14,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-300-0"
+      "id": "3.MD.C.5-300-0",
+      "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question total_tiles = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'total_tiles' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Find the area of a rectangle that is 5 units long and 3 units wide.",
-      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -33,7 +35,9 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-301-0"
+      "id": "3.MD.C.5-301-0",
+      "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
@@ -77,7 +81,7 @@
   [
     {
       "statement": "A rectangle has a length of 6 units and a width of 4 units. If you cover the entire rectangle with square tiles that are each 1 unit by 1 unit, how many tiles will fit inside the rectangle?",
-      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -90,13 +94,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-304-0"
+      "id": "3.MD.C.5-304-0",
+      "original_new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A square has a side length of 5 units. What is the area of this square?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"side\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"side * side\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"question_dependencies\": [\"side\"]\n}",
+      "new_symbolic_struct": "[[var side = 5]]\n[[var area = side * side]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
       "answer": "25",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -108,13 +114,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-305-0"
+      "id": "3.MD.C.5-305-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"side\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"side * side\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"question_dependencies\": [\"side\"]\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
     {
       "statement": "A rectangular garden has a length of 5 meters and a width of 3 meters. If you tile the entire garden with square tiles that are each 1 meter by 1 meter, how many tiles will you need to cover the whole area?",
-      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -127,13 +135,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-306-0"
+      "id": "3.MD.C.5-306-0",
+      "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a length of 5 units and a width of 3 units. If you tile this rectangle completely with unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
-      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -145,13 +155,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-307-0"
+      "id": "3.MD.C.5-307-0",
+      "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A square tile has a side length of 3 centimeters. What is the area of this square tile in square centimeters?",
-      "new_symbolic_struct": "[[var s = 3]][[var A = s * s]][[question A = ['s']]]",
+      "new_symbolic_struct": "[[var s = 3]]\n[[var A = s * s]]\n[[question result = ['A']]]",
       "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -163,13 +175,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-308-0"
+      "id": "3.MD.C.5-308-0",
+      "original_new_symbolic_struct": "[[var s = 3]][[var A = s * s]][[question A = ['s']]]",
+      "repair_note": "answer variable set to 'A' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a length of 4 units and a width of 3 units. If you divide the rectangle into unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
-      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -182,13 +196,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-309-0"
+      "id": "3.MD.C.5-309-0",
+      "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a width of 4 units and a length of 5 units. What is the area of the rectangle?",
-      "new_symbolic_struct": "[[var w = 4]][[var l = 5]][[var a = w * l]][[question a = ['w', 'l']]]",
+      "new_symbolic_struct": "[[var w = 4]]\n[[var l = 5]]\n[[var a = w * l]]\n[[question result = ['a']]]",
       "answer": "20",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -201,7 +217,9 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-310-0"
+      "id": "3.MD.C.5-310-0",
+      "original_new_symbolic_struct": "[[var w = 4]][[var l = 5]][[var a = w * l]][[question a = ['w', 'l']]]",
+      "repair_note": "answer variable set to 'a' (source format: directive)"
     }
   ]
 ]

@@ -59,7 +59,7 @@
   [
     {
       "statement": "Look at a digital clock that shows 3:05 p.m. If you wait until the next time the minute hand points to a '5' mark (for example, 3:10), how many minutes will have passed? Write your answer as a whole number.",
-      "new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]",
+      "new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]\n[[question result = ['minutes_passed']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -72,7 +72,9 @@
       "standard_num": "7",
       "standard": "2.MD.C.7",
       "tag": "socratic original problem",
-      "id": "2.MD.C.7-303-0"
+      "id": "2.MD.C.7-303-0",
+      "original_new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]",
+      "repair_note": "answer variable set to 'minutes_passed' (source format: directive)"
     }
   ],
   [

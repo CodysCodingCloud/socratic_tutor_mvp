@@ -20,7 +20,7 @@
   [
     {
       "statement": "A right triangle has legs with lengths of 3 units and 4 units. Using the Pythagorean Theorem ($a^2 + b^2 = c^2$), calculate the length of the hypotenuse.",
-      "new_symbolic_struct": "[[var a = 3]][[var b = 4]][[var c_sq = a**2 + b**2]][[var c = (c_sq)**0.5]][[question c]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a**2 + b**2]]\n[[var c = (c_sq)**0.5]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -35,7 +35,9 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-301-0"
+      "id": "8.G.B.6-301-0",
+      "original_new_symbolic_struct": "[[var a = 3]][[var b = 4]][[var c_sq = a**2 + b**2]][[var c = (c_sq)**0.5]][[question c]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
@@ -59,7 +61,7 @@
   [
     {
       "statement": "Consider a right triangle where one leg has length 3 units and the other leg has length 4 units. Let $c$ be the length of the hypotenuse. Calculate the value of $c^2$ using the Pythagorean Theorem ($a^2 + b^2 = c^2$).",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question c_squared = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question result = ['c_squared']]]",
       "answer": "25",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -72,7 +74,9 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-303-0"
+      "id": "8.G.B.6-303-0",
+      "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question c_squared = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c_squared' (source format: directive)"
     }
   ],
   [
@@ -96,7 +100,7 @@
   [
     {
       "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse, $c$, rounded to two decimal places if necessary. Then, verify your result by checking if the converse of the Pythagorean Theorem holds true for a triangle with side lengths 3, 4, and your calculated $c$.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -110,13 +114,15 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-305-0"
+      "id": "8.G.B.6-305-0",
+      "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A square has a side length of $s$. Four congruent right triangles are arranged around this square to form a larger square with side length $h$, such that the legs of each right triangle are $a$ and $b$. If the area of the inner square is 144 and the area of one right triangle is 50, find the value of $h^2$ given that $h = a + b$.",
-      "new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question h_sq_expr = ['inner_area', 'triangle_area']]]",
+      "new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question result = ['h_sq_expr']]]",
       "answer": "344",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -128,13 +134,15 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-306-0"
+      "id": "8.G.B.6-306-0",
+      "original_new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question h_sq_expr = ['inner_area', 'triangle_area']]]",
+      "repair_note": "answer variable set to 'h_sq_expr' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A right triangle has legs measuring 6 units and 8 units. Calculate the square of the length of the hypotenuse (c²) using the Pythagorean Theorem.",
-      "new_symbolic_struct": "[[var a = 6]][[var b = 8]][[var c_squared = a**2 + b**2]][[question c_squared]]",
+      "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[question result = ['c_squared']]]",
       "answer": "100",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -146,13 +154,15 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-307-0"
+      "id": "8.G.B.6-307-0",
+      "original_new_symbolic_struct": "[[var a = 6]][[var b = 8]][[var c_squared = a**2 + b**2]][[question c_squared]]",
+      "repair_note": "answer variable set to 'c_squared' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Let x represent the length of the hypotenuse. Using the Pythagorean Theorem (a² + b² = c²), find the value of x. Then, verify your result by showing that if you take a triangle with sides 3, 4, and your calculated x, it must be a right triangle based on the converse of the Pythagorean Theorem.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -164,13 +174,15 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-308-0"
+      "id": "8.G.B.6-308-0",
+      "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Consider two squares built on the legs of a right triangle with side lengths $a=3$ and $b=4$. The area of the square on leg $a$ is $A = a^2$, and the area of the square on leg $b$ is $B = b^2$. If $c$ represents the length of the hypotenuse, calculate the value of $c^2$ using the Pythagorean relationship $c^2 = A + B$. Then, find the integer value of $c$ by taking the square root of your result.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"A\",\n      \"expression\": \"pow(a, 2)\"\n    },\n    {\n      \"name\": \"B\",\n      \"expression\": \"pow(b, 2)\"\n    },\n    {\n      \"name\": \"c_squared\",\n      \"expression\": \"A + B\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"sqrt(c_squared)\"\n    }\n  ],\n  \"question_target\": \"c\"\n}",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var A = pow(a, 2)]]\n[[var B = pow(b, 2)]]\n[[var c_squared = A + B]]\n[[var c = sqrt(c_squared)]]\n[[var question_target = c]]\n[[question result = ['question_target']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -183,7 +195,9 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-309-0"
+      "id": "8.G.B.6-309-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"A\",\n      \"expression\": \"pow(a, 2)\"\n    },\n    {\n      \"name\": \"B\",\n      \"expression\": \"pow(b, 2)\"\n    },\n    {\n      \"name\": \"c_squared\",\n      \"expression\": \"A + B\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"sqrt(c_squared)\"\n    }\n  ],\n  \"question_target\": \"c\"\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [

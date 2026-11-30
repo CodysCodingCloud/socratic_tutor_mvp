@@ -2,7 +2,7 @@
   [
     {
       "statement": "You are counting by tens: 10, 20, 30, __, 50. What number should go in the blank?",
-      "new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question answer = ['current', 'step']]]",
+      "new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question result = ['answer']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-300-0"
+      "id": "K.CC.A.1-300-0",
+      "original_new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question answer = ['current', 'step']]]",
+      "repair_note": "answer variable set to 'answer' (source format: directive)"
     }
   ],
   [
@@ -75,7 +77,7 @@
   [
     {
       "statement": "A student is counting by tens starting at 0. If they count four times, what number do they land on?",
-      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question end = ['start', 'step', 'count']]]",
+      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question result = ['end']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -87,13 +89,15 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-304-0"
+      "id": "K.CC.A.1-304-0",
+      "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question end = ['start', 'step', 'count']]]",
+      "repair_note": "answer variable set to 'end' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Count by ones starting from 1 until you reach 10. How many numbers did you count to get to 10?",
-      "new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question count = ['start', 'target']]]",
+      "new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question result = ['count']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -105,7 +109,9 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-305-0"
+      "id": "K.CC.A.1-305-0",
+      "original_new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question count = ['start', 'target']]]",
+      "repair_note": "answer variable set to 'count' (source format: directive)"
     }
   ],
   [
@@ -129,7 +135,7 @@
   [
     {
       "statement": "A student counts by tens starting at zero: 0, 10, 20, 30, ..., until reaching 100. How many numbers are in this counting sequence including 0 and 100?",
-      "new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question count_items = ['start', 'end', 'step']]]",
+      "new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question result = ['count_items']]]",
       "answer": "11",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -143,7 +149,9 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-307-0"
+      "id": "K.CC.A.1-307-0",
+      "original_new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question count_items = ['start', 'end', 'step']]]",
+      "repair_note": "answer variable set to 'count_items' (source format: directive)"
     }
   ],
   [
@@ -169,7 +177,7 @@
   [
     {
       "statement": "Count by tens starting from 0 to reach 80. If you count '10, 20, 30, ...', what is the 5th number in this sequence?",
-      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
+      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -181,13 +189,15 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-309-0"
+      "id": "K.CC.A.1-309-0",
+      "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
+      "repair_note": "answer variable set to 'nth_term' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Count by tens starting at zero: What number comes after 40?",
-      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question next = ['current', 'step']]]",
+      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question result = ['next']]]",
       "answer": "50",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -199,7 +209,9 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-310-0"
+      "id": "K.CC.A.1-310-0",
+      "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question next = ['current', 'step']]]",
+      "repair_note": "answer variable set to 'next' (source format: directive)"
     }
   ],
   [

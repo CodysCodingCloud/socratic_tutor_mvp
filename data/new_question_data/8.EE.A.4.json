@@ -81,7 +81,7 @@
   [
     {
       "statement": "A scientist is measuring the speed at which the Earth's plates are moving apart (seafloor spreading). One plate moves at a rate of $4.5 \\times 10^{-2}$ meters per year, and another nearby plate moves at a rate of $3.2 \\times 10^{-2}$ meters per year. If these plates move in opposite directions relative to a fixed point between them, what is the total distance they separate each other by in one year? Express your final answer in standard decimal notation.",
-      "new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+      "new_symbolic_struct": "[[var rate1 = 4.5e-2]]\n[[var rate2 = 3.2e-2]]\n[[var total_distance = rate1 + rate2]]\n[[question result = ['total_distance']]]",
       "answer": "0.077",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -94,7 +94,9 @@
       "standard_num": "4",
       "standard": "8.EE.A.4",
       "tag": "socratic original problem",
-      "id": "8.EE.A.4-304-0"
+      "id": "8.EE.A.4-304-0",
+      "original_new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+      "repair_note": "answer variable set to 'total_distance' (source format: directive)"
     }
   ],
   [
@@ -120,7 +122,7 @@
   [
     {
       "statement": "A scientist measures the distance between Earth and the Moon as approximately $384,000,000$ meters. Another measurement for the diameter of a specific cell is $0.0001$ meters. Calculate the sum of these two lengths by first converting the number of zeros in the scientific notation representation of the larger distance ($3.84 \\times 10^8$) and adding it to the value $1 \\times 10^{-4}$.",
-      "new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+      "new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]]\n[[var small_dist = 1 * (10 ** -4)]]\n[[var sum = large_dist + small_dist]]\n[[question result = ['sum']]]",
       "answer": "384000000.0001",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -133,13 +135,15 @@
       "standard_num": "4",
       "standard": "8.EE.A.4",
       "tag": "socratic original problem",
-      "id": "8.EE.A.4-306-0"
+      "id": "8.EE.A.4-306-0",
+      "original_new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+      "repair_note": "answer variable set to 'sum' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The diameter of a typical atom is approximately $9 \\times 10^{-3}$ millimeters. The diameter of a large molecule is approximately $2.5 \\times 10^{-6}$ millimeters. What is the ratio of the diameter of the atom to the diameter of the molecule? Write your answer as a decimal.",
-      "new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+      "new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]]\n[[var molecule_diameter = 2.5 * (10^-6)]]\n[[var ratio = atom_diameter / molecule_diameter]]\n[[question result = ['ratio']]]",
       "answer": "3600",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -153,7 +157,9 @@
       "standard_num": "4",
       "standard": "8.EE.A.4",
       "tag": "socratic original problem",
-      "id": "8.EE.A.4-307-0"
+      "id": "8.EE.A.4-307-0",
+      "original_new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+      "repair_note": "answer variable set to 'ratio' (source format: directive)"
     }
   ],
   [

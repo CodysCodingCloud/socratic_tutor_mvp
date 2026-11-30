@@ -23,7 +23,7 @@
   [
     {
       "statement": "Sarah has a garden plot that is divided into two sections. One section covers $3/8$ of the total area, and the other section covers $1/4$ of the total area. What fraction of the total garden plot does Sarah have if she combines both sections? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+      "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question result = ['total_area']]]",
       "answer": "5/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -37,7 +37,9 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-301-0"
+      "id": "5.NF.A.2-301-0",
+      "original_new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
@@ -63,7 +65,7 @@
   [
     {
       "statement": "Sally ate 1/2 of a pizza on Monday and 3/8 of the same pizza on Tuesday. How much more of the pizza did she eat on Monday than on Tuesday?",
-      "new_symbolic_struct": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
+      "new_symbolic_struct": "[[var monday = 1/2]]\n[[var tuesday = 3/8]]\n[[var diff = monday - tuesday]]\n[[question result = ['diff']]]",
       "answer": "1/8",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -76,13 +78,15 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-303-0"
+      "id": "5.NF.A.2-303-0",
+      "original_new_symbolic_struct": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has 2/3 of a pizza left over from lunch. Her brother eats 1/4 of the same pizza for dinner. How much of the pizza is left? Represent your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
+      "new_symbolic_struct": "[[var part1 = 2/3]]\n[[var part2 = 1/4]]\n[[var denominator_lcm = 12]]\n[[var part1_converted = 8/12]]\n[[var part2_converted = 3/12]]\n[[var remaining = part1_converted - part2_converted]]\n[[question result = ['remaining']]]",
       "answer": "5/12",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -95,13 +99,15 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-304-0"
+      "id": "5.NF.A.2-304-0",
+      "original_new_symbolic_struct": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
+      "repair_note": "answer variable set to 'remaining' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Liam ate 1/2 of a pizza for dinner and then ate another 3/4 of a pizza for breakfast. How much more pizza did Liam eat at breakfast than at dinner?",
-      "new_symbolic_struct": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
+      "new_symbolic_struct": "[[var dinner = 1/2]]\n[[var breakfast = 3/4]]\n[[var diff = breakfast - dinner]]\n[[question result = ['diff']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -114,13 +120,15 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-305-0"
+      "id": "5.NF.A.2-305-0",
+      "original_new_symbolic_struct": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has two different sized jars of chocolate chips. One jar contains 3/4 of a cup, and the other jar contains 2/3 of a cup. Sarah wants to know how many cups of chocolate chips she has in total. What is the sum of these two amounts?",
-      "new_symbolic_struct": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
+      "new_symbolic_struct": "[[var sum = 9/12 + 8/12]]\n[[question result = ['sum']]]",
       "answer": "17/12",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -134,7 +142,9 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-306-0"
+      "id": "5.NF.A.2-306-0",
+      "original_new_symbolic_struct": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
+      "repair_note": "answer variable set to 'sum' (last calculated variable; source format: directive)"
     }
   ],
   [
@@ -199,7 +209,7 @@
   [
     {
       "statement": "Sarah ate 1/4 of a pizza. Her brother then ate 3/8 of the same pizza. How much of the pizza did they eat in total?",
-      "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+      "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question result = ['total_eaten']]]",
       "answer": "5/8",
       "answer_type": "Rational Number",
       "accepted_answer_types": [
@@ -211,7 +221,9 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-310-0"
+      "id": "5.NF.A.2-310-0",
+      "original_new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+      "repair_note": "answer variable set to 'total_eaten' (source format: directive)"
     }
   ]
 ]

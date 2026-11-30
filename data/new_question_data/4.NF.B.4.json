@@ -40,7 +40,7 @@
   [
     {
       "statement": "Find the product of 4 and 3/5.",
-      "new_symbolic_struct": "[[var whole_number = 4]]\n[[var fraction_numerator = 3]]\n[[var fraction_denominator = 5]]\n[[var result_numerator = whole_number * fraction_numerator]]\n[[var result = result_numerator / fraction_denominator]]\n[[question result = ['whole_number', 'fraction_numerator', 'fraction_denominator']]]",
+      "new_symbolic_struct": "[[var whole_number = 4]]\n[[var fraction_numerator = 3]]\n[[var fraction_denominator = 5]]\n[[var result_numerator = whole_number * fraction_numerator]]\n[[var result = result_numerator / fraction_denominator]]\n[[question result = ['result']]]",
       "answer": "12/5",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -53,13 +53,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-302-0"
+      "id": "4.NF.B.4-302-0",
+      "original_new_symbolic_struct": "[[var whole_number = 4]]\n[[var fraction_numerator = 3]]\n[[var fraction_denominator = 5]]\n[[var result_numerator = whole_number * fraction_numerator]]\n[[var result = result_numerator / fraction_denominator]]\n[[question result = ['whole_number', 'fraction_numerator', 'fraction_denominator']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has a collection of glass marbles. She buys a large box that holds 6 packs of marbles, and each pack contains 1/3 of a pound of marbles. How many pounds of marbles does Sarah have in total after buying the box?",
-      "new_symbolic_struct": "[[var packs = 6]]\n[[var fraction = \"1/3\"]]\n[[var total = packs * fraction]]\n[[question total = ['packs', 'fraction']]]",
+      "new_symbolic_struct": "[[var packs = 6]]\n[[var fraction = 1/3]]\n[[var total = packs * fraction]]\n[[question result = ['total']]]",
       "answer": "2",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -73,13 +75,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-303-0"
+      "id": "4.NF.B.4-303-0",
+      "original_new_symbolic_struct": "[[var packs = 6]]\n[[var fraction = \"1/3\"]]\n[[var total = packs * fraction]]\n[[question total = ['packs', 'fraction']]]",
+      "repair_note": "answer variable set to 'total' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "Each student at a school needs to drink 1/4 of a gallon of milk each day. If there are 5 students in one class, how many gallons of milk does the entire class need for one day?",
-      "new_symbolic_struct": "[[var unit_fraction = 0.25]]\n[[var num_students = 5]]\n[[var total_gallons = unit_fraction * num_students]]\n[[question total_gallons = ['unit_fraction', 'num_students']]]",
+      "new_symbolic_struct": "[[var unit_fraction = 0.25]]\n[[var num_students = 5]]\n[[var total_gallons = unit_fraction * num_students]]\n[[question result = ['total_gallons']]]",
       "answer": "1.25",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -94,7 +98,9 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-304-0"
+      "id": "4.NF.B.4-304-0",
+      "original_new_symbolic_struct": "[[var unit_fraction = 0.25]]\n[[var num_students = 5]]\n[[var total_gallons = unit_fraction * num_students]]\n[[question total_gallons = ['unit_fraction', 'num_students']]]",
+      "repair_note": "answer variable set to 'total_gallons' (source format: directive)"
     }
   ],
   [
@@ -120,7 +126,7 @@
   [
     {
       "statement": "A recipe calls for 1/2 cup of sugar. If you want to make 3 batches of this recipe, how many cups of sugar will you need in total? Express your answer as a fraction.",
-      "new_symbolic_struct": "[[var unit_fraction = '1/2']]\n[[var whole_number = 3]]\n[[var total_sugar = (unit_fraction / 1) * whole_number]]\n[[question total_sugar = ['unit_fraction', 'whole_number']]]",
+      "new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = (unit_fraction / 1) * whole_number]]\n[[question result = ['total_sugar']]]",
       "answer": "3/2",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -133,13 +139,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-306-0"
+      "id": "4.NF.B.4-306-0",
+      "original_new_symbolic_struct": "[[var unit_fraction = '1/2']]\n[[var whole_number = 3]]\n[[var total_sugar = (unit_fraction / 1) * whole_number]]\n[[question total_sugar = ['unit_fraction', 'whole_number']]]",
+      "repair_note": "answer variable set to 'total_sugar' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "A baker has a recipe that calls for 1/2 cup of sugar. If the baker wants to make 3 batches of this recipe, how many cups of sugar will she need in total? Show your work by writing an equation using multiplication.",
-      "new_symbolic_struct": "[[var fraction = '1/2']][[var whole_number = 3]][[var result = fraction * whole_number]]",
+      "new_symbolic_struct": "[[var fraction = 1/2]]\n[[var whole_number = 3]]\n[[var result = fraction * whole_number]]\n[[question result = ['result']]]",
       "answer": "3/2",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -153,13 +161,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-307-0"
+      "id": "4.NF.B.4-307-0",
+      "original_new_symbolic_struct": "[[var fraction = '1/2']][[var whole_number = 3]][[var result = fraction * whole_number]]",
+      "repair_note": "answer variable set to 'result' (last calculated variable; source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 1/2 cup of sugar to make one batch of cookies. If you want to make 4 batches of cookies, how many cups of sugar do you need in total? Write your answer as a mixed number.",
-      "new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 4]]\n[[var result = unit_fraction * whole_number]]\n[[question result = ['unit_fraction', 'whole_number']]]",
+      "new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 4]]\n[[var result = unit_fraction * whole_number]]\n[[question result = ['result']]]",
       "answer": "2",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -173,13 +183,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-308-0"
+      "id": "4.NF.B.4-308-0",
+      "original_new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 4]]\n[[var result = unit_fraction * whole_number]]\n[[question result = ['unit_fraction', 'whole_number']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for $\\frac{3}{4}$ cup of sugar. If you want to make 2 batches of this recipe, how many cups of sugar will you need in total?",
-      "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var whole_number = 2]]\n[[var result = fraction * whole_number]]\n[[question result = ['fraction', 'whole_number']]]",
+      "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var whole_number = 2]]\n[[var result = fraction * whole_number]]\n[[question result = ['result']]]",
       "answer": "1.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -192,13 +204,15 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-309-0"
+      "id": "4.NF.B.4-309-0",
+      "original_new_symbolic_struct": "[[var fraction = 3/4]]\n[[var whole_number = 2]]\n[[var result = fraction * whole_number]]\n[[question result = ['fraction', 'whole_number']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A baker has a recipe that calls for 3/4 of a cup of sugar. If she wants to make 5 batches of this recipe, how many cups of sugar will she need in total? Express your answer as a mixed number.",
-      "new_symbolic_struct": "[[var unit_fractions = 3 / 4]][[var whole_number = 5]][[var total = unit_fractions * whole_number]]",
+      "new_symbolic_struct": "[[var unit_fractions = 3 / 4]]\n[[var whole_number = 5]]\n[[var total = unit_fractions * whole_number]]\n[[question result = ['total']]]",
       "answer": "15/4",
       "answer_type": "mixed_number",
       "accepted_answer_types": [
@@ -212,7 +226,9 @@
       "standard_num": "4",
       "standard": "4.NF.B.4",
       "tag": "socratic original problem",
-      "id": "4.NF.B.4-310-0"
+      "id": "4.NF.B.4-310-0",
+      "original_new_symbolic_struct": "[[var unit_fractions = 3 / 4]][[var whole_number = 5]][[var total = unit_fractions * whole_number]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ]
 ]

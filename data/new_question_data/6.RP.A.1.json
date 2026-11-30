@@ -2,7 +2,7 @@
   [
     {
       "statement": "A recipe calls for 3 cups of flour and 2 cups of sugar to make a batch of cookies. If a baker uses 9 cups of flour, how many cups of sugar are needed to keep the same ratio of ingredients?",
-      "new_symbolic_struct": "[[var flour_original = 3]]\n[[var sugar_original = 2]]\n[[var flour_new = 9]]\n[[var sugar_new = (flour_new / flour_original) * sugar_original]]\n[[question sugar_new = ['flour_original', 'sugar_original', 'flour_new']]]",
+      "new_symbolic_struct": "[[var flour_original = 3]]\n[[var sugar_original = 2]]\n[[var flour_new = 9]]\n[[var sugar_new = (flour_new / flour_original) * sugar_original]]\n[[question result = ['sugar_new']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-300-0"
+      "id": "6.RP.A.1-300-0",
+      "original_new_symbolic_struct": "[[var flour_original = 3]]\n[[var sugar_original = 2]]\n[[var flour_new = 9]]\n[[var sugar_new = (flour_new / flour_original) * sugar_original]]\n[[question sugar_new = ['flour_original', 'sugar_original', 'flour_new']]]",
+      "repair_note": "answer variable set to 'sugar_new' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 2 cups of flour and 3 cups of sugar. If you use 4 cups of flour, how many cups of sugar do you need to keep the same ratio?",
-      "new_symbolic_struct": "[[var flour_initial = 2]]\n[[var sugar_initial = 3]]\n[[var flour_new = 4]]\n[[var sugar_new = (flour_new / flour_initial) * sugar_initial]]",
+      "new_symbolic_struct": "[[var flour_initial = 2]]\n[[var sugar_initial = 3]]\n[[var flour_new = 4]]\n[[var sugar_new = (flour_new / flour_initial) * sugar_initial]]\n[[question result = ['sugar_new']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,13 +36,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-301-0"
+      "id": "6.RP.A.1-301-0",
+      "original_new_symbolic_struct": "[[var flour_initial = 2]]\n[[var sugar_initial = 3]]\n[[var flour_new = 4]]\n[[var sugar_new = (flour_new / flour_initial) * sugar_initial]]",
+      "repair_note": "answer variable set to 'sugar_new' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A school band has a ratio of drums to trombones of 1 to 4. If there are 3 drums in the marching band, how many trombones are there?",
-      "new_symbolic_struct": "[[var drums = 3]]\n[[var trombone_ratio = 4]]\n[[var total_trombones = drums * trombone_ratio]]\n[[question total_trombones = ['drums', 'trombone_ratio']]]",
+      "new_symbolic_struct": "[[var drums = 3]]\n[[var trombone_ratio = 4]]\n[[var total_trombones = drums * trombone_ratio]]\n[[question result = ['total_trombones']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,13 +56,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-302-0"
+      "id": "6.RP.A.1-302-0",
+      "original_new_symbolic_struct": "[[var drums = 3]]\n[[var trombone_ratio = 4]]\n[[var total_trombones = drums * trombone_ratio]]\n[[question total_trombones = ['drums', 'trombone_ratio']]]",
+      "repair_note": "answer variable set to 'total_trombones' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 4 eggs. If you want to make a batch that uses exactly 6 cups of flour, how many eggs will you need?",
-      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var egg_ratio = 4]]\n[[var new_flour = 6]]\n[[var multiplier = new_flour / flour_ratio]]\n[[var needed_eggs = egg_ratio * multiplier]]\n[[question needed_eggs = ['flour_ratio', 'egg_ratio', 'new_flour']]]",
+      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var egg_ratio = 4]]\n[[var new_flour = 6]]\n[[var multiplier = new_flour / flour_ratio]]\n[[var needed_eggs = egg_ratio * multiplier]]\n[[question result = ['needed_eggs']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -71,13 +77,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-303-0"
+      "id": "6.RP.A.1-303-0",
+      "original_new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var egg_ratio = 4]]\n[[var new_flour = 6]]\n[[var multiplier = new_flour / flour_ratio]]\n[[var needed_eggs = egg_ratio * multiplier]]\n[[question needed_eggs = ['flour_ratio', 'egg_ratio', 'new_flour']]]",
+      "repair_note": "answer variable set to 'needed_eggs' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 1 cup of sugar. If the baker uses 6 cups of flour, how many cups of sugar should be used?",
-      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 1]]\n[[var flour_used = 6]]\n[[var sugar_needed = (flour_used / flour_ratio) * sugar_ratio]]\n[[question sugar_needed = ['flour_ratio', 'sugar_ratio', 'flour_used']]]",
+      "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 1]]\n[[var flour_used = 6]]\n[[var sugar_needed = (flour_used / flour_ratio) * sugar_ratio]]\n[[question result = ['sugar_needed']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -90,13 +98,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-304-0"
+      "id": "6.RP.A.1-304-0",
+      "original_new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 1]]\n[[var flour_used = 6]]\n[[var sugar_needed = (flour_used / flour_ratio) * sugar_ratio]]\n[[question sugar_needed = ['flour_ratio', 'sugar_ratio', 'flour_used']]]",
+      "repair_note": "answer variable set to 'sugar_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for 2 cups of flour to make 12 cookies. If you use 5 cups of flour, how many cookies can you make? Assume the ratio of flour to cookies remains constant.",
-      "new_symbolic_struct": "[[var flour_base = 2]][[var cookies_base = 12]][[var flour_new = 5]][[var k = flour_base / cookies_base]][[var cookies_new = flour_new / k]]",
+      "new_symbolic_struct": "[[var flour_base = 2]]\n[[var cookies_base = 12]]\n[[var flour_new = 5]]\n[[var k = flour_base / cookies_base]]\n[[var cookies_new = flour_new / k]]\n[[question result = ['cookies_new']]]",
       "answer": "30",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -109,7 +119,9 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-305-0"
+      "id": "6.RP.A.1-305-0",
+      "original_new_symbolic_struct": "[[var flour_base = 2]][[var cookies_base = 12]][[var flour_new = 5]][[var k = flour_base / cookies_base]][[var cookies_new = flour_new / k]]",
+      "repair_note": "answer variable set to 'cookies_new' (source format: directive)"
     }
   ],
   [
@@ -136,7 +148,7 @@
   [
     {
       "statement": "A recipe for fruit salad calls for a ratio of 2 cups of apples to 3 cups of grapes. If you want to make a batch that uses exactly 8 cups of apples, how many cups of grapes are needed? Express your answer as a decimal rounded to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var apple_ratio = 2]]\n[[var grape_ratio = 3]]\n[[var target_apples = 8]]\n[[var multiplier = target_apples / apple_ratio]]\n[[var needed_grapes = grape_ratio * multiplier]]\n[[question needed_grapes = ['apple_ratio', 'grape_ratio', 'target_apples']]]",
+      "new_symbolic_struct": "[[var apple_ratio = 2]]\n[[var grape_ratio = 3]]\n[[var target_apples = 8]]\n[[var multiplier = target_apples / apple_ratio]]\n[[var needed_grapes = grape_ratio * multiplier]]\n[[question result = ['needed_grapes']]]",
       "answer": "12.00",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -151,7 +163,9 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-307-0"
+      "id": "6.RP.A.1-307-0",
+      "original_new_symbolic_struct": "[[var apple_ratio = 2]]\n[[var grape_ratio = 3]]\n[[var target_apples = 8]]\n[[var multiplier = target_apples / apple_ratio]]\n[[var needed_grapes = grape_ratio * multiplier]]\n[[question needed_grapes = ['apple_ratio', 'grape_ratio', 'target_apples']]]",
+      "repair_note": "answer variable set to 'needed_grapes' (source format: directive)"
     }
   ],
   [
@@ -177,7 +191,7 @@
   [
     {
       "statement": "A recipe for fruit punch calls for a ratio of 3 cups of orange juice to 2 cups of apple juice. If you use 6 cups of orange juice, how many cups of apple juice are needed to keep the same ratio?",
-      "new_symbolic_struct": "[[var o = 3]]\n[[var a = 2]]\n[[var new_o = 6]]\n[[var new_a = (new_o / o) * a]]\n[[question new_a = ['o', 'a', 'new_o']]]",
+      "new_symbolic_struct": "[[var o = 3]]\n[[var a = 2]]\n[[var new_o = 6]]\n[[var new_a = (new_o / o) * a]]\n[[question result = ['new_a']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -189,13 +203,15 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-309-0"
+      "id": "6.RP.A.1-309-0",
+      "original_new_symbolic_struct": "[[var o = 3]]\n[[var a = 2]]\n[[var new_o = 6]]\n[[var new_a = (new_o / o) * a]]\n[[question new_a = ['o', 'a', 'new_o']]]",
+      "repair_note": "answer variable set to 'new_a' (source format: directive)"
     }
   ],
   [
     {
       "statement": "In a classroom survey, the ratio of students who like apples to students who like bananas is 3 to 2. If there are 15 students who like apples, how many students like bananas?",
-      "new_symbolic_struct": "[[var apple_ratio = 3]]\n[[var banana_ratio = 2]]\n[[var num_apples = 15]]\n[[var multiplier = num_apples / apple_ratio]]\n[[var num_bananas = multiplier * banana_ratio]]\n[[question num_bananas = ['num_apples', 'apple_ratio', 'banana_ratio']]]",
+      "new_symbolic_struct": "[[var apple_ratio = 3]]\n[[var banana_ratio = 2]]\n[[var num_apples = 15]]\n[[var multiplier = num_apples / apple_ratio]]\n[[var num_bananas = multiplier * banana_ratio]]\n[[question result = ['num_bananas']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -209,7 +225,9 @@
       "standard_num": "1",
       "standard": "6.RP.A.1",
       "tag": "socratic original problem",
-      "id": "6.RP.A.1-310-0"
+      "id": "6.RP.A.1-310-0",
+      "original_new_symbolic_struct": "[[var apple_ratio = 3]]\n[[var banana_ratio = 2]]\n[[var num_apples = 15]]\n[[var multiplier = num_apples / apple_ratio]]\n[[var num_bananas = multiplier * banana_ratio]]\n[[question num_bananas = ['num_apples', 'apple_ratio', 'banana_ratio']]]",
+      "repair_note": "answer variable set to 'num_bananas' (source format: directive)"
     }
   ]
 ]

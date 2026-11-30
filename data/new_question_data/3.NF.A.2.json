@@ -77,7 +77,7 @@
   [
     {
       "statement": "Mark draws a number line from 0 to 1. He marks the fraction one-fourth (1/4) on the line. Then, he marks the fraction three-fourths (3/4) on the same line. How many fourths apart are these two points on the number line?",
-      "new_symbolic_struct": "[[var denom = 4]][[var point1 = 1]][[var point2 = 3]][[var distance = point2 - point1]][[question distance = ['point1', 'point2']]]",
+      "new_symbolic_struct": "[[var denom = 4]]\n[[var point1 = 1]]\n[[var point2 = 3]]\n[[var distance = point2 - point1]]\n[[question result = ['distance']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -90,7 +90,9 @@
       "standard_num": "2",
       "standard": "3.NF.A.2",
       "tag": "socratic original problem",
-      "id": "3.NF.A.2-304-0"
+      "id": "3.NF.A.2-304-0",
+      "original_new_symbolic_struct": "[[var denom = 4]][[var point1 = 1]][[var point2 = 3]][[var distance = point2 - point1]][[question distance = ['point1', 'point2']]]",
+      "repair_note": "answer variable set to 'distance' (source format: directive)"
     }
   ],
   [
@@ -115,7 +117,7 @@
   [
     {
       "statement": "On a number line from 0 to 1, the fraction 3/4 is represented by a point. If you divide the interval from 0 to 1 into 4 equal parts, where is the point for 3/4 located? Specifically, what is the value of the point that represents adding three jumps of size 1/4 starting from 0?",
-      "new_symbolic_struct": "[[var unit_interval = 1]][[var denominator = 4]][[var numerator = 3]][[var fraction_value = numerator / denominator]][[question fraction_value = ['numerator', 'denominator']]]",
+      "new_symbolic_struct": "[[var unit_interval = 1]]\n[[var denominator = 4]]\n[[var numerator = 3]]\n[[var fraction_value = numerator / denominator]]\n[[question result = ['fraction_value']]]",
       "answer": "0.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -128,13 +130,15 @@
       "standard_num": "2",
       "standard": "3.NF.A.2",
       "tag": "socratic original problem",
-      "id": "3.NF.A.2-306-0"
+      "id": "3.NF.A.2-306-0",
+      "original_new_symbolic_struct": "[[var unit_interval = 1]][[var denominator = 4]][[var numerator = 3]][[var fraction_value = numerator / denominator]][[question fraction_value = ['numerator', 'denominator']]]",
+      "repair_note": "answer variable set to 'fraction_value' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Draw a number line from 0 to 1 divided into four equal parts. Mark the position of the fraction $\\frac{3}{4}$ on this number line and explain why that location represents $\\frac{3}{4}$.",
-      "new_symbolic_struct": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
+      "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 4]]\n[[var target_fraction = numerator / denominator]]\n[[question result = ['target_fraction']]]",
       "answer": "0.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -147,7 +151,9 @@
       "standard_num": "2",
       "standard": "3.NF.A.2",
       "tag": "socratic original problem",
-      "id": "3.NF.A.2-307-0"
+      "id": "3.NF.A.2-307-0",
+      "original_new_symbolic_struct": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
+      "repair_note": "answer variable set to 'target_fraction' (source format: directive)"
     }
   ],
   [
@@ -191,7 +197,7 @@
   [
     {
       "statement": "A number line shows points A, B, C, and D. Point A is at 0 and point B is at 1. The interval from 0 to 1 is divided into 4 equal parts. If point C is located at the third mark after 0, what fraction does point C represent? Write your answer as a numerator over a denominator.",
-      "new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question answer = ['numerator', 'denominator']]]",
+      "new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question result = ['answer']]]",
       "answer": "3/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -204,7 +210,9 @@
       "standard_num": "2",
       "standard": "3.NF.A.2",
       "tag": "socratic original problem",
-      "id": "3.NF.A.2-310-0"
+      "id": "3.NF.A.2-310-0",
+      "original_new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question answer = ['numerator', 'denominator']]]",
+      "repair_note": "answer variable set to 'answer' (source format: directive)"
     }
   ]
 ]

@@ -2,7 +2,7 @@
   [
     {
       "statement": "Sea level is represented by 0 meters. A submarine dives 150 meters below sea level, and then it ascends 75 meters. What integer represents the submarine's final position relative to sea level?",
-      "new_symbolic_struct": "[[var depth = -150]][[var ascent = 75]][[var final_pos = depth + ascent]][[question final_pos = ['depth', 'ascent']]]",
+      "new_symbolic_struct": "[[var depth = -150]]\n[[var ascent = 75]]\n[[var final_pos = depth + ascent]]\n[[question result = ['final_pos']]]",
       "answer": "-75",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-300-0"
+      "id": "6.NS.C.5-300-0",
+      "original_new_symbolic_struct": "[[var depth = -150]][[var ascent = 75]][[var final_pos = depth + ascent]][[question final_pos = ['depth', 'ascent']]]",
+      "repair_note": "answer variable set to 'final_pos' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Elevators use positive and negative numbers to show their position relative to the lobby floor (floor 0). If an elevator is on floor -3, it is 3 floors below the lobby. If it moves up to floor -1, it has moved 2 floors closer to the lobby.\n\nA submarine starts at a depth of 50 meters below sea level, which we write as -50 meters. It then rises by 15 meters and dives down by 8 meters. What is the submarine's final position relative to sea level? Express your answer using an integer.",
-      "new_symbolic_struct": "[[var start_depth = -50]]\n[[var rise_amount = 15]]\n[[var dive_amount = -8]]\n[[var intermediate_pos = start_depth + rise_amount]]\n[[var final_pos = intermediate_pos + dive_amount]]\n[[question final_pos = ['start_depth', 'rise_amount', 'dive_amount']]]",
+      "new_symbolic_struct": "[[var start_depth = -50]]\n[[var rise_amount = 15]]\n[[var dive_amount = -8]]\n[[var intermediate_pos = start_depth + rise_amount]]\n[[var final_pos = intermediate_pos + dive_amount]]\n[[question result = ['final_pos']]]",
       "answer": "-43",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,13 +37,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-301-0"
+      "id": "6.NS.C.5-301-0",
+      "original_new_symbolic_struct": "[[var start_depth = -50]]\n[[var rise_amount = 15]]\n[[var dive_amount = -8]]\n[[var intermediate_pos = start_depth + rise_amount]]\n[[var final_pos = intermediate_pos + dive_amount]]\n[[question final_pos = ['start_depth', 'rise_amount', 'dive_amount']]]",
+      "repair_note": "answer variable set to 'final_pos' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature in a freezer was -4 degrees Celsius. A heating element raises the temperature by 7 degrees. What is the final temperature? Express your answer as an integer.",
-      "new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 7]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 7]]\n[[var final_temp = initial_temp + change]]\n[[question result = ['final_temp']]]",
       "answer": "3",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -53,7 +57,9 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-302-0"
+      "id": "6.NS.C.5-302-0",
+      "original_new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 7]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "repair_note": "answer variable set to 'final_temp' (source format: directive)"
     }
   ],
   [
@@ -77,7 +83,7 @@
   [
     {
       "statement": "The temperature at the surface of a lake is -3 degrees Celsius. The temperature increases by 5 degrees, then decreases by 8 degrees, and finally increases by 12 degrees. What is the final temperature?",
-      "new_symbolic_struct": "[[var temp_start = -3]]\n[[var step1 = 5]]\n[[var step2 = -8]]\n[[var step3 = 12]]\n[[var temp_final = temp_start + step1 + step2 + step3]]\n[[question temp_final = ['temp_start', 'step1', 'step2', 'step3']]]",
+      "new_symbolic_struct": "[[var temp_start = -3]]\n[[var step1 = 5]]\n[[var step2 = -8]]\n[[var step3 = 12]]\n[[var temp_final = temp_start + step1 + step2 + step3]]\n[[question result = ['temp_final']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -89,13 +95,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-304-0"
+      "id": "6.NS.C.5-304-0",
+      "original_new_symbolic_struct": "[[var temp_start = -3]]\n[[var step1 = 5]]\n[[var step2 = -8]]\n[[var step3 = 12]]\n[[var temp_final = temp_start + step1 + step2 + step3]]\n[[question temp_final = ['temp_start', 'step1', 'step2', 'step3']]]",
+      "repair_note": "answer variable set to 'temp_final' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature in a freezer is -4 degrees Celsius. The temperature outside is +15 degrees Celsius. What is the difference between the outside temperature and the freezer temperature?",
-      "new_symbolic_struct": "[[var temp_freezer = -4]]\n[[var temp_outside = 15]]\n[[var diff = temp_outside - temp_freezer]]\n[[question diff = ['temp_freezer', 'temp_outside']]]",
+      "new_symbolic_struct": "[[var temp_freezer = -4]]\n[[var temp_outside = 15]]\n[[var diff = temp_outside - temp_freezer]]\n[[question result = ['diff']]]",
       "answer": "19",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -107,13 +115,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-305-0"
+      "id": "6.NS.C.5-305-0",
+      "original_new_symbolic_struct": "[[var temp_freezer = -4]]\n[[var temp_outside = 15]]\n[[var diff = temp_outside - temp_freezer]]\n[[question diff = ['temp_freezer', 'temp_outside']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature at 6:00 AM was -4 degrees Fahrenheit. By noon, the temperature rose to 9 degrees Fahrenheit. What is the difference in temperature between 6:00 AM and noon?",
-      "new_symbolic_struct": "[[var temp_morning = -4]]\n[[var temp_noon = 9]]\n[[var diff = temp_noon - temp_morning]]\n[[question diff = ['temp_morning', 'temp_noon']]]",
+      "new_symbolic_struct": "[[var temp_morning = -4]]\n[[var temp_noon = 9]]\n[[var diff = temp_noon - temp_morning]]\n[[question result = ['diff']]]",
       "answer": "13",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -125,13 +135,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-306-0"
+      "id": "6.NS.C.5-306-0",
+      "original_new_symbolic_struct": "[[var temp_morning = -4]]\n[[var temp_noon = 9]]\n[[var diff = temp_noon - temp_morning]]\n[[question diff = ['temp_morning', 'temp_noon']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature at 6:00 AM was -4°F. By noon, the temperature had risen by 8°F. What is the temperature at noon? Express your answer as an integer.",
-      "new_symbolic_struct": "\n[[var initial_temp = -4]]\n[[var change = 8]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 8]]\n[[var final_temp = initial_temp + change]]\n[[question result = ['final_temp']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -143,13 +155,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-307-0"
+      "id": "6.NS.C.5-307-0",
+      "original_new_symbolic_struct": "\n[[var initial_temp = -4]]\n[[var change = 8]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "repair_note": "answer variable set to 'final_temp' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature in a freezer was -4 degrees Celsius. The temperature rose by 6 degrees Celsius. What is the new temperature?",
-      "new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 6]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 6]]\n[[var final_temp = initial_temp + change]]\n[[question result = ['final_temp']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -161,13 +175,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-308-0"
+      "id": "6.NS.C.5-308-0",
+      "original_new_symbolic_struct": "[[var initial_temp = -4]]\n[[var change = 6]]\n[[var final_temp = initial_temp + change]]\n[[question final_temp = ['initial_temp', 'change']]]",
+      "repair_note": "answer variable set to 'final_temp' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature in a freezer was -4 degrees Fahrenheit. A scientist added a block of ice that raised the temperature by 3 degrees, and then placed it in a warm room where the temperature rose another 5 degrees. What is the final temperature? Show your calculation using integers.",
-      "new_symbolic_struct": "[[var start_temp = -4]]\n[[var change1 = 3]]\n[[var change2 = 5]]\n[[var final_temp = start_temp + change1 + change2]]\n[[question final_temp = ['start_temp', 'change1', 'change2']]]",
+      "new_symbolic_struct": "[[var start_temp = -4]]\n[[var change1 = 3]]\n[[var change2 = 5]]\n[[var final_temp = start_temp + change1 + change2]]\n[[question result = ['final_temp']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -180,13 +196,15 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-309-0"
+      "id": "6.NS.C.5-309-0",
+      "original_new_symbolic_struct": "[[var start_temp = -4]]\n[[var change1 = 3]]\n[[var change2 = 5]]\n[[var final_temp = start_temp + change1 + change2]]\n[[question final_temp = ['start_temp', 'change1', 'change2']]]",
+      "repair_note": "answer variable set to 'final_temp' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The temperature at noon was -3 degrees Celsius. By evening, the temperature dropped by another 5 degrees. What is the new temperature?",
-      "new_symbolic_struct": "[[var initial_temp = -3]][[var drop = 5]][[var final_temp = initial_temp - drop]][[question final_temp = ['initial_temp', 'drop']]]",
+      "new_symbolic_struct": "[[var initial_temp = -3]]\n[[var drop = 5]]\n[[var final_temp = initial_temp - drop]]\n[[question result = ['final_temp']]]",
       "answer": "-8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -199,7 +217,9 @@
       "standard_num": "5",
       "standard": "6.NS.C.5",
       "tag": "socratic original problem",
-      "id": "6.NS.C.5-310-0"
+      "id": "6.NS.C.5-310-0",
+      "original_new_symbolic_struct": "[[var initial_temp = -3]][[var drop = 5]][[var final_temp = initial_temp - drop]][[question final_temp = ['initial_temp', 'drop']]]",
+      "repair_note": "answer variable set to 'final_temp' (source format: directive)"
     }
   ]
 ]

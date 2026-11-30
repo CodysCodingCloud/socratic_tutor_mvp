@@ -61,7 +61,7 @@
   [
     {
       "statement": "Solve for x in the equation: 3x - 7 = 14",
-      "new_symbolic_struct": "[[var target_expr = \"3*x - 7\"]]\n[[var constant_term = 14]]\n[[var solution_x = (14 + 7) / 3]]\n[[question solution_x = ['target_expr', 'constant_term']]]",
+      "new_symbolic_struct": "[[var solution_x = (14 + 7) / 3]]\n[[question result = ['solution_x']]]",
       "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -74,7 +74,9 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-303-0"
+      "id": "8.EE.C.7-303-0",
+      "original_new_symbolic_struct": "[[var target_expr = \"3*x - 7\"]]\n[[var constant_term = 14]]\n[[var solution_x = (14 + 7) / 3]]\n[[question solution_x = ['target_expr', 'constant_term']]]",
+      "repair_note": "answer variable set to 'solution_x' (question target; source format: directive)"
     }
   ],
   [
@@ -136,7 +138,7 @@
   [
     {
       "statement": "Solve the linear equation for x: 3x + 5 = 20.",
-      "new_symbolic_struct": "\n[[var target_eq = '3*x + 5 = 20']]\n[[var constant_term = 5]]\n[[var coefficient_x = 3]]\n[[var right_side = 20]]\n[[var subtracted_const = right_side - constant_term]]\n[[var x_value = subtracted_const / coefficient_x]]\n[[question x_value = ['constant_term', 'coefficient_x', 'right_side']]]",
+      "new_symbolic_struct": "[[var constant_term = 5]]\n[[var coefficient_x = 3]]\n[[var right_side = 20]]\n[[var subtracted_const = right_side - constant_term]]\n[[var x_value = subtracted_const / coefficient_x]]\n[[question result = ['x_value']]]",
       "answer": "5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -149,13 +151,15 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-307-0"
+      "id": "8.EE.C.7-307-0",
+      "original_new_symbolic_struct": "\n[[var target_eq = '3*x + 5 = 20']]\n[[var constant_term = 5]]\n[[var coefficient_x = 3]]\n[[var right_side = 20]]\n[[var subtracted_const = right_side - constant_term]]\n[[var x_value = subtracted_const / coefficient_x]]\n[[question x_value = ['constant_term', 'coefficient_x', 'right_side']]]",
+      "repair_note": "answer variable set to 'x_value' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "Solve for x in the linear equation: -2x + 5 = 13.",
-      "new_symbolic_struct": "[[var target_value = 13]]\n[[var constant_term = 5]]\n[[var coefficient = -2]]\n[[var solution = (target_value - constant_term) / coefficient]]\n[[question solution = ['target_value', 'constant_term', 'coefficient']]]",
+      "new_symbolic_struct": "[[var target_value = 13]]\n[[var constant_term = 5]]\n[[var coefficient = -2]]\n[[var solution = (target_value - constant_term) / coefficient]]\n[[question result = ['solution']]]",
       "answer": "-4",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -167,7 +171,9 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-308-0"
+      "id": "8.EE.C.7-308-0",
+      "original_new_symbolic_struct": "[[var target_value = 13]]\n[[var constant_term = 5]]\n[[var coefficient = -2]]\n[[var solution = (target_value - constant_term) / coefficient]]\n[[question solution = ['target_value', 'constant_term', 'coefficient']]]",
+      "repair_note": "answer variable set to 'solution' (source format: directive)"
     }
   ],
   [

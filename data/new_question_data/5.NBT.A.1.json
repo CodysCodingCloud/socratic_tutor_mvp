@@ -59,7 +59,7 @@
   [
     {
       "statement": "In the number 4,500, what is the value of the digit 5? The digit 5 is in the hundreds place, so it represents 500. If we were to move this digit one place to the right (to the tens place), its value would be 1/10 of what it currently represents. What is the new value of the digit?",
-      "new_symbolic_struct": "[[var original_value = 500]]\n[[var factor = 1/10]]\n[[var new_value = original_value * factor]]",
+      "new_symbolic_struct": "[[var original_value = 500]]\n[[var factor = 1/10]]\n[[var new_value = original_value * factor]]\n[[question result = ['new_value']]]",
       "answer": "50",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -72,7 +72,9 @@
       "standard_num": "1",
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.1-303-0"
+      "id": "5.NBT.A.1-303-0",
+      "original_new_symbolic_struct": "[[var original_value = 500]]\n[[var factor = 1/10]]\n[[var new_value = original_value * factor]]",
+      "repair_note": "answer variable set to 'new_value' (source format: directive)"
     }
   ],
   [
@@ -97,7 +99,7 @@
   [
     {
       "statement": "In the number 452, what is the value of the digit 5? The digit 5 represents 10 times as much as it would represent in the place to its right (the ones place). What is the numerical value of the digit 5 in this specific number?",
-      "new_symbolic_struct": "[[var units_digit = 2]]\n[[var tens_digit = 5]]\n[[var hundreds_digit = 4]]\n[[var value_of_5 = tens_digit * 10]]\n[[question value_of_5 = ['tens_digit']]]",
+      "new_symbolic_struct": "[[var units_digit = 2]]\n[[var tens_digit = 5]]\n[[var hundreds_digit = 4]]\n[[var value_of_5 = tens_digit * 10]]\n[[question result = ['value_of_5']]]",
       "answer": "50",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -110,7 +112,9 @@
       "standard_num": "1",
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.1-305-0"
+      "id": "5.NBT.A.1-305-0",
+      "original_new_symbolic_struct": "[[var units_digit = 2]]\n[[var tens_digit = 5]]\n[[var hundreds_digit = 4]]\n[[var value_of_5 = tens_digit * 10]]\n[[question value_of_5 = ['tens_digit']]]",
+      "repair_note": "answer variable set to 'value_of_5' (source format: directive)"
     }
   ],
   [
@@ -153,7 +157,7 @@
   [
     {
       "statement": "In the number 452,789, consider the digit 5 in the thousands place. Compare its value to the digit 5 in a hypothetical number where it is in the ten-thousands place (e.g., 52,341). How many times greater is the value of the digit 5 in the ten-thousands place compared to the digit 5 in the thousands place?",
-      "new_symbolic_struct": "[[var digit_value_thousands = 5]]\n[[var digit_value_ten_thousands = 50]]\n[[var comparison_result = digit_value_ten_thousands / digit_value_thousands]]\n[[question comparison_result = ['digit_value_thousands', 'digit_value_ten_thousands']]]",
+      "new_symbolic_struct": "[[var digit_value_thousands = 5]]\n[[var digit_value_ten_thousands = 50]]\n[[var comparison_result = digit_value_ten_thousands / digit_value_thousands]]\n[[question result = ['comparison_result']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -166,7 +170,9 @@
       "standard_num": "1",
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.1-308-0"
+      "id": "5.NBT.A.1-308-0",
+      "original_new_symbolic_struct": "[[var digit_value_thousands = 5]]\n[[var digit_value_ten_thousands = 50]]\n[[var comparison_result = digit_value_ten_thousands / digit_value_thousands]]\n[[question comparison_result = ['digit_value_thousands', 'digit_value_ten_thousands']]]",
+      "repair_note": "answer variable set to 'comparison_result' (source format: directive)"
     }
   ],
   [
@@ -190,7 +196,7 @@
   [
     {
       "statement": "Consider the number 450. The digit '5' is in the tens place.\n\n1. What is the value of the digit '5' in this number?\n2. If you move the digit '5' to the hundreds place (creating the number 540), how many times greater does its value become compared to its original value in 450?",
-      "new_symbolic_struct": "[[var digit = 5]]\n[[var place_tens_value = digit * 10]]\n[[var place_hundreds_value = digit * 100]]\n[[var ratio = place_hundreds_value / place_tens_value]]\n[[question ratio = ['digit', 'place_tens_value', 'place_hundreds_value']]]",
+      "new_symbolic_struct": "[[var digit = 5]]\n[[var place_tens_value = digit * 10]]\n[[var place_hundreds_value = digit * 100]]\n[[var ratio = place_hundreds_value / place_tens_value]]\n[[question result = ['ratio']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -203,7 +209,9 @@
       "standard_num": "1",
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.1-310-0"
+      "id": "5.NBT.A.1-310-0",
+      "original_new_symbolic_struct": "[[var digit = 5]]\n[[var place_tens_value = digit * 10]]\n[[var place_hundreds_value = digit * 100]]\n[[var ratio = place_hundreds_value / place_tens_value]]\n[[question ratio = ['digit', 'place_tens_value', 'place_hundreds_value']]]",
+      "repair_note": "answer variable set to 'ratio' (source format: directive)"
     }
   ]
 ]

@@ -2,7 +2,7 @@
   [
     {
       "statement": "A pencil is 4 inches long. If you measure the same pencil using centimeters instead of inches, what will be the approximate length? Use the conversion that 1 inch is about 2.5 centimeters.",
-      "new_symbolic_struct": "[[var inches = 4]]\n[[var cm_per_inch = 2.5]]\n[[var total_cm = inches * cm_per_inch]]\n[[question total_cm = ['inches', 'cm_per_inch']]]",
+      "new_symbolic_struct": "[[var inches = 4]]\n[[var cm_per_inch = 2.5]]\n[[var total_cm = inches * cm_per_inch]]\n[[question result = ['total_cm']]]",
       "answer": "10",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-300-0"
+      "id": "2.MD.A.2-300-0",
+      "original_new_symbolic_struct": "[[var inches = 4]]\n[[var cm_per_inch = 2.5]]\n[[var total_cm = inches * cm_per_inch]]\n[[question total_cm = ['inches', 'cm_per_inch']]]",
+      "repair_note": "answer variable set to 'total_cm' (source format: directive)"
     }
   ],
   [
@@ -58,7 +60,7 @@
   [
     {
       "statement": "A student measures a pencil that is 15 centimeters long. The same student then measures the same pencil using inches and finds it is 6 inches long. If the student adds the two measurement values together (15 + 6), what is the total sum?",
-      "new_symbolic_struct": "[[var cm = 15]][[var in = 6]][[var sum = cm + in]][[question sum = ['cm', 'in']]]",
+      "new_symbolic_struct": "[[var cm = 15]]\n[[var in_v = 6]]\n[[var sum = cm + in_v]]\n[[question result = ['sum']]]",
       "answer": "21",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -70,13 +72,15 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-303-0"
+      "id": "2.MD.A.2-303-0",
+      "original_new_symbolic_struct": "[[var cm = 15]][[var in = 6]][[var sum = cm + in]][[question sum = ['cm', 'in']]]",
+      "repair_note": "answer variable set to 'sum' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah wants to measure the length of her pencil. First, she measures it with a ruler marked in inches and finds it is 6 inches long. Next, she measures the same pencil using a ruler marked in centimeters and finds it is 15 centimeters long. What is the difference between the two measurement values if you subtract the smaller number from the larger number?",
-      "new_symbolic_struct": "[[var inch_value = 6]][[var cm_value = 15]][[var diff = cm_value - inch_value]][[question diff = ['inch_value', 'cm_value']]]",
+      "new_symbolic_struct": "[[var inch_value = 6]]\n[[var cm_value = 15]]\n[[var diff = cm_value - inch_value]]\n[[question result = ['diff']]]",
       "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -89,13 +93,15 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-304-0"
+      "id": "2.MD.A.2-304-0",
+      "original_new_symbolic_struct": "[[var inch_value = 6]][[var cm_value = 15]][[var diff = cm_value - inch_value]][[question diff = ['inch_value', 'cm_value']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A worm is 3 inches long when measured with a ruler that has inch marks. If you measure the same worm again using a ruler that has centimeter marks, the measurement might look different because the units are different. Imagine the worm is exactly 7.5 centimeters long. What is the length of the worm in inches if we assume 1 inch equals 2.54 centimeters? Round to two decimal places.",
-      "new_symbolic_struct": "[[var cm = 7.5]]\n[[var conv_factor = 2.54]]\n[[var inches = cm / conv_factor]]\n[[question inches = ['cm', 'conv_factor']]]",
+      "new_symbolic_struct": "[[var cm = 7.5]]\n[[var conv_factor = 2.54]]\n[[var inches = cm / conv_factor]]\n[[question result = ['inches']]]",
       "answer": "2.95",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -107,7 +113,9 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-305-0"
+      "id": "2.MD.A.2-305-0",
+      "original_new_symbolic_struct": "[[var cm = 7.5]]\n[[var conv_factor = 2.54]]\n[[var inches = cm / conv_factor]]\n[[question inches = ['cm', 'conv_factor']]]",
+      "repair_note": "answer variable set to 'inches' (source format: directive)"
     }
   ],
   [
@@ -131,7 +139,7 @@
   [
     {
       "statement": "Sarah wants to measure the length of her pencil. She uses a ruler marked in inches and measures it as 6 inches. Then, she uses a ruler marked in centimeters and measures it as 15 centimeters.\n\nIf Sarah's friend asks how many times longer the measurement in centimeters is compared to the measurement in inches (treating them as raw numbers), what is the result of dividing the centimeter measurement by the inch measurement?",
-      "new_symbolic_struct": "[[var inches = 6]]\n[[var cms = 15]]\n[[var ratio = cms / inches]]\n[[question ratio = ['cms', 'inches']]]",
+      "new_symbolic_struct": "[[var inches = 6]]\n[[var cms = 15]]\n[[var ratio = cms / inches]]\n[[question result = ['ratio']]]",
       "answer": "2.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -145,13 +153,15 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-307-0"
+      "id": "2.MD.A.2-307-0",
+      "original_new_symbolic_struct": "[[var inches = 6]]\n[[var cms = 15]]\n[[var ratio = cms / inches]]\n[[question ratio = ['cms', 'inches']]]",
+      "repair_note": "answer variable set to 'ratio' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A pencil is 12 inches long. A ruler shows that the same pencil is 96 centimeters long. If you measured a bookshelf and found it to be 120 centimeters using a centimeter ruler, how many inches would your measurement be if you used an inch ruler instead? Assume the conversion rate is 1 inch = 2.54 centimeters, but for this problem, round the result to the nearest whole number after dividing by 2.5.",
-      "new_symbolic_struct": "[[var cm_pencil = 96]]\n[[var cm_bookshelf = 120]]\n[[var conversion_factor = 2.5]]\n[[var inches_bookshelf = cm_bookshelf / conversion_factor]]\n[[question inches_bookshelf = ['cm_bookshelf', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var cm_pencil = 96]]\n[[var cm_bookshelf = 120]]\n[[var conversion_factor = 2.5]]\n[[var inches_bookshelf = cm_bookshelf / conversion_factor]]\n[[question result = ['inches_bookshelf']]]",
       "answer": "48",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -164,7 +174,9 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-308-0"
+      "id": "2.MD.A.2-308-0",
+      "original_new_symbolic_struct": "[[var cm_pencil = 96]]\n[[var cm_bookshelf = 120]]\n[[var conversion_factor = 2.5]]\n[[var inches_bookshelf = cm_bookshelf / conversion_factor]]\n[[question inches_bookshelf = ['cm_bookshelf', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'inches_bookshelf' (source format: directive)"
     }
   ],
   [
@@ -188,7 +200,7 @@
   [
     {
       "statement": "Measuring a pencil with a centimeter ruler shows it is 8 cm long. Measuring the same pencil with an inch ruler shows it is 3 inches long. How many more centimeters is the measurement in centimeters than the measurement in inches?",
-      "new_symbolic_struct": "[[var c = 8]][[var i = 3]][[var diff = c - i]][[question diff = ['c', 'i']]]",
+      "new_symbolic_struct": "[[var c = 8]]\n[[var i = 3]]\n[[var diff = c - i]]\n[[question result = ['diff']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -200,7 +212,9 @@
       "standard_num": "2",
       "standard": "2.MD.A.2",
       "tag": "socratic original problem",
-      "id": "2.MD.A.2-310-0"
+      "id": "2.MD.A.2-310-0",
+      "original_new_symbolic_struct": "[[var c = 8]][[var i = 3]][[var diff = c - i]][[question diff = ['c', 'i']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ]
 ]

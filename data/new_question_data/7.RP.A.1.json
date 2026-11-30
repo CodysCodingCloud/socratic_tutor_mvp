@@ -2,7 +2,7 @@
   [
     {
       "statement": "A runner can travel $\\frac{3}{4}$ of a mile in $\\frac{1}{20}$ of an hour. At this constant speed, how many miles will the runner travel in one full hour?",
-      "new_symbolic_struct": "[[var distance_per_fraction_hour = 3/4]]\n[[var time_fraction_hour = 1/20]]\n[[var rate = distance_per_fraction_hour / time_fraction_hour]]\n[[question rate]]",
+      "new_symbolic_struct": "[[var distance_per_fraction_hour = 3/4]]\n[[var time_fraction_hour = 1/20]]\n[[var rate = distance_per_fraction_hour / time_fraction_hour]]\n[[question result = ['rate']]]",
       "answer": "15",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -17,13 +17,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-300-0"
+      "id": "7.RP.A.1-300-0",
+      "original_new_symbolic_struct": "[[var distance_per_fraction_hour = 3/4]]\n[[var time_fraction_hour = 1/20]]\n[[var rate = distance_per_fraction_hour / time_fraction_hour]]\n[[question rate]]",
+      "repair_note": "answer variable set to 'rate' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner completed a distance of $\\frac{3}{4}$ mile in $\\frac{1}{2}$ hour. At this constant rate, how many miles could the runner travel in 1 full hour? Express your answer as a simplified fraction or decimal.",
-      "new_symbolic_struct": "[[var time_given = 0.5]]\n[[var distance_given = 0.75]]\n[[var target_time = 1]]\n[[var speed = distance_given / time_given]]\n[[var answer = speed * target_time]]",
+      "new_symbolic_struct": "[[var time_given = 0.5]]\n[[var distance_given = 0.75]]\n[[var target_time = 1]]\n[[var speed = distance_given / time_given]]\n[[var answer = speed * target_time]]\n[[question result = ['answer']]]",
       "answer": "1.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -36,13 +38,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-301-0"
+      "id": "7.RP.A.1-301-0",
+      "original_new_symbolic_struct": "[[var time_given = 0.5]]\n[[var distance_given = 0.75]]\n[[var target_time = 1]]\n[[var speed = distance_given / time_given]]\n[[var answer = speed * target_time]]",
+      "repair_note": "answer variable set to 'answer' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner travels a distance of \\frac{3}{4} of a mile in \\frac{1}{8} of an hour. What is the unit rate of the runner's speed in miles per hour?",
-      "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/8]]\n[[var speed = distance / time]]\n[[question speed = ['distance', 'time']]]",
+      "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/8]]\n[[var speed = distance / time]]\n[[question result = ['speed']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -55,7 +59,9 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-302-0"
+      "id": "7.RP.A.1-302-0",
+      "original_new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/8]]\n[[var speed = distance / time]]\n[[question speed = ['distance', 'time']]]",
+      "repair_note": "answer variable set to 'speed' (source format: directive)"
     }
   ],
   [
@@ -80,7 +86,7 @@
   [
     {
       "statement": "A runner travels a distance of $\\frac{3}{4}$ of a mile in $\\frac{1}{20}$ of an hour. At this constant rate, how many miles can the runner travel in one full hour?",
-      "new_symbolic_struct": "[[var distance_fraction = 3/4]]\n[[var time_fraction = 1/20]]\n[[var rate = distance_fraction / time_fraction]]\n[[question rate = ['distance_fraction', 'time_fraction']]]",
+      "new_symbolic_struct": "[[var distance_fraction = 3/4]]\n[[var time_fraction = 1/20]]\n[[var rate = distance_fraction / time_fraction]]\n[[question result = ['rate']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -92,13 +98,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-304-0"
+      "id": "7.RP.A.1-304-0",
+      "original_new_symbolic_struct": "[[var distance_fraction = 3/4]]\n[[var time_fraction = 1/20]]\n[[var rate = distance_fraction / time_fraction]]\n[[question rate = ['distance_fraction', 'time_fraction']]]",
+      "repair_note": "answer variable set to 'rate' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3/4 cup of flour to make 2 cakes. If you want to make 5 cakes, how many cups of flour are needed? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var base_flour = 3/4]]\n[[var base_cakes = 2]]\n[[var target_cakes = 5]]\n[[var flour_per_cake = base_flour / base_cakes]]\n[[var total_flour = flour_per_cake * target_cakes]]",
+      "new_symbolic_struct": "[[var base_flour = 3/4]]\n[[var base_cakes = 2]]\n[[var target_cakes = 5]]\n[[var flour_per_cake = base_flour / base_cakes]]\n[[var total_flour = flour_per_cake * target_cakes]]\n[[question result = ['total_flour']]]",
       "answer": "15/8",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -111,13 +119,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-305-0"
+      "id": "7.RP.A.1-305-0",
+      "original_new_symbolic_struct": "[[var base_flour = 3/4]]\n[[var base_cakes = 2]]\n[[var target_cakes = 5]]\n[[var flour_per_cake = base_flour / base_cakes]]\n[[var total_flour = flour_per_cake * target_cakes]]",
+      "repair_note": "answer variable set to 'total_flour' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner travels a distance of $\\frac{3}{4}$ mile in $\\frac{1}{20}$ hour. What is the unit rate of speed in miles per hour? Express your answer as a whole number.",
-      "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/20]]\n[[var speed = distance / time]]\n[[question speed = ['distance', 'time']]]",
+      "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/20]]\n[[var speed = distance / time]]\n[[question result = ['speed']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -130,13 +140,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-306-0"
+      "id": "7.RP.A.1-306-0",
+      "original_new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/20]]\n[[var speed = distance / time]]\n[[question speed = ['distance', 'time']]]",
+      "repair_note": "answer variable set to 'speed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner travels a distance of 3/4 mile in 15 minutes. What is the unit rate of distance per minute? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"distance_miles\",\n      \"value\": \"3/4\"\n    },\n    {\n      \"name\": \"time_minutes\",\n      \"value\": \"15\"\n    },\n    {\n      \"name\": \"rate_per_minute\",\n      \"expression\": \"distance_miles / time_minutes\"\n    }\n  ],\n  \"question_target\": \"rate_per_minute\"\n}",
+      "new_symbolic_struct": "[[var distance_miles = 3/4]]\n[[var time_minutes = 15]]\n[[var rate_per_minute = distance_miles / time_minutes]]\n[[var question_target = rate_per_minute]]\n[[question result = ['question_target']]]",
       "answer": "1/20",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -149,13 +161,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-307-0"
+      "id": "7.RP.A.1-307-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"distance_miles\",\n      \"value\": \"3/4\"\n    },\n    {\n      \"name\": \"time_minutes\",\n      \"value\": \"15\"\n    },\n    {\n      \"name\": \"rate_per_minute\",\n      \"expression\": \"distance_miles / time_minutes\"\n    }\n  ],\n  \"question_target\": \"rate_per_minute\"\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies requires 3/4 cup of flour to make 6 cookies. If you want to make 9 cookies, how many cups of flour will you need? Express your answer as a fraction.",
-      "new_symbolic_struct": "[[var initial_cookies = 6]]\n[[var initial_flour = 3/4]]\n[[var target_cookies = 9]]\n[[var flour_per_cookie = initial_flour / initial_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question required_flour = ['initial_flour', 'initial_cookies', 'target_cookies']]]",
+      "new_symbolic_struct": "[[var initial_cookies = 6]]\n[[var initial_flour = 3/4]]\n[[var target_cookies = 9]]\n[[var flour_per_cookie = initial_flour / initial_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question result = ['required_flour']]]",
       "answer": "9/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -168,13 +182,15 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-308-0"
+      "id": "7.RP.A.1-308-0",
+      "original_new_symbolic_struct": "[[var initial_cookies = 6]]\n[[var initial_flour = 3/4]]\n[[var target_cookies = 9]]\n[[var flour_per_cookie = initial_flour / initial_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question required_flour = ['initial_flour', 'initial_cookies', 'target_cookies']]]",
+      "repair_note": "answer variable set to 'required_flour' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner covers a distance of $\\frac{3}{4}$ mile in $\\frac{1}{2}$ hour. At this same constant rate, how many miles will the runner cover in 2 hours?",
-      "new_symbolic_struct": "[[var d_rate = 0.75 / 0.5]]\n[[var t_target = 2]]\n[[var d_total = d_rate * t_target]]\n[[question d_total = ['d_rate', 't_target']]]",
+      "new_symbolic_struct": "[[var d_rate = 0.75 / 0.5]]\n[[var t_target = 2]]\n[[var d_total = d_rate * t_target]]\n[[question result = ['d_total']]]",
       "answer": "3",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -188,7 +204,9 @@
       "standard_num": "1",
       "standard": "7.RP.A.1",
       "tag": "socratic original problem",
-      "id": "7.RP.A.1-309-0"
+      "id": "7.RP.A.1-309-0",
+      "original_new_symbolic_struct": "[[var d_rate = 0.75 / 0.5]]\n[[var t_target = 2]]\n[[var d_total = d_rate * t_target]]\n[[question d_total = ['d_rate', 't_target']]]",
+      "repair_note": "answer variable set to 'd_total' (source format: directive)"
     }
   ],
   [

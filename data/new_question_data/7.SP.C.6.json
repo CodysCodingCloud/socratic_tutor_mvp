@@ -2,7 +2,7 @@
   [
     {
       "statement": "A bag contains 15 red marbles and 45 blue marbles. A student will randomly select one marble, record its color, and then return it to the bag. The student repeats this process many times. Based on the ratio of marbles in the bag, what is the approximate probability that the selected marble will be red? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red_marbles = 15]][[var blue_marbles = 45]][[var total_marbles = red_marbles + blue_marbles]][[var prob_red = red_marbles / total_marbles]]",
+      "new_symbolic_struct": "[[var red_marbles = 15]]\n[[var blue_marbles = 45]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var prob_red = red_marbles / total_marbles]]\n[[question result = ['prob_red']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -16,13 +16,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-300-0"
+      "id": "7.SP.C.6-300-0",
+      "original_new_symbolic_struct": "[[var red_marbles = 15]][[var blue_marbles = 45]][[var total_marbles = red_marbles + blue_marbles]][[var prob_red = red_marbles / total_marbles]]",
+      "repair_note": "answer variable set to 'prob_red' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 20 times, about how many times would you expect it to land on section A? (Use a probability of 1/4 for landing on any single section.)",
-      "new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = \"1/4\"]]\n[[var expected_count = total_spins * p_section_A]]\n[[question expected_count = ['total_spins', 'p_section_A']]]",
+      "new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = 1/4]]\n[[var expected_count = total_spins * p_section_A]]\n[[question result = ['expected_count']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,7 +37,9 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-301-0"
+      "id": "7.SP.C.6-301-0",
+      "original_new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = \"1/4\"]]\n[[var expected_count = total_spins * p_section_A]]\n[[question expected_count = ['total_spins', 'p_section_A']]]",
+      "repair_note": "answer variable set to 'expected_count' (question target; source format: directive)"
     }
   ],
   [
@@ -60,7 +64,7 @@
   [
     {
       "statement": "A spinner is divided into 10 equal sections labeled 1 through 10. If the spinner is spun once, what is the approximate probability that it will land on a number less than 5? Express your answer as a decimal.",
-      "new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question prob = ['total_outcomes', 'favorable_outcomes']]]",
+      "new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question result = ['prob']]]",
       "answer": "0.4",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -73,13 +77,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-303-0"
+      "id": "7.SP.C.6-303-0",
+      "original_new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question prob = ['total_outcomes', 'favorable_outcomes']]]",
+      "repair_note": "answer variable set to 'prob' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A spinner has four sections of equal size: Red, Blue, Green, and Yellow. If you spin the spinner once, what is the approximate probability that it will land on Red? Express your answer as a fraction.",
-      "new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question prob_fraction = ['total_sections', 'target_section']]]",
+      "new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question result = ['prob_fraction']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -94,13 +100,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-304-0"
+      "id": "7.SP.C.6-304-0",
+      "original_new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question prob_fraction = ['total_sections', 'target_section']]]",
+      "repair_note": "answer variable set to 'prob_fraction' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A bag contains 5 red marbles and 10 blue marbles. A marble is drawn at random, its color is recorded, and then it is replaced in the bag. This process is repeated 20 times. If you want to predict the approximate number of times a red marble will be drawn based on the theoretical probability, how many times would you expect a red marble to be drawn?",
-      "new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question expected_red = ['prob_red', 'trials']]]",
+      "new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question result = ['expected_red']]]",
       "answer": "6.67",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -114,13 +122,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-305-0"
+      "id": "7.SP.C.6-305-0",
+      "original_new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question expected_red = ['prob_red', 'trials']]]",
+      "repair_note": "answer variable set to 'expected_red' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 12 times. Based on this data, what is the approximate probability of landing on section B?",
-      "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
+      "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
       "answer": "0.24",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -133,13 +143,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-306-0"
+      "id": "7.SP.C.6-306-0",
+      "original_new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
+      "repair_note": "answer variable set to 'approx_prob' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A spinner has four equal sections colored Red, Blue, Green, and Yellow. A student spins the spinner 200 times and records the results: Red 48, Blue 52, Green 51, and Yellow 49. Approximate the theoretical probability of landing on Green based on these results, and predict how many times the spinner would land on Green if it were spun 100 times.",
-      "new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question prediction_100 = ['prob_green', 'total_spins']]]",
+      "new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question result = ['prediction_100']]]",
       "answer": "25.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -152,13 +164,15 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-307-0"
+      "id": "7.SP.C.6-307-0",
+      "original_new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question prediction_100 = ['prob_green', 'total_spins']]]",
+      "repair_note": "answer variable set to 'prediction_100' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 200 times, about how many times would you expect it to land on section B? Round your answer to the nearest whole number.",
-      "new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question expected_count]]",
+      "new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question result = ['expected_count']]]",
       "answer": "50",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -170,7 +184,9 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-308-0"
+      "id": "7.SP.C.6-308-0",
+      "original_new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question expected_count]]",
+      "repair_note": "answer variable set to 'expected_count' (source format: directive)"
     }
   ],
   [
@@ -195,7 +211,7 @@
   [
     {
       "statement": "A bag contains 12 red marbles and 18 blue marbles. You draw one marble at random, record its color, and then return it to the bag. If you repeat this process many times, what is the approximate probability that a red marble will be drawn? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]",
+      "new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]\n[[question result = ['probability_red']]]",
       "answer": "2/5",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -210,7 +226,9 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-310-0"
+      "id": "7.SP.C.6-310-0",
+      "original_new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]",
+      "repair_note": "answer variable set to 'probability_red' (source format: directive)"
     }
   ]
 ]

@@ -2,7 +2,7 @@
   [
     {
       "statement": "A recipe calls for 3/4 cup of chocolate chips. If you want to make a batch that is 1/2 the size of the original recipe, how many cups of chocolate chips do you need? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var scale_factor = 1/2]]\n[[var needed_amount = original_amount * scale_factor]]\n[[question needed_amount = ['original_amount', 'scale_factor']]]",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var scale_factor = 1/2]]\n[[var needed_amount = original_amount * scale_factor]]\n[[question result = ['needed_amount']]]",
       "answer": "3/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-300-0"
+      "id": "6.NS.A.1-300-0",
+      "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var scale_factor = 1/2]]\n[[var needed_amount = original_amount * scale_factor]]\n[[question needed_amount = ['original_amount', 'scale_factor']]]",
+      "repair_note": "answer variable set to 'needed_amount' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Kara has a bag of jelly beans that contains exactly 3/4 cup. She wants to share them equally among her friends, and each friend will receive exactly 1/8 cup. How many friends can receive jelly beans from Kara's bag?",
-      "new_symbolic_struct": "[[var total_jelly_beans = '3/4']][[var portion_per_friend = '1/8']][[var num_friends = total_jelly_beans / portion_per_friend]][[question num_friends = ['total_jelly_beans', 'portion_per_friend']]]",
+      "new_symbolic_struct": "[[var total_jelly_beans = 3/4]]\n[[var portion_per_friend = 1/8]]\n[[var num_friends = total_jelly_beans / portion_per_friend]]\n[[question result = ['num_friends']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,13 +36,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-301-0"
+      "id": "6.NS.A.1-301-0",
+      "original_new_symbolic_struct": "[[var total_jelly_beans = '3/4']][[var portion_per_friend = '1/8']][[var num_friends = total_jelly_beans / portion_per_friend]][[question num_friends = ['total_jelly_beans', 'portion_per_friend']]]",
+      "repair_note": "answer variable set to 'num_friends' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3/4 cup of sugar. If you want to make a batch that uses 2/5 of the original amount, how many cups of sugar do you need? Write your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 2/5]]\n[[var needed_amount = original_amount * factor]]",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 2/5]]\n[[var needed_amount = original_amount * factor]]\n[[question result = ['needed_amount']]]",
       "answer": "3/10",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -53,13 +57,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-302-0"
+      "id": "6.NS.A.1-302-0",
+      "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 2/5]]\n[[var needed_amount = original_amount * factor]]",
+      "repair_note": "answer variable set to 'needed_amount' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You are baking cookies for a bake sale. The recipe for one batch of chocolate chip cookies requires 3/4 cup of flour. You have exactly 9 cups of flour available. How many batches of cookies can you make? Express your answer as a mixed number.",
-      "new_symbolic_struct": "[[var flour_per_batch = \"3/4\"]][[var total_flour = 9]][[var batches = total_flour / flour_per_batch]][[question batches = ['flour_per_batch', 'total_flour']]]",
+      "new_symbolic_struct": "[[var flour_per_batch = 3/4]]\n[[var total_flour = 9]]\n[[var batches = total_flour / flour_per_batch]]\n[[question result = ['batches']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -72,13 +78,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-303-0"
+      "id": "6.NS.A.1-303-0",
+      "original_new_symbolic_struct": "[[var flour_per_batch = \"3/4\"]][[var total_flour = 9]][[var batches = total_flour / flour_per_batch]][[question batches = ['flour_per_batch', 'total_flour']]]",
+      "repair_note": "answer variable set to 'batches' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "You have a recipe that calls for 1/3 cup of sugar, but you want to make half as much dessert. You decide to divide the original amount of sugar (1/3 cup) by 2 to find the new amount needed. Then, you use this new amount to calculate how many total cups of sugar are needed if you were to make 5 batches of the reduced recipe. First, compute 1/3 divided by 2. Then, multiply that result by 5 to find the final amount of sugar in cups.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"original_amount\", \"value\": \"1/3\"},\n    {\"name\": \"reduction_factor\", \"value\": \"2\"},\n    {\"name\": \"num_batches\", \"value\": \"5\"},\n    {\"name\": \"reduced_amount\", \"expression\": \"original_amount / reduction_factor\"},\n    {\"name\": \"total_sugar\", \"expression\": \"reduced_amount * num_batches\"}\n  ],\n  \"question_target\": \"total_sugar\"\n}",
+      "new_symbolic_struct": "[[var original_amount = 1/3]]\n[[var reduction_factor = 2]]\n[[var num_batches = 5]]\n[[var reduced_amount = original_amount / reduction_factor]]\n[[var total_sugar = reduced_amount * num_batches]]\n[[var question_target = total_sugar]]\n[[question result = ['question_target']]]",
       "answer": "5/6",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -92,13 +100,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-304-0"
+      "id": "6.NS.A.1-304-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"original_amount\", \"value\": \"1/3\"},\n    {\"name\": \"reduction_factor\", \"value\": \"2\"},\n    {\"name\": \"num_batches\", \"value\": \"5\"},\n    {\"name\": \"reduced_amount\", \"expression\": \"original_amount / reduction_factor\"},\n    {\"name\": \"total_sugar\", \"expression\": \"reduced_amount * num_batches\"}\n  ],\n  \"question_target\": \"total_sugar\"\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3/4 cup of sugar to make one batch of cookies. If you want to make 2/3 of a batch, how much sugar do you need? Write your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var target_fraction = 2/3]]\n[[var result = base_amount * target_fraction]]",
+      "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var target_fraction = 2/3]]\n[[var result = base_amount * target_fraction]]\n[[question result = ['result']]]",
       "answer": "1/2",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -111,7 +121,9 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-305-0"
+      "id": "6.NS.A.1-305-0",
+      "original_new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var target_fraction = 2/3]]\n[[var result = base_amount * target_fraction]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
@@ -138,7 +150,7 @@
   [
     {
       "statement": "Rico has 3/4 of a gallon of paint. Each wall of his room requires exactly 1/8 of a gallon of paint to cover completely. If Rico uses all the paint he has, how many walls can he paint? Write your answer as a whole number.",
-      "new_symbolic_struct": "[[var total_paint = 3/4]]\n[[var paint_per_wall = 1/8]]\n[[var num_walls = total_paint / paint_per_wall]]\n[[question num_walls = ['total_paint', 'paint_per_wall']]]",
+      "new_symbolic_struct": "[[var total_paint = 3/4]]\n[[var paint_per_wall = 1/8]]\n[[var num_walls = total_paint / paint_per_wall]]\n[[question result = ['num_walls']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -152,7 +164,9 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-307-0"
+      "id": "6.NS.A.1-307-0",
+      "original_new_symbolic_struct": "[[var total_paint = 3/4]]\n[[var paint_per_wall = 1/8]]\n[[var num_walls = total_paint / paint_per_wall]]\n[[question num_walls = ['total_paint', 'paint_per_wall']]]",
+      "repair_note": "answer variable set to 'num_walls' (source format: directive)"
     }
   ],
   [
@@ -195,7 +209,7 @@
   [
     {
       "statement": "Sarah has a 3/4 cup of chocolate sauce. She wants to make small servings for her friends, with each serving being exactly 1/8 cup. How many servings can she make? Write your answer as a whole number or simplified fraction.",
-      "new_symbolic_struct": "[[var total_sauce = 3/4]]\n[[var serving_size = 1/8]]\n[[var num_servings = total_sauce / serving_size]]\n[[question num_servings = ['total_sauce', 'serving_size']]]",
+      "new_symbolic_struct": "[[var total_sauce = 3/4]]\n[[var serving_size = 1/8]]\n[[var num_servings = total_sauce / serving_size]]\n[[question result = ['num_servings']]]",
       "answer": "6",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -208,7 +222,9 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-310-0"
+      "id": "6.NS.A.1-310-0",
+      "original_new_symbolic_struct": "[[var total_sauce = 3/4]]\n[[var serving_size = 1/8]]\n[[var num_servings = total_sauce / serving_size]]\n[[question num_servings = ['total_sauce', 'serving_size']]]",
+      "repair_note": "answer variable set to 'num_servings' (source format: directive)"
     }
   ]
 ]

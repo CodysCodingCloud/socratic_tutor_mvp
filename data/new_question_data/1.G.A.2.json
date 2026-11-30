@@ -2,7 +2,7 @@
   [
     {
       "statement": "You have a large rectangle made of 12 small square tiles. You want to cut this rectangle into two smaller rectangles so that one has 5 tiles and the other has 7 tiles. If you stack the rectangle with 5 tiles on top of the rectangle with 7 tiles, what is the total number of tiles in the new shape? Express your answer as a whole number.",
-      "new_symbolic_struct": "[[var small_rect1_tiles = 5]]\n[[var small_rect2_tiles = 7]]\n[[var total_tiles = small_rect1_tiles + small_rect2_tiles]]\n[[question total_tiles = ['small_rect1_tiles', 'small_rect2_tiles']]]",
+      "new_symbolic_struct": "[[var small_rect1_tiles = 5]]\n[[var small_rect2_tiles = 7]]\n[[var total_tiles = small_rect1_tiles + small_rect2_tiles]]\n[[question result = ['total_tiles']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,13 +14,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-300-0"
+      "id": "1.G.A.2-300-0",
+      "original_new_symbolic_struct": "[[var small_rect1_tiles = 5]]\n[[var small_rect2_tiles = 7]]\n[[var total_tiles = small_rect1_tiles + small_rect2_tiles]]\n[[question total_tiles = ['small_rect1_tiles', 'small_rect2_tiles']]]",
+      "repair_note": "answer variable set to 'total_tiles' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have two square tiles that are each 1 unit by 1 unit. If you place them side-by-side to form a rectangle, what is the total area of the new shape? Express your answer as a whole number.",
-      "new_symbolic_struct": "[[var tile_area = 1 * 1]]\n[[var num_tiles = 2]]\n[[var total_area = tile_area * num_tiles]]\n[[question total_area]]",
+      "new_symbolic_struct": "[[var tile_area = 1 * 1]]\n[[var num_tiles = 2]]\n[[var total_area = tile_area * num_tiles]]\n[[question result = ['total_area']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -32,13 +34,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-301-0"
+      "id": "1.G.A.2-301-0",
+      "original_new_symbolic_struct": "[[var tile_area = 1 * 1]]\n[[var num_tiles = 2]]\n[[var total_area = tile_area * num_tiles]]\n[[question total_area]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A student has two identical squares. Each square has a side length of 3 units. The student places the two squares together so they share one full side to form a rectangle. What is the perimeter of this new composite rectangle?",
-      "new_symbolic_struct": "[[var side_length = 3]]\n[[var width = side_length]]\n[[var length = side_length + side_length]]\n[[var perimeter = 2 * (width + length)]]\n[[question perimeter = ['side_length']]]",
+      "new_symbolic_struct": "[[var side_length = 3]]\n[[var width = side_length]]\n[[var length = side_length + side_length]]\n[[var perimeter = 2 * (width + length)]]\n[[question result = ['perimeter']]]",
       "answer": "18",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -51,13 +55,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-302-0"
+      "id": "1.G.A.2-302-0",
+      "original_new_symbolic_struct": "[[var side_length = 3]]\n[[var width = side_length]]\n[[var length = side_length + side_length]]\n[[var perimeter = 2 * (width + length)]]\n[[question perimeter = ['side_length']]]",
+      "repair_note": "answer variable set to 'perimeter' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A student starts with a square made of 4 unit squares. She cuts out one corner to make an L-shape (which is a composite shape). Then, she adds two more unit squares to the open side of the L-shape to form a new rectangle. How many unit squares are in the final rectangle?",
-      "new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question final_total = ['start_squares', 'cut_square', 'added_squares']]]",
+      "new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question result = ['final_total']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -70,13 +76,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-303-0"
+      "id": "1.G.A.2-303-0",
+      "original_new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question final_total = ['start_squares', 'cut_square', 'added_squares']]]",
+      "repair_note": "answer variable set to 'final_total' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A student creates a composite shape by joining two squares, each with a side length of 2 units, to form a rectangle. What is the total area of this new composite rectangle?",
-      "new_symbolic_struct": "[[var side_a = 2]]\n[[var side_b = 2]]\n[[var width = side_a + side_b]]\n[[var length = side_a]]\n[[var area = width * length]]\n[[question area = ['width', 'length']]]",
+      "new_symbolic_struct": "[[var side_a = 2]]\n[[var side_b = 2]]\n[[var width = side_a + side_b]]\n[[var length = side_a]]\n[[var area = width * length]]\n[[question result = ['area']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -88,13 +96,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-304-0"
+      "id": "1.G.A.2-304-0",
+      "original_new_symbolic_struct": "[[var side_a = 2]]\n[[var side_b = 2]]\n[[var width = side_a + side_b]]\n[[var length = side_a]]\n[[var area = width * length]]\n[[question area = ['width', 'length']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A large rectangle is made by joining two smaller rectangles together. The first small rectangle has a length of 3 units and a width of 2 units. The second small rectangle has a length of 4 units and a width of 2 units. They are joined along their 2-unit sides to form a larger shape. What is the total area of the new composite shape in square units?",
-      "new_symbolic_struct": "[[var rect1_len = 3]]\n[[var rect1_wid = 2]]\n[[var rect2_len = 4]]\n[[var rect2_wid = 2]]\n[[var area1 = rect1_len * rect1_wid]]\n[[var area2 = rect2_len * rect2_wid]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+      "new_symbolic_struct": "[[var rect1_len = 3]]\n[[var rect1_wid = 2]]\n[[var rect2_len = 4]]\n[[var rect2_wid = 2]]\n[[var area1 = rect1_len * rect1_wid]]\n[[var area2 = rect2_len * rect2_wid]]\n[[var total_area = area1 + area2]]\n[[question result = ['total_area']]]",
       "answer": "14",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -108,13 +118,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-305-0"
+      "id": "1.G.A.2-305-0",
+      "original_new_symbolic_struct": "[[var rect1_len = 3]]\n[[var rect1_wid = 2]]\n[[var rect2_len = 4]]\n[[var rect2_wid = 2]]\n[[var area1 = rect1_len * rect1_wid]]\n[[var area2 = rect2_len * rect2_wid]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Rosa has a large square tile that is made by joining four smaller identical square tiles together to form a larger square. She then separates this large square back into its four smaller pieces. How many small square tiles did she have in total?",
-      "new_symbolic_struct": "[[var small_square = 1]]\n[[var count = 4 * small_square]]\n[[question count = ['small_square']]]",
+      "new_symbolic_struct": "[[var small_square = 1]]\n[[var count = 4 * small_square]]\n[[question result = ['count']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -127,13 +139,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-306-0"
+      "id": "1.G.A.2-306-0",
+      "original_new_symbolic_struct": "[[var small_square = 1]]\n[[var count = 4 * small_square]]\n[[question count = ['small_square']]]",
+      "repair_note": "answer variable set to 'count' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A composite shape is made by joining two rectangles together. One rectangle has a length of 3 units and a width of 2 units. The other rectangle has a length of 4 units and a width of 1 unit. What is the total area of the composite shape in square units?",
-      "new_symbolic_struct": "[[var rect1_len = 3]][[var rect1_width = 2]][[var rect1_area = rect1_len * rect1_width]][[var rect2_len = 4]][[var rect2_width = 1]][[var rect2_area = rect2_len * rect2_width]][[var total_area = rect1_area + rect2_area]]",
+      "new_symbolic_struct": "[[var rect1_len = 3]]\n[[var rect1_width = 2]]\n[[var rect1_area = rect1_len * rect1_width]]\n[[var rect2_len = 4]]\n[[var rect2_width = 1]]\n[[var rect2_area = rect2_len * rect2_width]]\n[[var total_area = rect1_area + rect2_area]]\n[[question result = ['total_area']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -146,13 +160,15 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-307-0"
+      "id": "1.G.A.2-307-0",
+      "original_new_symbolic_struct": "[[var rect1_len = 3]][[var rect1_width = 2]][[var rect1_area = rect1_len * rect1_width]][[var rect2_len = 4]][[var rect2_width = 1]][[var rect2_area = rect2_len * rect2_width]][[var total_area = rect1_area + rect2_area]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A square has a side length of 3 units. A rectangle has a width of 2 units and a length of 4 units. If you place these two shapes together to form one larger composite shape without overlapping, what is the total area of the new composite shape in square units?",
-      "new_symbolic_struct": "[[var side_square = 3]]\n[[var area_square = side_square * side_square]]\n[[var width_rect = 2]]\n[[var length_rect = 4]]\n[[var area_rect = width_rect * length_rect]]\n[[var total_area = area_square + area_rect]]\n[[question total_area = ['area_square', 'area_rect']]]",
+      "new_symbolic_struct": "[[var side_square = 3]]\n[[var area_square = side_square * side_square]]\n[[var width_rect = 2]]\n[[var length_rect = 4]]\n[[var area_rect = width_rect * length_rect]]\n[[var total_area = area_square + area_rect]]\n[[question result = ['total_area']]]",
       "answer": "17",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -165,7 +181,9 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-308-0"
+      "id": "1.G.A.2-308-0",
+      "original_new_symbolic_struct": "[[var side_square = 3]]\n[[var area_square = side_square * side_square]]\n[[var width_rect = 2]]\n[[var length_rect = 4]]\n[[var area_rect = width_rect * length_rect]]\n[[var total_area = area_square + area_rect]]\n[[question total_area = ['area_square', 'area_rect']]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [

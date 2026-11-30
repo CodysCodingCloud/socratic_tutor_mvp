@@ -99,7 +99,7 @@
   [
     {
       "statement": "Evaluate the absolute value of -12.8. What is the result?",
-      "new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
+      "new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question result = ['y']]]",
       "answer": "12.8",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -111,7 +111,9 @@
       "standard_num": "7",
       "standard": "6.NS.C.7",
       "tag": "socratic original problem",
-      "id": "6.NS.C.7-305-0"
+      "id": "6.NS.C.7-305-0",
+      "original_new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
+      "repair_note": "answer variable set to 'y' (source format: directive)"
     }
   ],
   [
@@ -155,7 +157,7 @@
   [
     {
       "statement": "A submarine is at sea level (0 meters). It descends 145 meters, then ascends 89 meters. What is the submarine's final position relative to sea level?",
-      "new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
+      "new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question result = ['final_position']]]",
       "answer": "-56",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -168,7 +170,9 @@
       "standard_num": "7",
       "standard": "6.NS.C.7",
       "tag": "socratic original problem",
-      "id": "6.NS.C.7-308-0"
+      "id": "6.NS.C.7-308-0",
+      "original_new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
+      "repair_note": "answer variable set to 'final_position' (source format: directive)"
     }
   ],
   [
@@ -193,7 +197,7 @@
   [
     {
       "statement": "On a number line, point A is located at -3.5 and point B is located at 1.75. What is the absolute value of the difference between the coordinates of point A and point B? In other words, calculate |A - B|. Round your answer to two decimal places.",
-      "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
+      "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]\n[[question result = ['abs_diff']]]",
       "answer": "5.25",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -207,7 +211,9 @@
       "standard_num": "7",
       "standard": "6.NS.C.7",
       "tag": "socratic original problem",
-      "id": "6.NS.C.7-310-0"
+      "id": "6.NS.C.7-310-0",
+      "original_new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
+      "repair_note": "answer variable set to 'abs_diff' (source format: directive)"
     }
   ]
 ]

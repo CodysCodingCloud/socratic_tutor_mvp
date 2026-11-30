@@ -20,7 +20,7 @@
   [
     {
       "statement": "Start with the number 10. Count forward by 3 to find a new number, then count back from that new number by 2 to find the final answer.",
-      "new_symbolic_struct": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
+      "new_symbolic_struct": "[[var start = 10]]\n[[var step_forward = 3]]\n[[var current = start + step_forward]]\n[[var step_back = 2]]\n[[var result = current - step_back]]\n[[question result = ['result']]]",
       "answer": "11",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -32,7 +32,9 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-301-0"
+      "id": "1.OA.C.5-301-0",
+      "original_new_symbolic_struct": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
@@ -74,7 +76,7 @@
   [
     {
       "statement": "Start with the number 15. Count forward by 3 to find the next number, then count forward by 2 more to find the final number. What is the final number?",
-      "new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
+      "new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question result = ['final']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -86,13 +88,15 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-304-0"
+      "id": "1.OA.C.5-304-0",
+      "original_new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
+      "repair_note": "answer variable set to 'final' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have 3 blocks. You add 5 more blocks to your pile. Then you take away 2 blocks. How many blocks do you have now?",
-      "new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
+      "new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question result = ['total']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -104,13 +108,15 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-305-0"
+      "id": "1.OA.C.5-305-0",
+      "original_new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Start with the number 8. Count forward by 1 four times to add. Then, from that result, count backward by 1 three times to subtract. What is the final number?",
-      "new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
+      "new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['result']]]",
       "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -122,13 +128,15 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-306-0"
+      "id": "1.OA.C.5-306-0",
+      "original_new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Start with the number 14. Count forward 3 numbers to find a total, then count back 2 numbers from that total to find your final number. What is your final number?",
-      "new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
+      "new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question result = ['final']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -140,13 +148,15 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-307-0"
+      "id": "1.OA.C.5-307-0",
+      "original_new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
+      "repair_note": "answer variable set to 'final' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has 8 red marbles and 5 blue marbles in a jar. She puts them all into one pile. How many marbles are there in the pile? Use addition to solve the problem.",
-      "new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
+      "new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question result = ['total_marbles']]]",
       "answer": "13",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -158,7 +168,9 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-308-0"
+      "id": "1.OA.C.5-308-0",
+      "original_new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
+      "repair_note": "answer variable set to 'total_marbles' (source format: directive)"
     }
   ],
   [
@@ -182,7 +194,7 @@
   [
     {
       "statement": "There are 8 red apples on the table. Then, 5 green apples are added to the pile. How many apples are there in total?",
-      "new_symbolic_struct": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question result = ['c']]]",
       "answer": "13",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -194,7 +206,9 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-310-0"
+      "id": "1.OA.C.5-310-0",
+      "original_new_symbolic_struct": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ]
 ]

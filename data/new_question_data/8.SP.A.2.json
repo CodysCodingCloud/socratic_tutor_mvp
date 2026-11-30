@@ -2,7 +2,7 @@
   [
     {
       "statement": "A scientist measured the height (in centimeters) of a sunflower every week for 6 weeks. The scatter plot of the data points shows a clear linear pattern. The points lie very close to a straight line described by the equation y = 2x + 10, where x represents the number of weeks and y represents the height in centimeters.\n\nIf the scientist wants to use this linear model to predict the height of the sunflower after 5 weeks, what is the predicted height according to the line?\n\nCalculate the value of y when x = 5.",
-      "new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question predicted_height = ['x', 'slope', 'intercept']]]",
+      "new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question result = ['predicted_height']]]",
       "answer": "20",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "2",
       "standard": "8.SP.A.2",
       "tag": "socratic original problem",
-      "id": "8.SP.A.2-300-0"
+      "id": "8.SP.A.2-300-0",
+      "original_new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question predicted_height = ['x', 'slope', 'intercept']]]",
+      "repair_note": "answer variable set to 'predicted_height' (source format: directive)"
     }
   ],
   [
@@ -58,7 +60,7 @@
   [
     {
       "statement": "The table below shows the number of hours spent studying (x) and the test score (y) for five students in a math class.\n\nHours Studied (x): 1, 2, 3, 4, 5\nTest Score (y): 65, 70, 75, 80, 85\n\nA student draws a straight line to model the relationship between study hours and test scores. If this line passes exactly through the points where x=1, y=65 and x=5, y=85, what is the predicted test score for a student who studies 3 hours?",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question predicted_y = ['slope', 'y1', 'x_target', 'x1']]]",
+      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question result = ['predicted_y']]]",
       "answer": "75",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -71,7 +73,9 @@
       "standard_num": "2",
       "standard": "8.SP.A.2",
       "tag": "socratic original problem",
-      "id": "8.SP.A.2-303-0"
+      "id": "8.SP.A.2-303-0",
+      "original_new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question predicted_y = ['slope', 'y1', 'x_target', 'x1']]]",
+      "repair_note": "answer variable set to 'predicted_y' (source format: directive)"
     }
   ],
   [
@@ -152,7 +156,7 @@
   [
     {
       "statement": "A researcher is studying the relationship between the number of hours a student studies per week (x) and their test score (y). Based on data collected, the researcher fits a straight line to the scatter plot of the points. The fitted line has the equation y = 5x + 60.\n\nCalculate the predicted test score for a student who studies for 8 hours in a week.",
-      "new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question y]]",
+      "new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question result = ['y']]]",
       "answer": "100",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -165,7 +169,9 @@
       "standard_num": "2",
       "standard": "8.SP.A.2",
       "tag": "socratic original problem",
-      "id": "8.SP.A.2-308-0"
+      "id": "8.SP.A.2-308-0",
+      "original_new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question y]]",
+      "repair_note": "answer variable set to 'y' (source format: directive)"
     }
   ],
   [

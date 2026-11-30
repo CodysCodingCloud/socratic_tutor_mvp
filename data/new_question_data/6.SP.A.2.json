@@ -56,7 +56,7 @@
   [
     {
       "statement": "A school surveyed 20 students about their height in inches. The data set is: {54, 55, 56, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75}. Calculate the difference between the maximum value and the minimum value in this data set to describe its spread.",
-      "new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question spread = ['min_val', 'max_val']]]",
+      "new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question result = ['spread']]]",
       "answer": "21",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -68,7 +68,9 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-303-0"
+      "id": "6.SP.A.2-303-0",
+      "original_new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question spread = ['min_val', 'max_val']]]",
+      "repair_note": "answer variable set to 'spread' (source format: directive)"
     }
   ],
   [
@@ -92,7 +94,7 @@
   [
     {
       "statement": "A student collected data on the number of minutes spent reading each day for a week: {20, 35, 40, 45, 45, 50, 60}. Calculate the mean (average) of this dataset to describe its center.",
-      "new_symbolic_struct": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
+      "new_symbolic_struct": "[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question result = ['mean_val']]]",
       "answer": "42.1428571429",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -105,7 +107,9 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-305-0"
+      "id": "6.SP.A.2-305-0",
+      "original_new_symbolic_struct": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
+      "repair_note": "answer variable set to 'mean_val' (question target; source format: directive)"
     }
   ],
   [
@@ -129,7 +133,7 @@
   [
     {
       "statement": "The heights of five students in a class are recorded as follows: 48 inches, 52 inches, 50 inches, 49 inches, and 51 inches. Calculate the mean (average) height of these five students.",
-      "new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question mean_height = ['h1', 'h2', 'h3', 'h4', 'h5']]]",
+      "new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question result = ['mean_height']]]",
       "answer": "50",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -141,13 +145,15 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-307-0"
+      "id": "6.SP.A.2-307-0",
+      "original_new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question mean_height = ['h1', 'h2', 'h3', 'h4', 'h5']]]",
+      "repair_note": "answer variable set to 'mean_height' (source format: directive)"
     }
   ],
   [
     {
       "statement": "The following data set shows the number of minutes five students spent reading last week: 45, 50, 45, 60, and 55. Find the mean (average) of this data set.",
-      "new_symbolic_struct": "[[var a = 45]][[var b = 50]][[var c = 45]][[var d = 60]][[var e = 55]][[var sum = a + b + c + d + e]][[var count = 5]][[var mean = sum / count]][[question mean = ['sum', 'count']]]",
+      "new_symbolic_struct": "[[var a = 45]]\n[[var b = 50]]\n[[var c = 45]]\n[[var d = 60]]\n[[var e = 55]]\n[[var sum = a + b + c + d + e]]\n[[var count = 5]]\n[[var mean = sum / count]]\n[[question result = ['mean']]]",
       "answer": "51",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -160,7 +166,9 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-308-0"
+      "id": "6.SP.A.2-308-0",
+      "original_new_symbolic_struct": "[[var a = 45]][[var b = 50]][[var c = 45]][[var d = 60]][[var e = 55]][[var sum = a + b + c + d + e]][[var count = 5]][[var mean = sum / count]][[question mean = ['sum', 'count']]]",
+      "repair_note": "answer variable set to 'mean' (source format: directive)"
     }
   ],
   [

@@ -2,7 +2,7 @@
   [
     {
       "statement": "A baker has 48 cookies. She gives away 12 cookies to her friends and then puts the rest into boxes that hold 6 cookies each. How many boxes does she fill? Represent the problem using an equation with a letter standing for the unknown quantity.",
-      "new_symbolic_struct": "{ \"var\": \"a\", \"var_exp\": \"(48 - 12) / 6\" }",
+      "new_symbolic_struct": "[[var var_exp = (48 - 12) / 6]]\n[[question result = ['var_exp']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,13 +14,15 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-300-0"
+      "id": "3.OA.D.8-300-0",
+      "original_new_symbolic_struct": "{ \"var\": \"a\", \"var_exp\": \"(48 - 12) / 6\" }",
+      "repair_note": "answer variable set to 'var_exp' (last calculated variable; source format: json)"
     }
   ],
   [
     {
       "statement": "Sarah has 24 stickers. She gives 8 stickers to her friend and then buys 10 more stickers. How many stickers does Sarah have now? Represent the problem using an equation where x is the number of stickers Sarah has at the end.",
-      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 10]]\n[[var final = initial - given_away + bought]]\n[[question final = ['initial', 'given_away', 'bought']]]",
+      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 10]]\n[[var final = initial - given_away + bought]]\n[[question result = ['final']]]",
       "answer": "26",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -33,7 +35,9 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-301-0"
+      "id": "3.OA.D.8-301-0",
+      "original_new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 10]]\n[[var final = initial - given_away + bought]]\n[[question final = ['initial', 'given_away', 'bought']]]",
+      "repair_note": "answer variable set to 'final' (source format: directive)"
     }
   ],
   [
@@ -57,7 +61,7 @@
   [
     {
       "statement": "Sarah has 15 stickers. Her friend gives her a pack of 8 more stickers, and then she trades 4 of them to another student. How many stickers does Sarah have now? Represent this problem using an equation with a letter standing for the unknown quantity.",
-      "new_symbolic_struct": "[[var initial = 15]][[var received = 8]][[var traded = 4]][[var x = initial + received - traded]][[question x = ['initial', 'received', 'traded']]]",
+      "new_symbolic_struct": "[[var initial = 15]]\n[[var received = 8]]\n[[var traded = 4]]\n[[var x = initial + received - traded]]\n[[question result = ['x']]]",
       "answer": "19",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -69,7 +73,9 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-303-0"
+      "id": "3.OA.D.8-303-0",
+      "original_new_symbolic_struct": "[[var initial = 15]][[var received = 8]][[var traded = 4]][[var x = initial + received - traded]][[question x = ['initial', 'received', 'traded']]]",
+      "repair_note": "answer variable set to 'x' (source format: directive)"
     }
   ],
   [
@@ -93,7 +99,7 @@
   [
     {
       "statement": "Sarah has 24 stickers. She gives 8 stickers to her friend and then buys a pack of 15 more stickers. How many stickers does Sarah have now? Represent this problem using an equation with a letter standing for the unknown quantity.",
-      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 15]]\n[[var x = 'unknown']]\n[[var equation = initial - given_away + bought]]\n[[question result = ['initial', 'given_away', 'bought']]]",
+      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 15]]\n[[var equation = initial - given_away + bought]]\n[[question result = ['equation']]]",
       "answer": "31",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -105,13 +111,15 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-305-0"
+      "id": "3.OA.D.8-305-0",
+      "original_new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 15]]\n[[var x = 'unknown']]\n[[var equation = initial - given_away + bought]]\n[[question result = ['initial', 'given_away', 'bought']]]",
+      "repair_note": "answer variable set to 'equation' (last calculated variable; source format: directive)"
     }
   ],
   [
     {
       "statement": "Emma has 42 stickers. She gives 15 stickers to her friend and then buys a new pack of 20 stickers. How many stickers does Emma have now? Represent this problem using an equation with a letter standing for the unknown quantity.",
-      "new_symbolic_struct": "[[var start = 42]]\n[[var give_away = 15]]\n[[var buy_new = 20]]\n[[var total = start - give_away + buy_new]]\n[[question total = ['start', 'give_away', 'buy_new']]]",
+      "new_symbolic_struct": "[[var start = 42]]\n[[var give_away = 15]]\n[[var buy_new = 20]]\n[[var total = start - give_away + buy_new]]\n[[question result = ['total']]]",
       "answer": "47",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -124,13 +132,15 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-306-0"
+      "id": "3.OA.D.8-306-0",
+      "original_new_symbolic_struct": "[[var start = 42]]\n[[var give_away = 15]]\n[[var buy_new = 20]]\n[[var total = start - give_away + buy_new]]\n[[question total = ['start', 'give_away', 'buy_new']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Liam has 24 stickers. He gives 8 stickers to his best friend and then buys a new pack of 12 stickers. How many stickers does Liam have now? Represent this problem using an equation with a letter for the unknown quantity.",
-      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 12]]\n[[var x = (initial - given_away) + bought]]\n[[question x = ['initial', 'given_away', 'bought']]]",
+      "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 12]]\n[[var x = (initial - given_away) + bought]]\n[[question result = ['x']]]",
       "answer": "28",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -142,13 +152,15 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-307-0"
+      "id": "3.OA.D.8-307-0",
+      "original_new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 8]]\n[[var bought = 12]]\n[[var x = (initial - given_away) + bought]]\n[[question x = ['initial', 'given_away', 'bought']]]",
+      "repair_note": "answer variable set to 'x' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A baker made 45 cupcakes. She sold 12 to a school and then bought 8 more from a supplier. How many cupcakes does she have now? Represent this problem using an equation with a letter standing for the unknown quantity.",
-      "new_symbolic_struct": "[[var initial_cupcakes = 45]]\n[[var sold_cupcakes = 12]]\n[[var bought_cupcakes = 8]]\n[[var x = unknown_quantity]]\n[[var expression = initial_cupcakes - sold_cupcakes + bought_cupcakes]]\n[[question x = ['expression']]]",
+      "new_symbolic_struct": "[[var initial_cupcakes = 45]]\n[[var sold_cupcakes = 12]]\n[[var bought_cupcakes = 8]]\n[[var expression = initial_cupcakes - sold_cupcakes + bought_cupcakes]]\n[[question result = ['expression']]]",
       "answer": "41",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -160,13 +172,15 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-308-0"
+      "id": "3.OA.D.8-308-0",
+      "original_new_symbolic_struct": "[[var initial_cupcakes = 45]]\n[[var sold_cupcakes = 12]]\n[[var bought_cupcakes = 8]]\n[[var x = unknown_quantity]]\n[[var expression = initial_cupcakes - sold_cupcakes + bought_cupcakes]]\n[[question x = ['expression']]]",
+      "repair_note": "answer variable set to 'expression' (question dependency; source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has 15 stickers. She gives 6 stickers to her friend and then buys a pack of 8 more stickers. How many stickers does Sarah have now? Write an equation using x to represent the number of stickers she has.",
-      "new_symbolic_struct": "[[var initial = 15]]\n[[var given = 6]]\n[[var bought = 8]]\n[[var result = initial - given + bought]]\n[[question result = ['initial', 'given', 'bought']]]",
+      "new_symbolic_struct": "[[var initial = 15]]\n[[var given = 6]]\n[[var bought = 8]]\n[[var result = initial - given + bought]]\n[[question result = ['result']]]",
       "answer": "17",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -179,7 +193,9 @@
       "standard_num": "8",
       "standard": "3.OA.D.8",
       "tag": "socratic original problem",
-      "id": "3.OA.D.8-309-0"
+      "id": "3.OA.D.8-309-0",
+      "original_new_symbolic_struct": "[[var initial = 15]]\n[[var given = 6]]\n[[var bought = 8]]\n[[var result = initial - given + bought]]\n[[question result = ['initial', 'given', 'bought']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [

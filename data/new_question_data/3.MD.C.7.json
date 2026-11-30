@@ -22,7 +22,7 @@
   [
     {
       "statement": "A rectangular garden has a length of 5 meters and a width of 4 meters. What is the total area of the garden in square meters?",
-      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,13 +35,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-301-0"
+      "id": "3.MD.C.7-301-0",
+      "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a length of 4 meters and a width of 3 meters. Find the area of the rectangle by multiplying the length by the width.",
-      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -53,7 +55,9 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-302-0"
+      "id": "3.MD.C.7-302-0",
+      "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
@@ -97,7 +101,7 @@
   [
     {
       "statement": "A rectangle has a length of 5 units and a width of 4 units. Another rectangle has a length of 3 units and a width of 2 units. What is the total area of both rectangles combined?",
-      "new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+      "new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question result = ['total_area']]]",
       "answer": "26",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -110,13 +114,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-305-0"
+      "id": "3.MD.C.7-305-0",
+      "original_new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle is made by putting together two identical squares. Each square has a side length of 5 units. What is the total area of the rectangle in square units?",
-      "new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question total_area = ['side', 'count']]]",
+      "new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question result = ['total_area']]]",
       "answer": "50",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -128,13 +134,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-306-0"
+      "id": "3.MD.C.7-306-0",
+      "original_new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question total_area = ['side', 'count']]]",
+      "repair_note": "answer variable set to 'total_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a length of 5 units and a width of 3 units. If you add a 2-unit wide strip to the side of this rectangle, what is the total area of the new larger shape? Assume the original rectangle and the added strip form one combined rectangle.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var strip_width = 2]]\n[[var total_length = length + strip_width]]\n[[var area = total_length * width]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
       "answer": "21",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -147,13 +155,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-307-0"
+      "id": "3.MD.C.7-307-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
     {
       "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. A square flower bed inside the garden has a side length of 2 meters. What is the area of the part of the garden that is not covered by the flower bed? Explain how you used multiplication to find the areas.",
-      "new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question area_remaining = ['length_garden', 'width_garden', 'side_square']]]",
+      "new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question result = ['area_remaining']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -166,13 +176,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-308-0"
+      "id": "3.MD.C.7-308-0",
+      "original_new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question area_remaining = ['length_garden', 'width_garden', 'side_square']]]",
+      "repair_note": "answer variable set to 'area_remaining' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle has a length of 5 meters and a width of 4 meters. If you add a 2-meter wide section to the side of the rectangle, creating a larger combined rectangle with the same total length of 5 meters, what is the new total area? Explain your answer by showing how you used addition.",
-      "new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question area = ['length', 'width1', 'added_width']]]",
+      "new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question result = ['area']]]",
       "answer": "30",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -186,7 +198,9 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-309-0"
+      "id": "3.MD.C.7-309-0",
+      "original_new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question area = ['length', 'width1', 'added_width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [

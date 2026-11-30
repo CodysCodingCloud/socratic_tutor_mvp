@@ -2,7 +2,7 @@
   [
     {
       "statement": "Sarah uses a protractor to draw an angle that measures exactly 45 degrees. She then adds another segment to create a second adjacent angle measuring 30 degrees. What is the total measure of the combined angle formed by these two adjacent angles?",
-      "new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 30]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+      "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = 30]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
       "answer": "75",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -14,7 +14,9 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-300-0"
+      "id": "4.MD.C.6-300-0",
+      "original_new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 30]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+      "repair_note": "answer variable set to 'total_angle' (source format: directive)"
     }
   ],
   [
@@ -38,7 +40,7 @@
   [
     {
       "statement": "A student uses a protractor to draw an angle. The measure of the angle is 125 degrees. If the student then draws a second angle that is 30 degrees less than the first angle, what is the measure of the second angle in degrees?",
-      "new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question angle2 = ['angle1', 'difference']]]",
+      "new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question result = ['angle2']]]",
       "answer": "95",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -51,7 +53,9 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-302-0"
+      "id": "4.MD.C.6-302-0",
+      "original_new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question angle2 = ['angle1', 'difference']]]",
+      "repair_note": "answer variable set to 'angle2' (source format: directive)"
     }
   ],
   [
@@ -93,7 +97,7 @@
   [
     {
       "statement": "A student measures an angle with a protractor and finds it is 45 degrees. She then sketches a second angle that is twice as large as the first angle. What is the measure of the second angle in degrees?",
-      "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question angle2 = ['angle1']]]",
+      "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question result = ['angle2']]]",
       "answer": "90",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -105,7 +109,9 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-305-0"
+      "id": "4.MD.C.6-305-0",
+      "original_new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question angle2 = ['angle1']]]",
+      "repair_note": "answer variable set to 'angle2' (source format: directive)"
     }
   ],
   [
@@ -130,7 +136,7 @@
   [
     {
       "statement": "A student uses a protractor to measure an angle. The angle measures 45 degrees. Another angle is drawn that measures 90 degrees. What is the sum of these two angles in degrees?",
-      "new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 90]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+      "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = 90]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
       "answer": "135",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -142,13 +148,15 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-307-0"
+      "id": "4.MD.C.6-307-0",
+      "original_new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 90]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+      "repair_note": "answer variable set to 'total_angle' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A student needs to draw an angle that measures exactly 45 degrees. If the student starts with a ray pointing straight up (0 degrees) and rotates it clockwise, they pass the 30-degree mark. How many more degrees must they rotate past the 30-degree mark to reach their goal of 45 degrees?",
-      "new_symbolic_struct": "[[var start_angle = 30]][[var target_angle = 45]][[var additional_rotation = target_angle - start_angle]][[question additional_rotation]]",
+      "new_symbolic_struct": "[[var start_angle = 30]]\n[[var target_angle = 45]]\n[[var additional_rotation = target_angle - start_angle]]\n[[question result = ['additional_rotation']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -161,7 +169,9 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-308-0"
+      "id": "4.MD.C.6-308-0",
+      "original_new_symbolic_struct": "[[var start_angle = 30]][[var target_angle = 45]][[var additional_rotation = target_angle - start_angle]][[question additional_rotation]]",
+      "repair_note": "answer variable set to 'additional_rotation' (source format: directive)"
     }
   ],
   [
@@ -185,7 +195,7 @@
   [
     {
       "statement": "A student draws an angle that measures exactly 75 degrees. If the student adds another angle of 40 degrees to it, what is the total measure of the new combined angle in degrees?",
-      "new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question total_angle = ['angle1', 'angle2']]]",
+      "new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
       "answer": "115",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -198,7 +208,9 @@
       "standard_num": "6",
       "standard": "4.MD.C.6",
       "tag": "socratic original problem",
-      "id": "4.MD.C.6-310-0"
+      "id": "4.MD.C.6-310-0",
+      "original_new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question total_angle = ['angle1', 'angle2']]]",
+      "repair_note": "answer variable set to 'total_angle' (source format: directive)"
     }
   ]
 ]

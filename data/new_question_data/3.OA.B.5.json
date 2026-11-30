@@ -2,7 +2,7 @@
   [
     {
       "statement": "Use the property of multiplication that allows you to regroup numbers to find the product. If there are 4 boxes, and each box contains 5 bags of apples, with each bag containing 2 apples, how many apples are there in total? Show your work by first multiplying 4 times 5, then multiplying that result by 2.",
-      "new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question total_apples = ['intermediate_product', 'apples_per_bag']]]",
+      "new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question result = ['total_apples']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -16,13 +16,15 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-300-0"
+      "id": "3.OA.B.5-300-0",
+      "original_new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question total_apples = ['intermediate_product', 'apples_per_bag']]]",
+      "repair_note": "answer variable set to 'total_apples' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Use the property of multiplication that allows you to regroup factors to find the product: (2 \\times 3) \\times 4 = 2 \\times (\\square \\times 4). What number belongs in the square?",
-      "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question right_missing = ['a', 'b', 'c']]]",
+      "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question result = ['right_missing']]]",
       "answer": "3",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,7 +37,9 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-301-0"
+      "id": "3.OA.B.5-301-0",
+      "original_new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question right_missing = ['a', 'b', 'c']]]",
+      "repair_note": "answer variable set to 'right_missing' (source format: directive)"
     }
   ],
   [
@@ -60,7 +64,7 @@
   [
     {
       "statement": "A school library has 4 boxes of books. Each box contains 6 books. If the librarian opens all the boxes, how many books will there be in total? Use multiplication to solve.",
-      "new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question total_books = ['boxes', 'books_per_box']]]",
+      "new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question result = ['total_books']]]",
       "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -73,7 +77,9 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-303-0"
+      "id": "3.OA.B.5-303-0",
+      "original_new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question total_books = ['boxes', 'books_per_box']]]",
+      "repair_note": "answer variable set to 'total_books' (source format: directive)"
     }
   ],
   [
@@ -98,7 +104,7 @@
   [
     {
       "statement": "Maria has 4 boxes of crayons. Each box contains 6 crayons. She wants to share them equally among her friends so that each friend gets exactly 24 crayons. How many friends can she give the crayons to? To solve this, first calculate the total number of crayons Maria has by multiplying the number of boxes by the number of crayons in each box. Then, divide the total number of crayons by the number of crayons each friend receives.",
-      "new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question num_friends = ['boxes', 'per_box', 'crayons_per_friend']]]",
+      "new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question result = ['num_friends']]]",
       "answer": "1",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -111,7 +117,9 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-305-0"
+      "id": "3.OA.B.5-305-0",
+      "original_new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question num_friends = ['boxes', 'per_box', 'crayons_per_friend']]]",
+      "repair_note": "answer variable set to 'num_friends' (source format: directive)"
     }
   ],
   [
@@ -135,7 +143,7 @@
   [
     {
       "statement": "The number 24 can be written as a product of two factors. If one factor is 4, what is the other factor? Use multiplication to check your answer.",
-      "new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]",
+      "new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]\n[[question result = ['target_factor']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -147,7 +155,9 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-307-0"
+      "id": "3.OA.B.5-307-0",
+      "original_new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]",
+      "repair_note": "answer variable set to 'target_factor' (source format: directive)"
     }
   ],
   [
@@ -191,7 +201,7 @@
   [
     {
       "statement": "A school has two boxes of pencils. The first box contains 12 pencils, and the second box contains 8 pencils. How many pencils are there in total?",
-      "new_symbolic_struct": "[[var box1 = 12]][[var box2 = 8]][[var total = box1 + box2]][[question total = ['box1', 'box2']]]",
+      "new_symbolic_struct": "[[var box1 = 12]]\n[[var box2 = 8]]\n[[var total = box1 + box2]]\n[[question result = ['total']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -203,7 +213,9 @@
       "standard_num": "5",
       "standard": "3.OA.B.5",
       "tag": "socratic original problem",
-      "id": "3.OA.B.5-310-0"
+      "id": "3.OA.B.5-310-0",
+      "original_new_symbolic_struct": "[[var box1 = 12]][[var box2 = 8]][[var total = box1 + box2]][[question total = ['box1', 'box2']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ]
 ]

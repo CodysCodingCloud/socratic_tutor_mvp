@@ -22,7 +22,7 @@
   [
     {
       "statement": "You have a number made of 1 ten-block and 4 one-blocks. If you separate the ones from the ten, how many total blocks do you have in the group of ones? Record your answer as an equation in the form: 14 = 10 + [?] .",
-      "new_symbolic_struct": "[[var total_number = 14]]\n[[var tens = 10]]\n[[var ones = total_number - tens]]\n[[question target = ['total_number', 'tens', 'ones']]]",
+      "new_symbolic_struct": "[[var total_number = 14]]\n[[var tens = 10]]\n[[var ones = total_number - tens]]\n[[question result = ['ones']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,13 +34,15 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-301-0"
+      "id": "K.NBT.A.1-301-0",
+      "original_new_symbolic_struct": "[[var total_number = 14]]\n[[var tens = 10]]\n[[var ones = total_number - tens]]\n[[question target = ['total_number', 'tens', 'ones']]]",
+      "repair_note": "answer variable set to 'ones' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Count the objects in the equation to find the missing number. If you have one group of ten blocks and eight single blocks, how many blocks do you have in total? Write the equation that shows this: 10 + [?] = [total].",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"tens\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"expression\": \"8\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"tens + ones\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"question_dependencies\": [\"tens\", \"ones\"]\n}",
+      "new_symbolic_struct": "[[var tens = 10]]\n[[var ones = 8]]\n[[var total = tens + ones]]\n[[var question_target = total]]\n[[question result = ['question_target']]]",
       "answer": "18",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,7 +54,9 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-302-0"
+      "id": "K.NBT.A.1-302-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"tens\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"ones\",\n      \"expression\": \"8\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"tens + ones\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"question_dependencies\": [\"tens\", \"ones\"]\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
@@ -95,7 +99,7 @@
   [
     {
       "statement": "A box contains a group of 10 red blocks and a separate group of 5 blue blocks. If you put all the blocks together to make one big pile, how many blocks are there in total? Write the equation that shows the number as ten ones plus some more ones.",
-      "new_symbolic_struct": "[[var tens = 10]]\n[[var ones = 5]]\n[[var total = tens + ones]]\n[[question total = ['tens', 'ones']]]",
+      "new_symbolic_struct": "[[var tens = 10]]\n[[var ones = 5]]\n[[var total = tens + ones]]\n[[question result = ['total']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -107,13 +111,15 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-305-0"
+      "id": "K.NBT.A.1-305-0",
+      "original_new_symbolic_struct": "[[var tens = 10]]\n[[var ones = 5]]\n[[var total = tens + ones]]\n[[question total = ['tens', 'ones']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have 15 blocks. You want to show that this number is made of one group of ten and some extra ones. If you build one tower of 10 blocks, how many individual blocks are left over? Write your answer as an addition equation like 15 = 10 + ?",
-      "new_symbolic_struct": "[[var total_blocks = 15]]\n[[var ten_group = 10]]\n[[var extra_ones = total_blocks - ten_group]]\n[[question extra_ones = ['total_blocks', 'ten_group']]]",
+      "new_symbolic_struct": "[[var total_blocks = 15]]\n[[var ten_group = 10]]\n[[var extra_ones = total_blocks - ten_group]]\n[[question result = ['extra_ones']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -125,13 +131,15 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-306-0"
+      "id": "K.NBT.A.1-306-0",
+      "original_new_symbolic_struct": "[[var total_blocks = 15]]\n[[var ten_group = 10]]\n[[var extra_ones = total_blocks - ten_group]]\n[[question extra_ones = ['total_blocks', 'ten_group']]]",
+      "repair_note": "answer variable set to 'extra_ones' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have a group of 15 blocks. You separate these blocks into one group of 10 blocks and another group of some number of blocks. How many blocks are in the second group? Write your answer as an addition equation that shows how 15 is made.",
-      "new_symbolic_struct": "[[var total = 15]]\n[[var tens_group = 10]]\n[[var ones_group = total - tens_group]]\n[[question result = ['total', 'tens_group']]]",
+      "new_symbolic_struct": "[[var total = 15]]\n[[var tens_group = 10]]\n[[var ones_group = total - tens_group]]\n[[question result = ['ones_group']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -143,7 +151,9 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-307-0"
+      "id": "K.NBT.A.1-307-0",
+      "original_new_symbolic_struct": "[[var total = 15]]\n[[var tens_group = 10]]\n[[var ones_group = total - tens_group]]\n[[question result = ['total', 'tens_group']]]",
+      "repair_note": "answer variable set to 'ones_group' (source format: directive)"
     }
   ],
   [
@@ -167,7 +177,7 @@
   [
     {
       "statement": "Write an equation to show that 16 ones can be grouped into one group of ten ones and a remaining group of ones. How many ones are in the remaining group? Record your thinking with an equation like 16 = 10 + ?.",
-      "new_symbolic_struct": "[[var total_ones = 16]][[var tens_group = 10]][[var ones_remainder = total_ones - tens_group]][[question answer = ['total_ones', 'tens_group']]]",
+      "new_symbolic_struct": "[[var total_ones = 16]]\n[[var tens_group = 10]]\n[[var ones_remainder = total_ones - tens_group]]\n[[question result = ['ones_remainder']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -179,7 +189,9 @@
       "standard_num": "1",
       "standard": "K.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "K.NBT.A.1-309-0"
+      "id": "K.NBT.A.1-309-0",
+      "original_new_symbolic_struct": "[[var total_ones = 16]][[var tens_group = 10]][[var ones_remainder = total_ones - tens_group]][[question answer = ['total_ones', 'tens_group']]]",
+      "repair_note": "answer variable set to 'ones_remainder' (source format: directive)"
     }
   ],
   [

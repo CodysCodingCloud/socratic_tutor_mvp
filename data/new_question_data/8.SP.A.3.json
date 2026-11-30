@@ -75,7 +75,7 @@
   [
     {
       "statement": "A study found a linear relationship between the number of hours students studied for a test (h) and their score on the test (s). The equation modeling this relationship is s = 50 + 8h. If a student studies for 2.5 hours, what is their predicted test score?\n\nNote: In the equation s = 50 + 8h, the value 50 represents the predicted score if a student studies for 0 hours, and the value 8 represents the increase in score for each additional hour of study.",
-      "new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question score = ['intercept', 'slope', 'hours']]]",
+      "new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question result = ['score']]]",
       "answer": "70",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -89,7 +89,9 @@
       "standard_num": "3",
       "standard": "8.SP.A.3",
       "tag": "socratic original problem",
-      "id": "8.SP.A.3-304-0"
+      "id": "8.SP.A.3-304-0",
+      "original_new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question score = ['intercept', 'slope', 'hours']]]",
+      "repair_note": "answer variable set to 'score' (source format: directive)"
     }
   ],
   [
@@ -114,7 +116,7 @@
   [
     {
       "statement": "A science teacher models the relationship between the temperature outside (in degrees Fahrenheit) and the number of people wearing hats in a park. The linear model for this data is given by the equation y = -2.5x + 45, where x represents the temperature and y represents the number of people wearing hats.\n\nIf the temperature drops to 10 degrees Fahrenheit, how many people are predicted to be wearing hats according to the model? Round your answer to the nearest whole person.",
-      "new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]",
+      "new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]\n[[question result = ['y']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -127,7 +129,9 @@
       "standard_num": "3",
       "standard": "8.SP.A.3",
       "tag": "socratic original problem",
-      "id": "8.SP.A.3-306-0"
+      "id": "8.SP.A.3-306-0",
+      "original_new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]",
+      "repair_note": "answer variable set to 'y' (source format: directive)"
     }
   ],
   [

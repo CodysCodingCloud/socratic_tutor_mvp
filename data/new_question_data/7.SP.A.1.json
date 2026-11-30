@@ -132,7 +132,7 @@
   [
     {
       "statement": "A school principal wants to estimate the average number of hours students spend on homework each week. She randomly selects 20 students from different grade levels and finds that their total combined homework time is 140 hours. If the sample is representative of the entire student body, what is the estimated average number of hours per student for the whole school population?",
-      "new_symbolic_struct": "[[var total_hours = 140]]\n[[var sample_size = 20]]\n[[var average_hours = total_hours / sample_size]]\n[[question average_hours = ['total_hours', 'sample_size']]]",
+      "new_symbolic_struct": "[[var total_hours = 140]]\n[[var sample_size = 20]]\n[[var average_hours = total_hours / sample_size]]\n[[question result = ['average_hours']]]",
       "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -145,13 +145,15 @@
       "standard_num": "1",
       "standard": "7.SP.A.1",
       "tag": "socratic original problem",
-      "id": "7.SP.A.1-307-0"
+      "id": "7.SP.A.1-307-0",
+      "original_new_symbolic_struct": "[[var total_hours = 140]]\n[[var sample_size = 20]]\n[[var average_hours = total_hours / sample_size]]\n[[question average_hours = ['total_hours', 'sample_size']]]",
+      "repair_note": "answer variable set to 'average_hours' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A school principal wants to know the favorite subject among all 800 students. She takes a random sample of 40 students and finds that 12 of them prefer Math. If the sample is representative, about how many students in the entire population would be expected to prefer Math?",
-      "new_symbolic_struct": "[[var total_population = 800]]\n[[var sample_size = 40]]\n[[var math_sample_count = 12]]\n[[var math_sample_rate = math_sample_count / sample_size]]\n[[var estimated_total = total_population * math_sample_rate]]\n[[question estimated_total = ['total_population', 'sample_size', 'math_sample_count']]]",
+      "new_symbolic_struct": "[[var total_population = 800]]\n[[var sample_size = 40]]\n[[var math_sample_count = 12]]\n[[var math_sample_rate = math_sample_count / sample_size]]\n[[var estimated_total = total_population * math_sample_rate]]\n[[question result = ['estimated_total']]]",
       "answer": "240",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -164,7 +166,9 @@
       "standard_num": "1",
       "standard": "7.SP.A.1",
       "tag": "socratic original problem",
-      "id": "7.SP.A.1-308-0"
+      "id": "7.SP.A.1-308-0",
+      "original_new_symbolic_struct": "[[var total_population = 800]]\n[[var sample_size = 40]]\n[[var math_sample_count = 12]]\n[[var math_sample_rate = math_sample_count / sample_size]]\n[[var estimated_total = total_population * math_sample_rate]]\n[[question estimated_total = ['total_population', 'sample_size', 'math_sample_count']]]",
+      "repair_note": "answer variable set to 'estimated_total' (source format: directive)"
     }
   ],
   [

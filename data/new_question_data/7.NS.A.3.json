@@ -2,7 +2,7 @@
   [
     {
       "statement": "A student owes $12 to a friend and then earns $8.50 from a chore. If she uses this money to pay off part of her debt, what is her remaining debt? Represent the debt as a negative number.",
-      "new_symbolic_struct": "[[var debt = -12]][[var earnings = 8.5]][[var remaining_debt = debt + earnings]][[question remaining_debt = ['debt', 'earnings']]]",
+      "new_symbolic_struct": "[[var debt = -12]]\n[[var earnings = 8.5]]\n[[var remaining_debt = debt + earnings]]\n[[question result = ['remaining_debt']]]",
       "answer": "-3.5",
       "answer_type": "Rational Number",
       "accepted_answer_types": [
@@ -17,7 +17,9 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-300-0"
+      "id": "7.NS.A.3-300-0",
+      "original_new_symbolic_struct": "[[var debt = -12]][[var earnings = 8.5]][[var remaining_debt = debt + earnings]][[question remaining_debt = ['debt', 'earnings']]]",
+      "repair_note": "answer variable set to 'remaining_debt' (source format: directive)"
     }
   ],
   [
@@ -62,7 +64,7 @@
   [
     {
       "statement": "A bakery uses 3/4 cup of sugar for every batch of cookies. The baker makes 5 batches on Monday and 2 batches on Tuesday. How much total sugar did the baker use?",
-      "new_symbolic_struct": "\n[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question total_sugar = ['batch_monday', 'batches_monday', 'batch_tuesday', 'batches_tuesday']]]",
+      "new_symbolic_struct": "[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question result = ['total_sugar']]]",
       "answer": "5.25",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -76,13 +78,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-303-0"
+      "id": "7.NS.A.3-303-0",
+      "original_new_symbolic_struct": "\n[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question total_sugar = ['batch_monday', 'batches_monday', 'batch_tuesday', 'batches_tuesday']]]",
+      "repair_note": "answer variable set to 'total_sugar' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A school fundraiser collected $145.50 in donations and spent $89.25 on supplies. How much money does the school have left?",
-      "new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question remaining = ['donation', 'expense']]]",
+      "new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question result = ['remaining']]]",
       "answer": "56.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -97,13 +101,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-304-0"
+      "id": "7.NS.A.3-304-0",
+      "original_new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question remaining = ['donation', 'expense']]]",
+      "repair_note": "answer variable set to 'remaining' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Liam needs to calculate his total spending for the week. He bought a video game for -$45.50 (representing a cost), spent $12.75 on snacks, and spent $8.25 on a soda. What is the sum of these three amounts?",
-      "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
+      "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
       "answer": "-24.50",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -119,13 +125,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-305-0"
+      "id": "7.NS.A.3-305-0",
+      "original_new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
+      "repair_note": "answer variable set to 'total_spending' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A company has a budget of -$450 for quarterly expenses. They spent $120 on supplies, $85 on travel, and $95 on software subscriptions. What is the company's remaining budget balance after these transactions?",
-      "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
+      "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question result = ['remaining_budget']]]",
       "answer": "-750",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -139,13 +147,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-306-0"
+      "id": "7.NS.A.3-306-0",
+      "original_new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
+      "repair_note": "answer variable set to 'remaining_budget' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A student owes $150 to a friend. The student then receives a gift card worth $45 and deposits it into their bank account, but immediately spends $60 on supplies. Finally, the student pays off $80 of the debt. If we represent money owed as negative values and money possessed as positive values, what is the student's final balance?",
-      "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
+      "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
       "answer": "-245",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -159,13 +169,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-307-0"
+      "id": "7.NS.A.3-307-0",
+      "original_new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
+      "repair_note": "answer variable set to 'final_balance' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A scuba diver is at an elevation of -18.5 meters below sea level. The diver then ascends to a position that is 12.75 meters higher than their starting point. What is the diver's new elevation?",
-      "new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question final_elevation = ['start_elevation', 'ascent_distance']]]",
+      "new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question result = ['final_elevation']]]",
       "answer": "-5.75",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -179,13 +191,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-308-0"
+      "id": "7.NS.A.3-308-0",
+      "original_new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question final_elevation = ['start_elevation', 'ascent_distance']]]",
+      "repair_note": "answer variable set to 'final_elevation' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A submarine dives down 150 feet below sea level, which is represented by -150. Then, it ascends 42 feet. Write an expression to represent the change in the submarine's position and calculate its final depth relative to sea level.",
-      "new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question final_depth = ['initial_depth', 'ascent']]]",
+      "new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question result = ['final_depth']]]",
       "answer": "-108",
       "answer_type": "Integer",
       "accepted_answer_types": [
@@ -198,13 +212,15 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-309-0"
+      "id": "7.NS.A.3-309-0",
+      "original_new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question final_depth = ['initial_depth', 'ascent']]]",
+      "repair_note": "answer variable set to 'final_depth' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A submarine starts at a depth of -40 meters below sea level. It then ascends 25 meters, descends 18 meters, and finally ascends another 32 meters. What is the submarine's final position relative to sea level?",
-      "new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question final_position = ['initial_depth', 'ascent_1', 'descent', 'ascent_2']]]",
+      "new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question result = ['final_position']]]",
       "answer": "-1",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -217,7 +233,9 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-310-0"
+      "id": "7.NS.A.3-310-0",
+      "original_new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question final_position = ['initial_depth', 'ascent_1', 'descent', 'ascent_2']]]",
+      "repair_note": "answer variable set to 'final_position' (source format: directive)"
     }
   ]
 ]

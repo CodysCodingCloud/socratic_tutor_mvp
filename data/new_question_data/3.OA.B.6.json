@@ -2,7 +2,7 @@
   [
     {
       "statement": "Use multiplication to find the unknown number: ? \\times 8 = 72.",
-      "new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 72]]\n[[var answer = product / divisor]]\n[[question answer = ['divisor', 'product']]]",
+      "new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 72]]\n[[var answer = product / divisor]]\n[[question result = ['answer']]]",
       "answer": "9",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -14,7 +14,9 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-300-0"
+      "id": "3.OA.B.6-300-0",
+      "original_new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 72]]\n[[var answer = product / divisor]]\n[[question answer = ['divisor', 'product']]]",
+      "repair_note": "answer variable set to 'answer' (source format: directive)"
     }
   ],
   [
@@ -39,7 +41,7 @@
   [
     {
       "statement": "I am thinking of a number. If I divide 24 by 3, I get my number. What is my number?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"dividend\",\n      \"expression\": \"24\"\n    },\n    {\n      \"name\": \"divisor\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"quotient\",\n      \"expression\": \"dividend / divisor\"\n    }\n  ],\n  \"question_target\": \"quotient\",\n  \"accepted_answer_types\": [\"integer\", \"number\"]\n}",
+      "new_symbolic_struct": "[[var dividend = 24]]\n[[var divisor = 3]]\n[[var quotient = dividend / divisor]]\n[[var question_target = quotient]]\n[[question result = ['question_target']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,7 +54,9 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-302-0"
+      "id": "3.OA.B.6-302-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"dividend\",\n      \"expression\": \"24\"\n    },\n    {\n      \"name\": \"divisor\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"quotient\",\n      \"expression\": \"dividend / divisor\"\n    }\n  ],\n  \"question_target\": \"quotient\",\n  \"accepted_answer_types\": [\"integer\", \"number\"]\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
@@ -77,7 +81,7 @@
   [
     {
       "statement": "Find the value of $n$ in the equation $8 \\times n = 40$. Explain your reasoning by thinking about which number multiplied by 8 equals 40.",
-      "new_symbolic_struct": "[[var a = 8]]\n[[var b = 40]]\n[[var n = b / a]]\n[[question n = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 8]]\n[[var b = 40]]\n[[var n = b / a]]\n[[question result = ['n']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -90,7 +94,9 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-304-0"
+      "id": "3.OA.B.6-304-0",
+      "original_new_symbolic_struct": "[[var a = 8]]\n[[var b = 40]]\n[[var n = b / a]]\n[[question n = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'n' (source format: directive)"
     }
   ],
   [
@@ -133,7 +139,7 @@
   [
     {
       "statement": "There are 24 students in a classroom. The teacher wants to arrange them into equal-sized groups so that there are exactly 6 students in each group. How many groups will be formed?",
-      "new_symbolic_struct": "[[var total_students = 24]][[var students_per_group = 6]][[var num_groups = total_students / students_per_group]][[question num_groups = ['total_students', 'students_per_group']]]",
+      "new_symbolic_struct": "[[var total_students = 24]]\n[[var students_per_group = 6]]\n[[var num_groups = total_students / students_per_group]]\n[[question result = ['num_groups']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -145,13 +151,15 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-307-0"
+      "id": "3.OA.B.6-307-0",
+      "original_new_symbolic_struct": "[[var total_students = 24]][[var students_per_group = 6]][[var num_groups = total_students / students_per_group]][[question num_groups = ['total_students', 'students_per_group']]]",
+      "repair_note": "answer variable set to 'num_groups' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Find the number that makes the equation true: 8 multiplied by what number equals 48?",
-      "new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 48]]\n[[var unknown_factor = product / divisor]]\n[[question unknown_factor = ['divisor', 'product']]]",
+      "new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 48]]\n[[var unknown_factor = product / divisor]]\n[[question result = ['unknown_factor']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -164,13 +172,15 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-308-0"
+      "id": "3.OA.B.6-308-0",
+      "original_new_symbolic_struct": "[[var divisor = 8]]\n[[var product = 48]]\n[[var unknown_factor = product / divisor]]\n[[question unknown_factor = ['divisor', 'product']]]",
+      "repair_note": "answer variable set to 'unknown_factor' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Find the number of boxes needed to hold 24 apples if each box holds exactly 6 apples.",
-      "new_symbolic_struct": "[[var total_items = 24]]\n[[var items_per_group = 6]]\n[[var num_groups = total_items / items_per_group]]\n[[question num_groups = ['total_items', 'items_per_group']]]",
+      "new_symbolic_struct": "[[var total_items = 24]]\n[[var items_per_group = 6]]\n[[var num_groups = total_items / items_per_group]]\n[[question result = ['num_groups']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -182,7 +192,9 @@
       "standard_num": "6",
       "standard": "3.OA.B.6",
       "tag": "socratic original problem",
-      "id": "3.OA.B.6-309-0"
+      "id": "3.OA.B.6-309-0",
+      "original_new_symbolic_struct": "[[var total_items = 24]]\n[[var items_per_group = 6]]\n[[var num_groups = total_items / items_per_group]]\n[[question num_groups = ['total_items', 'items_per_group']]]",
+      "repair_note": "answer variable set to 'num_groups' (source format: directive)"
     }
   ],
   [

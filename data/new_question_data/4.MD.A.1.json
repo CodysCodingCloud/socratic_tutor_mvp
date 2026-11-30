@@ -2,7 +2,7 @@
   [
     {
       "statement": "A runner travels a distance of 2 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel? Express your answer as an integer.",
-      "new_symbolic_struct": "[[var km = 2]][[var conversion_factor = 1000]][[var total_meters = km * conversion_factor]][[question total_meters = ['km', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var total_meters = km * conversion_factor]]\n[[question result = ['total_meters']]]",
       "answer": "2000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-300-0"
+      "id": "4.MD.A.1-300-0",
+      "original_new_symbolic_struct": "[[var km = 2]][[var conversion_factor = 1000]][[var total_meters = km * conversion_factor]][[question total_meters = ['km', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'total_meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe requires 4 kilograms of flour. You want to convert this amount into grams. Since there are 1,000 grams in 1 kilogram, how many grams of flour are needed?",
-      "new_symbolic_struct": "[[var kilo_to_gram = 1000]]\n[[var flour_kg = 4]]\n[[var flour_g = flour_kg * kilo_to_gram]]\n[[question flour_g = ['flour_kg', 'kilo_to_gram']]]",
+      "new_symbolic_struct": "[[var kilo_to_gram = 1000]]\n[[var flour_kg = 4]]\n[[var flour_g = flour_kg * kilo_to_gram]]\n[[question result = ['flour_g']]]",
       "answer": "4000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,13 +36,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-301-0"
+      "id": "4.MD.A.1-301-0",
+      "original_new_symbolic_struct": "[[var kilo_to_gram = 1000]]\n[[var flour_kg = 4]]\n[[var flour_g = flour_kg * kilo_to_gram]]\n[[question flour_g = ['flour_kg', 'kilo_to_gram']]]",
+      "repair_note": "answer variable set to 'flour_g' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner completed a race that was 1 kilometer long. Since there are 1,000 meters in 1 kilometer, how many times further than the distance of 1 meter did the runner run?",
-      "new_symbolic_struct": "[[var total_km = 1]][[var conversion_factor = 1000]][[var total_meters = total_km * conversion_factor]][[question total_meters = ['total_km', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var total_km = 1]]\n[[var conversion_factor = 1000]]\n[[var total_meters = total_km * conversion_factor]]\n[[question result = ['total_meters']]]",
       "answer": "1000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,13 +56,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-302-0"
+      "id": "4.MD.A.1-302-0",
+      "original_new_symbolic_struct": "[[var total_km = 1]][[var conversion_factor = 1000]][[var total_meters = total_km * conversion_factor]][[question total_meters = ['total_km', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'total_meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3 kilograms of flour, but you only have a bag that holds 1000 grams. How many more grams of flour do you need to buy? (Note: 1 kilogram equals 1000 grams.)",
-      "new_symbolic_struct": "[[var kg_needed = 3]]\n[[var g_per_kg = 1000]]\n[[var total_g_needed = kg_needed * g_per_kg]]\n[[var bag_capacity_g = 1000]]\n[[var additional_g_needed = total_g_needed - bag_capacity_g]]\n[[question additional_g_needed = ['total_g_needed', 'bag_capacity_g']]]",
+      "new_symbolic_struct": "[[var kg_needed = 3]]\n[[var g_per_kg = 1000]]\n[[var total_g_needed = kg_needed * g_per_kg]]\n[[var bag_capacity_g = 1000]]\n[[var additional_g_needed = total_g_needed - bag_capacity_g]]\n[[question result = ['additional_g_needed']]]",
       "answer": "2000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -71,13 +77,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-303-0"
+      "id": "4.MD.A.1-303-0",
+      "original_new_symbolic_struct": "[[var kg_needed = 3]]\n[[var g_per_kg = 1000]]\n[[var total_g_needed = kg_needed * g_per_kg]]\n[[var bag_capacity_g = 1000]]\n[[var additional_g_needed = total_g_needed - bag_capacity_g]]\n[[question additional_g_needed = ['total_g_needed', 'bag_capacity_g']]]",
+      "repair_note": "answer variable set to 'additional_g_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A riverboat captain measures the length of two sections of a river. The first section is 3 kilometers long, and the second section is 400 meters long. How many meters longer is the first section than the second section? (Remember that 1 kilometer equals 1,000 meters.)",
-      "new_symbolic_struct": "[[var km = 3]]\n[[var m_section2 = 400]]\n[[var conversion_factor = 1000]]\n[[var length_section1_meters = km * conversion_factor]]\n[[var difference = length_section1_meters - m_section2]]\n[[question difference = ['km', 'm_section2']]]",
+      "new_symbolic_struct": "[[var km = 3]]\n[[var m_section2 = 400]]\n[[var conversion_factor = 1000]]\n[[var length_section1_meters = km * conversion_factor]]\n[[var difference = length_section1_meters - m_section2]]\n[[question result = ['difference']]]",
       "answer": "2600",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -90,13 +98,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-304-0"
+      "id": "4.MD.A.1-304-0",
+      "original_new_symbolic_struct": "[[var km = 3]]\n[[var m_section2 = 400]]\n[[var conversion_factor = 1000]]\n[[var length_section1_meters = km * conversion_factor]]\n[[var difference = length_section1_meters - m_section2]]\n[[question difference = ['km', 'm_section2']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner runs a distance of 2 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
-      "new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question meters = ['km', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question result = ['meters']]]",
       "answer": "2000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -108,13 +118,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-305-0"
+      "id": "4.MD.A.1-305-0",
+      "original_new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question meters = ['km', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner travels a distance of 5 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
-      "new_symbolic_struct": "[[var km = 5]][[var conversion_factor = 1000]][[var meters = km * conversion_factor]][[question meters = ['km', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var km = 5]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question result = ['meters']]]",
       "answer": "5000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -127,13 +139,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-306-0"
+      "id": "4.MD.A.1-306-0",
+      "original_new_symbolic_struct": "[[var km = 5]][[var conversion_factor = 1000]][[var meters = km * conversion_factor]][[question meters = ['km', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner has completed a distance of 3 kilometers. Knowing that there are 1,000 meters in 1 kilometer, how many total meters has the runner run?",
-      "new_symbolic_struct": "[[var km = 3]][[var conversion_rate = 1000]][[var meters = km * conversion_rate]][[question meters = ['km', 'conversion_rate']]]",
+      "new_symbolic_struct": "[[var km = 3]]\n[[var conversion_rate = 1000]]\n[[var meters = km * conversion_rate]]\n[[question result = ['meters']]]",
       "answer": "3000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -146,13 +160,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-307-0"
+      "id": "4.MD.A.1-307-0",
+      "original_new_symbolic_struct": "[[var km = 3]][[var conversion_rate = 1000]][[var meters = km * conversion_rate]][[question meters = ['km', 'conversion_rate']]]",
+      "repair_note": "answer variable set to 'meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner completed a race that was exactly 5 kilometers long. Knowing that 1 kilometer is equal to 1,000 meters, how many total meters did the runner run?",
-      "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"kilometers\", \"value\": 5 }, { \"name\": \"conversion_factor\", \"value\": 1000 }, { \"name\": \"total_meters\", \"value\": \"kilometers * conversion_factor\" } ], \"question_target\": \"total_meters\", \"dependencies\": [ \"kilometers\", \"conversion_factor\" ] }",
+      "new_symbolic_struct": "[[var kilometers = 5]]\n[[var conversion_factor = 1000]]\n[[var total_meters = kilometers * conversion_factor]]\n[[var question_target = total_meters]]\n[[question result = ['question_target']]]",
       "answer": "5000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -164,13 +180,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-308-0"
+      "id": "4.MD.A.1-308-0",
+      "original_new_symbolic_struct": "{ \"vars\": [ { \"name\": \"kilometers\", \"value\": 5 }, { \"name\": \"conversion_factor\", \"value\": 1000 }, { \"name\": \"total_meters\", \"value\": \"kilometers * conversion_factor\" } ], \"question_target\": \"total_meters\", \"dependencies\": [ \"kilometers\", \"conversion_factor\" ] }",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
     {
       "statement": "A runner has completed a distance of 3 kilometers (km). She knows that 1 kilometer is equal to 1,000 meters (m). How many meters did she run?",
-      "new_symbolic_struct": "[[var km = 3]][[var conversion = 1000]][[var meters = km * conversion]][[question meters = ['km', 'conversion']]]",
+      "new_symbolic_struct": "[[var km = 3]]\n[[var conversion = 1000]]\n[[var meters = km * conversion]]\n[[question result = ['meters']]]",
       "answer": "3000",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -183,13 +201,15 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-309-0"
+      "id": "4.MD.A.1-309-0",
+      "original_new_symbolic_struct": "[[var km = 3]][[var conversion = 1000]][[var meters = km * conversion]][[question meters = ['km', 'conversion']]]",
+      "repair_note": "answer variable set to 'meters' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A marathon runner has a distance of 10 kilometers. She wants to know how many meters this distance is, knowing that there are 1,000 meters in 1 kilometer. How many meters are in 10 kilometers?",
-      "new_symbolic_struct": "[[var km = 10]]\n[[var conversion_factor = 1000]]\n[[var m = km * conversion_factor]]\n[[question m = ['km', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var km = 10]]\n[[var conversion_factor = 1000]]\n[[var m = km * conversion_factor]]\n[[question result = ['m']]]",
       "answer": "10000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -201,7 +221,9 @@
       "standard_num": "1",
       "standard": "4.MD.A.1",
       "tag": "socratic original problem",
-      "id": "4.MD.A.1-310-0"
+      "id": "4.MD.A.1-310-0",
+      "original_new_symbolic_struct": "[[var km = 10]]\n[[var conversion_factor = 1000]]\n[[var m = km * conversion_factor]]\n[[question m = ['km', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'm' (source format: directive)"
     }
   ]
 ]

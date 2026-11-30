@@ -21,7 +21,7 @@
   [
     {
       "statement": "The length of a swimming pool is 50 yards. The length of a hallway in the school gym is 40 feet. How many feet longer is the swimming pool than the hallway? (Hint: There are 3 feet in 1 yard.)",
-      "new_symbolic_struct": "[[var yard_to_feet = 3]][[var pool_length_yards = 50]][[var pool_length_feet = pool_length_yards * yard_to_feet]][[var hallway_length_feet = 40]][[var difference = pool_length_feet - hallway_length_feet]][[question difference = ['pool_length_yards', 'hallway_length_feet', 'yard_to_feet']]]",
+      "new_symbolic_struct": "[[var yard_to_feet = 3]]\n[[var pool_length_yards = 50]]\n[[var pool_length_feet = pool_length_yards * yard_to_feet]]\n[[var hallway_length_feet = 40]]\n[[var difference = pool_length_feet - hallway_length_feet]]\n[[question result = ['difference']]]",
       "answer": "110",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -33,13 +33,15 @@
       "standard_num": "2",
       "standard": "4.MD.A.2",
       "tag": "socratic original problem",
-      "id": "4.MD.A.2-301-0"
+      "id": "4.MD.A.2-301-0",
+      "original_new_symbolic_struct": "[[var yard_to_feet = 3]][[var pool_length_yards = 50]][[var pool_length_feet = pool_length_yards * yard_to_feet]][[var hallway_length_feet = 40]][[var difference = pool_length_feet - hallway_length_feet]][[question difference = ['pool_length_yards', 'hallway_length_feet', 'yard_to_feet']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 4 cups of flour. A cup holds 8 fluid ounces. How many fluid ounces of flour are needed?",
-      "new_symbolic_struct": "[[var cups = 4]]\n[[var oz_per_cup = 8]]\n[[var total_oz = cups * oz_per_cup]]\n[[question total_oz = ['cups', 'oz_per_cup']]]",
+      "new_symbolic_struct": "[[var cups = 4]]\n[[var oz_per_cup = 8]]\n[[var total_oz = cups * oz_per_cup]]\n[[question result = ['total_oz']]]",
       "answer": "32",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,13 +54,15 @@
       "standard_num": "2",
       "standard": "4.MD.A.2",
       "tag": "socratic original problem",
-      "id": "4.MD.A.2-302-0"
+      "id": "4.MD.A.2-302-0",
+      "original_new_symbolic_struct": "[[var cups = 4]]\n[[var oz_per_cup = 8]]\n[[var total_oz = cups * oz_per_cup]]\n[[question total_oz = ['cups', 'oz_per_cup']]]",
+      "repair_note": "answer variable set to 'total_oz' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner traveled a total distance of 4.8 kilometers. If she ran exactly 3.25 kilometers on Monday, how many kilometers did she run on Tuesday?",
-      "new_symbolic_struct": "[[var monday_distance = 3.25]][[var total_distance = 4.8]][[var tuesday_distance = total_distance - monday_distance]][[question tuesday_distance = ['monday_distance', 'total_distance']]]",
+      "new_symbolic_struct": "[[var monday_distance = 3.25]]\n[[var total_distance = 4.8]]\n[[var tuesday_distance = total_distance - monday_distance]]\n[[question result = ['tuesday_distance']]]",
       "answer": "1.55",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -71,7 +75,9 @@
       "standard_num": "2",
       "standard": "4.MD.A.2",
       "tag": "socratic original problem",
-      "id": "4.MD.A.2-303-0"
+      "id": "4.MD.A.2-303-0",
+      "original_new_symbolic_struct": "[[var monday_distance = 3.25]][[var total_distance = 4.8]][[var tuesday_distance = total_distance - monday_distance]][[question tuesday_distance = ['monday_distance', 'total_distance']]]",
+      "repair_note": "answer variable set to 'tuesday_distance' (source format: directive)"
     }
   ],
   [
@@ -175,7 +181,7 @@
   [
     {
       "statement": "A recipe for chocolate chip cookies requires 1/2 cup of sugar. If you want to make 3 batches of cookies, how many cups of sugar do you need in total?",
-      "new_symbolic_struct": "[[var batch_size = 0.5]]\n[[var num_batches = 3]]\n[[var total_sugar = batch_size * num_batches]]\n[[question total_sugar = ['batch_size', 'num_batches']]]",
+      "new_symbolic_struct": "[[var batch_size = 0.5]]\n[[var num_batches = 3]]\n[[var total_sugar = batch_size * num_batches]]\n[[question result = ['total_sugar']]]",
       "answer": "1.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -188,13 +194,15 @@
       "standard_num": "2",
       "standard": "4.MD.A.2",
       "tag": "socratic original problem",
-      "id": "4.MD.A.2-309-0"
+      "id": "4.MD.A.2-309-0",
+      "original_new_symbolic_struct": "[[var batch_size = 0.5]]\n[[var num_batches = 3]]\n[[var total_sugar = batch_size * num_batches]]\n[[question total_sugar = ['batch_size', 'num_batches']]]",
+      "repair_note": "answer variable set to 'total_sugar' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner covers a distance of 12.5 kilometers in one week. Another runner covers a distance of 8.75 kilometers in the same time period. How much farther did the first runner run than the second runner?",
-      "new_symbolic_struct": "[[var d1 = 12.5]]\n[[var d2 = 8.75]]\n[[var diff = d1 - d2]]\n[[question diff = ['d1', 'd2']]]",
+      "new_symbolic_struct": "[[var d1 = 12.5]]\n[[var d2 = 8.75]]\n[[var diff = d1 - d2]]\n[[question result = ['diff']]]",
       "answer": "3.75",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -207,7 +215,9 @@
       "standard_num": "2",
       "standard": "4.MD.A.2",
       "tag": "socratic original problem",
-      "id": "4.MD.A.2-310-0"
+      "id": "4.MD.A.2-310-0",
+      "original_new_symbolic_struct": "[[var d1 = 12.5]]\n[[var d2 = 8.75]]\n[[var diff = d1 - d2]]\n[[question diff = ['d1', 'd2']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ]
 ]

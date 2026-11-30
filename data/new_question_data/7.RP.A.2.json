@@ -2,7 +2,7 @@
   [
     {
       "statement": "A bakery sells small cupcakes and large muffins. The ratio of the number of small cupcakes to the number of large muffins is 3 to 5. If the bakery sold a total of 64 pastries (small cupcakes plus large muffins), how many small cupcakes did they sell?",
-      "new_symbolic_struct": "[[var r_small = 3]]\n[[var r_large = 5]]\n[[var total = 64]]\n[[var parts = r_small + r_large]]\n[[var multiplier = total / parts]]\n[[var answer = r_small * multiplier]]",
+      "new_symbolic_struct": "[[var r_small = 3]]\n[[var r_large = 5]]\n[[var total = 64]]\n[[var parts = r_small + r_large]]\n[[var multiplier = total / parts]]\n[[var answer = r_small * multiplier]]\n[[question result = ['answer']]]",
       "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-300-0"
+      "id": "7.RP.A.2-300-0",
+      "original_new_symbolic_struct": "[[var r_small = 3]]\n[[var r_large = 5]]\n[[var total = 64]]\n[[var parts = r_small + r_large]]\n[[var multiplier = total / parts]]\n[[var answer = r_small * multiplier]]",
+      "repair_note": "answer variable set to 'answer' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for 3 cups of flour to make 12 cookies. If you want to make 20 cookies using the same ratio, how many cups of flour are needed? Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var initial_cookies = 12]]\n[[var initial_flour = 3]]\n[[var target_cookies = 20]]\n[[var k = initial_flour / initial_cookies]]\n[[var needed_flour = k * target_cookies]]\n[[question needed_flour = ['initial_flour', 'initial_cookies', 'target_cookies']]]",
+      "new_symbolic_struct": "[[var initial_cookies = 12]]\n[[var initial_flour = 3]]\n[[var target_cookies = 20]]\n[[var k = initial_flour / initial_cookies]]\n[[var needed_flour = k * target_cookies]]\n[[question result = ['needed_flour']]]",
       "answer": "5.00",
       "answer_type": "numeric",
       "accepted_answer_types": [
@@ -33,13 +35,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-301-0"
+      "id": "7.RP.A.2-301-0",
+      "original_new_symbolic_struct": "[[var initial_cookies = 12]]\n[[var initial_flour = 3]]\n[[var target_cookies = 20]]\n[[var k = initial_flour / initial_cookies]]\n[[var needed_flour = k * target_cookies]]\n[[question needed_flour = ['initial_flour', 'initial_cookies', 'target_cookies']]]",
+      "repair_note": "answer variable set to 'needed_flour' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for 3 cups of flour to make 24 cookies. If you want to make 16 cookies using the same ratio, how many cups of flour do you need? Show your work by setting up a proportion.",
-      "new_symbolic_struct": "[[var flour_for_24 = 3]][[var cookies_for_24 = 24]][[var target_cookies = 16]][[var target_flour = (flour_for_24 * target_cookies) / cookies_for_24]]",
+      "new_symbolic_struct": "[[var flour_for_24 = 3]]\n[[var cookies_for_24 = 24]]\n[[var target_cookies = 16]]\n[[var target_flour = (flour_for_24 * target_cookies) / cookies_for_24]]\n[[question result = ['target_flour']]]",
       "answer": "2",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -53,13 +57,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-302-0"
+      "id": "7.RP.A.2-302-0",
+      "original_new_symbolic_struct": "[[var flour_for_24 = 3]][[var cookies_for_24 = 24]][[var target_cookies = 16]][[var target_flour = (flour_for_24 * target_cookies) / cookies_for_24]]",
+      "repair_note": "answer variable set to 'target_flour' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for fruit punch requires 3 cups of orange juice to make 5 servings. If you want to make 10 servings, how many cups of orange juice do you need? Show your work using a ratio table or equation.",
-      "new_symbolic_struct": "[[var serving1 = 5]][[var juice1 = 3]][[var target_servings = 10]][[var target_juice = (juice1 / serving1) * target_servings]]",
+      "new_symbolic_struct": "[[var serving1 = 5]]\n[[var juice1 = 3]]\n[[var target_servings = 10]]\n[[var target_juice = (juice1 / serving1) * target_servings]]\n[[question result = ['target_juice']]]",
       "answer": "6",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -71,13 +77,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-303-0"
+      "id": "7.RP.A.2-303-0",
+      "original_new_symbolic_struct": "[[var serving1 = 5]][[var juice1 = 3]][[var target_servings = 10]][[var target_juice = (juice1 / serving1) * target_servings]]",
+      "repair_note": "answer variable set to 'target_juice' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells apples at a constant rate. If 3 pounds of apples cost $4.50, how much would 7 pounds of apples cost at this same rate? Show your work by setting up and solving a proportion.",
-      "new_symbolic_struct": "[[var rate_pounds = 3]]\n[[var rate_cost = 4.50]]\n[[var target_pounds = 7]]\n[[var unit_price = rate_cost / rate_pounds]]\n[[var total_cost = unit_price * target_pounds]]\n[[question total_cost = ['rate_pounds', 'rate_cost', 'target_pounds']]]",
+      "new_symbolic_struct": "[[var rate_pounds = 3]]\n[[var rate_cost = 4.50]]\n[[var target_pounds = 7]]\n[[var unit_price = rate_cost / rate_pounds]]\n[[var total_cost = unit_price * target_pounds]]\n[[question result = ['total_cost']]]",
       "answer": "10.50",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -92,13 +100,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-304-0"
+      "id": "7.RP.A.2-304-0",
+      "original_new_symbolic_struct": "[[var rate_pounds = 3]]\n[[var rate_cost = 4.50]]\n[[var target_pounds = 7]]\n[[var unit_price = rate_cost / rate_pounds]]\n[[var total_cost = unit_price * target_pounds]]\n[[question total_cost = ['rate_pounds', 'rate_cost', 'target_pounds']]]",
+      "repair_note": "answer variable set to 'total_cost' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using 5 cups of lemon juice, how many cups of water do you need?",
-      "new_symbolic_struct": "[[var lemon_juice_unit = 1]]\n[[var water_unit = 3]]\n[[var lemon_juice_target = 5]]\n[[var water_needed = (water_unit / lemon_juice_unit) * lemon_juice_target]]\n[[question water_needed = ['lemon_juice_unit', 'water_unit', 'lemon_juice_target']]]",
+      "new_symbolic_struct": "[[var lemon_juice_unit = 1]]\n[[var water_unit = 3]]\n[[var lemon_juice_target = 5]]\n[[var water_needed = (water_unit / lemon_juice_unit) * lemon_juice_target]]\n[[question result = ['water_needed']]]",
       "answer": "15",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -113,13 +123,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-305-0"
+      "id": "7.RP.A.2-305-0",
+      "original_new_symbolic_struct": "[[var lemon_juice_unit = 1]]\n[[var water_unit = 3]]\n[[var lemon_juice_target = 5]]\n[[var water_needed = (water_unit / lemon_juice_unit) * lemon_juice_target]]\n[[question water_needed = ['lemon_juice_unit', 'water_unit', 'lemon_juice_target']]]",
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using exactly 5 cups of lemon juice, how many cups of water are needed?",
-      "new_symbolic_struct": "[[var lemon_juice_base = 1]]\n[[var water_base = 3]]\n[[var target_lemon_juice = 5]]\n[[var water_needed = (water_base / lemon_juice_base) * target_lemon_juice]]\n[[question water_needed = ['target_lemon_juice']]]",
+      "new_symbolic_struct": "[[var lemon_juice_base = 1]]\n[[var water_base = 3]]\n[[var target_lemon_juice = 5]]\n[[var water_needed = (water_base / lemon_juice_base) * target_lemon_juice]]\n[[question result = ['water_needed']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -132,13 +144,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-306-0"
+      "id": "7.RP.A.2-306-0",
+      "original_new_symbolic_struct": "[[var lemon_juice_base = 1]]\n[[var water_base = 3]]\n[[var target_lemon_juice = 5]]\n[[var water_needed = (water_base / lemon_juice_base) * target_lemon_juice]]\n[[question water_needed = ['target_lemon_juice']]]",
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3 cups of flour to make 12 cookies. If you want to make 20 cookies using the same recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var original_cookies = 12]]\n[[var original_flour = 3]]\n[[var target_cookies = 20]]\n[[var flour_per_cookie = original_flour / original_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question required_flour = ['original_cookies', 'original_flour', 'target_cookies']]]",
+      "new_symbolic_struct": "[[var original_cookies = 12]]\n[[var original_flour = 3]]\n[[var target_cookies = 20]]\n[[var flour_per_cookie = original_flour / original_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question result = ['required_flour']]]",
       "answer": "5.00",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -152,13 +166,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-307-0"
+      "id": "7.RP.A.2-307-0",
+      "original_new_symbolic_struct": "[[var original_cookies = 12]]\n[[var original_flour = 3]]\n[[var target_cookies = 20]]\n[[var flour_per_cookie = original_flour / original_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question required_flour = ['original_cookies', 'original_flour', 'target_cookies']]]",
+      "repair_note": "answer variable set to 'required_flour' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies requires 3 cups of flour to make 24 cookies. If you want to make 16 cookies using the same ratio, how many cups of flour do you need?",
-      "new_symbolic_struct": "[[var cookies_base = 24]]\n[[var flour_base = 3]]\n[[var target_cookies = 16]]\n[[var flour_needed = (flour_base / cookies_base) * target_cookies]]\n[[question flour_needed = ['flour_base', 'cookies_base', 'target_cookies']]]",
+      "new_symbolic_struct": "[[var cookies_base = 24]]\n[[var flour_base = 3]]\n[[var target_cookies = 16]]\n[[var flour_needed = (flour_base / cookies_base) * target_cookies]]\n[[question result = ['flour_needed']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -171,13 +187,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-308-0"
+      "id": "7.RP.A.2-308-0",
+      "original_new_symbolic_struct": "[[var cookies_base = 24]]\n[[var flour_base = 3]]\n[[var target_cookies = 16]]\n[[var flour_needed = (flour_base / cookies_base) * target_cookies]]\n[[question flour_needed = ['flour_base', 'cookies_base', 'target_cookies']]]",
+      "repair_note": "answer variable set to 'flour_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using 5 cups of lemon juice, how many cups of water are needed?\n\nLet w represent the number of cups of water.\nLet j represent the number of cups of lemon juice.\nThe ratio is w/j = 3/1.",
-      "new_symbolic_struct": "[[var lemon_juice_per_batch = 5]]\n[[var water_ratio = 3]]\n[[var lemon_juice_base = 1]]\n[[var water_needed = (lemon_juice_per_batch / lemon_juice_base) * water_ratio]]\n[[question water_needed = ['lemon_juice_per_batch', 'water_ratio', 'lemon_juice_base']]]",
+      "new_symbolic_struct": "[[var lemon_juice_per_batch = 5]]\n[[var water_ratio = 3]]\n[[var lemon_juice_base = 1]]\n[[var water_needed = (lemon_juice_per_batch / lemon_juice_base) * water_ratio]]\n[[question result = ['water_needed']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -190,13 +208,15 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-309-0"
+      "id": "7.RP.A.2-309-0",
+      "original_new_symbolic_struct": "[[var lemon_juice_per_batch = 5]]\n[[var water_ratio = 3]]\n[[var lemon_juice_base = 1]]\n[[var water_needed = (lemon_juice_per_batch / lemon_juice_base) * water_ratio]]\n[[question water_needed = ['lemon_juice_per_batch', 'water_ratio', 'lemon_juice_base']]]",
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A car travels at a constant speed. It covers 150 miles in 3 hours. At this same rate, how many miles will the car travel in 7 hours?",
-      "new_symbolic_struct": "[[var distance_1 = 150]]\n[[var time_1 = 3]]\n[[var time_2 = 7]]\n[[var rate = distance_1 / time_1]]\n[[var distance_2 = rate * time_2]]\n[[question distance_2 = ['distance_1', 'time_1', 'time_2']]]",
+      "new_symbolic_struct": "[[var distance_1 = 150]]\n[[var time_1 = 3]]\n[[var time_2 = 7]]\n[[var rate = distance_1 / time_1]]\n[[var distance_2 = rate * time_2]]\n[[question result = ['distance_2']]]",
       "answer": "350",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -208,7 +228,9 @@
       "standard_num": "2",
       "standard": "7.RP.A.2",
       "tag": "socratic original problem",
-      "id": "7.RP.A.2-310-0"
+      "id": "7.RP.A.2-310-0",
+      "original_new_symbolic_struct": "[[var distance_1 = 150]]\n[[var time_1 = 3]]\n[[var time_2 = 7]]\n[[var rate = distance_1 / time_1]]\n[[var distance_2 = rate * time_2]]\n[[question distance_2 = ['distance_1', 'time_1', 'time_2']]]",
+      "repair_note": "answer variable set to 'distance_2' (source format: directive)"
     }
   ]
 ]

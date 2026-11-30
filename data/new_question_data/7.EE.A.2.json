@@ -22,7 +22,7 @@
   [
     {
       "statement": "A school fundraiser sells two types of cookies: chocolate chip and oatmeal raisin. The total number of cookies sold is represented by the expression $5x + 30$, where $x$ represents the number of dozen packs of chocolate chip cookies sold, and $30$ represents the fixed number of individual oatmeal raisin cookies sold.\n\nIf the school sells 12 dozen packs of chocolate chip cookies ($x = 12$), how many total cookies were sold?\n\nCalculate the value of the expression when $x = 12$. Show your work by first substituting the value into the expression, then simplifying.",
-      "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+      "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question result = ['expression_total']]]",
       "answer": "90",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,7 +35,9 @@
       "standard_num": "2",
       "standard": "7.EE.A.2",
       "tag": "socratic original problem",
-      "id": "7.EE.A.2-301-0"
+      "id": "7.EE.A.2-301-0",
+      "original_new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+      "repair_note": "answer variable set to 'expression_total' (source format: directive)"
     }
   ],
   [
@@ -173,7 +175,7 @@
   [
     {
       "statement": "A car rental company charges a flat fee of $50 plus $25 for every mile driven. A second company charges a flat fee of $30 plus $30 for every mile driven.\n\na) Write an expression for the total cost (in dollars) to drive x miles with the first company.\nb) Write an expression for the total cost (in dollars) to drive x miles with the second company.\nc) Rewrite the difference between the two costs as a single simplified expression in terms of x. Explain what this simplified expression tells you about how the cost difference changes as the number of miles driven increases.",
-      "new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+      "new_symbolic_struct": "[[var rate1 = 25]]\n[[var rate2 = 30]]\n[[var simplified_diff = rate1 - rate2]]\n[[question result = ['simplified_diff']]]",
       "answer": "-5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -186,13 +188,15 @@
       "standard_num": "2",
       "standard": "7.EE.A.2",
       "tag": "socratic original problem",
-      "id": "7.EE.A.2-309-0"
+      "id": "7.EE.A.2-309-0",
+      "original_new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+      "repair_note": "answer variable set to 'simplified_diff' (last calculated variable; source format: directive)"
     }
   ],
   [
     {
       "statement": "A school is planning a fundraiser. They have raised $150 so far. They need to raise a total of $480. The expression (480 - 150) / 24 represents the amount each of the 24 remaining students needs to contribute equally. What is the value of this expression, and what does it represent in the context of the fundraiser?",
-      "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+      "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question result = ['contribution_per_student']]]",
       "answer": "13.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -205,7 +209,9 @@
       "standard_num": "2",
       "standard": "7.EE.A.2",
       "tag": "socratic original problem",
-      "id": "7.EE.A.2-310-0"
+      "id": "7.EE.A.2-310-0",
+      "original_new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+      "repair_note": "answer variable set to 'contribution_per_student' (source format: directive)"
     }
   ]
 ]

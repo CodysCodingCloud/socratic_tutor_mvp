@@ -40,7 +40,7 @@
   [
     {
       "statement": "Consider a function where the input $x$ is assigned to an output $y$. The rule for this function is given by the equation $y = x^2 - 4$. If the input value is $3$, what is the corresponding output value?",
-      "new_symbolic_struct": "[[var x_val = 3]]\n[[var y_expr = \"x**2 - 4\"]]\n[[var y_val = x_val**2 - 4]]\n[[question y_val = ['x_val']]]",
+      "new_symbolic_struct": "[[var x_val = 3]]\n[[var y_val = x_val**2 - 4]]\n[[question result = ['y_val']]]",
       "answer": "5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -53,7 +53,9 @@
       "standard_num": "1",
       "standard": "8.F.A.1",
       "tag": "socratic original problem",
-      "id": "8.F.A.1-302-0"
+      "id": "8.F.A.1-302-0",
+      "original_new_symbolic_struct": "[[var x_val = 3]]\n[[var y_expr = \"x**2 - 4\"]]\n[[var y_val = x_val**2 - 4]]\n[[question y_val = ['x_val']]]",
+      "repair_note": "answer variable set to 'y_val' (question target; source format: directive)"
     }
   ],
   [
@@ -97,7 +99,7 @@
   [
     {
       "statement": "A machine takes an input number $x$ and performs the following steps to produce an output $y$: it multiplies the input by 4 and then subtracts 5. If the input is 3, what is the output? Show that this rule assigns exactly one output to the input.",
-      "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question y = ['x']]]",
+      "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question result = ['y']]]",
       "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -110,7 +112,9 @@
       "standard_num": "1",
       "standard": "8.F.A.1",
       "tag": "socratic original problem",
-      "id": "8.F.A.1-305-0"
+      "id": "8.F.A.1-305-0",
+      "original_new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question y = ['x']]]",
+      "repair_note": "answer variable set to 'y' (source format: directive)"
     }
   ],
   [
@@ -135,7 +139,7 @@
   [
     {
       "statement": "The temperature at a ski resort is recorded as -4°F in the morning and 7.25°F in the afternoon. If we define a function $f$ where the input represents the time of day (morning or afternoon) and the output represents the temperature, what is the value of $f(\\text{afternoon}) - f(\\text{morning})$?",
-      "new_symbolic_struct": "[[var morning_temp = -4]][[var afternoon_temp = 7.25]][[var difference = afternoon_temp - morning_temp]][[question difference = ['afternoon_temp', 'morning_temp']]]",
+      "new_symbolic_struct": "[[var morning_temp = -4]]\n[[var afternoon_temp = 7.25]]\n[[var difference = afternoon_temp - morning_temp]]\n[[question result = ['difference']]]",
       "answer": "11.25",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -148,7 +152,9 @@
       "standard_num": "1",
       "standard": "8.F.A.1",
       "tag": "socratic original problem",
-      "id": "8.F.A.1-307-0"
+      "id": "8.F.A.1-307-0",
+      "original_new_symbolic_struct": "[[var morning_temp = -4]][[var afternoon_temp = 7.25]][[var difference = afternoon_temp - morning_temp]][[question difference = ['afternoon_temp', 'morning_temp']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
@@ -173,7 +179,7 @@
   [
     {
       "statement": "A vending machine has a rule that adds exactly 15 cents to every dollar inserted. If you insert $0, the output is $0. If you insert $1, the output is $1.15. Complete the table for an input of $2 and an input of $3. What is the output value when the input is $2?",
-      "new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]",
+      "new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]\n[[question result = ['output_target']]]",
       "answer": "2.30",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -187,7 +193,9 @@
       "standard_num": "1",
       "standard": "8.F.A.1",
       "tag": "socratic original problem",
-      "id": "8.F.A.1-309-0"
+      "id": "8.F.A.1-309-0",
+      "original_new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]",
+      "repair_note": "answer variable set to 'output_target' (source format: directive)"
     }
   ],
   [

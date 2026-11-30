@@ -2,7 +2,7 @@
   [
     {
       "statement": "A bottle of water weighs 500 grams. A large jug of water weighs 2 kilograms. How many more grams is the large jug than the bottle? (Note: 1 kilogram = 1,000 grams)",
-      "new_symbolic_struct": "[[var bottle_g = 500]][[var kg_to_g = 1000]][[var jug_kg = 2]][[var jug_g = jug_kg * kg_to_g]][[var difference = jug_g - bottle_g]][[question difference = ['bottle_g', 'jug_kg', 'kg_to_g']]]",
+      "new_symbolic_struct": "[[var bottle_g = 500]]\n[[var kg_to_g = 1000]]\n[[var jug_kg = 2]]\n[[var jug_g = jug_kg * kg_to_g]]\n[[var difference = jug_g - bottle_g]]\n[[question result = ['difference']]]",
       "answer": "1500",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-300-0"
+      "id": "3.MD.A.2-300-0",
+      "original_new_symbolic_struct": "[[var bottle_g = 500]][[var kg_to_g = 1000]][[var jug_kg = 2]][[var jug_g = jug_kg * kg_to_g]][[var difference = jug_g - bottle_g]][[question difference = ['bottle_g', 'jug_kg', 'kg_to_g']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A bottle of water has a mass of 500 grams (g). A jar of honey has a mass of 2 kilograms (kg). How many more grams does the jar of honey have compared to the bottle of water? Remember that 1 kilogram equals 1,000 grams.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
+      "new_symbolic_struct": "[[var mass_bottle = 500]]\n[[var mass_honey_kg = 2]]\n[[var conversion_factor = 1000]]\n[[var mass_honey_g = mass_honey_kg * conversion_factor]]\n[[var difference = mass_honey_g - mass_bottle]]\n[[question result = ['difference']]]",
       "answer": "1500",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,13 +36,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-301-0"
+      "id": "3.MD.A.2-301-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
+      "repair_note": "answer variable set to 'difference' (source format: json)"
     }
   ],
   [
     {
       "statement": "A pitcher of juice weighs 2 kilograms (kg). A small bottle of water weighs 500 grams (g). How much heavier is the pitcher of juice than the bottle of water? Express your answer in grams.",
-      "new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
+      "new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]\n[[question result = ['difference']]]",
       "answer": "1500",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -52,13 +56,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-302-0"
+      "id": "3.MD.A.2-302-0",
+      "original_new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A jug of water weighs 2 kilograms. A bottle of juice weighs 1.5 kilograms. How many more kilograms does the jug of water weigh than the bottle of juice?",
-      "new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question difference = ['weight_jug', 'weight_bottle']]]",
+      "new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question result = ['difference']]]",
       "answer": "0.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -72,13 +78,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-303-0"
+      "id": "3.MD.A.2-303-0",
+      "original_new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question difference = ['weight_jug', 'weight_bottle']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A jar of honey weighs 1 kilogram. A box of cookies weighs 200 grams. If you have one jar of honey and one box of cookies, what is the total mass of these two items in grams? Remember that 1 kilogram equals 1,000 grams.",
-      "new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question total_mass = ['h_g', 'c_g']]]",
+      "new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question result = ['total_mass']]]",
       "answer": "1200",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -91,13 +99,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-304-0"
+      "id": "3.MD.A.2-304-0",
+      "original_new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question total_mass = ['h_g', 'c_g']]]",
+      "repair_note": "answer variable set to 'total_mass' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A jar of water weighs 1 kilogram. A jug of water weighs 2 kilograms. How many grams more does the jug weigh than the jar? (Note: 1 kilogram = 1000 grams)",
-      "new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question difference_g = ['mass_jar_g', 'mass_jug_g']]]",
+      "new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question result = ['difference_g']]]",
       "answer": "1000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -110,13 +120,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-305-0"
+      "id": "3.MD.A.2-305-0",
+      "original_new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question difference_g = ['mass_jar_g', 'mass_jug_g']]]",
+      "repair_note": "answer variable set to 'difference_g' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has a jar of water that weighs 500 grams. She pours some of the water into a bucket, and the remaining water in the jar weighs 250 grams. How many grams of water did she pour into the bucket?",
-      "new_symbolic_struct": "[[var initial_weight = 500]][[var final_weight = 250]][[var poured_amount = initial_weight - final_weight]][[question poured_amount = ['initial_weight', 'final_weight']]]",
+      "new_symbolic_struct": "[[var initial_weight = 500]]\n[[var final_weight = 250]]\n[[var poured_amount = initial_weight - final_weight]]\n[[question result = ['poured_amount']]]",
       "answer": "250",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -128,13 +140,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-306-0"
+      "id": "3.MD.A.2-306-0",
+      "original_new_symbolic_struct": "[[var initial_weight = 500]][[var final_weight = 250]][[var poured_amount = initial_weight - final_weight]][[question poured_amount = ['initial_weight', 'final_weight']]]",
+      "repair_note": "answer variable set to 'poured_amount' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Lena measures a bottle of water and finds it weighs 500 grams. She adds another identical bottle to the scale, but she forgets to reset the zero. The scale now shows 950 grams for both bottles together. How many grams does one bottle of water weigh?",
-      "new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
+      "new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question result = ['weight_second_bottle']]]",
       "answer": "450",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -146,13 +160,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-307-0"
+      "id": "3.MD.A.2-307-0",
+      "original_new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
+      "repair_note": "answer variable set to 'weight_second_bottle' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A jar of honey weighs 2 kilograms. A jar of syrup weighs 1.5 kilograms. How much heavier is the jar of honey than the jar of syrup?",
-      "new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question diff = ['h', 's']]]",
+      "new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question result = ['diff']]]",
       "answer": "0.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -165,13 +181,15 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-308-0"
+      "id": "3.MD.A.2-308-0",
+      "original_new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question diff = ['h', 's']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A jar of honey has a mass of 850 grams. A jar of maple syrup has a mass of 1 kilogram. How many more grams does the maple syrup weigh than the honey? (Note: 1 kilogram = 1,000 grams)",
-      "new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question difference = ['honey_mass_g', 'syrup_mass_kg', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question result = ['difference']]]",
       "answer": "150",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -184,7 +202,9 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-309-0"
+      "id": "3.MD.A.2-309-0",
+      "original_new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question difference = ['honey_mass_g', 'syrup_mass_kg', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'difference' (source format: directive)"
     }
   ],
   [

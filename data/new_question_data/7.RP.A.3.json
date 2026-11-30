@@ -2,7 +2,7 @@
   [
     {
       "statement": "A store sells a jacket for $45. The price includes a markup of 20% over the store's cost. What was the original cost of the jacket to the store? Round your answer to the nearest cent.",
-      "new_symbolic_struct": "[[var selling_price = 45]]\n[[var markup_percent = 20]]\n[[var decimal_markup = markup_percent / 100]]\n[[var cost = selling_price / (1 + decimal_markup)]]\n[[question cost = ['selling_price', 'decimal_markup']]]",
+      "new_symbolic_struct": "[[var selling_price = 45]]\n[[var markup_percent = 20]]\n[[var decimal_markup = markup_percent / 100]]\n[[var cost = selling_price / (1 + decimal_markup)]]\n[[question result = ['cost']]]",
       "answer": "37.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -14,13 +14,15 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-300-0"
+      "id": "7.RP.A.3-300-0",
+      "original_new_symbolic_struct": "[[var selling_price = 45]]\n[[var markup_percent = 20]]\n[[var decimal_markup = markup_percent / 100]]\n[[var cost = selling_price / (1 + decimal_markup)]]\n[[question cost = ['selling_price', 'decimal_markup']]]",
+      "repair_note": "answer variable set to 'cost' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells a pair of shoes for $45. The price includes a markup of 20% over the store's cost. What was the store's cost to buy the shoes?",
-      "new_symbolic_struct": "[[var original_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_decimal = 0.20]]\n[[var cost = original_price / (1 + markup_decimal)]]",
+      "new_symbolic_struct": "[[var original_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_decimal = 0.20]]\n[[var cost = original_price / (1 + markup_decimal)]]\n[[question result = ['cost']]]",
       "answer": "37.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -33,7 +35,9 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-301-0"
+      "id": "7.RP.A.3-301-0",
+      "original_new_symbolic_struct": "[[var original_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_decimal = 0.20]]\n[[var cost = original_price / (1 + markup_decimal)]]",
+      "repair_note": "answer variable set to 'cost' (source format: directive)"
     }
   ],
   [
@@ -57,7 +61,7 @@
   [
     {
       "statement": "A store sells a pair of shoes for $60. The price includes a markup of 25% over the wholesale cost. What was the wholesale cost of the shoes? Round your answer to the nearest cent.",
-      "new_symbolic_struct": "[[var wholesale_cost = x]]\n[[var markup_percent = 25]]\n[[var retail_price = 60]]\n[[var decimal_markup = markup_percent / 100]]\n[[var equation = wholesale_cost * (1 + decimal_markup) = retail_price]]\n[[var solution = retail_price / (1 + decimal_markup)]]\n[[question solution = ['solution']]]",
+      "new_symbolic_struct": "[[var markup_percent = 25]]\n[[var retail_price = 60]]\n[[var decimal_markup = markup_percent / 100]]\n[[var solution = retail_price / (1 + decimal_markup)]]\n[[question result = ['solution']]]",
       "answer": "48",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -69,13 +73,15 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-303-0"
+      "id": "7.RP.A.3-303-0",
+      "original_new_symbolic_struct": "[[var wholesale_cost = x]]\n[[var markup_percent = 25]]\n[[var retail_price = 60]]\n[[var decimal_markup = markup_percent / 100]]\n[[var equation = wholesale_cost * (1 + decimal_markup) = retail_price]]\n[[var solution = retail_price / (1 + decimal_markup)]]\n[[question solution = ['solution']]]",
+      "repair_note": "answer variable set to 'solution' (question target; source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells a pair of running shoes for $80. The store applies a markup of 25% to the wholesale price to determine the selling price. What is the wholesale price of the shoes?",
-      "new_symbolic_struct": "[[var selling_price = 80]]\n[[var markup_percent = 25]]\n[[var markup_decimal = 0.25]]\n[[var factor = (1 + markup_decimal)]]\n[[var wholesale_price = selling_price / factor]]",
+      "new_symbolic_struct": "[[var selling_price = 80]]\n[[var markup_percent = 25]]\n[[var markup_decimal = 0.25]]\n[[var factor = (1 + markup_decimal)]]\n[[var wholesale_price = selling_price / factor]]\n[[question result = ['wholesale_price']]]",
       "answer": "64",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -89,13 +95,15 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-304-0"
+      "id": "7.RP.A.3-304-0",
+      "original_new_symbolic_struct": "[[var selling_price = 80]]\n[[var markup_percent = 25]]\n[[var markup_decimal = 0.25]]\n[[var factor = (1 + markup_decimal)]]\n[[var wholesale_price = selling_price / factor]]",
+      "repair_note": "answer variable set to 'wholesale_price' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells a pair of shoes for $50. The store adds a markup of 35% to the cost price to determine the selling price. What is the amount of the markup in dollars?",
-      "new_symbolic_struct": "[[var base_price = 50]][[var percent_markup = 35]][[var decimal_markup = percent_markup / 100]][[var markup_amount = base_price * decimal_markup]][[question markup_amount = ['base_price', 'decimal_markup']]]",
+      "new_symbolic_struct": "[[var base_price = 50]]\n[[var percent_markup = 35]]\n[[var decimal_markup = percent_markup / 100]]\n[[var markup_amount = base_price * decimal_markup]]\n[[question result = ['markup_amount']]]",
       "answer": "17.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -108,7 +116,9 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-305-0"
+      "id": "7.RP.A.3-305-0",
+      "original_new_symbolic_struct": "[[var base_price = 50]][[var percent_markup = 35]][[var decimal_markup = percent_markup / 100]][[var markup_amount = base_price * decimal_markup]][[question markup_amount = ['base_price', 'decimal_markup']]]",
+      "repair_note": "answer variable set to 'markup_amount' (source format: directive)"
     }
   ],
   [
@@ -133,7 +143,7 @@
   [
     {
       "statement": "A store sells a pair of shoes for $45.00 after applying a 20% discount to the original price. What was the original price of the shoes before the discount?",
-      "new_symbolic_struct": "[[var discount_percent = 20]]\n[[var discounted_price = 45]]\n[[var discount_factor = 1 - (discount_percent / 100)]]\n[[var original_price = discounted_price / discount_factor]]\n[[question original_price = ['discounted_price', 'discount_factor']]]",
+      "new_symbolic_struct": "[[var discount_percent = 20]]\n[[var discounted_price = 45]]\n[[var discount_factor = 1 - (discount_percent / 100)]]\n[[var original_price = discounted_price / discount_factor]]\n[[question result = ['original_price']]]",
       "answer": "56.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -145,13 +155,15 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-307-0"
+      "id": "7.RP.A.3-307-0",
+      "original_new_symbolic_struct": "[[var discount_percent = 20]]\n[[var discounted_price = 45]]\n[[var discount_factor = 1 - (discount_percent / 100)]]\n[[var original_price = discounted_price / discount_factor]]\n[[question original_price = ['discounted_price', 'discount_factor']]]",
+      "repair_note": "answer variable set to 'original_price' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells a pair of sneakers for $60. During a sale, the price is reduced by 25%. What is the amount of the discount in dollars?",
-      "new_symbolic_struct": "[[var original_price = 60]]\n[[var percent_decrease = 25]]\n[[var decimal_decrease = 0.25]]\n[[var discount_amount = original_price * decimal_decrease]]\n[[question discount_amount = ['original_price', 'decimal_decrease']]]",
+      "new_symbolic_struct": "[[var original_price = 60]]\n[[var percent_decrease = 25]]\n[[var decimal_decrease = 0.25]]\n[[var discount_amount = original_price * decimal_decrease]]\n[[question result = ['discount_amount']]]",
       "answer": "15",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -163,13 +175,15 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-308-0"
+      "id": "7.RP.A.3-308-0",
+      "original_new_symbolic_struct": "[[var original_price = 60]]\n[[var percent_decrease = 25]]\n[[var decimal_decrease = 0.25]]\n[[var discount_amount = original_price * decimal_decrease]]\n[[question discount_amount = ['original_price', 'decimal_decrease']]]",
+      "repair_note": "answer variable set to 'discount_amount' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A store sells a jacket for $45. The store adds a markup of 20% to the cost price to determine the selling price. What is the selling price of the jacket?",
-      "new_symbolic_struct": "[[var base_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_amount = base_price * (markup_percent / 100)]]\n[[var selling_price = base_price + markup_amount]]\n[[question selling_price = ['base_price', 'markup_percent']]]",
+      "new_symbolic_struct": "[[var base_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_amount = base_price * (markup_percent / 100)]]\n[[var selling_price = base_price + markup_amount]]\n[[question result = ['selling_price']]]",
       "answer": "54",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -183,7 +197,9 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-309-0"
+      "id": "7.RP.A.3-309-0",
+      "original_new_symbolic_struct": "[[var base_price = 45]]\n[[var markup_percent = 20]]\n[[var markup_amount = base_price * (markup_percent / 100)]]\n[[var selling_price = base_price + markup_amount]]\n[[question selling_price = ['base_price', 'markup_percent']]]",
+      "repair_note": "answer variable set to 'selling_price' (source format: directive)"
     }
   ],
   [

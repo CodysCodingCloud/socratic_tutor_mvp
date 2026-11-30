@@ -2,7 +2,7 @@
   [
     {
       "statement": "A survey was conducted among students to determine their favorite fruit (Apple or Banana) and their favorite drink (Milk or Juice). The results are summarized in the two-way table below:\n\n| Favorite Fruit \\ Favorite Drink | Milk | Juice |\n|---|---|---|\n| Apple | 12 | 8 |\n| Banana | 5 | 15 |\n\nComplete the following sentences based on the data in the table:\nThe number of students who prefer both Apple and Milk is 12. The number of students who prefer both Banana and Juice is [[var x]]. If a student is selected at random from those who prefer Banana, the probability that they also prefer Juice is approximately [[var y]] (expressed as a decimal rounded to the nearest hundredth).",
-      "new_symbolic_struct": "[[var apple_milk = 12]]\n[[var apple_juice = 8]]\n[[var banana_milk = 5]]\n[[var banana_juice = 15]]\n[[var x = banana_juice]]\n[[var total_banana = banana_milk + banana_juice]]\n[[var y = banana_juice / total_banana]]\n[[question y = ['x', 'y']]]",
+      "new_symbolic_struct": "[[var apple_milk = 12]]\n[[var apple_juice = 8]]\n[[var banana_milk = 5]]\n[[var banana_juice = 15]]\n[[var x = banana_juice]]\n[[var total_banana = banana_milk + banana_juice]]\n[[var y = banana_juice / total_banana]]\n[[question result = ['y']]]",
       "answer": "0.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -14,7 +14,9 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-300-0"
+      "id": "8.SP.A.4-300-0",
+      "original_new_symbolic_struct": "[[var apple_milk = 12]]\n[[var apple_juice = 8]]\n[[var banana_milk = 5]]\n[[var banana_juice = 15]]\n[[var x = banana_juice]]\n[[var total_banana = banana_milk + banana_juice]]\n[[var y = banana_juice / total_banana]]\n[[question y = ['x', 'y']]]",
+      "repair_note": "answer variable set to 'y' (source format: directive)"
     }
   ],
   [
@@ -38,7 +40,7 @@
   [
     {
       "statement": "A survey of 100 middle school students asked if they prefer Math or Science class. The results are shown in the two-way table below:\n\n| Preference | Boys | Girls | Total |\n| :--- | :---: | :---: | :---: |\n| **Math** | 25 | 15 | 40 |\n| **Science** | 30 | 30 | 60 |\n| **Total** | 55 | 45 | 100 |\n\nCalculate the relative frequency of students who prefer Science among all the girls surveyed. Express your answer as a decimal.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"total_girls\", \"expression\": \"45\"},\n    {\"name\": \"girls_science\", \"expression\": \"30\"},\n    {\"name\": \"relative_freq\", \"expression\": \"girls_science / total_girls\"}\n  ],\n  \"question\": [\"relative_freq\"]\n}",
+      "new_symbolic_struct": "[[var total_girls = 45]]\n[[var girls_science = 30]]\n[[var relative_freq = girls_science / total_girls]]\n[[question result = ['relative_freq']]]",
       "answer": "0.67",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -51,13 +53,15 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-302-0"
+      "id": "8.SP.A.4-302-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"total_girls\", \"expression\": \"45\"},\n    {\"name\": \"girls_science\", \"expression\": \"30\"},\n    {\"name\": \"relative_freq\", \"expression\": \"girls_science / total_girls\"}\n  ],\n  \"question\": [\"relative_freq\"]\n}",
+      "repair_note": "answer variable set to 'relative_freq' (source format: json)"
     }
   ],
   [
     {
       "statement": "A survey was conducted to determine if students prefer math or science class. The results are summarized in the following two-way table:\n\n| Preference | Boys | Girls |\n| :--- | :---: | :---: |\n| Math | 25 | 30 |\n| Science | 15 | 25 |\n\nCalculate the relative frequency for students who prefer Math, given that the student is a Boy.",
-      "new_symbolic_struct": "[[var boys_math = 25]][[var girls_math = 30]][[var boys_science = 15]][[var girls_science = 25]][[var total_boys = boys_math + boys_science]][[var rel_freq_math_given_boy = boys_math / total_boys]]",
+      "new_symbolic_struct": "[[var boys_math = 25]]\n[[var girls_math = 30]]\n[[var boys_science = 15]]\n[[var girls_science = 25]]\n[[var total_boys = boys_math + boys_science]]\n[[var rel_freq_math_given_boy = boys_math / total_boys]]\n[[question result = ['rel_freq_math_given_boy']]]",
       "answer": "0.625",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -72,7 +76,9 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-303-0"
+      "id": "8.SP.A.4-303-0",
+      "original_new_symbolic_struct": "[[var boys_math = 25]][[var girls_math = 30]][[var boys_science = 15]][[var girls_science = 25]][[var total_boys = boys_math + boys_science]][[var rel_freq_math_given_boy = boys_math / total_boys]]",
+      "repair_note": "answer variable set to 'rel_freq_math_given_boy' (source format: directive)"
     }
   ],
   [

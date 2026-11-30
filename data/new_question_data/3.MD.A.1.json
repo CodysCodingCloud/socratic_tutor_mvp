@@ -2,7 +2,7 @@
   [
     {
       "statement": "Kara starts her homework at 3:15 p.m. She spends 45 minutes doing math, then 20 minutes reading, and finally 35 minutes writing an essay. How many minutes after 3:15 p.m. does she finish all her work?",
-      "new_symbolic_struct": "[[var start_time_minutes = 15]]\n[[var time_math = 45]]\n[[var time_reading = 20]]\n[[var time_writing = 35]]\n[[var total_time = time_math + time_reading + time_writing]]",
+      "new_symbolic_struct": "[[var start_time_minutes = 15]]\n[[var time_math = 45]]\n[[var time_reading = 20]]\n[[var time_writing = 35]]\n[[var total_time = time_math + time_reading + time_writing]]\n[[question result = ['total_time']]]",
       "answer": "100",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-300-0"
+      "id": "3.MD.A.1-300-0",
+      "original_new_symbolic_struct": "[[var start_time_minutes = 15]]\n[[var time_math = 45]]\n[[var time_reading = 20]]\n[[var time_writing = 35]]\n[[var total_time = time_math + time_reading + time_writing]]",
+      "repair_note": "answer variable set to 'total_time' (source format: directive)"
     }
   ],
   [
@@ -94,7 +96,7 @@
   [
     {
       "statement": "Kara started her homework at 3:15 and finished at 3:40. How many minutes did she spend on her homework?",
-      "new_symbolic_struct": "[[var start_time_minutes = 3 * 60 + 15]]\n[[var end_time_minutes = 3 * 60 + 40]]\n[[var duration_minutes = end_time_minutes - start_time_minutes]]\n[[question duration_minutes = ['start_time_minutes', 'end_time_minutes']]]",
+      "new_symbolic_struct": "[[var start_time_minutes = 3 * 60 + 15]]\n[[var end_time_minutes = 3 * 60 + 40]]\n[[var duration_minutes = end_time_minutes - start_time_minutes]]\n[[question result = ['duration_minutes']]]",
       "answer": "25",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -107,7 +109,9 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-305-0"
+      "id": "3.MD.A.1-305-0",
+      "original_new_symbolic_struct": "[[var start_time_minutes = 3 * 60 + 15]]\n[[var end_time_minutes = 3 * 60 + 40]]\n[[var duration_minutes = end_time_minutes - start_time_minutes]]\n[[question duration_minutes = ['start_time_minutes', 'end_time_minutes']]]",
+      "repair_note": "answer variable set to 'duration_minutes' (source format: directive)"
     }
   ],
   [

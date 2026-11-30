@@ -113,7 +113,7 @@
   [
     {
       "statement": "A baker has 140 cookies to pack into boxes. Each box can hold exactly 8 cookies. The baker fills as many full boxes as possible and puts the remaining cookies in a small bag. How many cookies are in the small bag?",
-      "new_symbolic_struct": "[[var total_cookies = 140]][[var cookies_per_box = 8]][[var remainder = total_cookies % cookies_per_box]][[question remainder = ['total_cookies', 'cookies_per_box']]]",
+      "new_symbolic_struct": "[[var total_cookies = 140]]\n[[var cookies_per_box = 8]]\n[[var remainder = total_cookies % cookies_per_box]]\n[[question result = ['remainder']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -125,13 +125,15 @@
       "standard_num": "3",
       "standard": "4.OA.A.3",
       "tag": "socratic original problem",
-      "id": "4.OA.A.3-306-0"
+      "id": "4.OA.A.3-306-0",
+      "original_new_symbolic_struct": "[[var total_cookies = 140]][[var cookies_per_box = 8]][[var remainder = total_cookies % cookies_per_box]][[question remainder = ['total_cookies', 'cookies_per_box']]]",
+      "repair_note": "answer variable set to 'remainder' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has 48 stickers. She wants to give an equal number of stickers to her 6 friends. How many stickers will Sarah have left over after she gives away as many as possible?",
-      "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var num_friends = 6]]\n[[var stickers_per_friend = total_stickers / num_friends]]\n[[var remainder = total_stickers % num_friends]]\n[[question remainder = ['total_stickers', 'num_friends']]]",
+      "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var num_friends = 6]]\n[[var stickers_per_friend = total_stickers / num_friends]]\n[[var remainder = total_stickers % num_friends]]\n[[question result = ['remainder']]]",
       "answer": "0",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -144,7 +146,9 @@
       "standard_num": "3",
       "standard": "4.OA.A.3",
       "tag": "socratic original problem",
-      "id": "4.OA.A.3-307-0"
+      "id": "4.OA.A.3-307-0",
+      "original_new_symbolic_struct": "[[var total_stickers = 48]]\n[[var num_friends = 6]]\n[[var stickers_per_friend = total_stickers / num_friends]]\n[[var remainder = total_stickers % num_friends]]\n[[question remainder = ['total_stickers', 'num_friends']]]",
+      "repair_note": "answer variable set to 'remainder' (source format: directive)"
     }
   ],
   [
@@ -168,7 +172,7 @@
   [
     {
       "statement": "A baker makes 144 cookies. She puts them in boxes that hold 12 cookies each. After filling as many boxes as possible, she has some cookies left over. If she decides to give one cookie from each remaining partial box to her neighbor, how many whole boxes did she fill completely? (Note: The problem implies the 'remainder' scenario of dividing 144 by 12, but asks for the quotient representing full boxes. Wait, let's re-read the standard: 'including problems in which remainders must be interpreted'. Let's create a scenario where the remainder dictates an action.)",
-      "new_symbolic_struct": "[[var total_cookies = 144]][[var cookies_per_box = 12]][[var full_boxes = total_cookies / cookies_per_box]]",
+      "new_symbolic_struct": "[[var total_cookies = 144]]\n[[var cookies_per_box = 12]]\n[[var full_boxes = total_cookies / cookies_per_box]]\n[[question result = ['full_boxes']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -180,13 +184,15 @@
       "standard_num": "3",
       "standard": "4.OA.A.3",
       "tag": "socratic original problem",
-      "id": "4.OA.A.3-309-0"
+      "id": "4.OA.A.3-309-0",
+      "original_new_symbolic_struct": "[[var total_cookies = 144]][[var cookies_per_box = 12]][[var full_boxes = total_cookies / cookies_per_box]]",
+      "repair_note": "answer variable set to 'full_boxes' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A baker used 120 eggs to make cakes. She used 38 eggs for chocolate cake, 45 eggs for vanilla cake, and 29 eggs for lemon cake. How many eggs did she use for her red velvet cake?",
-      "new_symbolic_struct": "[[var total_eggs = 120]]\n[[var choc_eggs = 38]]\n[[var van_eggs = 45]]\n[[var lem_eggs = 29]]\n[[var used_together = choc_eggs + van_eggs + lem_eggs]]\n[[var red_velvet_eggs = total_eggs - used_together]]\n[[question red_velvet_eggs = ['total_eggs', 'choc_eggs', 'van_eggs', 'lem_eggs']]]",
+      "new_symbolic_struct": "[[var total_eggs = 120]]\n[[var choc_eggs = 38]]\n[[var van_eggs = 45]]\n[[var lem_eggs = 29]]\n[[var used_together = choc_eggs + van_eggs + lem_eggs]]\n[[var red_velvet_eggs = total_eggs - used_together]]\n[[question result = ['red_velvet_eggs']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -199,7 +205,9 @@
       "standard_num": "3",
       "standard": "4.OA.A.3",
       "tag": "socratic original problem",
-      "id": "4.OA.A.3-310-0"
+      "id": "4.OA.A.3-310-0",
+      "original_new_symbolic_struct": "[[var total_eggs = 120]]\n[[var choc_eggs = 38]]\n[[var van_eggs = 45]]\n[[var lem_eggs = 29]]\n[[var used_together = choc_eggs + van_eggs + lem_eggs]]\n[[var red_velvet_eggs = total_eggs - used_together]]\n[[question red_velvet_eggs = ['total_eggs', 'choc_eggs', 'van_eggs', 'lem_eggs']]]",
+      "repair_note": "answer variable set to 'red_velvet_eggs' (source format: directive)"
     }
   ]
 ]

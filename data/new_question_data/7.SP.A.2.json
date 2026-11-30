@@ -20,7 +20,7 @@
   [
     {
       "statement": "A school wants to estimate the average number of hours students spend on homework per week. They randomly sample 20 students and find their average is 6.5 hours. To understand how much this estimate might vary, they generate a second random sample of 20 students from the same population, finding an average of 7.1 hours. If they generated many such samples, what would be a reasonable prediction for the true population average based on these two samples?",
-      "new_symbolic_struct": "[[var sample1 = 6.5]]\n[[var sample2 = 7.1]]\n[[var mid = (sample1 + sample2) / 2]]\n[[question mid = ['sample1', 'sample2']]]",
+      "new_symbolic_struct": "[[var sample1 = 6.5]]\n[[var sample2 = 7.1]]\n[[var mid = (sample1 + sample2) / 2]]\n[[question result = ['mid']]]",
       "answer": "6.8",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -34,7 +34,9 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-301-0"
+      "id": "7.SP.A.2-301-0",
+      "original_new_symbolic_struct": "[[var sample1 = 6.5]]\n[[var sample2 = 7.1]]\n[[var mid = (sample1 + sample2) / 2]]\n[[question mid = ['sample1', 'sample2']]]",
+      "repair_note": "answer variable set to 'mid' (source format: directive)"
     }
   ],
   [
@@ -113,7 +115,7 @@
   [
     {
       "statement": "A school wants to estimate the average number of hours its students spend on homework each week. They randomly selected 20 students and found their average was 4.5 hours. To understand how much this sample average might vary, they plan to simulate this process multiple times. If they take another random sample of 20 students and find an average of 5.2 hours, what is the difference between these two sample averages? Round your answer to the nearest tenth if necessary.",
-      "new_symbolic_struct": "[[var sample1 = 4.5]]\n[[var sample2 = 5.2]]\n[[var diff = abs(sample1 - sample2)]]\n[[question diff = ['sample1', 'sample2']]]",
+      "new_symbolic_struct": "[[var sample1 = 4.5]]\n[[var sample2 = 5.2]]\n[[var diff = abs(sample1 - sample2)]]\n[[question result = ['diff']]]",
       "answer": "0.7",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -125,13 +127,15 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-306-0"
+      "id": "7.SP.A.2-306-0",
+      "original_new_symbolic_struct": "[[var sample1 = 4.5]]\n[[var sample2 = 5.2]]\n[[var diff = abs(sample1 - sample2)]]\n[[question diff = ['sample1', 'sample2']]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A school wants to estimate the average height of all 7th-grade students. They take a random sample of 5 students with heights: 140 cm, 142 cm, 138 cm, 145 cm, and 143 cm. Calculate the average height of this sample. Then, generate a second simulated sample of 5 students with heights: 141 cm, 144 cm, 139 cm, 146 cm, and 142 cm. Calculate the average height of this second sample. What is the difference between the average height of the first sample and the average height of the second sample?",
-      "new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]",
+      "new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]\n[[question result = ['diff']]]",
       "answer": "-1.0",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -144,13 +148,15 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-307-0"
+      "id": "7.SP.A.2-307-0",
+      "original_new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]",
+      "repair_note": "answer variable set to 'diff' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A school wants to estimate the average number of hours per week its 7th-grade students spend playing video games. They randomly select 10 students and find that the total number of hours played by these 10 students is 45 hours. Calculate the estimated average number of hours per week a single 7th-grade student spends playing video games based on this sample.",
-      "new_symbolic_struct": "[[var total_hours = 45]]\n[[var sample_size = 10]]\n[[var avg_hours = total_hours / sample_size]]\n[[question avg_hours = ['total_hours', 'sample_size']]]",
+      "new_symbolic_struct": "[[var total_hours = 45]]\n[[var sample_size = 10]]\n[[var avg_hours = total_hours / sample_size]]\n[[question result = ['avg_hours']]]",
       "answer": "4.5",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -163,7 +169,9 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-308-0"
+      "id": "7.SP.A.2-308-0",
+      "original_new_symbolic_struct": "[[var total_hours = 45]]\n[[var sample_size = 10]]\n[[var avg_hours = total_hours / sample_size]]\n[[question avg_hours = ['total_hours', 'sample_size']]]",
+      "repair_note": "answer variable set to 'avg_hours' (source format: directive)"
     }
   ],
   [

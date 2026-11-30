@@ -2,7 +2,7 @@
   [
     {
       "statement": "A right rectangular prism has a length of 12 units, a width of 8 units, and a height of 6 units. If you slice this prism horizontally through its exact center (at a height of 3 units), what is the area of the resulting two-dimensional cross-section? Express your answer as an integer.",
-      "new_symbolic_struct": "[[var L = 12]][[var W = 8]][[var H = 6]][[var slice_height = 3]][[var condition = \"slice_height == H / 2\"]][[var Area = L * W]][[question Area = ['L', 'W']]]",
+      "new_symbolic_struct": "[[var L = 12]]\n[[var W = 8]]\n[[var Area = L * W]]\n[[question result = ['Area']]]",
       "answer": "96",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-300-0"
+      "id": "7.G.A.3-300-0",
+      "original_new_symbolic_struct": "[[var L = 12]][[var W = 8]][[var H = 6]][[var slice_height = 3]][[var condition = \"slice_height == H / 2\"]][[var Area = L * W]][[question Area = ['L', 'W']]]",
+      "repair_note": "answer variable set to 'Area' (question target; source format: directive)"
     }
   ],
   [
@@ -40,7 +42,7 @@
   [
     {
       "statement": "A right rectangular pyramid has a square base with side length 6 units and a height of 8 units. If you slice this pyramid horizontally at a height of 4 units from the base, what is the area of the resulting two-dimensional figure?",
-      "new_symbolic_struct": "\n[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question area = ['base_side', 'total_height', 'slice_height']]]",
+      "new_symbolic_struct": "[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question result = ['area']]]",
       "answer": "9.0",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -52,13 +54,15 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-302-0"
+      "id": "7.G.A.3-302-0",
+      "original_new_symbolic_struct": "\n[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question area = ['base_side', 'total_height', 'slice_height']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If you slice this prism with a plane parallel to its base at a height of 2 units from the bottom, what is the area of the resulting two-dimensional cross-section?",
-      "new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var original_height = 3]][[var slice_height = 2]][[var cross_section_area = length * width]][[question cross_section_area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var original_height = 3]]\n[[var slice_height = 2]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
       "answer": "24",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -71,13 +75,15 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-303-0"
+      "id": "7.G.A.3-303-0",
+      "original_new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var original_height = 3]][[var slice_height = 2]][[var cross_section_area = length * width]][[question cross_section_area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'cross_section_area' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 5 units. If you slice this prism horizontally through the middle of its height (at 2.5 units from the bottom), what is the area of the resulting two-dimensional cross-section?",
-      "new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var height = 5]][[var slice_height = 2.5]][[var area = length * width]][[question area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 5]]\n[[var slice_height = 2.5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
       "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -89,7 +95,9 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-304-0"
+      "id": "7.G.A.3-304-0",
+      "original_new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var height = 5]][[var slice_height = 2.5]][[var area = length * width]][[question area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'area' (source format: directive)"
     }
   ],
   [
@@ -114,7 +122,7 @@
   [
     {
       "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If you slice this prism horizontally through its midpoint (1.5 units from the bottom), what is the area of the resulting cross-section? Express your answer as a decimal.",
-      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question cross_section_area = ['length', 'width']]]",
+      "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
       "answer": "24",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -128,7 +136,9 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-306-0"
+      "id": "7.G.A.3-306-0",
+      "original_new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question cross_section_area = ['length', 'width']]]",
+      "repair_note": "answer variable set to 'cross_section_area' (source format: directive)"
     }
   ],
   [

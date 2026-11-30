@@ -2,7 +2,7 @@
   [
     {
       "statement": "Maria has 3 quarters, 2 dimes, and 1 nickel in her piggy bank. She wants to buy a toy that costs $0.75. Does she have enough money? If yes, how much change will she receive? If no, how much more money does she need?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"quarters\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"dimes\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"nickels\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.75\n    },\n    {\n      \"name\": \"quarter_val\",\n      \"value\": 0.25\n    },\n    {\n      \"name\": \"dime_val\",\n      \"value\": 0.10\n    },\n    {\n      \"name\": \"nickel_val\",\n      \"value\": 0.05\n    },\n    {\n      \"name\": \"total_money\",\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\n    },\n    {\n      \"name\": \"is_enough\",\n      \"expression\": \"total_money >= cost\"\n    },\n    {\n      \"name\": \"change\",\n      \"expression\": \"total_money - cost\"\n    }\n  ],\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\n}",
+      "new_symbolic_struct": "[[var quarters = 3]]\n[[var dimes = 2]]\n[[var nickels = 1]]\n[[var cost = 0.75]]\n[[var quarter_val = 0.25]]\n[[var dime_val = 0.1]]\n[[var nickel_val = 0.05]]\n[[var total_money = quarters * quarter_val + dimes * dime_val + nickels * nickel_val]]\n[[var is_enough = total_money >= cost]]\n[[var change = total_money - cost]]\n[[var question_target = change if is_enough else (cost - total_money)]]\n[[question result = ['question_target']]]",
       "answer": "0.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -15,7 +15,9 @@
       "standard_num": "8",
       "standard": "2.MD.C.8",
       "tag": "socratic original problem",
-      "id": "2.MD.C.8-300-0"
+      "id": "2.MD.C.8-300-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"quarters\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"dimes\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"nickels\",\n      \"value\": 1\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.75\n    },\n    {\n      \"name\": \"quarter_val\",\n      \"value\": 0.25\n    },\n    {\n      \"name\": \"dime_val\",\n      \"value\": 0.10\n    },\n    {\n      \"name\": \"nickel_val\",\n      \"value\": 0.05\n    },\n    {\n      \"name\": \"total_money\",\n      \"expression\": \"quarters * quarter_val + dimes * dime_val + nickels * nickel_val\"\n    },\n    {\n      \"name\": \"is_enough\",\n      \"expression\": \"total_money >= cost\"\n    },\n    {\n      \"name\": \"change\",\n      \"expression\": \"total_money - cost\"\n    }\n  ],\n  \"question_target\": \"change if is_enough else (cost - total_money)\"\n}",
+      "repair_note": "answer variable set to 'question_target' (source format: json)"
     }
   ],
   [
@@ -99,7 +101,7 @@
   [
     {
       "statement": "Tom has 3 quarters in his pocket. He wants to buy a toy that costs $1.25. How much more money does Tom need to have exactly $1.25?",
-      "new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question needed_amount = ['current_money', 'target_amount']]]",
+      "new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question result = ['needed_amount']]]",
       "answer": "0.00",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -112,7 +114,9 @@
       "standard_num": "8",
       "standard": "2.MD.C.8",
       "tag": "socratic original problem",
-      "id": "2.MD.C.8-305-0"
+      "id": "2.MD.C.8-305-0",
+      "original_new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question needed_amount = ['current_money', 'target_amount']]]",
+      "repair_note": "answer variable set to 'needed_amount' (source format: directive)"
     }
   ],
   [
@@ -174,7 +178,7 @@
   [
     {
       "statement": "Sam has $1.25 in his pocket. He wants to buy a toy that costs 95 cents. How much more money does Sam need to pay for the toy?",
-      "new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question needed = ['initial_money', 'cost']]]",
+      "new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question result = ['needed']]]",
       "answer": "-0.30",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -189,13 +193,15 @@
       "standard_num": "8",
       "standard": "2.MD.C.8",
       "tag": "socratic original problem",
-      "id": "2.MD.C.8-309-0"
+      "id": "2.MD.C.8-309-0",
+      "original_new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question needed = ['initial_money', 'cost']]]",
+      "repair_note": "answer variable set to 'needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Liam has 3 quarters in his pocket. Each quarter is worth $0.25. How much money, in dollars, does Liam have in total?",
-      "new_symbolic_struct": "[[var q = 3]][[var v = 0.25]][[var total = q * v]][[question total = ['q', 'v']]]",
+      "new_symbolic_struct": "[[var q = 3]]\n[[var v = 0.25]]\n[[var total = q * v]]\n[[question result = ['total']]]",
       "answer": "0.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -207,7 +213,9 @@
       "standard_num": "8",
       "standard": "2.MD.C.8",
       "tag": "socratic original problem",
-      "id": "2.MD.C.8-310-0"
+      "id": "2.MD.C.8-310-0",
+      "original_new_symbolic_struct": "[[var q = 3]][[var v = 0.25]][[var total = q * v]][[question total = ['q', 'v']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ]
 ]

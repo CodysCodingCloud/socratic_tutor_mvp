@@ -2,7 +2,7 @@
   [
     {
       "statement": "Sarah wants to compare two lengths of ribbon. She has one ribbon that is 4 units long. She compares it to a second ribbon that is 5/2 units long. If she multiplies the length of the first ribbon (4) by a factor of 5/2, what is the resulting length? Does this new length represent an increase or a decrease in size compared to the original 4-unit ribbon?",
-      "new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
+      "new_symbolic_struct": "[[var original_length = 4]]\n[[var scaling_factor_num = 5]]\n[[var scaling_factor_denom = 2]]\n[[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]\n[[question result = ['new_length']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -16,7 +16,9 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-300-0"
+      "id": "5.NF.B.5-300-0",
+      "original_new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
+      "repair_note": "answer variable set to 'new_length' (last calculated variable; source format: directive)"
     }
   ],
   [
@@ -76,7 +78,7 @@
   [
     {
       "statement": "Compare the size of the product to the size of one factor by interpreting multiplication as scaling. If a length of 3 meters is scaled by a factor of 0.2, what is the resulting length in meters? Explain how the size of the other factor (0.2) affects the size of the product compared to the original length.",
-      "new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['original_length', 'scaling_factor']]]",
+      "new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['result']]]",
       "answer": "0.6",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -89,7 +91,9 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-304-0"
+      "id": "5.NF.B.5-304-0",
+      "original_new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['original_length', 'scaling_factor']]]",
+      "repair_note": "answer variable set to 'result' (source format: directive)"
     }
   ],
   [
@@ -132,7 +136,7 @@
   [
     {
       "statement": "Imagine a rectangle has an area of 2 square units. If you multiply this area by the fraction 3/2, what is the size of the new area? Does the new area represent a larger amount or a smaller amount than the original 2 square units?",
-      "new_symbolic_struct": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
+      "new_symbolic_struct": "[[var original_area = 2]]\n[[var multiplier = 3/2]]\n[[var new_area_expr = original_area * multiplier]]\n[[question result = ['new_area_expr']]]",
       "answer": "3",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -147,7 +151,9 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-307-0"
+      "id": "5.NF.B.5-307-0",
+      "original_new_symbolic_struct": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
+      "repair_note": "answer variable set to 'new_area_expr' (last calculated variable; source format: directive)"
     }
   ],
   [

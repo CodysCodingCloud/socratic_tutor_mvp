@@ -114,7 +114,7 @@
   [
     {
       "statement": "A rectangle has a length of 8 units and a width of 3 units. Draw or imagine folding this rectangle in half down its exact center line so that one side matches the other perfectly. How many lines of symmetry does this specific rectangle have?",
-      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question total_symmetry = ['sym_horizontal', 'sym_vertical']]]",
+      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question result = ['total_symmetry']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -126,7 +126,9 @@
       "standard_num": "3",
       "standard": "4.G.A.3",
       "tag": "socratic original problem",
-      "id": "4.G.A.3-306-0"
+      "id": "4.G.A.3-306-0",
+      "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question total_symmetry = ['sym_horizontal', 'sym_vertical']]]",
+      "repair_note": "answer variable set to 'total_symmetry' (source format: directive)"
     }
   ],
   [
@@ -169,7 +171,7 @@
   [
     {
       "statement": "A square has a side length of 6 units. The square is folded in half along a vertical line down the middle. Does this fold create a line of symmetry for the square? If yes, state the length of the segment from the top corner to the bottom corner along that line.",
-      "new_symbolic_struct": "[[var shape = \"square\"]][[var side_length = 6]][[var distance_top_to_bottom = side_length]]",
+      "new_symbolic_struct": "[[var side_length = 6]]\n[[var distance_top_to_bottom = side_length]]\n[[question result = ['distance_top_to_bottom']]]",
       "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -182,7 +184,9 @@
       "standard_num": "3",
       "standard": "4.G.A.3",
       "tag": "socratic original problem",
-      "id": "4.G.A.3-309-0"
+      "id": "4.G.A.3-309-0",
+      "original_new_symbolic_struct": "[[var shape = \"square\"]][[var side_length = 6]][[var distance_top_to_bottom = side_length]]",
+      "repair_note": "answer variable set to 'distance_top_to_bottom' (last calculated variable; source format: directive)"
     }
   ],
   [

@@ -21,7 +21,7 @@
   [
     {
       "statement": "A bag contains 3 red marbles, 5 blue marbles, and 2 green marbles. A student randomly selects one marble from the bag, records its color, and puts it back before selecting a second marble. Based on this probability model, what is the probability that both selected marbles are blue?",
-      "new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question prob_both_blue = ['red', 'blue', 'green']]]",
+      "new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question result = ['prob_both_blue']]]",
       "answer": "0.25",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -34,7 +34,9 @@
       "standard_num": "7",
       "standard": "7.SP.C.7",
       "tag": "socratic original problem",
-      "id": "7.SP.C.7-301-0"
+      "id": "7.SP.C.7-301-0",
+      "original_new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question prob_both_blue = ['red', 'blue', 'green']]]",
+      "repair_note": "answer variable set to 'prob_both_blue' (source format: directive)"
     }
   ],
   [
@@ -59,7 +61,7 @@
   [
     {
       "statement": "A spinner has four equal sections labeled A, B, C, and D. Based on a theoretical model, the probability of landing on any specific letter is 0.25. In an experiment, the spinner was spun 100 times, and it landed on letter D only 12 times.\n\nCalculate the observed frequency of landing on D.\nThen, compare the theoretical probability (0.25) with the observed frequency. Explain why these two values might not be exactly the same.",
-      "new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question freq_observed = ['count_D_observed', 'total_tries']]]",
+      "new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question result = ['freq_observed']]]",
       "answer": "0.12",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -72,7 +74,9 @@
       "standard_num": "7",
       "standard": "7.SP.C.7",
       "tag": "socratic original problem",
-      "id": "7.SP.C.7-303-0"
+      "id": "7.SP.C.7-303-0",
+      "original_new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question freq_observed = ['count_D_observed', 'total_tries']]]",
+      "repair_note": "answer variable set to 'freq_observed' (source format: directive)"
     }
   ],
   [
@@ -133,7 +137,7 @@
   [
     {
       "statement": "A class of 25 students played a game where they flipped a coin 10 times each. The table below shows the number of heads obtained by each student in their first 10 flips.\n\nStudent A: 3 heads\nStudent B: 5 heads\nStudent C: 4 heads\nStudent D: 6 heads\nStudent E: 2 heads\nStudent F: 7 heads\nStudent G: 5 heads\nStudent H: 3 heads\nStudent I: 4 heads\nStudent J: 5 heads\nStudent K: 6 heads\nStudent L: 4 heads\nStudent M: 3 heads\nStudent N: 5 heads\nStudent O: 2 heads\nStudent P: 7 heads\nStudent Q: 4 heads\nStudent R: 5 heads\nStudent S: 3 heads\nStudent T: 4 heads\nStudent U: 6 heads\nStudent V: 5 heads\nStudent W: 3 heads\nStudent X: 4 heads\nStudent Y: 5 heads\nStudent Z: 4 heads\n\nBased on this model of observed frequencies, what is the probability that a randomly selected student from this list will have obtained exactly 5 heads? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question prob_model = ['count_5_heads', 'n_students']]]",
+      "new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question result = ['prob_model']]]",
       "answer": "8/25",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -147,13 +151,15 @@
       "standard_num": "7",
       "standard": "7.SP.C.7",
       "tag": "socratic original problem",
-      "id": "7.SP.C.7-307-0"
+      "id": "7.SP.C.7-307-0",
+      "original_new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question prob_model = ['count_5_heads', 'n_students']]]",
+      "repair_note": "answer variable set to 'prob_model' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A bag contains 5 red marbles, 3 blue marbles, and 2 green marbles. If one marble is drawn at random from the bag, what is the theoretical probability that the marble is blue? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
+      "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question result = ['prob_blue']]]",
       "answer": "3/10",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -166,7 +172,9 @@
       "standard_num": "7",
       "standard": "7.SP.C.7",
       "tag": "socratic original problem",
-      "id": "7.SP.C.7-308-0"
+      "id": "7.SP.C.7-308-0",
+      "original_new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
+      "repair_note": "answer variable set to 'prob_blue' (source format: directive)"
     }
   ],
   [

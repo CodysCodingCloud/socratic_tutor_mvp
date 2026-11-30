@@ -2,7 +2,7 @@
   [
     {
       "statement": "A circle is partitioned into two equal shares called halves. Each half is then partitioned into two equal shares. How many total equal shares does the whole circle now have? Describe these smaller shares using the correct fraction word.",
-      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question total_shares = ['original_shares', 'second_partition']]]",
+      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question result = ['total_shares']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,7 +14,9 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-300-0"
+      "id": "1.G.A.3-300-0",
+      "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question total_shares = ['original_shares', 'second_partition']]]",
+      "repair_note": "answer variable set to 'total_shares' (source format: directive)"
     }
   ],
   [
@@ -74,7 +76,7 @@
   [
     {
       "statement": "A circle is divided into two equal shares. If you take one of those shares, what fraction of the whole circle do you have?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"whole\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"target_fraction\",\n      \"expression\": \"1 / halves_count\"\n    }\n  ],\n  \"question\": \"target_fraction = ['whole', 'halves_count']\"\n}",
+      "new_symbolic_struct": "[[var whole = 1]]\n[[var halves_count = 2]]\n[[var target_fraction = 1 / halves_count]]\n[[question result = ['target_fraction']]]",
       "answer": "0.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -88,7 +90,9 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-304-0"
+      "id": "1.G.A.3-304-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"whole\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"target_fraction\",\n      \"expression\": \"1 / halves_count\"\n    }\n  ],\n  \"question\": \"target_fraction = ['whole', 'halves_count']\"\n}",
+      "repair_note": "answer variable set to 'target_fraction' (source format: json)"
     }
   ],
   [
@@ -113,7 +117,7 @@
   [
     {
       "statement": "Sarah has a circle divided into two equal parts. If she cuts one of those halves in half again, how many equal pieces does she have now? Use the word 'fourths' or 'quarters' to describe these new pieces.",
-      "new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
+      "new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question result = ['total_fourths']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -126,13 +130,15 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-306-0"
+      "id": "1.G.A.3-306-0",
+      "original_new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
+      "repair_note": "answer variable set to 'total_fourths' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A circle is divided into two equal parts. Each part is called a half. If you divide one of those halves in half again, how many equal shares does the whole circle have now? Describe these new smaller shares using the words 'fourths' or 'quarters'.",
-      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
+      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question result = ['total_shares']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -144,13 +150,15 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-307-0"
+      "id": "1.G.A.3-307-0",
+      "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
+      "repair_note": "answer variable set to 'total_shares' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A rectangle is divided into 4 equal parts. If you color in 1 of those parts, what fraction of the whole rectangle have you colored? Express your answer using the word 'fourths' or 'quarters'.",
-      "new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question fraction = ['total_parts', 'colored_parts']]]",
+      "new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question result = ['fraction']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -165,7 +173,9 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-308-0"
+      "id": "1.G.A.3-308-0",
+      "original_new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question fraction = ['total_parts', 'colored_parts']]]",
+      "repair_note": "answer variable set to 'fraction' (source format: directive)"
     }
   ],
   [
@@ -189,7 +199,7 @@
   [
     {
       "statement": "A rectangle is divided into two equal shares. Each share is called a half. If you divide each of those halves again into two equal shares, how many equal fourths (or quarters) will the whole rectangle be divided into in total?",
-      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question target = 'total_fourths', dependencies = ['original_shares', 'division_factor']]]",
+      "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question result = ['total_fourths']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -202,7 +212,9 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-310-0"
+      "id": "1.G.A.3-310-0",
+      "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question target = 'total_fourths', dependencies = ['original_shares', 'division_factor']]]",
+      "repair_note": "answer variable set to 'total_fourths' (source format: directive)"
     }
   ]
 ]

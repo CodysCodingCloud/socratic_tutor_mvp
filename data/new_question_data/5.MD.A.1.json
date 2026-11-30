@@ -2,7 +2,7 @@
   [
     {
       "statement": "A chef needs to convert 4 liters of soup into milliliters for a recipe. Since there are 1,000 milliliters in 1 liter, how many total milliliters of soup does the chef have?",
-      "new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+      "new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question result = ['total_ml']]]",
       "answer": "4000",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,13 +14,15 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-300-0"
+      "id": "5.MD.A.1-300-0",
+      "original_new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+      "repair_note": "answer variable set to 'total_ml' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A runner plans to run a total of 15 kilometers for the week. She has already run 4,500 meters on Monday and 3,200 meters on Tuesday. How many more meters does she need to run to reach her goal of 15 kilometers?",
-      "new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+      "new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question result = ['needed']]]",
       "answer": "7300",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -33,13 +35,15 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-301-0"
+      "id": "5.MD.A.1-301-0",
+      "original_new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+      "repair_note": "answer variable set to 'needed' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 2 cups of flour. If you want to make half of the recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
+      "new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question result = ['needed_cups']]]",
       "answer": "1",
       "answer_type": "number",
       "accepted_answer_types": [
@@ -52,13 +56,15 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-302-0"
+      "id": "5.MD.A.1-302-0",
+      "original_new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
+      "repair_note": "answer variable set to 'needed_cups' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 4 cups of milk. You want to make a smaller batch that uses half as much milk. If you then need to add an additional 0.5 cup of milk to account for evaporation, how many total cups of milk do you need? First convert the initial amount needed from cups to fluid ounces (1 cup = 8 fluid ounces), calculate the reduced amount in cups, convert that back to fluid ounces if necessary or keep in cups, and then add the extra amount. Express your final answer in cups.",
-      "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+      "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question result = ['total_cups']]]",
       "answer": "2.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -71,13 +77,15 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-303-0"
+      "id": "5.MD.A.1-303-0",
+      "original_new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+      "repair_note": "answer variable set to 'total_cups' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3/4 cup of sugar. If you want to double the recipe, how many cups of sugar will you need? Express your answer as a mixed number.",
-      "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
+      "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]\n[[question result = ['final_amount']]]",
       "answer": "6/4",
       "answer_type": "rational_number",
       "accepted_answer_types": [
@@ -91,7 +99,9 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-304-0"
+      "id": "5.MD.A.1-304-0",
+      "original_new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
+      "repair_note": "answer variable set to 'final_amount' (source format: directive)"
     }
   ],
   [
@@ -115,7 +125,7 @@
   [
     {
       "statement": "A recipe requires 3/4 cup of flour. You want to make half of this recipe. How many cups of flour do you need? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]\n[[question result = ['new_amount']]]",
       "answer": "3/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -129,13 +139,15 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-306-0"
+      "id": "5.MD.A.1-306-0",
+      "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
+      "repair_note": "answer variable set to 'new_amount' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A recipe for baking cookies calls for 3/4 cup of chocolate chips. If you want to make twice as many cookies, how many cups of chocolate chips will you need? Express your answer as a fraction in simplest form.",
-      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
+      "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question result = ['total_amount']]]",
       "answer": "6/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -149,7 +161,9 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-307-0"
+      "id": "5.MD.A.1-307-0",
+      "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
+      "repair_note": "answer variable set to 'total_amount' (source format: directive)"
     }
   ],
   [
@@ -192,7 +206,7 @@
   [
     {
       "statement": "A recipe for apple pie requires 2 and 1/4 cups of flour. You want to make 3 batches of this pie. If each cup of flour weighs 120 grams, how many total grams of flour will you need? First, convert the mixed number to an improper fraction or decimal, then multiply by the number of batches, and finally convert the total cups to grams.",
-      "new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+      "new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question result = ['total_grams']]]",
       "answer": "810",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -206,7 +220,9 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-310-0"
+      "id": "5.MD.A.1-310-0",
+      "original_new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+      "repair_note": "answer variable set to 'total_grams' (source format: directive)"
     }
   ]
 ]

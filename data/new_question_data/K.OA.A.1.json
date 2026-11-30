@@ -2,7 +2,7 @@
   [
     {
       "statement": "Sarah has 3 red apples and she picks up 2 green apples. How many apples does Sarah have in total?",
-      "new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+      "new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,13 +15,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-300-0"
+      "id": "K.OA.A.1-300-0",
+      "original_new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+      "repair_note": "answer variable set to 'total_apples' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sarah has 3 apples. Her friend gives her 2 more apples. How many apples does Sarah have in total?",
-      "new_symbolic_struct": "[[var s = 3]][[var f = 2]][[var t = s + f]][[question t = ['s', 'f']]]",
+      "new_symbolic_struct": "[[var s = 3]]\n[[var f = 2]]\n[[var t = s + f]]\n[[question result = ['t']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,7 +36,9 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-301-0"
+      "id": "K.OA.A.1-301-0",
+      "original_new_symbolic_struct": "[[var s = 3]][[var f = 2]][[var t = s + f]][[question t = ['s', 'f']]]",
+      "repair_note": "answer variable set to 't' (source format: directive)"
     }
   ],
   [
@@ -59,7 +63,7 @@
   [
     {
       "statement": "You have 3 apples. Your friend gives you 2 more apples. How many apples do you have now? Represent your answer using a drawing or by counting objects.",
-      "new_symbolic_struct": "[[var initial_apples = 3]][[var added_apples = 2]][[var total_apples = initial_apples + added_apples]][[question total_apples = ['initial_apples', 'added_apples']]]",
+      "new_symbolic_struct": "[[var initial_apples = 3]]\n[[var added_apples = 2]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -72,13 +76,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-303-0"
+      "id": "K.OA.A.1-303-0",
+      "original_new_symbolic_struct": "[[var initial_apples = 3]][[var added_apples = 2]][[var total_apples = initial_apples + added_apples]][[question total_apples = ['initial_apples', 'added_apples']]]",
+      "repair_note": "answer variable set to 'total_apples' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have 3 red blocks and you add 2 blue blocks to them. How many blocks do you have in total?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"red_blocks\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"blue_blocks\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"total_blocks\",\n      \"expression\": \"red_blocks + blue_blocks\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"total_blocks\",\n    \"dependencies\": [\"red_blocks\", \"blue_blocks\"]\n  }\n}",
+      "new_symbolic_struct": "[[var red_blocks = 3]]\n[[var blue_blocks = 2]]\n[[var total_blocks = red_blocks + blue_blocks]]\n[[question result = ['total_blocks']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -91,13 +97,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-304-0"
+      "id": "K.OA.A.1-304-0",
+      "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"red_blocks\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"blue_blocks\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"total_blocks\",\n      \"expression\": \"red_blocks + blue_blocks\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"total_blocks\",\n    \"dependencies\": [\"red_blocks\", \"blue_blocks\"]\n  }\n}",
+      "repair_note": "answer variable set to 'total_blocks' (source format: json)"
     }
   ],
   [
     {
       "statement": "There are 3 red apples on the table. You add 2 green apples to the red apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+      "new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -110,13 +118,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-305-0"
+      "id": "K.OA.A.1-305-0",
+      "original_new_symbolic_struct": "[[var red_apples = 3]]\n[[var green_apples = 2]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+      "repair_note": "answer variable set to 'total_apples' (source format: directive)"
     }
   ],
   [
     {
       "statement": "There are 3 red apples on the table. You add 2 more green apples to the pile. How many apples are there in total?",
-      "new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -128,13 +138,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-306-0"
+      "id": "K.OA.A.1-306-0",
+      "original_new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Sara has 3 red apples. She picks 2 more yellow apples. How many apples does Sara have in total?",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -146,7 +158,9 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-307-0"
+      "id": "K.OA.A.1-307-0",
+      "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ],
   [
@@ -170,7 +184,7 @@
   [
     {
       "statement": "Sarah has 2 red blocks and she adds 3 blue blocks to her collection. How many blocks does Sarah have in total? Represent your answer as a single number.",
-      "new_symbolic_struct": "[[var red = 2]][[var blue = 3]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+      "new_symbolic_struct": "[[var red = 2]]\n[[var blue = 3]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -182,13 +196,15 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-309-0"
+      "id": "K.OA.A.1-309-0",
+      "original_new_symbolic_struct": "[[var red = 2]][[var blue = 3]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+      "repair_note": "answer variable set to 'total' (source format: directive)"
     }
   ],
   [
     {
       "statement": "You have 3 apples. Your friend gives you 2 more apples. How many apples do you have in total?",
-      "new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -200,7 +216,9 @@
       "standard_num": "1",
       "standard": "K.OA.A.1",
       "tag": "socratic original problem",
-      "id": "K.OA.A.1-310-0"
+      "id": "K.OA.A.1-310-0",
+      "original_new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c = ['a', 'b']]]",
+      "repair_note": "answer variable set to 'c' (source format: directive)"
     }
   ]
 ]

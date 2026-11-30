@@ -22,7 +22,7 @@
   [
     {
       "statement": "A scuba diver starts at an elevation of -42 feet relative to sea level. The diver then ascends to an elevation of 18 feet above sea level. How many feet did the diver travel in total?",
-      "new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
+      "new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question result = ['distance']]]",
       "answer": "60",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -35,13 +35,15 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-301-0"
+      "id": "7.EE.B.3-301-0",
+      "original_new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
+      "repair_note": "answer variable set to 'distance' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A diver starts at an elevation of -12 meters below sea level. The diver then ascends to a position that is 8 meters higher than the starting point. What is the diver's final elevation in meters?",
-      "new_symbolic_struct": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
+      "new_symbolic_struct": "[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question result = ['final_elevation']]]",
       "answer": "-4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -53,7 +55,9 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-302-0"
+      "id": "7.EE.B.3-302-0",
+      "original_new_symbolic_struct": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
+      "repair_note": "answer variable set to 'final_elevation' (source format: directive)"
     }
   ],
   [
@@ -78,7 +82,7 @@
   [
     {
       "statement": "A scuba diver is at a depth of -18 meters relative to sea level. She descends another 5.5 meters and then ascends 12.25 meters. What is her final depth relative to sea level?",
-      "new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
+      "new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question result = ['final_depth']]]",
       "answer": "-11.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -93,13 +97,15 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-304-0"
+      "id": "7.EE.B.3-304-0",
+      "original_new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
+      "repair_note": "answer variable set to 'final_depth' (source format: directive)"
     }
   ],
   [
     {
       "statement": "Elena bought a video game for $-15.50$ (representing a debt or credit card charge) and then received a refund of $8.25$. She also spent $4.75$ on extra accessories. What is the total change in her account balance? Express your answer as a decimal.",
-      "new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
+      "new_symbolic_struct": "[[var cost_game = -15.50]]\n[[var refund = 8.25]]\n[[var accessories = 4.75]]\n[[var total_change = cost_game + refund - accessories]]\n[[question result = ['total_change']]]",
       "answer": "-12.0",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -112,13 +118,15 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-305-0"
+      "id": "7.EE.B.3-305-0",
+      "original_new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
+      "repair_note": "answer variable set to 'total_change' (source format: directive)"
     }
   ],
   [
     {
       "statement": "A scuba diver starts at a depth of -12 meters relative to sea level. She then descends another 5 meters and ascends 3 meters. Finally, she dives down an additional 8 meters. What is her final position in meters relative to sea level?",
-      "new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
+      "new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question result = ['final_position']]]",
       "answer": "-22",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -131,7 +139,9 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-306-0"
+      "id": "7.EE.B.3-306-0",
+      "original_new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
+      "repair_note": "answer variable set to 'final_position' (source format: directive)"
     }
   ],
   [
@@ -177,7 +187,7 @@
   [
     {
       "statement": "A scuba diver is at an elevation of -120 feet relative to sea level. The diver then ascends 45 feet and descends 67.5 feet. What is the diver's final elevation in feet?",
-      "new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
+      "new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question result = ['end']]]",
       "answer": "-142.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -189,7 +199,9 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-309-0"
+      "id": "7.EE.B.3-309-0",
+      "original_new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
+      "repair_note": "answer variable set to 'end' (source format: directive)"
     }
   ],
   [
