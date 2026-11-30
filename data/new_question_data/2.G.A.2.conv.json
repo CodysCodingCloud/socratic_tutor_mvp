@@ -1,7 +1,7 @@
 [
   {
     "statement": "A large rectangle is partitioned into rows and columns of same-size squares. There are 4 rows and each row has 6 squares. Count the total number of squares in the rectangle.",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 6]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 6]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-300-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 6]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 6]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 6]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"6\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'cols': 6}",
-    "computed_answer": "{'rows': '4', 'cols': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"6\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "A rectangle is partitioned into rows and columns of same-size squares. There are 3 rows, and each row has 4 squares. Count to find the total number of squares.",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-301-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -99,20 +102,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -120,7 +122,7 @@
   },
   {
     "statement": "A rectangle is partitioned into rows and columns of same-size squares. There are 3 rows, and each row has 4 squares. Count the total number of squares in the rectangle.",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols_per_row = 4]]\n[[var total_squares = rows * cols_per_row]]\n[[question total_squares = ['rows', 'cols_per_row']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols_per_row = 4]]\n[[var total_squares = rows * cols_per_row]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -133,6 +135,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-302-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols_per_row = 4]]\n[[var total_squares = rows * cols_per_row]]\n[[question total_squares = ['rows', 'cols_per_row']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -140,7 +144,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols_per_row = 4]]\n[[var total_squares = rows * cols_per_row]]\n[[question total_squares = ['rows', 'cols_per_row']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols_per_row = 4]]\n[[var total_squares = rows * cols_per_row]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -158,20 +162,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols_per_row"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols_per_row\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols_per_row\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols_per_row\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols_per_row': 4}",
-    "computed_answer": "{'rows': '3', 'cols_per_row': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols_per_row\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols_per_row\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -179,7 +182,7 @@
   },
   {
     "statement": "A rectangular array of squares has 3 rows and 4 columns. If each row contains 4 same-size squares, how many total squares are in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -192,6 +195,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-303-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -199,7 +204,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -217,20 +222,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -238,7 +242,7 @@
   },
   {
     "statement": "A rectangle is partitioned into rows and columns of same-size squares. There are 3 rows with 4 squares in each row. If you count all the squares, what is the total number of squares?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -252,6 +256,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-304-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -259,7 +265,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -277,20 +283,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -298,7 +303,7 @@
   },
   {
     "statement": "A large rectangle is partitioned into rows and columns of same-size squares. The rectangle has 3 rows and 4 columns. How many total squares are in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -312,6 +317,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-305-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -319,7 +326,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -337,20 +344,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -358,7 +364,7 @@
   },
   {
     "statement": "A rectangle is partitioned into 3 rows and 4 columns of same-size squares. How many total squares are in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -372,6 +378,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-306-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -379,7 +387,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -397,20 +405,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -418,7 +425,7 @@
   },
   {
     "statement": "A rectangle is partitioned into a grid of same-size squares with 4 rows and 5 columns. How many total squares are there in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -432,6 +439,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-307-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -439,7 +448,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -457,20 +466,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"5\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'cols': 5}",
-    "computed_answer": "{'rows': '4', 'cols': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"5\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -478,7 +486,7 @@
   },
   {
     "statement": "A rectangle is divided into a grid of rows and columns to make equal-size squares. There are 3 rows, and each row has 4 squares. How many squares are there in total?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -492,6 +500,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-308-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -499,7 +509,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -517,20 +527,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -538,7 +547,7 @@
   },
   {
     "statement": "A rectangle is partitioned into 3 rows and 4 columns of same-size squares. If each row contains the same number of squares, how many total squares are in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -552,6 +561,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-309-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -559,7 +570,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -577,20 +588,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -598,7 +608,7 @@
   },
   {
     "statement": "Tess draws a rectangle that is divided into rows and columns of equal-sized squares. The rectangle has 3 rows and 4 columns. How many total squares are there in the rectangle?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -611,6 +621,8 @@
     "standard": "2.G.A.2",
     "tag": "socratic original problem",
     "id": "2.G.A.2-310-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_squares' (source format: directive)",
     "standard_full": "2.G.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -618,7 +630,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question total_squares = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_squares = rows * cols]]\n[[question result = ['total_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -636,20 +648,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_squares",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_squares\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_squares\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_squares\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

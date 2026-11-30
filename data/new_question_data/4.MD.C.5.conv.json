@@ -1,7 +1,7 @@
 [
   {
     "statement": "Two rays share a common endpoint to form an angle. If the measure of the first ray relative to the endpoint is 45 degrees and the measure of the second ray relative to the same endpoint is 30 degrees, what is the total measure of the angle formed between them?",
-    "new_symbolic_struct": "[[var r1 = 45]][[var r2 = 30]][[var angle = r1 + r2]]",
+    "new_symbolic_struct": "[[var r1 = 45]]\n[[var r2 = 30]]\n[[var angle = r1 + r2]]\n[[question result = ['angle']]]",
     "answer": "75",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-300-0",
+    "original_new_symbolic_struct": "[[var r1 = 45]][[var r2 = 30]][[var angle = r1 + r2]]",
+    "repair_note": "answer variable set to 'angle' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,15 +23,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r1 = 45]][[var r2 = 30]][[var angle = r1 + r2]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r1 = 45]]\n[[var r2 = 30]]\n[[var angle = r1 + r2]]\n[[question result = ['angle']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r1",
+          "expression": "45"
+        },
+        {
+          "name": "r2",
+          "expression": "30"
+        },
+        {
+          "name": "angle",
+          "expression": "r1 + r2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "angle"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r1\", \"expression\": \"45\"}, {\"name\": \"r2\", \"expression\": \"30\"}, {\"name\": \"angle\", \"expression\": \"r1 + r2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle\"]}}",
+    "computed_answer_sympy": "75",
+    "computed_answer": "75",
+    "computed_answer_fraction": "75",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -51,6 +75,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -96,7 +122,7 @@
   },
   {
     "statement": "A geometry student draws two rays that share a common endpoint to form an angle. If the measure of the first ray relative to the horizontal is 30 degrees and the second ray is at 65 degrees relative to the same horizontal line, what is the measure of the angle formed between these two rays?",
-    "new_symbolic_struct": "[[var r1 = 30]]\n[[var r2 = 65]]\n[[var angle_measure = r2 - r1]]\n[[question angle_measure = ['r1', 'r2']]]",
+    "new_symbolic_struct": "[[var r1 = 30]]\n[[var r2 = 65]]\n[[var angle_measure = r2 - r1]]\n[[question result = ['angle_measure']]]",
     "answer": "35",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -110,6 +136,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-302-0",
+    "original_new_symbolic_struct": "[[var r1 = 30]]\n[[var r2 = 65]]\n[[var angle_measure = r2 - r1]]\n[[question angle_measure = ['r1', 'r2']]]",
+    "repair_note": "answer variable set to 'angle_measure' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -117,7 +145,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r1 = 30]]\n[[var r2 = 65]]\n[[var angle_measure = r2 - r1]]\n[[question angle_measure = ['r1', 'r2']]]",
+    "symbolic_struct_source": "[[var r1 = 30]]\n[[var r2 = 65]]\n[[var angle_measure = r2 - r1]]\n[[question result = ['angle_measure']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -135,20 +163,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle_measure",
+        "target": "result",
         "depends_on": [
-          "r1",
-          "r2"
+          "angle_measure"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r1\", \"expression\": \"30\"}, {\"name\": \"r2\", \"expression\": \"65\"}, {\"name\": \"angle_measure\", \"expression\": \"r2 - r1\"}], \"equations\": [], \"question\": {\"target\": \"angle_measure\", \"depends_on\": [\"r1\", \"r2\"]}}",
-    "computed_answer_sympy": "{'r1': 30, 'r2': 65}",
-    "computed_answer": "{'r1': '30', 'r2': '65'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r1\", \"expression\": \"30\"}, {\"name\": \"r2\", \"expression\": \"65\"}, {\"name\": \"angle_measure\", \"expression\": \"r2 - r1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_measure\"]}}",
+    "computed_answer_sympy": "35",
+    "computed_answer": "35",
+    "computed_answer_fraction": "35",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -156,7 +183,7 @@
   },
   {
     "statement": "Point A is the endpoint of two rays that form an angle. Ray AB points directly to the right, and ray AC points straight up. If a student places a protractor with its center on point A so that the zero mark aligns with ray AB, what number on the protractor will align with ray AC?",
-    "new_symbolic_struct": "[[var base_angle = 0]]\n[[var target_angle = 90]]\n[[var measured_value = target_angle - base_angle]]\n[[question measured_value = ['base_angle', 'target_angle']]]",
+    "new_symbolic_struct": "[[var base_angle = 0]]\n[[var target_angle = 90]]\n[[var measured_value = target_angle - base_angle]]\n[[question result = ['measured_value']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -170,6 +197,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-303-0",
+    "original_new_symbolic_struct": "[[var base_angle = 0]]\n[[var target_angle = 90]]\n[[var measured_value = target_angle - base_angle]]\n[[question measured_value = ['base_angle', 'target_angle']]]",
+    "repair_note": "answer variable set to 'measured_value' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -177,7 +206,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base_angle = 0]]\n[[var target_angle = 90]]\n[[var measured_value = target_angle - base_angle]]\n[[question measured_value = ['base_angle', 'target_angle']]]",
+    "symbolic_struct_source": "[[var base_angle = 0]]\n[[var target_angle = 90]]\n[[var measured_value = target_angle - base_angle]]\n[[question result = ['measured_value']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -195,20 +224,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "measured_value",
+        "target": "result",
         "depends_on": [
-          "base_angle",
-          "target_angle"
+          "measured_value"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_angle\", \"expression\": \"0\"}, {\"name\": \"target_angle\", \"expression\": \"90\"}, {\"name\": \"measured_value\", \"expression\": \"target_angle - base_angle\"}], \"equations\": [], \"question\": {\"target\": \"measured_value\", \"depends_on\": [\"base_angle\", \"target_angle\"]}}",
-    "computed_answer_sympy": "{'base_angle': 0, 'target_angle': 90}",
-    "computed_answer": "{'base_angle': '0', 'target_angle': '90'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_angle\", \"expression\": \"0\"}, {\"name\": \"target_angle\", \"expression\": \"90\"}, {\"name\": \"measured_value\", \"expression\": \"target_angle - base_angle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"measured_value\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -230,6 +258,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -266,6 +296,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -305,6 +337,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -328,7 +362,7 @@
   },
   {
     "statement": "A pizza is cut into two equal pieces, forming a straight line across the center. If you place one slice of the pizza on a table so that its crust forms a straight line, what is the measure in degrees of the angle formed by the two edges of that single slice at the center of the pizza?",
-    "new_symbolic_struct": "[[var full_circle = 360]]\n[[var half_angle = full_circle / 2]]\n[[question half_angle = ['full_circle']]]",
+    "new_symbolic_struct": "[[var full_circle = 360]]\n[[var half_angle = full_circle / 2]]\n[[question result = ['half_angle']]]",
     "answer": "180",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -341,6 +375,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-307-0",
+    "original_new_symbolic_struct": "[[var full_circle = 360]]\n[[var half_angle = full_circle / 2]]\n[[question half_angle = ['full_circle']]]",
+    "repair_note": "answer variable set to 'half_angle' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -348,7 +384,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var full_circle = 360]]\n[[var half_angle = full_circle / 2]]\n[[question half_angle = ['full_circle']]]",
+    "symbolic_struct_source": "[[var full_circle = 360]]\n[[var half_angle = full_circle / 2]]\n[[question result = ['half_angle']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -362,18 +398,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "half_angle",
+        "target": "result",
         "depends_on": [
-          "full_circle"
+          "half_angle"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"full_circle\", \"expression\": \"360\"}, {\"name\": \"half_angle\", \"expression\": \"full_circle / 2\"}], \"equations\": [], \"question\": {\"target\": \"half_angle\", \"depends_on\": [\"full_circle\"]}}",
-    "computed_answer_sympy": "360",
-    "computed_answer": "360",
-    "computed_answer_fraction": "360",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 180, computed 360",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"full_circle\", \"expression\": \"360\"}, {\"name\": \"half_angle\", \"expression\": \"full_circle / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"half_angle\"]}}",
+    "computed_answer_sympy": "180",
+    "computed_answer": "180",
+    "computed_answer_fraction": "180",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -382,7 +418,7 @@
   },
   {
     "statement": "Two rays share a common endpoint to form an angle. If one ray points directly North and the other ray points directly East, how many degrees is the measure of the angle formed between them?",
-    "new_symbolic_struct": "[[var north_direction = 0]]\n[[var east_direction = 90]]\n[[var angle_measure = abs(east_direction - north_direction)]]\n[[question angle_measure = ['north_direction', 'east_direction']]]",
+    "new_symbolic_struct": "[[var north_direction = 0]]\n[[var east_direction = 90]]\n[[var angle_measure = abs(east_direction - north_direction)]]\n[[question result = ['angle_measure']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -396,6 +432,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-308-0",
+    "original_new_symbolic_struct": "[[var north_direction = 0]]\n[[var east_direction = 90]]\n[[var angle_measure = abs(east_direction - north_direction)]]\n[[question angle_measure = ['north_direction', 'east_direction']]]",
+    "repair_note": "answer variable set to 'angle_measure' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -403,7 +441,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var north_direction = 0]]\n[[var east_direction = 90]]\n[[var angle_measure = abs(east_direction - north_direction)]]\n[[question angle_measure = ['north_direction', 'east_direction']]]",
+    "symbolic_struct_source": "[[var north_direction = 0]]\n[[var east_direction = 90]]\n[[var angle_measure = abs(east_direction - north_direction)]]\n[[question result = ['angle_measure']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -421,20 +459,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle_measure",
+        "target": "result",
         "depends_on": [
-          "north_direction",
-          "east_direction"
+          "angle_measure"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"north_direction\", \"expression\": \"0\"}, {\"name\": \"east_direction\", \"expression\": \"90\"}, {\"name\": \"angle_measure\", \"expression\": \"abs(east_direction - north_direction)\"}], \"equations\": [], \"question\": {\"target\": \"angle_measure\", \"depends_on\": [\"north_direction\", \"east_direction\"]}}",
-    "computed_answer_sympy": "{'north_direction': 0, 'east_direction': 90}",
-    "computed_answer": "{'north_direction': '0', 'east_direction': '90'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"north_direction\", \"expression\": \"0\"}, {\"name\": \"east_direction\", \"expression\": \"90\"}, {\"name\": \"angle_measure\", \"expression\": \"abs(east_direction - north_direction)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_measure\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -442,7 +479,7 @@
   },
   {
     "statement": "A protractor shows an angle formed by two rays meeting at a common endpoint. One ray points straight up to the 0-degree mark, and the other ray points to the number 45 on the protractor scale. What is the measure of this angle in degrees?",
-    "new_symbolic_struct": "[[var start_angle = 0]]\n[[var end_angle = 45]]\n[[var angle_measure = end_angle - start_angle]]\n[[question angle_measure = ['start_angle', 'end_angle']]]",
+    "new_symbolic_struct": "[[var start_angle = 0]]\n[[var end_angle = 45]]\n[[var angle_measure = end_angle - start_angle]]\n[[question result = ['angle_measure']]]",
     "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -455,6 +492,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-309-0",
+    "original_new_symbolic_struct": "[[var start_angle = 0]]\n[[var end_angle = 45]]\n[[var angle_measure = end_angle - start_angle]]\n[[question angle_measure = ['start_angle', 'end_angle']]]",
+    "repair_note": "answer variable set to 'angle_measure' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -462,7 +501,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_angle = 0]]\n[[var end_angle = 45]]\n[[var angle_measure = end_angle - start_angle]]\n[[question angle_measure = ['start_angle', 'end_angle']]]",
+    "symbolic_struct_source": "[[var start_angle = 0]]\n[[var end_angle = 45]]\n[[var angle_measure = end_angle - start_angle]]\n[[question result = ['angle_measure']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -480,20 +519,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle_measure",
+        "target": "result",
         "depends_on": [
-          "start_angle",
-          "end_angle"
+          "angle_measure"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_angle\", \"expression\": \"0\"}, {\"name\": \"end_angle\", \"expression\": \"45\"}, {\"name\": \"angle_measure\", \"expression\": \"end_angle - start_angle\"}], \"equations\": [], \"question\": {\"target\": \"angle_measure\", \"depends_on\": [\"start_angle\", \"end_angle\"]}}",
-    "computed_answer_sympy": "{'start_angle': 0, 'end_angle': 45}",
-    "computed_answer": "{'start_angle': '0', 'end_angle': '45'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_angle\", \"expression\": \"0\"}, {\"name\": \"end_angle\", \"expression\": \"45\"}, {\"name\": \"angle_measure\", \"expression\": \"end_angle - start_angle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_measure\"]}}",
+    "computed_answer_sympy": "45",
+    "computed_answer": "45",
+    "computed_answer_fraction": "45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -501,7 +539,7 @@
   },
   {
     "statement": "A student draws an angle where two rays share a common endpoint. If one ray points straight up to the 12 o'clock position and the other ray points to the 3 o'clock position, what is the measure of this angle in degrees? Remember that the angle between 12 o'clock and 3 o'clock on a clock face represents a quarter of a full circle.",
-    "new_symbolic_struct": "[[var full_circle = 360]]\n[[var fraction = 0.25]]\n[[var angle_measure = full_circle * fraction]]\n[[question angle_measure = ['full_circle', 'fraction']]]",
+    "new_symbolic_struct": "[[var full_circle = 360]]\n[[var fraction = 0.25]]\n[[var angle_measure = full_circle * fraction]]\n[[question result = ['angle_measure']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -514,6 +552,8 @@
     "standard": "4.MD.C.5",
     "tag": "socratic original problem",
     "id": "4.MD.C.5-310-0",
+    "original_new_symbolic_struct": "[[var full_circle = 360]]\n[[var fraction = 0.25]]\n[[var angle_measure = full_circle * fraction]]\n[[question angle_measure = ['full_circle', 'fraction']]]",
+    "repair_note": "answer variable set to 'angle_measure' (source format: directive)",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -521,7 +561,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var full_circle = 360]]\n[[var fraction = 0.25]]\n[[var angle_measure = full_circle * fraction]]\n[[question angle_measure = ['full_circle', 'fraction']]]",
+    "symbolic_struct_source": "[[var full_circle = 360]]\n[[var fraction = 0.25]]\n[[var angle_measure = full_circle * fraction]]\n[[question result = ['angle_measure']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -539,20 +579,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle_measure",
+        "target": "result",
         "depends_on": [
-          "full_circle",
-          "fraction"
+          "angle_measure"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"full_circle\", \"expression\": \"360\"}, {\"name\": \"fraction\", \"expression\": \"0.25\"}, {\"name\": \"angle_measure\", \"expression\": \"full_circle * fraction\"}], \"equations\": [], \"question\": {\"target\": \"angle_measure\", \"depends_on\": [\"full_circle\", \"fraction\"]}}",
-    "computed_answer_sympy": "{'full_circle': 360, 'fraction': 1/4}",
-    "computed_answer": "{'full_circle': '360', 'fraction': '1/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"full_circle\", \"expression\": \"360\"}, {\"name\": \"fraction\", \"expression\": \"0.25\"}, {\"name\": \"angle_measure\", \"expression\": \"full_circle * fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_measure\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two seventh-grade classes, Class A and Class B, measured their heart rates while resting. The average (mean) heart rate for Class A was 68 beats per minute with a mean absolute deviation (MAD) of 5 beats per minute. The average (mean) heart rate for Class B was 72 beats per minute with a MAD of 4 beats per minute. Based on these measures, do the two classes have similar resting heart rates? Explain your reasoning using both the difference in means and the variability.",
@@ -69,7 +71,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two different classes, Class A and Class B, took a math quiz. The mean score for Class A is 82 points with a standard deviation of 4 points. The mean score for Class B is 79 points with a standard deviation of 6 points. Without doing any calculations, compare the two populations. Which statement best describes the difference between the two classes based on these statistics?",
@@ -106,11 +110,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school collected data on the number of hours per week that students in two different clubs spent studying. \n\nClub A (Math Club): The sample data shows a mean of 4.5 hours and a Mean Absolute Deviation (MAD) of 1.2 hours.\nClub B (Robotics Club): The sample data shows a mean of 3.8 hours and a MAD of 0.9 hours.\n\nCompare the two datasets. Which club's study time is more consistent among its members, and by how much is the average study time higher for the club with the higher average?",
-    "new_symbolic_struct": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]",
+    "new_symbolic_struct": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]\n[[question result = ['diff_means']]]",
     "answer": "0.7",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -130,19 +136,51 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]\n[[question result = ['diff_means']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mean_A",
+          "expression": "4.5"
+        },
+        {
+          "name": "mad_A",
+          "expression": "1.2"
+        },
+        {
+          "name": "mean_B",
+          "expression": "3.8"
+        },
+        {
+          "name": "mad_B",
+          "expression": "0.9"
+        },
+        {
+          "name": "diff_means",
+          "expression": "mean_A - mean_B"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "diff_means"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"4.5\"}, {\"name\": \"mad_A\", \"expression\": \"1.2\"}, {\"name\": \"mean_B\", \"expression\": \"3.8\"}, {\"name\": \"mad_B\", \"expression\": \"0.9\"}, {\"name\": \"diff_means\", \"expression\": \"mean_A - mean_B\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff_means\"]}}",
+    "computed_answer_sympy": "7/10",
+    "computed_answer": "0.7",
+    "computed_answer_fraction": "7/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]",
+    "repair_note": "answer variable set to 'diff_means' (source format: directive)"
   },
   {
     "statement": "Two different schools collected data on the average number of hours per week their students spend studying. School A reported an average study time of 4.5 hours, while School B reported an average study time of 6.2 hours. The variability in study times for School A was measured as 1.0 hour, and the variability for School B was measured as 0.8 hours. Based on these measures of center and variability, which school's students have a higher average study time, and which school's students show more consistency in their study habits?",
@@ -178,7 +216,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two different schools, Northside High and Southside Middle, conducted a survey asking students how many hours per week they spend playing video games. The mean number of hours for Northside High is 8.5, with a mean absolute deviation (MAD) of 2.0. The mean number of hours for Southside Middle is 6.0, with a MAD of 1.5. Compare the two distributions by explaining how the differences in the means and MADs relate to the center and variability of the data for each school.",
@@ -214,7 +254,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two different brands of batteries were tested to see how long they last. A random sample of 10 Brand A batteries had a mean lifetime of 24 hours with a mean absolute deviation (MAD) of 1 hour. A random sample of 12 Brand B batteries had a mean lifetime of 26 hours with a MAD of 3 hours. Compare the two brands based on their center and variability. Which statement best describes the comparison?",
@@ -250,7 +292,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A middle school principal collected survey data from two different classes to estimate the average number of hours students spend on homework each night. Class A has a mean of 1.5 hours with a standard deviation of 0.2 hours. Class B has a mean of 1.75 hours with a standard deviation of 0.4 hours.\n\nIf the distribution of homework times for both classes is approximately symmetric and bell-shaped, which measure would be most appropriate to compare the typical amount of homework between the two classes, and why? Additionally, if you wanted to determine which class has students who are more consistent in their homework habits (less spread out), which measure should you use?\n\nCalculate the difference in the means. Then, explain how the standard deviations affect your interpretation of the data.",
@@ -286,7 +330,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the heights (in centimeters) of students in two different classes, Class A and Class B.\n\nClass A: {152, 155, 158, 160, 162, 165, 168, 170}\nClass B: {148, 150, 152, 155, 158, 160, 162, 165}\n\nCalculate the mean height for Class A and the mean height for Class B. Based on these means, which class has students who are generally taller?",
@@ -322,7 +368,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school surveyed students in two different grades to see how many hours they spend on video games per week. \n\n- In Grade 6, a random sample of students had a mean (average) of 3 hours and a Mean Absolute Deviation (MAD) of 0.5 hours.\n- In Grade 7, a random sample of students had a mean of 4 hours and a MAD of 1 hour.\n\nCompare the two samples. Which statement best describes how the video game habits differ between the two groups?",
@@ -358,7 +406,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school principal wants to compare the average test scores of two different classes. In Class A, a random sample of 10 students had an average score of 82 points with a mean absolute deviation (MAD) of 5 points. In Class B, a random sample of 10 students had an average score of 79 points with a MAD of 10 points. Based on these measures of center and variability, which population is likely to have higher scores overall, and which class shows more consistency in student performance?",
@@ -394,6 +444,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

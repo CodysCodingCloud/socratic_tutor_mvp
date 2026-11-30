@@ -35,7 +35,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student builds a shape by connecting 3 straight sticks to form a closed figure. Which geometric shape has been modeled?",
@@ -95,11 +97,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student builds a square shape using 4 identical sticks for its sides. If each stick has a length of 3 centimeters, what is the total perimeter of the square in centimeters?",
-    "new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var perimeter = side_length * number_of_sides]][[question perimeter = ['side_length', 'number_of_sides']]]",
+    "new_symbolic_struct": "[[var side_length = 3]]\n[[var number_of_sides = 4]]\n[[var perimeter = side_length * number_of_sides]]\n[[question result = ['perimeter']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -120,7 +124,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side_length = 3]][[var number_of_sides = 4]][[var perimeter = side_length * number_of_sides]][[question perimeter = ['side_length', 'number_of_sides']]]",
+    "symbolic_struct_source": "[[var side_length = 3]]\n[[var number_of_sides = 4]]\n[[var perimeter = side_length * number_of_sides]]\n[[question result = ['perimeter']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -138,28 +142,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "perimeter",
+        "target": "result",
         "depends_on": [
-          "side_length",
-          "number_of_sides"
+          "perimeter"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"3\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"perimeter\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"side_length\", \"number_of_sides\"]}}",
-    "computed_answer_sympy": "{'side_length': 3, 'number_of_sides': 4}",
-    "computed_answer": "{'side_length': '3', 'number_of_sides': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"3\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"perimeter\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var perimeter = side_length * number_of_sides]][[question perimeter = ['side_length', 'number_of_sides']]]",
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
   },
   {
     "statement": "You have 5 sticks. Each stick is a straight line segment. If you connect the ends of two sticks to form a closed shape with exactly three sides, that shape is called a triangle. If you connect the ends of three sticks to form a closed shape with exactly four sides, that shape is called a square. How many different triangles can you make using exactly 3 sticks from your set of 5?",
-    "new_symbolic_struct": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
+    "new_symbolic_struct": "[[var total_sticks = 5]]\n[[var sticks_needed_triangle = 3]]\n[[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]\n[[question result = ['max_triangles']]]",
     "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -179,19 +184,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var total_sticks = 5]]\n[[var sticks_needed_triangle = 3]]\n[[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]\n[[question result = ['max_triangles']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_sticks",
+          "expression": "5"
+        },
+        {
+          "name": "sticks_needed_triangle",
+          "expression": "3"
+        },
+        {
+          "name": "max_triangles",
+          "expression": "floor(total_sticks / sticks_needed_triangle)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "max_triangles"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_sticks\", \"expression\": \"5\"}, {\"name\": \"sticks_needed_triangle\", \"expression\": \"3\"}, {\"name\": \"max_triangles\", \"expression\": \"floor(total_sticks / sticks_needed_triangle)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"max_triangles\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
+    "repair_note": "answer variable set to 'max_triangles' (source format: directive)"
   },
   {
     "statement": "Maria builds a shape by connecting two straight sticks to form an 'L' shape and then adds a third stick perpendicular to both ends of the 'L'. How many distinct straight sides does her final shape have?",
@@ -242,11 +271,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "You are building a square shape using sticks for the sides. If each side of the square is made of exactly 3 sticks, how many sticks do you need in total to build one complete square?",
-    "new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var total_sticks = side_length * number_of_sides]][[question total_sticks = ['side_length', 'number_of_sides']]]",
+    "new_symbolic_struct": "[[var side_length = 3]]\n[[var number_of_sides = 4]]\n[[var total_sticks = side_length * number_of_sides]]\n[[question result = ['total_sticks']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -266,7 +297,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side_length = 3]][[var number_of_sides = 4]][[var total_sticks = side_length * number_of_sides]][[question total_sticks = ['side_length', 'number_of_sides']]]",
+    "symbolic_struct_source": "[[var side_length = 3]]\n[[var number_of_sides = 4]]\n[[var total_sticks = side_length * number_of_sides]]\n[[question result = ['total_sticks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -284,28 +315,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sticks",
+        "target": "result",
         "depends_on": [
-          "side_length",
-          "number_of_sides"
+          "total_sticks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"3\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"total_sticks\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"total_sticks\", \"depends_on\": [\"side_length\", \"number_of_sides\"]}}",
-    "computed_answer_sympy": "{'side_length': 3, 'number_of_sides': 4}",
-    "computed_answer": "{'side_length': '3', 'number_of_sides': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"3\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"total_sticks\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sticks\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var total_sticks = side_length * number_of_sides]][[question total_sticks = ['side_length', 'number_of_sides']]]",
+    "repair_note": "answer variable set to 'total_sticks' (source format: directive)"
   },
   {
     "statement": "You build a square shape using four sticks of equal length. Each stick has a length of 5 units. How many total units of length are needed for all four sticks to form the square?",
-    "new_symbolic_struct": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question total_length = ['side_length', 'number_of_sides']]]",
+    "new_symbolic_struct": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question result = ['total_length']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -326,7 +358,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question total_length = ['side_length', 'number_of_sides']]]",
+    "symbolic_struct_source": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question result = ['total_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -344,28 +376,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "side_length",
-          "number_of_sides"
+          "total_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"5\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"side_length\", \"number_of_sides\"]}}",
-    "computed_answer_sympy": "{'side_length': 5, 'number_of_sides': 4}",
-    "computed_answer": "{'side_length': '5', 'number_of_sides': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"5\"}, {\"name\": \"number_of_sides\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"side_length * number_of_sides\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_length\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question total_length = ['side_length', 'number_of_sides']]]",
+    "repair_note": "answer variable set to 'total_length' (source format: directive)"
   },
   {
     "statement": "Mia builds a square shape using exactly 4 sticks, where each stick is 1 unit long. She then builds a triangle shape using exactly 3 sticks, where each stick is 1 unit long. How many total sticks did Mia use to build both shapes?",
-    "new_symbolic_struct": "[[var sticks_square = 4]][[var sticks_triangle = 3]][[var total_sticks = sticks_square + sticks_triangle]][[question total_sticks = ['sticks_square', 'sticks_triangle']]]",
+    "new_symbolic_struct": "[[var sticks_square = 4]]\n[[var sticks_triangle = 3]]\n[[var total_sticks = sticks_square + sticks_triangle]]\n[[question result = ['total_sticks']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -386,7 +419,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sticks_square = 4]][[var sticks_triangle = 3]][[var total_sticks = sticks_square + sticks_triangle]][[question total_sticks = ['sticks_square', 'sticks_triangle']]]",
+    "symbolic_struct_source": "[[var sticks_square = 4]]\n[[var sticks_triangle = 3]]\n[[var total_sticks = sticks_square + sticks_triangle]]\n[[question result = ['total_sticks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -404,28 +437,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sticks",
+        "target": "result",
         "depends_on": [
-          "sticks_square",
-          "sticks_triangle"
+          "total_sticks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sticks_square\", \"expression\": \"4\"}, {\"name\": \"sticks_triangle\", \"expression\": \"3\"}, {\"name\": \"total_sticks\", \"expression\": \"sticks_square + sticks_triangle\"}], \"equations\": [], \"question\": {\"target\": \"total_sticks\", \"depends_on\": [\"sticks_square\", \"sticks_triangle\"]}}",
-    "computed_answer_sympy": "{'sticks_square': 4, 'sticks_triangle': 3}",
-    "computed_answer": "{'sticks_square': '4', 'sticks_triangle': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sticks_square\", \"expression\": \"4\"}, {\"name\": \"sticks_triangle\", \"expression\": \"3\"}, {\"name\": \"total_sticks\", \"expression\": \"sticks_square + sticks_triangle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sticks\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var sticks_square = 4]][[var sticks_triangle = 3]][[var total_sticks = sticks_square + sticks_triangle]][[question total_sticks = ['sticks_square', 'sticks_triangle']]]",
+    "repair_note": "answer variable set to 'total_sticks' (source format: directive)"
   },
   {
     "statement": "Maria draws a shape made of two triangles joined at one side to form a larger four-sided figure (a rectangle). She labels the top side with 4 units and the bottom side with 4 units. If she wants the left and right sides to also be equal in length, forming a rectangle, what whole number should she label on the left side? Assume the right side will have the same number.",
-    "new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
+    "new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question result = ['target']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -446,7 +480,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
+    "symbolic_struct_source": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question result = ['target']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -464,24 +498,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "top",
-          "bottom"
+          "target"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"top\", \"expression\": \"4\"}, {\"name\": \"bottom\", \"expression\": \"4\"}, {\"name\": \"target\", \"expression\": \"top\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"top\", \"bottom\"]}}",
-    "computed_answer_sympy": "{'top': 4, 'bottom': 4}",
-    "computed_answer": "{'top': '4', 'bottom': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"top\", \"expression\": \"4\"}, {\"name\": \"bottom\", \"expression\": \"4\"}, {\"name\": \"target\", \"expression\": \"top\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
+    "repair_note": "answer variable set to 'target' (source format: directive)"
   },
   {
     "statement": "You are building a triangle using 3 straight sticks and 2 clay balls for corners. If each stick is 10 centimeters long, what is the total length of all the sticks combined?",
@@ -518,7 +553,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student builds a shape using exactly 3 straight sticks and connects them at their ends to form a closed figure. What is the name of this shape?",
@@ -554,6 +591,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

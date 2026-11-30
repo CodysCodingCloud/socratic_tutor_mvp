@@ -52,7 +52,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The number 47 has two digits. The digit 4 is in the tens place, and the digit 7 is in the ones place. If you take away 30 from 47, how many tens are left?",
@@ -115,11 +117,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A number has 3 tens and 4 ones. Which equation shows how to write this number?",
-    "new_symbolic_struct": "[[var tens = 3]][[var ones = 4]][[var total = 30 + 4]][[question total = ['tens', 'ones']]]",
+    "new_symbolic_struct": "[[var tens = 3]]\n[[var ones = 4]]\n[[var total = 30 + 4]]\n[[question result = ['total']]]",
     "answer": "34",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -139,7 +143,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens = 3]][[var ones = 4]][[var total = 30 + 4]][[question total = ['tens', 'ones']]]",
+    "symbolic_struct_source": "[[var tens = 3]]\n[[var ones = 4]]\n[[var total = 30 + 4]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -157,28 +161,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "tens",
-          "ones"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens\", \"expression\": \"3\"}, {\"name\": \"ones\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"30 + 4\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"tens\", \"ones\"]}}",
-    "computed_answer_sympy": "{'tens': 3, 'ones': 4}",
-    "computed_answer": "{'tens': '3', 'ones': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens\", \"expression\": \"3\"}, {\"name\": \"ones\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"30 + 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "34",
+    "computed_answer": "34",
+    "computed_answer_fraction": "34",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens = 3]][[var ones = 4]][[var total = 30 + 4]][[question total = ['tens', 'ones']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "There are two piles of blocks. The first pile has 30 blocks (3 tens) and the second pile has 5 blocks (5 ones). How many blocks are there in total when you combine these two piles?",
-    "new_symbolic_struct": "[[var tens = 3]]\n[[var ones = 5]]\n[[var total = tens * 10 + ones]]\n[[question total = ['tens', 'ones']]]",
+    "new_symbolic_struct": "[[var tens = 3]]\n[[var ones = 5]]\n[[var total = tens * 10 + ones]]\n[[question result = ['total']]]",
     "answer": "35",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -198,7 +203,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens = 3]]\n[[var ones = 5]]\n[[var total = tens * 10 + ones]]\n[[question total = ['tens', 'ones']]]",
+    "symbolic_struct_source": "[[var tens = 3]]\n[[var ones = 5]]\n[[var total = tens * 10 + ones]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -216,24 +221,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "tens",
-          "ones"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens\", \"expression\": \"3\"}, {\"name\": \"ones\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"tens * 10 + ones\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"tens\", \"ones\"]}}",
-    "computed_answer_sympy": "{'tens': 3, 'ones': 5}",
-    "computed_answer": "{'tens': '3', 'ones': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens\", \"expression\": \"3\"}, {\"name\": \"ones\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"tens * 10 + ones\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "35",
+    "computed_answer": "35",
+    "computed_answer_fraction": "35",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens = 3]]\n[[var ones = 5]]\n[[var total = tens * 10 + ones]]\n[[question total = ['tens', 'ones']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Consider the number 47. The digit in the tens place is 4, which represents 40. What single-digit number must you add to 40 to get back to 47?",
@@ -269,11 +275,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The number 47 has two digits: 4 and 7. In this number, the digit 4 represents 4 tens (which is 40) and the digit 7 represents 7 ones. If you have a two-digit number where the digit in the tens place is 3 and the digit in the ones place is 9, what is the total value of that number? Explain how the digits contribute to the total.",
-    "new_symbolic_struct": "[[var tens_digit = 3]]\n[[var ones_digit = 9]]\n[[var tens_value = tens_digit * 10]]\n[[var ones_value = ones_digit * 1]]\n[[var total_value = tens_value + ones_value]]\n[[question total_value = ['tens_digit', 'ones_digit']]]",
+    "new_symbolic_struct": "[[var tens_digit = 3]]\n[[var ones_digit = 9]]\n[[var tens_value = tens_digit * 10]]\n[[var ones_value = ones_digit * 1]]\n[[var total_value = tens_value + ones_value]]\n[[question result = ['total_value']]]",
     "answer": "39",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -293,7 +301,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens_digit = 3]]\n[[var ones_digit = 9]]\n[[var tens_value = tens_digit * 10]]\n[[var ones_value = ones_digit * 1]]\n[[var total_value = tens_value + ones_value]]\n[[question total_value = ['tens_digit', 'ones_digit']]]",
+    "symbolic_struct_source": "[[var tens_digit = 3]]\n[[var ones_digit = 9]]\n[[var tens_value = tens_digit * 10]]\n[[var ones_value = ones_digit * 1]]\n[[var total_value = tens_value + ones_value]]\n[[question result = ['total_value']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -319,28 +327,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_value",
+        "target": "result",
         "depends_on": [
-          "tens_digit",
-          "ones_digit"
+          "total_value"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"3\"}, {\"name\": \"ones_digit\", \"expression\": \"9\"}, {\"name\": \"tens_value\", \"expression\": \"tens_digit * 10\"}, {\"name\": \"ones_value\", \"expression\": \"ones_digit * 1\"}, {\"name\": \"total_value\", \"expression\": \"tens_value + ones_value\"}], \"equations\": [], \"question\": {\"target\": \"total_value\", \"depends_on\": [\"tens_digit\", \"ones_digit\"]}}",
-    "computed_answer_sympy": "{'tens_digit': 3, 'ones_digit': 9}",
-    "computed_answer": "{'tens_digit': '3', 'ones_digit': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"3\"}, {\"name\": \"ones_digit\", \"expression\": \"9\"}, {\"name\": \"tens_value\", \"expression\": \"tens_digit * 10\"}, {\"name\": \"ones_value\", \"expression\": \"ones_digit * 1\"}, {\"name\": \"total_value\", \"expression\": \"tens_value + ones_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_value\"]}}",
+    "computed_answer_sympy": "39",
+    "computed_answer": "39",
+    "computed_answer_fraction": "39",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens_digit = 3]]\n[[var ones_digit = 9]]\n[[var tens_value = tens_digit * 10]]\n[[var ones_value = ones_digit * 1]]\n[[var total_value = tens_value + ones_value]]\n[[question total_value = ['tens_digit', 'ones_digit']]]",
+    "repair_note": "answer variable set to 'total_value' (source format: directive)"
   },
   {
     "statement": "A number has a 4 in the tens place and a 5 in the ones place. If you add 1 ten to this number, what digit will be in the tens place of the new number?",
-    "new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 5]]\n[[var added_tens = 1]]\n[[var new_tens = tens_digit + added_tens]]\n[[question new_tens = ['tens_digit', 'added_tens']]]",
+    "new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 5]]\n[[var added_tens = 1]]\n[[var new_tens = tens_digit + added_tens]]\n[[question result = ['new_tens']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -360,7 +369,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens_digit = 4]]\n[[var ones_digit = 5]]\n[[var added_tens = 1]]\n[[var new_tens = tens_digit + added_tens]]\n[[question new_tens = ['tens_digit', 'added_tens']]]",
+    "symbolic_struct_source": "[[var tens_digit = 4]]\n[[var ones_digit = 5]]\n[[var added_tens = 1]]\n[[var new_tens = tens_digit + added_tens]]\n[[question result = ['new_tens']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -382,24 +391,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "new_tens",
+        "target": "result",
         "depends_on": [
-          "tens_digit",
-          "added_tens"
+          "new_tens"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"4\"}, {\"name\": \"ones_digit\", \"expression\": \"5\"}, {\"name\": \"added_tens\", \"expression\": \"1\"}, {\"name\": \"new_tens\", \"expression\": \"tens_digit + added_tens\"}], \"equations\": [], \"question\": {\"target\": \"new_tens\", \"depends_on\": [\"tens_digit\", \"added_tens\"]}}",
-    "computed_answer_sympy": "{'tens_digit': 4, 'added_tens': 1}",
-    "computed_answer": "{'tens_digit': '4', 'added_tens': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"4\"}, {\"name\": \"ones_digit\", \"expression\": \"5\"}, {\"name\": \"added_tens\", \"expression\": \"1\"}, {\"name\": \"new_tens\", \"expression\": \"tens_digit + added_tens\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"new_tens\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 5]]\n[[var added_tens = 1]]\n[[var new_tens = tens_digit + added_tens]]\n[[question new_tens = ['tens_digit', 'added_tens']]]",
+    "repair_note": "answer variable set to 'new_tens' (source format: directive)"
   },
   {
     "statement": "Consider the number 37. The digit in the tens place is 3, which represents 30 (three groups of ten). The digit in the ones place is 7, which represents 7.\n\nNow consider a different two-digit number where:\n- The digit in the tens place represents 40 (four groups of ten).\n- The digit in the ones place represents 9.\n\nWrite this new two-digit number.",
@@ -457,11 +467,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "You have a number where the digit in the tens place is 4 and the digit in the ones place is 7. What is the sum of the value of the digit in the tens place and the value of the digit in the ones place?",
-    "new_symbolic_struct": "[[var tens_digit = 4]][[var ones_digit = 7]][[var value_of_tens = tens_digit * 10]][[var value_of_ones = ones_digit * 1]][[var sum = value_of_tens + value_of_ones]][[question sum = ['value_of_tens', 'value_of_ones']]]",
+    "new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 7]]\n[[var value_of_tens = tens_digit * 10]]\n[[var value_of_ones = ones_digit * 1]]\n[[var sum = value_of_tens + value_of_ones]]\n[[question result = ['sum']]]",
     "answer": "47",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -481,7 +493,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens_digit = 4]][[var ones_digit = 7]][[var value_of_tens = tens_digit * 10]][[var value_of_ones = ones_digit * 1]][[var sum = value_of_tens + value_of_ones]][[question sum = ['value_of_tens', 'value_of_ones']]]",
+    "symbolic_struct_source": "[[var tens_digit = 4]]\n[[var ones_digit = 7]]\n[[var value_of_tens = tens_digit * 10]]\n[[var value_of_ones = ones_digit * 1]]\n[[var sum = value_of_tens + value_of_ones]]\n[[question result = ['sum']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -507,28 +519,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "sum",
+        "target": "result",
         "depends_on": [
-          "value_of_tens",
-          "value_of_ones"
+          "sum"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"4\"}, {\"name\": \"ones_digit\", \"expression\": \"7\"}, {\"name\": \"value_of_tens\", \"expression\": \"tens_digit * 10\"}, {\"name\": \"value_of_ones\", \"expression\": \"ones_digit * 1\"}, {\"name\": \"sum\", \"expression\": \"value_of_tens + value_of_ones\"}], \"equations\": [], \"question\": {\"target\": \"sum\", \"depends_on\": [\"value_of_tens\", \"value_of_ones\"]}}",
-    "computed_answer_sympy": "{'value_of_tens': 40, 'value_of_ones': 7}",
-    "computed_answer": "{'value_of_tens': '40', 'value_of_ones': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"4\"}, {\"name\": \"ones_digit\", \"expression\": \"7\"}, {\"name\": \"value_of_tens\", \"expression\": \"tens_digit * 10\"}, {\"name\": \"value_of_ones\", \"expression\": \"ones_digit * 1\"}, {\"name\": \"sum\", \"expression\": \"value_of_tens + value_of_ones\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum\"]}}",
+    "computed_answer_sympy": "47",
+    "computed_answer": "47",
+    "computed_answer_fraction": "47",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens_digit = 4]][[var ones_digit = 7]][[var value_of_tens = tens_digit * 10]][[var value_of_ones = ones_digit * 1]][[var sum = value_of_tens + value_of_ones]][[question sum = ['value_of_tens', 'value_of_ones']]]",
+    "repair_note": "answer variable set to 'sum' (source format: directive)"
   },
   {
     "statement": "Consider the two-digit number 54. The digit 5 is in the tens place, and the digit 4 is in the ones place. If you add 3 tens to this number, what is the result? Show your work by first calculating the value of the 3 tens, then adding it to the original number.",
-    "new_symbolic_struct": "[[var tens_digit = 5]]\n[[var ones_digit = 4]]\n[[var original_number = (tens_digit * 10) + ones_digit]]\n[[var added_tens_count = 3]]\n[[var added_value = added_tens_count * 10]]\n[[var final_sum = original_number + added_value]]",
+    "new_symbolic_struct": "[[var tens_digit = 5]]\n[[var ones_digit = 4]]\n[[var original_number = (tens_digit * 10) + ones_digit]]\n[[var added_tens_count = 3]]\n[[var added_value = added_tens_count * 10]]\n[[var final_sum = original_number + added_value]]\n[[question result = ['final_sum']]]",
     "answer": "84",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -548,19 +561,55 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tens_digit = 5]]\n[[var ones_digit = 4]]\n[[var original_number = (tens_digit * 10) + ones_digit]]\n[[var added_tens_count = 3]]\n[[var added_value = added_tens_count * 10]]\n[[var final_sum = original_number + added_value]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var tens_digit = 5]]\n[[var ones_digit = 4]]\n[[var original_number = (tens_digit * 10) + ones_digit]]\n[[var added_tens_count = 3]]\n[[var added_value = added_tens_count * 10]]\n[[var final_sum = original_number + added_value]]\n[[question result = ['final_sum']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "tens_digit",
+          "expression": "5"
+        },
+        {
+          "name": "ones_digit",
+          "expression": "4"
+        },
+        {
+          "name": "original_number",
+          "expression": "(tens_digit * 10) + ones_digit"
+        },
+        {
+          "name": "added_tens_count",
+          "expression": "3"
+        },
+        {
+          "name": "added_value",
+          "expression": "added_tens_count * 10"
+        },
+        {
+          "name": "final_sum",
+          "expression": "original_number + added_value"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "final_sum"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"tens_digit\", \"expression\": \"5\"}, {\"name\": \"ones_digit\", \"expression\": \"4\"}, {\"name\": \"original_number\", \"expression\": \"(tens_digit * 10) + ones_digit\"}, {\"name\": \"added_tens_count\", \"expression\": \"3\"}, {\"name\": \"added_value\", \"expression\": \"added_tens_count * 10\"}, {\"name\": \"final_sum\", \"expression\": \"original_number + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_sum\"]}}",
+    "computed_answer_sympy": "84",
+    "computed_answer": "84",
+    "computed_answer_fraction": "84",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var tens_digit = 5]]\n[[var ones_digit = 4]]\n[[var original_number = (tens_digit * 10) + ones_digit]]\n[[var added_tens_count = 3]]\n[[var added_value = added_tens_count * 10]]\n[[var final_sum = original_number + added_value]]",
+    "repair_note": "answer variable set to 'final_sum' (source format: directive)"
   },
   {
     "statement": "In the number 47, what is the value of the digit 4? Express your answer as a multiple of ten (e.g., 10, 20, 30...).",
@@ -620,6 +669,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

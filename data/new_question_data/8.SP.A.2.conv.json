@@ -1,7 +1,7 @@
 [
   {
     "statement": "A scientist measured the height (in centimeters) of a sunflower every week for 6 weeks. The scatter plot of the data points shows a clear linear pattern. The points lie very close to a straight line described by the equation y = 2x + 10, where x represents the number of weeks and y represents the height in centimeters.\n\nIf the scientist wants to use this linear model to predict the height of the sunflower after 5 weeks, what is the predicted height according to the line?\n\nCalculate the value of y when x = 5.",
-    "new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question predicted_height = ['x', 'slope', 'intercept']]]",
+    "new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question result = ['predicted_height']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-300-0",
+    "original_new_symbolic_struct": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question predicted_height = ['x', 'slope', 'intercept']]]",
+    "repair_note": "answer variable set to 'predicted_height' (source format: directive)",
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question predicted_height = ['x', 'slope', 'intercept']]]",
+    "symbolic_struct_source": "[[var x = 5]]\n[[var slope = 2]]\n[[var intercept = 10]]\n[[var predicted_height = slope * x + intercept]]\n[[question result = ['predicted_height']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -44,21 +46,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "predicted_height",
+        "target": "result",
         "depends_on": [
-          "x",
-          "slope",
-          "intercept"
+          "predicted_height"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"5\"}, {\"name\": \"slope\", \"expression\": \"2\"}, {\"name\": \"intercept\", \"expression\": \"10\"}, {\"name\": \"predicted_height\", \"expression\": \"slope * x + intercept\"}], \"equations\": [], \"question\": {\"target\": \"predicted_height\", \"depends_on\": [\"x\", \"slope\", \"intercept\"]}}",
-    "computed_answer_sympy": "{'x': 5, 'slope': 2, 'intercept': 10}",
-    "computed_answer": "{'x': '5', 'slope': '2', 'intercept': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"5\"}, {\"name\": \"slope\", \"expression\": \"2\"}, {\"name\": \"intercept\", \"expression\": \"10\"}, {\"name\": \"predicted_height\", \"expression\": \"slope * x + intercept\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"predicted_height\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -80,6 +80,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -190,6 +192,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -263,7 +267,7 @@
   },
   {
     "statement": "The table below shows the number of hours spent studying (x) and the test score (y) for five students in a math class.\n\nHours Studied (x): 1, 2, 3, 4, 5\nTest Score (y): 65, 70, 75, 80, 85\n\nA student draws a straight line to model the relationship between study hours and test scores. If this line passes exactly through the points where x=1, y=65 and x=5, y=85, what is the predicted test score for a student who studies 3 hours?",
-    "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question predicted_y = ['slope', 'y1', 'x_target', 'x1']]]",
+    "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question result = ['predicted_y']]]",
     "answer": "75",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -277,6 +281,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-303-0",
+    "original_new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question predicted_y = ['slope', 'y1', 'x_target', 'x1']]]",
+    "repair_note": "answer variable set to 'predicted_y' (source format: directive)",
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -284,7 +290,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question predicted_y = ['slope', 'y1', 'x_target', 'x1']]]",
+    "symbolic_struct_source": "[[var x1 = 1]]\n[[var y1 = 65]]\n[[var x2 = 5]]\n[[var y2 = 85]]\n[[var x_target = 3]]\n[[var slope = (y2 - y1) / (x2 - x1)]]\n[[var predicted_y = y1 + slope * (x_target - x1)]]\n[[question result = ['predicted_y']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -318,22 +324,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "predicted_y",
+        "target": "result",
         "depends_on": [
-          "slope",
-          "y1",
-          "x_target",
-          "x1"
+          "predicted_y"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"1\"}, {\"name\": \"y1\", \"expression\": \"65\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"85\"}, {\"name\": \"x_target\", \"expression\": \"3\"}, {\"name\": \"slope\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"predicted_y\", \"expression\": \"y1 + slope * (x_target - x1)\"}], \"equations\": [], \"question\": {\"target\": \"predicted_y\", \"depends_on\": [\"slope\", \"y1\", \"x_target\", \"x1\"]}}",
-    "computed_answer_sympy": "{'slope': 5, 'y1': 65, 'x_target': 3, 'x1': 1}",
-    "computed_answer": "{'slope': '5', 'y1': '65', 'x_target': '3', 'x1': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"1\"}, {\"name\": \"y1\", \"expression\": \"65\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"85\"}, {\"name\": \"x_target\", \"expression\": \"3\"}, {\"name\": \"slope\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"predicted_y\", \"expression\": \"y1 + slope * (x_target - x1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"predicted_y\"]}}",
+    "computed_answer_sympy": "75",
+    "computed_answer": "75",
+    "computed_answer_fraction": "75",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -355,6 +358,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -439,6 +444,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -475,6 +482,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -511,6 +520,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -557,7 +568,7 @@
   },
   {
     "statement": "A researcher is studying the relationship between the number of hours a student studies per week (x) and their test score (y). Based on data collected, the researcher fits a straight line to the scatter plot of the points. The fitted line has the equation y = 5x + 60.\n\nCalculate the predicted test score for a student who studies for 8 hours in a week.",
-    "new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question y]]",
+    "new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question result = ['y']]]",
     "answer": "100",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -571,6 +582,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-308-0",
+    "original_new_symbolic_struct": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question y]]",
+    "repair_note": "answer variable set to 'y' (source format: directive)",
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -578,15 +591,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question y]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: y",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x = 8]]\n[[var slope = 5]]\n[[var intercept = 60]]\n[[var y = slope * x + intercept]]\n[[question result = ['y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x",
+          "expression": "8"
+        },
+        {
+          "name": "slope",
+          "expression": "5"
+        },
+        {
+          "name": "intercept",
+          "expression": "60"
+        },
+        {
+          "name": "y",
+          "expression": "slope * x + intercept"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"8\"}, {\"name\": \"slope\", \"expression\": \"5\"}, {\"name\": \"intercept\", \"expression\": \"60\"}, {\"name\": \"y\", \"expression\": \"slope * x + intercept\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "100",
+    "computed_answer": "100",
+    "computed_answer_fraction": "100",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -608,6 +647,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -688,6 +729,8 @@
     "standard": "8.SP.A.2",
     "tag": "socratic original problem",
     "id": "8.SP.A.2-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.SP.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,

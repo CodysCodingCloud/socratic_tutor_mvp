@@ -1,7 +1,7 @@
 [
   {
     "statement": "A school cafeteria has a bag of flour that weighs exactly 1/4 pound. The chef wants to divide this amount of flour equally among 5 small muffin tins. How many pounds of flour will be in each tin?",
-    "new_symbolic_struct": "[[var unit_fractions = \"1/4\"]][[var whole_numbers = 5]][[var result = (1/4) / 5]]",
+    "new_symbolic_struct": "[[var result = (1/4) / 5]]\n[[question result = ['result']]]",
     "answer": "1/20",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-300-0",
+    "original_new_symbolic_struct": "[[var unit_fractions = \"1/4\"]][[var whole_numbers = 5]][[var result = (1/4) / 5]]",
+    "repair_note": "answer variable set to 'result' (last calculated variable; source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,15 +25,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fractions = \"1/4\"]][[var whole_numbers = 5]][[var result = (1/4) / 5]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var result = (1/4) / 5]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "result",
+          "expression": "(1/4) / 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"result\", \"expression\": \"(1/4) / 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "1/20",
+    "computed_answer": "1/20",
+    "computed_answer_fraction": "1/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -39,7 +55,7 @@
   },
   {
     "statement": "A ribbon is cut into pieces that are each $\\frac{1}{3}$ of a foot long. If you have a total of 4 feet of ribbon, how many pieces can you cut? Express your answer as a whole number.",
-    "new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var total_length = 4]]\n[[var num_pieces = total_length / unit_fraction]]\n[[question num_pieces = ['unit_fraction', 'total_length']]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var total_length = 4]]\n[[var num_pieces = total_length / unit_fraction]]\n[[question result = ['num_pieces']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -53,6 +69,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-301-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var total_length = 4]]\n[[var num_pieces = total_length / unit_fraction]]\n[[question num_pieces = ['unit_fraction', 'total_length']]]",
+    "repair_note": "answer variable set to 'num_pieces' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -60,7 +78,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = 1/3]]\n[[var total_length = 4]]\n[[var num_pieces = total_length / unit_fraction]]\n[[question num_pieces = ['unit_fraction', 'total_length']]]",
+    "symbolic_struct_source": "[[var unit_fraction = 1/3]]\n[[var total_length = 4]]\n[[var num_pieces = total_length / unit_fraction]]\n[[question result = ['num_pieces']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -78,20 +96,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_pieces",
+        "target": "result",
         "depends_on": [
-          "unit_fraction",
-          "total_length"
+          "num_pieces"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"total_length\", \"expression\": \"4\"}, {\"name\": \"num_pieces\", \"expression\": \"total_length / unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"num_pieces\", \"depends_on\": [\"unit_fraction\", \"total_length\"]}}",
-    "computed_answer_sympy": "{'unit_fraction': 1/3, 'total_length': 4}",
-    "computed_answer": "{'unit_fraction': '1/3', 'total_length': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"total_length\", \"expression\": \"4\"}, {\"name\": \"num_pieces\", \"expression\": \"total_length / unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_pieces\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -115,6 +132,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -161,7 +180,7 @@
   },
   {
     "statement": "A recipe calls for \\(\\frac{1}{4}\\) cup of sugar to make one batch of cookies. If you want to make exactly 8 batches, how many cups of sugar do you need in total? Express your answer as a mixed number.",
-    "new_symbolic_struct": "[[var unit_fraction = \"1/4\"]][[var whole_number = 8]][[var result = whole_number * unit_fraction]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/4]]\n[[var whole_number = 8]]\n[[var result = whole_number * unit_fraction]]\n[[question result = ['result']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -176,6 +195,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-303-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = \"1/4\"]][[var whole_number = 8]][[var result = whole_number * unit_fraction]]",
+    "repair_note": "answer variable set to 'result' (last calculated variable; source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -183,15 +204,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = \"1/4\"]][[var whole_number = 8]][[var result = whole_number * unit_fraction]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var unit_fraction = 1/4]]\n[[var whole_number = 8]]\n[[var result = whole_number * unit_fraction]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "unit_fraction",
+          "expression": "1/4"
+        },
+        {
+          "name": "whole_number",
+          "expression": "8"
+        },
+        {
+          "name": "result",
+          "expression": "whole_number * unit_fraction"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/4\"}, {\"name\": \"whole_number\", \"expression\": \"8\"}, {\"name\": \"result\", \"expression\": \"whole_number * unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -199,7 +242,7 @@
   },
   {
     "statement": "A recipe for a small batch of cookies calls for 1/2 cup of sugar. If you want to make 3 such batches, how many cups of sugar do you need in total? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question result = ['total_sugar']]]",
     "answer": "3/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -214,6 +257,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-304-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -221,7 +266,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "symbolic_struct_source": "[[var unit_fraction = 1/2]]\n[[var whole_number = 3]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -239,20 +284,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "whole_number",
-          "unit_fraction"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/2\"}, {\"name\": \"whole_number\", \"expression\": \"3\"}, {\"name\": \"total_sugar\", \"expression\": \"whole_number * unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"whole_number\", \"unit_fraction\"]}}",
-    "computed_answer_sympy": "{'whole_number': 3, 'unit_fraction': 1/2}",
-    "computed_answer": "{'whole_number': '3', 'unit_fraction': '1/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/2\"}, {\"name\": \"whole_number\", \"expression\": \"3\"}, {\"name\": \"total_sugar\", \"expression\": \"whole_number * unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "3/2",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -260,7 +304,7 @@
   },
   {
     "statement": "A recipe calls for 1/2 cup of sugar. If you want to make 3 batches of the same recipe, how many cups of sugar will you need in total? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var unit_fractions = 0.5]]\n[[var multiplier = 3]]\n[[var total_sugar = multiplier * unit_fractions]]\n[[question total_sugar = ['unit_fractions', 'multiplier']]]",
+    "new_symbolic_struct": "[[var unit_fractions = 0.5]]\n[[var multiplier = 3]]\n[[var total_sugar = multiplier * unit_fractions]]\n[[question result = ['total_sugar']]]",
     "answer": "1.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -274,6 +318,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-305-0",
+    "original_new_symbolic_struct": "[[var unit_fractions = 0.5]]\n[[var multiplier = 3]]\n[[var total_sugar = multiplier * unit_fractions]]\n[[question total_sugar = ['unit_fractions', 'multiplier']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -281,7 +327,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fractions = 0.5]]\n[[var multiplier = 3]]\n[[var total_sugar = multiplier * unit_fractions]]\n[[question total_sugar = ['unit_fractions', 'multiplier']]]",
+    "symbolic_struct_source": "[[var unit_fractions = 0.5]]\n[[var multiplier = 3]]\n[[var total_sugar = multiplier * unit_fractions]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -299,28 +345,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "unit_fractions",
-          "multiplier"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fractions\", \"expression\": \"0.5\"}, {\"name\": \"multiplier\", \"expression\": \"3\"}, {\"name\": \"total_sugar\", \"expression\": \"multiplier * unit_fractions\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"unit_fractions\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'unit_fractions': 1/2, 'multiplier': 3}",
-    "computed_answer": "{'unit_fractions': '1/2', 'multiplier': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fractions\", \"expression\": \"0.5\"}, {\"name\": \"multiplier\", \"expression\": \"3\"}, {\"name\": \"total_sugar\", \"expression\": \"multiplier * unit_fractions\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "1.5",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A recipe for fruit punch requires \\( \\frac{1}{3} \\) cup of orange juice to make one pitcher. If you have 6 cups of orange juice available, how many whole pitchers of fruit punch can you make? Express your answer as a simplified mixed number.",
-    "new_symbolic_struct": "[[var unit_fraction = 1/3]][[var total_amount = 6]][[var result = total_amount / unit_fraction]][[question result = ['unit_fraction', 'total_amount']]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var total_amount = 6]]\n[[var result = total_amount / unit_fraction]]\n[[question result = ['result']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -335,6 +380,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-306-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = 1/3]][[var total_amount = 6]][[var result = total_amount / unit_fraction]][[question result = ['unit_fraction', 'total_amount']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -342,7 +389,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = 1/3]][[var total_amount = 6]][[var result = total_amount / unit_fraction]][[question result = ['unit_fraction', 'total_amount']]]",
+    "symbolic_struct_source": "[[var unit_fraction = 1/3]]\n[[var total_amount = 6]]\n[[var result = total_amount / unit_fraction]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -362,18 +409,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "unit_fraction",
-          "total_amount"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"total_amount\", \"expression\": \"6\"}, {\"name\": \"result\", \"expression\": \"total_amount / unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unit_fraction\", \"total_amount\"]}}",
-    "computed_answer_sympy": "{'unit_fraction': 1/3, 'total_amount': 6}",
-    "computed_answer": "{'unit_fraction': '1/3', 'total_amount': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"total_amount\", \"expression\": \"6\"}, {\"name\": \"result\", \"expression\": \"total_amount / unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -381,7 +427,7 @@
   },
   {
     "statement": "A recipe for lemonade calls for \\(\\frac{1}{3}\\) cup of sugar to make one batch. If you want to make 4 batches, how many total cups of sugar will you need? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var whole_number = 4]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var whole_number = 4]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question result = ['total_sugar']]]",
     "answer": "4/3",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -395,6 +441,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-307-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = 1/3]]\n[[var whole_number = 4]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -402,7 +450,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = 1/3]]\n[[var whole_number = 4]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question total_sugar = ['whole_number', 'unit_fraction']]]",
+    "symbolic_struct_source": "[[var unit_fraction = 1/3]]\n[[var whole_number = 4]]\n[[var total_sugar = whole_number * unit_fraction]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -420,20 +468,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "whole_number",
-          "unit_fraction"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"total_sugar\", \"expression\": \"whole_number * unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"whole_number\", \"unit_fraction\"]}}",
-    "computed_answer_sympy": "{'whole_number': 4, 'unit_fraction': 1/3}",
-    "computed_answer": "{'whole_number': '4', 'unit_fraction': '1/3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/3\"}, {\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"total_sugar\", \"expression\": \"whole_number * unit_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "4/3",
+    "computed_answer": "4/3",
+    "computed_answer_fraction": "4/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -455,6 +502,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -501,7 +550,7 @@
   },
   {
     "statement": "A baker has a recipe that requires \\frac{1}{5} of a cup of sugar for one batch of cookies. The baker wants to make 4 batches of cookies. How many cups of sugar are needed in total? Express your answer as a single fraction or mixed number.",
-    "new_symbolic_struct": "[[var unit_fraction = 1/5]]\n[[var whole_number = 4]]\n[[var total_needed = unit_fraction * whole_number]]\n[[question total_needed = ['unit_fraction', 'whole_number']]]",
+    "new_symbolic_struct": "[[var unit_fraction = 1/5]]\n[[var whole_number = 4]]\n[[var total_needed = unit_fraction * whole_number]]\n[[question result = ['total_needed']]]",
     "answer": "4/5",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -515,6 +564,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-309-0",
+    "original_new_symbolic_struct": "[[var unit_fraction = 1/5]]\n[[var whole_number = 4]]\n[[var total_needed = unit_fraction * whole_number]]\n[[question total_needed = ['unit_fraction', 'whole_number']]]",
+    "repair_note": "answer variable set to 'total_needed' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -522,7 +573,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_fraction = 1/5]]\n[[var whole_number = 4]]\n[[var total_needed = unit_fraction * whole_number]]\n[[question total_needed = ['unit_fraction', 'whole_number']]]",
+    "symbolic_struct_source": "[[var unit_fraction = 1/5]]\n[[var whole_number = 4]]\n[[var total_needed = unit_fraction * whole_number]]\n[[question result = ['total_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -540,20 +591,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_needed",
+        "target": "result",
         "depends_on": [
-          "unit_fraction",
-          "whole_number"
+          "total_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/5\"}, {\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"total_needed\", \"expression\": \"unit_fraction * whole_number\"}], \"equations\": [], \"question\": {\"target\": \"total_needed\", \"depends_on\": [\"unit_fraction\", \"whole_number\"]}}",
-    "computed_answer_sympy": "{'unit_fraction': 1/5, 'whole_number': 4}",
-    "computed_answer": "{'unit_fraction': '1/5', 'whole_number': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_fraction\", \"expression\": \"1/5\"}, {\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"total_needed\", \"expression\": \"unit_fraction * whole_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_needed\"]}}",
+    "computed_answer_sympy": "4/5",
+    "computed_answer": "4/5",
+    "computed_answer_fraction": "4/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -561,7 +611,7 @@
   },
   {
     "statement": "A recipe calls for 1/2 cup of sugar to make 4 identical batches of cookies. If each batch has the same amount of sugar, how much sugar is in one batch? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var whole_number = 4]]\n[[var unit_fraction = 1/2]]\n[[var result = unit_fraction / whole_number]]\n[[question result = ['unit_fraction', 'whole_number']]]",
+    "new_symbolic_struct": "[[var whole_number = 4]]\n[[var unit_fraction = 1/2]]\n[[var result = unit_fraction / whole_number]]\n[[question result = ['result']]]",
     "answer": "1/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -575,6 +625,8 @@
     "standard": "5.NF.B.7",
     "tag": "socratic original problem",
     "id": "5.NF.B.7-310-0",
+    "original_new_symbolic_struct": "[[var whole_number = 4]]\n[[var unit_fraction = 1/2]]\n[[var result = unit_fraction / whole_number]]\n[[question result = ['unit_fraction', 'whole_number']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "5.NF.B.7",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -582,7 +634,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole_number = 4]]\n[[var unit_fraction = 1/2]]\n[[var result = unit_fraction / whole_number]]\n[[question result = ['unit_fraction', 'whole_number']]]",
+    "symbolic_struct_source": "[[var whole_number = 4]]\n[[var unit_fraction = 1/2]]\n[[var result = unit_fraction / whole_number]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -602,18 +654,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "unit_fraction",
-          "whole_number"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"unit_fraction\", \"expression\": \"1/2\"}, {\"name\": \"result\", \"expression\": \"unit_fraction / whole_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unit_fraction\", \"whole_number\"]}}",
-    "computed_answer_sympy": "{'unit_fraction': 1/2, 'whole_number': 4}",
-    "computed_answer": "{'unit_fraction': '1/2', 'whole_number': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"unit_fraction\", \"expression\": \"1/2\"}, {\"name\": \"result\", \"expression\": \"unit_fraction / whole_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "1/8",
+    "computed_answer": "1/8",
+    "computed_answer_fraction": "1/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

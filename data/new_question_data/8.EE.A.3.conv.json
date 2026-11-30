@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The mass of a single atom of hydrogen is approximately $1 \\times 10^{-24}$ grams. The mass of a large truck is approximately $3 \\times 10^6$ kilograms (which is equivalent to $3 \\times 10^9$ grams). Estimate how many times greater the mass of the truck is compared to the mass of one hydrogen atom.",
@@ -93,7 +95,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures a cell as having a diameter of 0.00008 meters and a large asteroid as having a diameter of 8,000,000 meters. First, express both measurements in scientific notation. Then, determine how many times larger the asteroid's diameter is compared to the cell's diameter.",
@@ -131,11 +135,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The mass of a single grain of sand is approximately $2 \\times 10^{-4}$ grams, and the mass of a large boulder is approximately $5 \\times 10^3$ grams. Estimate how many times as much the mass of the boulder is compared to the mass of one grain of sand.",
-    "new_symbolic_struct": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question comparison_ratio = ['mass_grain', 'mass_boulder']]]",
+    "new_symbolic_struct": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question result = ['comparison_ratio']]]",
     "answer": "25000000",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -155,7 +161,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question comparison_ratio = ['mass_grain', 'mass_boulder']]]",
+    "symbolic_struct_source": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question result = ['comparison_ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -173,24 +179,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "comparison_ratio",
+        "target": "result",
         "depends_on": [
-          "mass_grain",
-          "mass_boulder"
+          "comparison_ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_grain\", \"expression\": \"2e-4\"}, {\"name\": \"mass_boulder\", \"expression\": \"5e3\"}, {\"name\": \"comparison_ratio\", \"expression\": \"mass_boulder / mass_grain\"}], \"equations\": [], \"question\": {\"target\": \"comparison_ratio\", \"depends_on\": [\"mass_grain\", \"mass_boulder\"]}}",
-    "computed_answer_sympy": "{'mass_grain': 0.000200000000000000, 'mass_boulder': 5000.00000000000}",
-    "computed_answer": "{'mass_grain': '0.000200000000000000', 'mass_boulder': '5000.00000000000'}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_grain\", \"expression\": \"2e-4\"}, {\"name\": \"mass_boulder\", \"expression\": \"5e3\"}, {\"name\": \"comparison_ratio\", \"expression\": \"mass_boulder / mass_grain\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"comparison_ratio\"]}}",
+    "computed_answer_sympy": "25000000.0000000",
+    "computed_answer": "25000000.0000000",
     "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question comparison_ratio = ['mass_grain', 'mass_boulder']]]",
+    "repair_note": "answer variable set to 'comparison_ratio' (source format: directive)"
   },
   {
     "statement": "The mass of a blue whale is approximately $9 \\times 10^6$ kilograms, and the mass of an ant is approximately $3 \\times 10^{-6}$ kilograms. Estimate how many times as much more massive the blue whale is compared to the ant by calculating the quotient $(9 \\times 10^6) \\div (3 \\times 10^{-6})$.",
@@ -227,11 +234,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A virus has a diameter of about $1.0 \\times 10^{-5}$ meters, and a grain of sand has a diameter of about $3.0 \\times 10^{-4}$ meters. Estimate how many times larger the grain of sand is compared to the virus by dividing their diameters.",
-    "new_symbolic_struct": "[[var virus_diameter = 1.0e-5]][[var sand_diameter = 3.0e-4]][[var ratio = sand_diameter / virus_diameter]][[question ratio = ['virus_diameter', 'sand_diameter']]]",
+    "new_symbolic_struct": "[[var virus_diameter = 1.0e-5]]\n[[var sand_diameter = 3.0e-4]]\n[[var ratio = sand_diameter / virus_diameter]]\n[[question result = ['ratio']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -252,7 +261,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var virus_diameter = 1.0e-5]][[var sand_diameter = 3.0e-4]][[var ratio = sand_diameter / virus_diameter]][[question ratio = ['virus_diameter', 'sand_diameter']]]",
+    "symbolic_struct_source": "[[var virus_diameter = 1.0e-5]]\n[[var sand_diameter = 3.0e-4]]\n[[var ratio = sand_diameter / virus_diameter]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -270,28 +279,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "virus_diameter",
-          "sand_diameter"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"virus_diameter\", \"expression\": \"1.0e-5\"}, {\"name\": \"sand_diameter\", \"expression\": \"3.0e-4\"}, {\"name\": \"ratio\", \"expression\": \"sand_diameter / virus_diameter\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"virus_diameter\", \"sand_diameter\"]}}",
-    "computed_answer_sympy": "{'virus_diameter': 1/100000, 'sand_diameter': 3/10000}",
-    "computed_answer": "{'virus_diameter': '1/100000', 'sand_diameter': '3/10000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"virus_diameter\", \"expression\": \"1.0e-5\"}, {\"name\": \"sand_diameter\", \"expression\": \"3.0e-4\"}, {\"name\": \"ratio\", \"expression\": \"sand_diameter / virus_diameter\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var virus_diameter = 1.0e-5]][[var sand_diameter = 3.0e-4]][[var ratio = sand_diameter / virus_diameter]][[question ratio = ['virus_diameter', 'sand_diameter']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
   {
     "statement": "The mass of a dust particle is approximately $3 \\times 10^{-6}$ grams, and the mass of a large grain of sand is approximately $4 \\times 10^{-3}$ grams. How many times as much is the mass of the grain of sand compared to the mass of the dust particle?",
-    "new_symbolic_struct": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question ratio = ['m_sand', 'm_dust']]]",
+    "new_symbolic_struct": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question result = ['ratio']]]",
     "answer": "1333.3333333333333",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -311,7 +321,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question ratio = ['m_sand', 'm_dust']]]",
+    "symbolic_struct_source": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -329,28 +339,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "m_sand",
-          "m_dust"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m_dust\", \"expression\": \"3e-6\"}, {\"name\": \"m_sand\", \"expression\": \"4e-3\"}, {\"name\": \"ratio\", \"expression\": \"m_sand / m_dust\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"m_sand\", \"m_dust\"]}}",
-    "computed_answer_sympy": "{'m_sand': 0.00400000000000000, 'm_dust': 3.00000000000000e-6}",
-    "computed_answer": "{'m_sand': '0.00400000000000000', 'm_dust': '3.00000000000000e-6'}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m_dust\", \"expression\": \"3e-6\"}, {\"name\": \"m_sand\", \"expression\": \"4e-3\"}, {\"name\": \"ratio\", \"expression\": \"m_sand / m_dust\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "1333.33333333333",
+    "computed_answer": "1333.33",
     "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question ratio = ['m_sand', 'm_dust']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
   {
     "statement": "A scientist estimates that there are approximately $3 \\times 10^6$ bacteria in a culture dish. Another sample contains approximately $9 \\times 10^4$ bacteria. How many times as much bacteria are in the first sample compared to the second sample?",
-    "new_symbolic_struct": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question ratio = ['n1', 'n2']]]",
+    "new_symbolic_struct": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question result = ['ratio']]]",
     "answer": "33.333333333333336",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -370,7 +381,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question ratio = ['n1', 'n2']]]",
+    "symbolic_struct_source": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -388,24 +399,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "n1",
-          "n2"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"3 * (10 ** 6)\"}, {\"name\": \"n2\", \"expression\": \"9 * (10 ** 4)\"}, {\"name\": \"ratio\", \"expression\": \"n1 / n2\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"n1\", \"n2\"]}}",
-    "computed_answer_sympy": "{'n1': 3000000, 'n2': 90000}",
-    "computed_answer": "{'n1': '3000000', 'n2': '90000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"3 * (10 ** 6)\"}, {\"name\": \"n2\", \"expression\": \"9 * (10 ** 4)\"}, {\"name\": \"ratio\", \"expression\": \"n1 / n2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "100/3",
+    "computed_answer": "33.3333",
+    "computed_answer_fraction": "100/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 6 significant digits; absolute difference 1/375000000000000",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question ratio = ['n1', 'n2']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
   {
     "statement": "The mass of a dust particle is approximately $4 \\times 10^{-6}$ grams, and the mass of a grain of sand is approximately $2 \\times 10^{-3}$ grams. Estimate how many times heavier a grain of sand is than a dust particle by first rewriting both numbers so they have the same power of 10, then dividing the larger value by the smaller value.",
@@ -442,7 +454,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The average distance from Earth to the Sun is approximately $9.3 \\times 10^7$ kilometers. The average distance from the Moon to Earth is approximately $3.8 \\times 10^5$ kilometers. Estimate how many times farther the Sun is from Earth than the Moon is from Earth by comparing these numbers in scientific notation.",
@@ -520,7 +534,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The distance from the Earth to the Sun is approximately $9.3 \\times 10^7$ kilometers, and the diameter of the Earth is approximately $1.27 \\times 10^4$ kilometers. Estimate how many times larger the distance to the Sun is compared to the diameter of the Earth by dividing the two numbers.",
@@ -580,6 +596,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

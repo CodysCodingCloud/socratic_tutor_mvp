@@ -1,7 +1,7 @@
 [
   {
     "statement": "A school library surveyed students about their favorite book genres. The results are: Fiction (12 books), Mystery (9 books), Biography (6 books), and Science (3 books). If each symbol in the graph represents 3 books, how many symbols are needed to represent the number of students who like Fiction?",
-    "new_symbolic_struct": "[[var fiction_count = 12]][[var scale = 3]][[var fiction_symbols = fiction_count / scale]][[question fiction_symbols = ['fiction_count', 'scale']]]",
+    "new_symbolic_struct": "[[var fiction_count = 12]]\n[[var scale = 3]]\n[[var fiction_symbols = fiction_count / scale]]\n[[question result = ['fiction_symbols']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-300-0",
+    "original_new_symbolic_struct": "[[var fiction_count = 12]][[var scale = 3]][[var fiction_symbols = fiction_count / scale]][[question fiction_symbols = ['fiction_count', 'scale']]]",
+    "repair_note": "answer variable set to 'fiction_symbols' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fiction_count = 12]][[var scale = 3]][[var fiction_symbols = fiction_count / scale]][[question fiction_symbols = ['fiction_count', 'scale']]]",
+    "symbolic_struct_source": "[[var fiction_count = 12]]\n[[var scale = 3]]\n[[var fiction_symbols = fiction_count / scale]]\n[[question result = ['fiction_symbols']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "fiction_symbols",
+        "target": "result",
         "depends_on": [
-          "fiction_count",
-          "scale"
+          "fiction_symbols"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction_count\", \"expression\": \"12\"}, {\"name\": \"scale\", \"expression\": \"3\"}, {\"name\": \"fiction_symbols\", \"expression\": \"fiction_count / scale\"}], \"equations\": [], \"question\": {\"target\": \"fiction_symbols\", \"depends_on\": [\"fiction_count\", \"scale\"]}}",
-    "computed_answer_sympy": "{'fiction_count': 12, 'scale': 3}",
-    "computed_answer": "{'fiction_count': '12', 'scale': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction_count\", \"expression\": \"12\"}, {\"name\": \"scale\", \"expression\": \"3\"}, {\"name\": \"fiction_symbols\", \"expression\": \"fiction_count / scale\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fiction_symbols\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "The school cafeteria sold fruit snacks at a lunch event. The data collected is shown in the table below:\n\n- Apple: 8 packs\n- Grape: 14 packs\n- Orange: 6 packs\n- Pineapple: 10 packs\n\nIf you draw a scaled bar graph where each symbol represents 2 packs of fruit snacks, how many symbols should be drawn for Grape fruit snacks?",
-    "new_symbolic_struct": "[[var apple = 8]]\n[[var grape = 14]]\n[[var orange = 6]]\n[[var pineapple = 10]]\n[[var scale_factor = 2]]\n[[var grape_symbols = grape / scale_factor]]\n[[question grape_symbols = ['grape', 'scale_factor']]]",
+    "new_symbolic_struct": "[[var apple = 8]]\n[[var grape = 14]]\n[[var orange = 6]]\n[[var pineapple = 10]]\n[[var scale_factor = 2]]\n[[var grape_symbols = grape / scale_factor]]\n[[question result = ['grape_symbols']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-301-0",
+    "original_new_symbolic_struct": "[[var apple = 8]]\n[[var grape = 14]]\n[[var orange = 6]]\n[[var pineapple = 10]]\n[[var scale_factor = 2]]\n[[var grape_symbols = grape / scale_factor]]\n[[question grape_symbols = ['grape', 'scale_factor']]]",
+    "repair_note": "answer variable set to 'grape_symbols' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var apple = 8]]\n[[var grape = 14]]\n[[var orange = 6]]\n[[var pineapple = 10]]\n[[var scale_factor = 2]]\n[[var grape_symbols = grape / scale_factor]]\n[[question grape_symbols = ['grape', 'scale_factor']]]",
+    "symbolic_struct_source": "[[var apple = 8]]\n[[var grape = 14]]\n[[var orange = 6]]\n[[var pineapple = 10]]\n[[var scale_factor = 2]]\n[[var grape_symbols = grape / scale_factor]]\n[[question result = ['grape_symbols']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -111,20 +114,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "grape_symbols",
+        "target": "result",
         "depends_on": [
-          "grape",
-          "scale_factor"
+          "grape_symbols"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple\", \"expression\": \"8\"}, {\"name\": \"grape\", \"expression\": \"14\"}, {\"name\": \"orange\", \"expression\": \"6\"}, {\"name\": \"pineapple\", \"expression\": \"10\"}, {\"name\": \"scale_factor\", \"expression\": \"2\"}, {\"name\": \"grape_symbols\", \"expression\": \"grape / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"grape_symbols\", \"depends_on\": [\"grape\", \"scale_factor\"]}}",
-    "computed_answer_sympy": "{'grape': 14, 'scale_factor': 2}",
-    "computed_answer": "{'grape': '14', 'scale_factor': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple\", \"expression\": \"8\"}, {\"name\": \"grape\", \"expression\": \"14\"}, {\"name\": \"orange\", \"expression\": \"6\"}, {\"name\": \"pineapple\", \"expression\": \"10\"}, {\"name\": \"scale_factor\", \"expression\": \"2\"}, {\"name\": \"grape_symbols\", \"expression\": \"grape / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"grape_symbols\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -132,7 +134,7 @@
   },
   {
     "statement": "A school library wants to display how many books are in different sections. The data set is: Fiction (120 books), Non-Fiction (80 books), Picture Books (60 books), and Biographies (40 books). \n\nDraw a scaled bar graph where each block on the graph represents 20 books.\n\nCalculate the total height of the bars needed for the 'Fiction' section in terms of the number of blocks used in the graph.",
-    "new_symbolic_struct": "[[var fiction_books = 120]]\n[[var scale_factor = 20]]\n[[var fiction_blocks = fiction_books / scale_factor]]\n[[question fiction_blocks = ['fiction_books', 'scale_factor']]]",
+    "new_symbolic_struct": "[[var fiction_books = 120]]\n[[var scale_factor = 20]]\n[[var fiction_blocks = fiction_books / scale_factor]]\n[[question result = ['fiction_blocks']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -146,6 +148,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-302-0",
+    "original_new_symbolic_struct": "[[var fiction_books = 120]]\n[[var scale_factor = 20]]\n[[var fiction_blocks = fiction_books / scale_factor]]\n[[question fiction_blocks = ['fiction_books', 'scale_factor']]]",
+    "repair_note": "answer variable set to 'fiction_blocks' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -153,7 +157,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fiction_books = 120]]\n[[var scale_factor = 20]]\n[[var fiction_blocks = fiction_books / scale_factor]]\n[[question fiction_blocks = ['fiction_books', 'scale_factor']]]",
+    "symbolic_struct_source": "[[var fiction_books = 120]]\n[[var scale_factor = 20]]\n[[var fiction_blocks = fiction_books / scale_factor]]\n[[question result = ['fiction_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -171,20 +175,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "fiction_blocks",
+        "target": "result",
         "depends_on": [
-          "fiction_books",
-          "scale_factor"
+          "fiction_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction_books\", \"expression\": \"120\"}, {\"name\": \"scale_factor\", \"expression\": \"20\"}, {\"name\": \"fiction_blocks\", \"expression\": \"fiction_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"fiction_blocks\", \"depends_on\": [\"fiction_books\", \"scale_factor\"]}}",
-    "computed_answer_sympy": "{'fiction_books': 120, 'scale_factor': 20}",
-    "computed_answer": "{'fiction_books': '120', 'scale_factor': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction_books\", \"expression\": \"120\"}, {\"name\": \"scale_factor\", \"expression\": \"20\"}, {\"name\": \"fiction_blocks\", \"expression\": \"fiction_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fiction_blocks\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -192,7 +195,7 @@
   },
   {
     "statement": "A class surveyed students about their favorite fruit: apples, bananas, and oranges. The data is shown below:\n\n- Apples: 12 students\n- Bananas: 8 students\n- Oranges: 5 students\n\nIf you were to draw a scaled bar graph where each block represents 4 students, how many blocks tall should the bar for apples be?",
-    "new_symbolic_struct": "[[var apple_count = 12]]\n[[var block_value = 4]]\n[[var apple_blocks = apple_count / block_value]]\n[[question apple_blocks = ['apple_count', 'block_value']]]",
+    "new_symbolic_struct": "[[var apple_count = 12]]\n[[var block_value = 4]]\n[[var apple_blocks = apple_count / block_value]]\n[[question result = ['apple_blocks']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -206,6 +209,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-303-0",
+    "original_new_symbolic_struct": "[[var apple_count = 12]]\n[[var block_value = 4]]\n[[var apple_blocks = apple_count / block_value]]\n[[question apple_blocks = ['apple_count', 'block_value']]]",
+    "repair_note": "answer variable set to 'apple_blocks' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -213,7 +218,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var apple_count = 12]]\n[[var block_value = 4]]\n[[var apple_blocks = apple_count / block_value]]\n[[question apple_blocks = ['apple_count', 'block_value']]]",
+    "symbolic_struct_source": "[[var apple_count = 12]]\n[[var block_value = 4]]\n[[var apple_blocks = apple_count / block_value]]\n[[question result = ['apple_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -231,20 +236,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apple_blocks",
+        "target": "result",
         "depends_on": [
-          "apple_count",
-          "block_value"
+          "apple_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_count\", \"expression\": \"12\"}, {\"name\": \"block_value\", \"expression\": \"4\"}, {\"name\": \"apple_blocks\", \"expression\": \"apple_count / block_value\"}], \"equations\": [], \"question\": {\"target\": \"apple_blocks\", \"depends_on\": [\"apple_count\", \"block_value\"]}}",
-    "computed_answer_sympy": "{'apple_count': 12, 'block_value': 4}",
-    "computed_answer": "{'apple_count': '12', 'block_value': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_count\", \"expression\": \"12\"}, {\"name\": \"block_value\", \"expression\": \"4\"}, {\"name\": \"apple_blocks\", \"expression\": \"apple_count / block_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apple_blocks\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -252,7 +256,7 @@
   },
   {
     "statement": "A class wants to represent how many students prefer different types of fruit: Apples, Bananas, Cherries, and Dates. There are 4 students who like Apples, 5 who like Bananas, 6 who like Cherries, and 7 who like Dates. Draw a scaled bar graph where each square represents 2 students. How many squares should be used to represent the number of students who like Cherries?",
-    "new_symbolic_struct": "[[var apple_students = 4]]\n[[var banana_students = 5]]\n[[var cherry_students = 6]]\n[[var date_students = 7]]\n[[var scale = 2]]\n[[var cherries_squares = cherry_students / scale]]\n[[question cherries_squares = ['cherry_students', 'scale']]]",
+    "new_symbolic_struct": "[[var apple_students = 4]]\n[[var banana_students = 5]]\n[[var cherry_students = 6]]\n[[var date_students = 7]]\n[[var scale = 2]]\n[[var cherries_squares = cherry_students / scale]]\n[[question result = ['cherries_squares']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -267,6 +271,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-304-0",
+    "original_new_symbolic_struct": "[[var apple_students = 4]]\n[[var banana_students = 5]]\n[[var cherry_students = 6]]\n[[var date_students = 7]]\n[[var scale = 2]]\n[[var cherries_squares = cherry_students / scale]]\n[[question cherries_squares = ['cherry_students', 'scale']]]",
+    "repair_note": "answer variable set to 'cherries_squares' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -274,7 +280,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var apple_students = 4]]\n[[var banana_students = 5]]\n[[var cherry_students = 6]]\n[[var date_students = 7]]\n[[var scale = 2]]\n[[var cherries_squares = cherry_students / scale]]\n[[question cherries_squares = ['cherry_students', 'scale']]]",
+    "symbolic_struct_source": "[[var apple_students = 4]]\n[[var banana_students = 5]]\n[[var cherry_students = 6]]\n[[var date_students = 7]]\n[[var scale = 2]]\n[[var cherries_squares = cherry_students / scale]]\n[[question result = ['cherries_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -304,20 +310,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "cherries_squares",
+        "target": "result",
         "depends_on": [
-          "cherry_students",
-          "scale"
+          "cherries_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_students\", \"expression\": \"4\"}, {\"name\": \"banana_students\", \"expression\": \"5\"}, {\"name\": \"cherry_students\", \"expression\": \"6\"}, {\"name\": \"date_students\", \"expression\": \"7\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"cherries_squares\", \"expression\": \"cherry_students / scale\"}], \"equations\": [], \"question\": {\"target\": \"cherries_squares\", \"depends_on\": [\"cherry_students\", \"scale\"]}}",
-    "computed_answer_sympy": "{'cherry_students': 6, 'scale': 2}",
-    "computed_answer": "{'cherry_students': '6', 'scale': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_students\", \"expression\": \"4\"}, {\"name\": \"banana_students\", \"expression\": \"5\"}, {\"name\": \"cherry_students\", \"expression\": \"6\"}, {\"name\": \"date_students\", \"expression\": \"7\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"cherries_squares\", \"expression\": \"cherry_students / scale\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"cherries_squares\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -325,7 +330,7 @@
   },
   {
     "statement": "A school library collected data on how many books each student borrowed last week. The results are: Class A borrowed 4 books, Class B borrowed 6 books, Class C borrowed 2 books, and Class D borrowed 8 books.\n\nDraw a scaled bar graph to represent this data where each square in the bar represents 2 books. \n\nHow many squares tall should the bar for Class D be?",
-    "new_symbolic_struct": "[[var classA = 4]]\n[[var classB = 6]]\n[[var classC = 2]]\n[[var classD = 8]]\n[[var scale = 2]]\n[[var squaresForD = classD / scale]]\n[[question squaresForD = ['classD', 'scale']]]",
+    "new_symbolic_struct": "[[var classA = 4]]\n[[var classB = 6]]\n[[var classC = 2]]\n[[var classD = 8]]\n[[var scale = 2]]\n[[var squaresForD = classD / scale]]\n[[question result = ['squaresForD']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -338,6 +343,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-305-0",
+    "original_new_symbolic_struct": "[[var classA = 4]]\n[[var classB = 6]]\n[[var classC = 2]]\n[[var classD = 8]]\n[[var scale = 2]]\n[[var squaresForD = classD / scale]]\n[[question squaresForD = ['classD', 'scale']]]",
+    "repair_note": "answer variable set to 'squaresForD' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -345,7 +352,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var classA = 4]]\n[[var classB = 6]]\n[[var classC = 2]]\n[[var classD = 8]]\n[[var scale = 2]]\n[[var squaresForD = classD / scale]]\n[[question squaresForD = ['classD', 'scale']]]",
+    "symbolic_struct_source": "[[var classA = 4]]\n[[var classB = 6]]\n[[var classC = 2]]\n[[var classD = 8]]\n[[var scale = 2]]\n[[var squaresForD = classD / scale]]\n[[question result = ['squaresForD']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -375,20 +382,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "squaresForD",
+        "target": "result",
         "depends_on": [
-          "classD",
-          "scale"
+          "squaresForD"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"classA\", \"expression\": \"4\"}, {\"name\": \"classB\", \"expression\": \"6\"}, {\"name\": \"classC\", \"expression\": \"2\"}, {\"name\": \"classD\", \"expression\": \"8\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"squaresForD\", \"expression\": \"classD / scale\"}], \"equations\": [], \"question\": {\"target\": \"squaresForD\", \"depends_on\": [\"classD\", \"scale\"]}}",
-    "computed_answer_sympy": "{'classD': 8, 'scale': 2}",
-    "computed_answer": "{'classD': '8', 'scale': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"classA\", \"expression\": \"4\"}, {\"name\": \"classB\", \"expression\": \"6\"}, {\"name\": \"classC\", \"expression\": \"2\"}, {\"name\": \"classD\", \"expression\": \"8\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"squaresForD\", \"expression\": \"classD / scale\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"squaresForD\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -396,7 +402,7 @@
   },
   {
     "statement": "The table below shows the number of books read by four students last month.\n\nStudent | Books Read\n---|---\nAlex | 12\nBella | 8\nSam | 20\nJenny | 4\n\nIf you were to draw a scaled bar graph where each square represents 4 books, how many squares would you need for Sam's bar?",
-    "new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var sam_books = 20]]\n[[var jenny_books = 4]]\n[[var scale_factor = 4]]\n[[var sam_squares = sam_books / scale_factor]]\n[[question sam_squares = ['sam_books', 'scale_factor']]]",
+    "new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var sam_books = 20]]\n[[var jenny_books = 4]]\n[[var scale_factor = 4]]\n[[var sam_squares = sam_books / scale_factor]]\n[[question result = ['sam_squares']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -410,6 +416,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-306-0",
+    "original_new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var sam_books = 20]]\n[[var jenny_books = 4]]\n[[var scale_factor = 4]]\n[[var sam_squares = sam_books / scale_factor]]\n[[question sam_squares = ['sam_books', 'scale_factor']]]",
+    "repair_note": "answer variable set to 'sam_squares' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -417,7 +425,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var sam_books = 20]]\n[[var jenny_books = 4]]\n[[var scale_factor = 4]]\n[[var sam_squares = sam_books / scale_factor]]\n[[question sam_squares = ['sam_books', 'scale_factor']]]",
+    "symbolic_struct_source": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var sam_books = 20]]\n[[var jenny_books = 4]]\n[[var scale_factor = 4]]\n[[var sam_squares = sam_books / scale_factor]]\n[[question result = ['sam_squares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -447,20 +455,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "sam_squares",
+        "target": "result",
         "depends_on": [
-          "sam_books",
-          "scale_factor"
+          "sam_squares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"alex_books\", \"expression\": \"12\"}, {\"name\": \"bella_books\", \"expression\": \"8\"}, {\"name\": \"sam_books\", \"expression\": \"20\"}, {\"name\": \"jenny_books\", \"expression\": \"4\"}, {\"name\": \"scale_factor\", \"expression\": \"4\"}, {\"name\": \"sam_squares\", \"expression\": \"sam_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"sam_squares\", \"depends_on\": [\"sam_books\", \"scale_factor\"]}}",
-    "computed_answer_sympy": "{'sam_books': 20, 'scale_factor': 4}",
-    "computed_answer": "{'sam_books': '20', 'scale_factor': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"alex_books\", \"expression\": \"12\"}, {\"name\": \"bella_books\", \"expression\": \"8\"}, {\"name\": \"sam_books\", \"expression\": \"20\"}, {\"name\": \"jenny_books\", \"expression\": \"4\"}, {\"name\": \"scale_factor\", \"expression\": \"4\"}, {\"name\": \"sam_squares\", \"expression\": \"sam_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sam_squares\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -468,7 +475,7 @@
   },
   {
     "statement": "The table below shows the number of books sold by a school library in each category:\n- Fiction: 12\n- Non-fiction: 8\n- Biography: 5\n- Mystery: 10\nIf you were to draw a scaled bar graph where each block represents 2 books, how many blocks tall would the bar for the 'Fiction' category be?",
-    "new_symbolic_struct": "[[var fiction = 12]]\n[[var scale = 2]]\n[[var fiction_blocks = fiction / scale]]\n[[question fiction_blocks = ['fiction', 'scale']]]",
+    "new_symbolic_struct": "[[var fiction = 12]]\n[[var scale = 2]]\n[[var fiction_blocks = fiction / scale]]\n[[question result = ['fiction_blocks']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -481,6 +488,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-307-0",
+    "original_new_symbolic_struct": "[[var fiction = 12]]\n[[var scale = 2]]\n[[var fiction_blocks = fiction / scale]]\n[[question fiction_blocks = ['fiction', 'scale']]]",
+    "repair_note": "answer variable set to 'fiction_blocks' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -488,7 +497,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fiction = 12]]\n[[var scale = 2]]\n[[var fiction_blocks = fiction / scale]]\n[[question fiction_blocks = ['fiction', 'scale']]]",
+    "symbolic_struct_source": "[[var fiction = 12]]\n[[var scale = 2]]\n[[var fiction_blocks = fiction / scale]]\n[[question result = ['fiction_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -506,20 +515,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "fiction_blocks",
+        "target": "result",
         "depends_on": [
-          "fiction",
-          "scale"
+          "fiction_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction\", \"expression\": \"12\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"fiction_blocks\", \"expression\": \"fiction / scale\"}], \"equations\": [], \"question\": {\"target\": \"fiction_blocks\", \"depends_on\": [\"fiction\", \"scale\"]}}",
-    "computed_answer_sympy": "{'fiction': 12, 'scale': 2}",
-    "computed_answer": "{'fiction': '12', 'scale': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fiction\", \"expression\": \"12\"}, {\"name\": \"scale\", \"expression\": \"2\"}, {\"name\": \"fiction_blocks\", \"expression\": \"fiction / scale\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fiction_blocks\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -527,7 +535,7 @@
   },
   {
     "statement": "A school class collected data on how many students prefer each type of fruit: Apples, Bananas, Cherries, and Dates. The number of students for each fruit is represented by a scaled bar graph where each block represents 2 students. The graph shows 3 full blocks for Apples, 1 full block for Bananas, 4 full blocks for Cherries, and 0 blocks for Dates.\n\nHow many more students prefer Cherries than Bananas?",
-    "new_symbolic_struct": "[[var apple_blocks = 3]]\n[[var banana_blocks = 1]]\n[[var cherry_blocks = 4]]\n[[var date_blocks = 0]]\n[[var scale_per_block = 2]]\n[[var students_apples = apple_blocks * scale_per_block]]\n[[var students_bananas = banana_blocks * scale_per_block]]\n[[var students_cherries = cherry_blocks * scale_per_block]]\n[[var students_dates = date_blocks * scale_per_block]]\n[[var difference = students_cherries - students_bananas]]\n[[question difference = ['students_cherries', 'students_bananas']]]",
+    "new_symbolic_struct": "[[var apple_blocks = 3]]\n[[var banana_blocks = 1]]\n[[var cherry_blocks = 4]]\n[[var date_blocks = 0]]\n[[var scale_per_block = 2]]\n[[var students_apples = apple_blocks * scale_per_block]]\n[[var students_bananas = banana_blocks * scale_per_block]]\n[[var students_cherries = cherry_blocks * scale_per_block]]\n[[var students_dates = date_blocks * scale_per_block]]\n[[var difference = students_cherries - students_bananas]]\n[[question result = ['difference']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -541,6 +549,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-308-0",
+    "original_new_symbolic_struct": "[[var apple_blocks = 3]]\n[[var banana_blocks = 1]]\n[[var cherry_blocks = 4]]\n[[var date_blocks = 0]]\n[[var scale_per_block = 2]]\n[[var students_apples = apple_blocks * scale_per_block]]\n[[var students_bananas = banana_blocks * scale_per_block]]\n[[var students_cherries = cherry_blocks * scale_per_block]]\n[[var students_dates = date_blocks * scale_per_block]]\n[[var difference = students_cherries - students_bananas]]\n[[question difference = ['students_cherries', 'students_bananas']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -548,7 +558,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var apple_blocks = 3]]\n[[var banana_blocks = 1]]\n[[var cherry_blocks = 4]]\n[[var date_blocks = 0]]\n[[var scale_per_block = 2]]\n[[var students_apples = apple_blocks * scale_per_block]]\n[[var students_bananas = banana_blocks * scale_per_block]]\n[[var students_cherries = cherry_blocks * scale_per_block]]\n[[var students_dates = date_blocks * scale_per_block]]\n[[var difference = students_cherries - students_bananas]]\n[[question difference = ['students_cherries', 'students_bananas']]]",
+    "symbolic_struct_source": "[[var apple_blocks = 3]]\n[[var banana_blocks = 1]]\n[[var cherry_blocks = 4]]\n[[var date_blocks = 0]]\n[[var scale_per_block = 2]]\n[[var students_apples = apple_blocks * scale_per_block]]\n[[var students_bananas = banana_blocks * scale_per_block]]\n[[var students_cherries = cherry_blocks * scale_per_block]]\n[[var students_dates = date_blocks * scale_per_block]]\n[[var difference = students_cherries - students_bananas]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -594,20 +604,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "students_cherries",
-          "students_bananas"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_blocks\", \"expression\": \"3\"}, {\"name\": \"banana_blocks\", \"expression\": \"1\"}, {\"name\": \"cherry_blocks\", \"expression\": \"4\"}, {\"name\": \"date_blocks\", \"expression\": \"0\"}, {\"name\": \"scale_per_block\", \"expression\": \"2\"}, {\"name\": \"students_apples\", \"expression\": \"apple_blocks * scale_per_block\"}, {\"name\": \"students_bananas\", \"expression\": \"banana_blocks * scale_per_block\"}, {\"name\": \"students_cherries\", \"expression\": \"cherry_blocks * scale_per_block\"}, {\"name\": \"students_dates\", \"expression\": \"date_blocks * scale_per_block\"}, {\"name\": \"difference\", \"expression\": \"students_cherries - students_bananas\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"students_cherries\", \"students_bananas\"]}}",
-    "computed_answer_sympy": "{'students_cherries': 8, 'students_bananas': 2}",
-    "computed_answer": "{'students_cherries': '8', 'students_bananas': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apple_blocks\", \"expression\": \"3\"}, {\"name\": \"banana_blocks\", \"expression\": \"1\"}, {\"name\": \"cherry_blocks\", \"expression\": \"4\"}, {\"name\": \"date_blocks\", \"expression\": \"0\"}, {\"name\": \"scale_per_block\", \"expression\": \"2\"}, {\"name\": \"students_apples\", \"expression\": \"apple_blocks * scale_per_block\"}, {\"name\": \"students_bananas\", \"expression\": \"banana_blocks * scale_per_block\"}, {\"name\": \"students_cherries\", \"expression\": \"cherry_blocks * scale_per_block\"}, {\"name\": \"students_dates\", \"expression\": \"date_blocks * scale_per_block\"}, {\"name\": \"difference\", \"expression\": \"students_cherries - students_bananas\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -628,6 +637,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -651,7 +662,7 @@
   },
   {
     "statement": "The table below shows the number of books each student in Class 3B read last month.\n\nStudent: Alex, Bella, Charlie, Dana\nBooks Read: 12, 8, 15, 6\n\nIf you were to draw a scaled bar graph where each block represents 3 books, how many blocks tall would the bar for Charlie be?",
-    "new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var charlie_books = 15]]\n[[var dana_books = 6]]\n[[var scale_factor = 3]]\n[[var charli_blocks = charlie_books / scale_factor]]\n[[question charli_blocks = ['charlie_books', 'scale_factor']]]",
+    "new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var charlie_books = 15]]\n[[var dana_books = 6]]\n[[var scale_factor = 3]]\n[[var charli_blocks = charlie_books / scale_factor]]\n[[question result = ['charli_blocks']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -665,6 +676,8 @@
     "standard": "3.MD.B.3",
     "tag": "socratic original problem",
     "id": "3.MD.B.3-310-0",
+    "original_new_symbolic_struct": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var charlie_books = 15]]\n[[var dana_books = 6]]\n[[var scale_factor = 3]]\n[[var charli_blocks = charlie_books / scale_factor]]\n[[question charli_blocks = ['charlie_books', 'scale_factor']]]",
+    "repair_note": "answer variable set to 'charli_blocks' (source format: directive)",
     "standard_full": "3.MD.B.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -672,7 +685,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var charlie_books = 15]]\n[[var dana_books = 6]]\n[[var scale_factor = 3]]\n[[var charli_blocks = charlie_books / scale_factor]]\n[[question charli_blocks = ['charlie_books', 'scale_factor']]]",
+    "symbolic_struct_source": "[[var alex_books = 12]]\n[[var bella_books = 8]]\n[[var charlie_books = 15]]\n[[var dana_books = 6]]\n[[var scale_factor = 3]]\n[[var charli_blocks = charlie_books / scale_factor]]\n[[question result = ['charli_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -702,20 +715,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "charli_blocks",
+        "target": "result",
         "depends_on": [
-          "charlie_books",
-          "scale_factor"
+          "charli_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"alex_books\", \"expression\": \"12\"}, {\"name\": \"bella_books\", \"expression\": \"8\"}, {\"name\": \"charlie_books\", \"expression\": \"15\"}, {\"name\": \"dana_books\", \"expression\": \"6\"}, {\"name\": \"scale_factor\", \"expression\": \"3\"}, {\"name\": \"charli_blocks\", \"expression\": \"charlie_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"charli_blocks\", \"depends_on\": [\"charlie_books\", \"scale_factor\"]}}",
-    "computed_answer_sympy": "{'charlie_books': 15, 'scale_factor': 3}",
-    "computed_answer": "{'charlie_books': '15', 'scale_factor': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"alex_books\", \"expression\": \"12\"}, {\"name\": \"bella_books\", \"expression\": \"8\"}, {\"name\": \"charlie_books\", \"expression\": \"15\"}, {\"name\": \"dana_books\", \"expression\": \"6\"}, {\"name\": \"scale_factor\", \"expression\": \"3\"}, {\"name\": \"charli_blocks\", \"expression\": \"charlie_books / scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"charli_blocks\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

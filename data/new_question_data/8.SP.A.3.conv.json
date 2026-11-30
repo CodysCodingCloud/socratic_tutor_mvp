@@ -34,7 +34,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A study found a linear relationship between the number of hours students spend studying ($h$) and their test score ($s$). The equation for this linear model is $s = 10h + 65$. What does the value 10 represent in this context? A. It represents the test score when no time is spent studying. B. It represents the increase in the test score for every additional hour of studying. C. It represents the total number of students in the study. D. It represents the maximum possible test score.",
@@ -88,7 +90,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A study shows that the time $t$ (in minutes) it takes to run a certain distance is related to the distance $d$ (in kilometers) by the linear equation $t = 12d + 5$. Interpret the slope and intercept of this equation. Specifically, what does the value of the slope represent in the context of this problem? What does the value of the y-intercept represent?",
@@ -124,7 +128,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school track team records the time (in seconds) it takes to run a race based on the number of times they have practiced. They found that the relationship between practice sessions ($x$) and race time ($y$) can be modeled by the equation $y = -0.5x + 12$. What does the slope of $-0.5$ represent in this context?",
@@ -160,11 +166,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A study found a linear relationship between the number of hours students studied for a test (h) and their score on the test (s). The equation modeling this relationship is s = 50 + 8h. If a student studies for 2.5 hours, what is their predicted test score?\n\nNote: In the equation s = 50 + 8h, the value 50 represents the predicted score if a student studies for 0 hours, and the value 8 represents the increase in score for each additional hour of study.",
-    "new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question score = ['intercept', 'slope', 'hours']]]",
+    "new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question result = ['score']]]",
     "answer": "70",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -186,7 +194,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question score = ['intercept', 'slope', 'hours']]]",
+    "symbolic_struct_source": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question result = ['score']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -208,25 +216,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "score",
+        "target": "result",
         "depends_on": [
-          "intercept",
-          "slope",
-          "hours"
+          "score"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"intercept\", \"expression\": \"50\"}, {\"name\": \"slope\", \"expression\": \"8\"}, {\"name\": \"hours\", \"expression\": \"2.5\"}, {\"name\": \"score\", \"expression\": \"intercept + (slope * hours)\"}], \"equations\": [], \"question\": {\"target\": \"score\", \"depends_on\": [\"intercept\", \"slope\", \"hours\"]}}",
-    "computed_answer_sympy": "{'intercept': 50, 'slope': 8, 'hours': 5/2}",
-    "computed_answer": "{'intercept': '50', 'slope': '8', 'hours': '5/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"intercept\", \"expression\": \"50\"}, {\"name\": \"slope\", \"expression\": \"8\"}, {\"name\": \"hours\", \"expression\": \"2.5\"}, {\"name\": \"score\", \"expression\": \"intercept + (slope * hours)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"score\"]}}",
+    "computed_answer_sympy": "70",
+    "computed_answer": "70",
+    "computed_answer_fraction": "70",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var intercept = 50]]\n[[var slope = 8]]\n[[var hours = 2.5]]\n[[var score = intercept + (slope * hours)]]\n[[question score = ['intercept', 'slope', 'hours']]]",
+    "repair_note": "answer variable set to 'score' (source format: directive)"
   },
   {
     "statement": "A science class recorded the temperature (in degrees Fahrenheit) at different times of day. They found that the data fits the linear model T = -0.8h + 65, where T is the temperature and h is the number of hours after midnight.\n\n1. Explain what the y-intercept (65) represents in this specific context.\n2. Explain what the slope (-0.8) represents in this specific context.\n3. Use the equation to predict the temperature at 9:00 AM.",
@@ -263,11 +271,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A science teacher models the relationship between the temperature outside (in degrees Fahrenheit) and the number of people wearing hats in a park. The linear model for this data is given by the equation y = -2.5x + 45, where x represents the temperature and y represents the number of people wearing hats.\n\nIf the temperature drops to 10 degrees Fahrenheit, how many people are predicted to be wearing hats according to the model? Round your answer to the nearest whole person.",
-    "new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]",
+    "new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]\n[[question result = ['y']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -288,19 +298,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]\n[[question result = ['y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "slope",
+          "expression": "-2.5"
+        },
+        {
+          "name": "intercept",
+          "expression": "45"
+        },
+        {
+          "name": "x",
+          "expression": "10"
+        },
+        {
+          "name": "y",
+          "expression": "(slope * x) + intercept"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"slope\", \"expression\": \"-2.5\"}, {\"name\": \"intercept\", \"expression\": \"45\"}, {\"name\": \"x\", \"expression\": \"10\"}, {\"name\": \"y\", \"expression\": \"(slope * x) + intercept\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var slope = -2.5]]\n[[var intercept = 45]]\n[[var x = 10]]\n[[var y = (slope * x) + intercept]]",
+    "repair_note": "answer variable set to 'y' (source format: directive)"
   },
   {
     "statement": "A school club sells t-shirts to raise money. The equation representing the total profit, P, in dollars, based on the number of t-shirts sold, n, is given by P = 15n - 40. In this model, what does the value 15 represent? A) The fixed cost of producing one t-shirt. B) The profit earned from selling each additional t-shirt. C) The initial amount of money in the club's account before any shirts were sold. D) The maximum number of t-shirts that can be sold.",
@@ -336,7 +374,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A science teacher models the relationship between a plant's height (in inches) and the number of weeks it has been growing using the linear equation $h = 2w + 3$, where $h$ represents the height in inches and $w$ represents the number of weeks. The slope of this model is 2. What does the value 2 represent in the context of this situation?",
@@ -384,7 +424,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist studies the relationship between the height of a sunflower (in inches) and the number of weeks it has been growing. The linear model for this data is given by the equation y = 2.5x + 3, where y represents the height in inches and x represents the number of weeks. What does the value 2.5 represent in this specific context?",
@@ -420,7 +462,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A biology class collected data on the height of oak trees and their age in years to create a linear model: h = 2.5a + 10, where h represents the height of the tree in feet and a represents the age of the tree in years. The slope of this line is 2.5. What does the value 2.5 represent in the context of the data collected by the class?",
@@ -456,6 +500,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

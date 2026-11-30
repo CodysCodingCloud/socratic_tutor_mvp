@@ -1,7 +1,7 @@
 [
   {
     "statement": "Use the relationship between multiplication and division to find the missing number: If 5 groups of x equal 40, what is the value of x?",
-    "new_symbolic_struct": "[[var total = 40]]\n[[var groups = 5]]\n[[var x = total / groups]]\n[[question x = ['total', 'groups']]]",
+    "new_symbolic_struct": "[[var total = 40]]\n[[var groups = 5]]\n[[var x = total / groups]]\n[[question result = ['x']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-300-0",
+    "original_new_symbolic_struct": "[[var total = 40]]\n[[var groups = 5]]\n[[var x = total / groups]]\n[[question x = ['total', 'groups']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total = 40]]\n[[var groups = 5]]\n[[var x = total / groups]]\n[[question x = ['total', 'groups']]]",
+    "symbolic_struct_source": "[[var total = 40]]\n[[var groups = 5]]\n[[var x = total / groups]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "total",
-          "groups"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"40\"}, {\"name\": \"groups\", \"expression\": \"5\"}, {\"name\": \"x\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"total\", \"groups\"]}}",
-    "computed_answer_sympy": "{'total': 40, 'groups': 5}",
-    "computed_answer": "{'total': '40', 'groups': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"40\"}, {\"name\": \"groups\", \"expression\": \"5\"}, {\"name\": \"x\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "A baker has 48 cookies to pack into boxes. Each box can hold exactly 6 cookies. How many boxes does the baker need to pack all the cookies?",
-    "new_symbolic_struct": "[[var total_cookies = 48]]\n[[var cookies_per_box = 6]]\n[[var num_boxes = total_cookies / cookies_per_box]]\n[[question num_boxes = ['total_cookies', 'cookies_per_box']]]",
+    "new_symbolic_struct": "[[var total_cookies = 48]]\n[[var cookies_per_box = 6]]\n[[var num_boxes = total_cookies / cookies_per_box]]\n[[question result = ['num_boxes']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -73,6 +74,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-301-0",
+    "original_new_symbolic_struct": "[[var total_cookies = 48]]\n[[var cookies_per_box = 6]]\n[[var num_boxes = total_cookies / cookies_per_box]]\n[[question num_boxes = ['total_cookies', 'cookies_per_box']]]",
+    "repair_note": "answer variable set to 'num_boxes' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -80,7 +83,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cookies = 48]]\n[[var cookies_per_box = 6]]\n[[var num_boxes = total_cookies / cookies_per_box]]\n[[question num_boxes = ['total_cookies', 'cookies_per_box']]]",
+    "symbolic_struct_source": "[[var total_cookies = 48]]\n[[var cookies_per_box = 6]]\n[[var num_boxes = total_cookies / cookies_per_box]]\n[[question result = ['num_boxes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -98,20 +101,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_boxes",
+        "target": "result",
         "depends_on": [
-          "total_cookies",
-          "cookies_per_box"
+          "num_boxes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"48\"}, {\"name\": \"cookies_per_box\", \"expression\": \"6\"}, {\"name\": \"num_boxes\", \"expression\": \"total_cookies / cookies_per_box\"}], \"equations\": [], \"question\": {\"target\": \"num_boxes\", \"depends_on\": [\"total_cookies\", \"cookies_per_box\"]}}",
-    "computed_answer_sympy": "{'total_cookies': 48, 'cookies_per_box': 6}",
-    "computed_answer": "{'total_cookies': '48', 'cookies_per_box': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"48\"}, {\"name\": \"cookies_per_box\", \"expression\": \"6\"}, {\"name\": \"num_boxes\", \"expression\": \"total_cookies / cookies_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_boxes\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -133,6 +135,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -156,7 +160,7 @@
   },
   {
     "statement": "Sara has 48 stickers. She wants to put them into equal groups of 6. How many groups can she make?",
-    "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question num_groups = ['total_stickers', 'group_size']]]",
+    "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question result = ['num_groups']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -170,6 +174,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-303-0",
+    "original_new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question num_groups = ['total_stickers', 'group_size']]]",
+    "repair_note": "answer variable set to 'num_groups' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -177,7 +183,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question num_groups = ['total_stickers', 'group_size']]]",
+    "symbolic_struct_source": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question result = ['num_groups']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -195,20 +201,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_groups",
+        "target": "result",
         "depends_on": [
-          "total_stickers",
-          "group_size"
+          "num_groups"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_stickers\", \"expression\": \"48\"}, {\"name\": \"group_size\", \"expression\": \"6\"}, {\"name\": \"num_groups\", \"expression\": \"total_stickers / group_size\"}], \"equations\": [], \"question\": {\"target\": \"num_groups\", \"depends_on\": [\"total_stickers\", \"group_size\"]}}",
-    "computed_answer_sympy": "{'total_stickers': 48, 'group_size': 6}",
-    "computed_answer": "{'total_stickers': '48', 'group_size': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_stickers\", \"expression\": \"48\"}, {\"name\": \"group_size\", \"expression\": \"6\"}, {\"name\": \"num_groups\", \"expression\": \"total_stickers / group_size\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_groups\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -216,7 +221,7 @@
   },
   {
     "statement": "There are 24 apples in a basket. If you divide the apples equally into groups of 6, how many groups will there be?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"group_size\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"groups\",\n      \"value\": \"apples / group_size\"\n    }\n  ],\n  \"question_target\": \"groups\"\n}",
+    "new_symbolic_struct": "[[var apples = 24]]\n[[var group_size = 6]]\n[[var groups = apples / group_size]]\n[[var question_target = groups]]\n[[question result = ['question_target']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -229,6 +234,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-304-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"group_size\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"groups\",\n      \"value\": \"apples / group_size\"\n    }\n  ],\n  \"question_target\": \"groups\"\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -236,15 +243,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"group_size\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"groups\",\n      \"value\": \"apples / group_size\"\n    }\n  ],\n  \"question_target\": \"groups\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"apples\",\\n      \"value\": \"24\"\\n    },\\n    {\\n      \"name\": \"group_size\",\\n      \"value\": \"6\"\\n    },\\n    {\\n      \"name\": \"groups\",\\n      \"value\": \"apples / group_size\"\\n    }\\n  ],\\n  \"question_target\": \"groups\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var apples = 24]]\n[[var group_size = 6]]\n[[var groups = apples / group_size]]\n[[var question_target = groups]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "24"
+        },
+        {
+          "name": "group_size",
+          "expression": "6"
+        },
+        {
+          "name": "groups",
+          "expression": "apples / group_size"
+        },
+        {
+          "name": "question_target",
+          "expression": "groups"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"24\"}, {\"name\": \"group_size\", \"expression\": \"6\"}, {\"name\": \"groups\", \"expression\": \"apples / group_size\"}, {\"name\": \"question_target\", \"expression\": \"groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -252,7 +285,7 @@
   },
   {
     "statement": "If there are 54 apples in a crate and each box can hold exactly 6 apples, how many boxes are needed to pack all the apples?",
-    "new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question num_boxes = ['total_apples', 'apples_per_box']]]",
+    "new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question result = ['num_boxes']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -266,6 +299,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-305-0",
+    "original_new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question num_boxes = ['total_apples', 'apples_per_box']]]",
+    "repair_note": "answer variable set to 'num_boxes' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -273,7 +308,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question num_boxes = ['total_apples', 'apples_per_box']]]",
+    "symbolic_struct_source": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question result = ['num_boxes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -291,20 +326,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_boxes",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "apples_per_box"
+          "num_boxes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"54\"}, {\"name\": \"apples_per_box\", \"expression\": \"6\"}, {\"name\": \"num_boxes\", \"expression\": \"total_apples / apples_per_box\"}], \"equations\": [], \"question\": {\"target\": \"num_boxes\", \"depends_on\": [\"total_apples\", \"apples_per_box\"]}}",
-    "computed_answer_sympy": "{'total_apples': 54, 'apples_per_box': 6}",
-    "computed_answer": "{'total_apples': '54', 'apples_per_box': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"54\"}, {\"name\": \"apples_per_box\", \"expression\": \"6\"}, {\"name\": \"num_boxes\", \"expression\": \"total_apples / apples_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_boxes\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -312,7 +346,7 @@
   },
   {
     "statement": "A basket contains 48 apples. If you want to divide these apples equally among 6 friends, how many apples will each friend receive?",
-    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -326,6 +360,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-306-0",
+    "original_new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -333,7 +369,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -351,20 +387,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "num_friends"
+          "apples_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"num_friends\", \"expression\": \"6\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_friend\", \"depends_on\": [\"total_apples\", \"num_friends\"]}}",
-    "computed_answer_sympy": "{'total_apples': 48, 'num_friends': 6}",
-    "computed_answer": "{'total_apples': '48', 'num_friends': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"num_friends\", \"expression\": \"6\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -372,7 +407,7 @@
   },
   {
     "statement": "There are 48 apples in a crate. If you divide the apples equally into 6 bags, how many apples will be in each bag?",
-    "new_symbolic_struct": "[[var total_apples = 48]][[var bags = 6]][[var apples_per_bag = total_apples / bags]][[question apples_per_bag = ['total_apples', 'bags']]]",
+    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var bags = 6]]\n[[var apples_per_bag = total_apples / bags]]\n[[question result = ['apples_per_bag']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -385,6 +420,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-307-0",
+    "original_new_symbolic_struct": "[[var total_apples = 48]][[var bags = 6]][[var apples_per_bag = total_apples / bags]][[question apples_per_bag = ['total_apples', 'bags']]]",
+    "repair_note": "answer variable set to 'apples_per_bag' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -392,7 +429,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 48]][[var bags = 6]][[var apples_per_bag = total_apples / bags]][[question apples_per_bag = ['total_apples', 'bags']]]",
+    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var bags = 6]]\n[[var apples_per_bag = total_apples / bags]]\n[[question result = ['apples_per_bag']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -410,20 +447,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_bag",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "bags"
+          "apples_per_bag"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"bags\", \"expression\": \"6\"}, {\"name\": \"apples_per_bag\", \"expression\": \"total_apples / bags\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_bag\", \"depends_on\": [\"total_apples\", \"bags\"]}}",
-    "computed_answer_sympy": "{'total_apples': 48, 'bags': 6}",
-    "computed_answer": "{'total_apples': '48', 'bags': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"bags\", \"expression\": \"6\"}, {\"name\": \"apples_per_bag\", \"expression\": \"total_apples / bags\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_bag\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -431,7 +467,7 @@
   },
   {
     "statement": "A bakery sells cupcakes in boxes of 12. The baker wants to make enough cupcakes to fill exactly 7 boxes. How many individual cupcakes must the baker make in total?",
-    "new_symbolic_struct": "[[var box_count = 7]]\n[[var cupcakes_per_box = 12]]\n[[var total_cupcakes = box_count * cupcakes_per_box]]\n[[question total_cupcakes = ['box_count', 'cupcakes_per_box']]]",
+    "new_symbolic_struct": "[[var box_count = 7]]\n[[var cupcakes_per_box = 12]]\n[[var total_cupcakes = box_count * cupcakes_per_box]]\n[[question result = ['total_cupcakes']]]",
     "answer": "84",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -444,6 +480,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-308-0",
+    "original_new_symbolic_struct": "[[var box_count = 7]]\n[[var cupcakes_per_box = 12]]\n[[var total_cupcakes = box_count * cupcakes_per_box]]\n[[question total_cupcakes = ['box_count', 'cupcakes_per_box']]]",
+    "repair_note": "answer variable set to 'total_cupcakes' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -451,7 +489,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var box_count = 7]]\n[[var cupcakes_per_box = 12]]\n[[var total_cupcakes = box_count * cupcakes_per_box]]\n[[question total_cupcakes = ['box_count', 'cupcakes_per_box']]]",
+    "symbolic_struct_source": "[[var box_count = 7]]\n[[var cupcakes_per_box = 12]]\n[[var total_cupcakes = box_count * cupcakes_per_box]]\n[[question result = ['total_cupcakes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -469,20 +507,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_cupcakes",
+        "target": "result",
         "depends_on": [
-          "box_count",
-          "cupcakes_per_box"
+          "total_cupcakes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box_count\", \"expression\": \"7\"}, {\"name\": \"cupcakes_per_box\", \"expression\": \"12\"}, {\"name\": \"total_cupcakes\", \"expression\": \"box_count * cupcakes_per_box\"}], \"equations\": [], \"question\": {\"target\": \"total_cupcakes\", \"depends_on\": [\"box_count\", \"cupcakes_per_box\"]}}",
-    "computed_answer_sympy": "{'box_count': 7, 'cupcakes_per_box': 12}",
-    "computed_answer": "{'box_count': '7', 'cupcakes_per_box': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box_count\", \"expression\": \"7\"}, {\"name\": \"cupcakes_per_box\", \"expression\": \"12\"}, {\"name\": \"total_cupcakes\", \"expression\": \"box_count * cupcakes_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cupcakes\"]}}",
+    "computed_answer_sympy": "84",
+    "computed_answer": "84",
+    "computed_answer_fraction": "84",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -490,7 +527,7 @@
   },
   {
     "statement": "Solve for the missing number: if you multiply 8 by an unknown number, the result is 72. What is the missing number?",
-    "new_symbolic_struct": "\n[[var known_factor = 8]]\n[[var product = 72]]\n[[var missing_number = product / known_factor]]\n[[question missing_number = ['known_factor', 'product']]]",
+    "new_symbolic_struct": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var missing_number = product / known_factor]]\n[[question result = ['missing_number']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -504,6 +541,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-309-0",
+    "original_new_symbolic_struct": "\n[[var known_factor = 8]]\n[[var product = 72]]\n[[var missing_number = product / known_factor]]\n[[question missing_number = ['known_factor', 'product']]]",
+    "repair_note": "answer variable set to 'missing_number' (source format: directive)",
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -511,7 +550,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var known_factor = 8]]\n[[var product = 72]]\n[[var missing_number = product / known_factor]]\n[[question missing_number = ['known_factor', 'product']]]",
+    "symbolic_struct_source": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var missing_number = product / known_factor]]\n[[question result = ['missing_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -529,20 +568,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "missing_number",
+        "target": "result",
         "depends_on": [
-          "known_factor",
-          "product"
+          "missing_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"72\"}, {\"name\": \"missing_number\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"missing_number\", \"depends_on\": [\"known_factor\", \"product\"]}}",
-    "computed_answer_sympy": "{'known_factor': 8, 'product': 72}",
-    "computed_answer": "{'known_factor': '8', 'product': '72'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"72\"}, {\"name\": \"missing_number\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing_number\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -563,6 +601,8 @@
     "standard": "3.OA.C.7",
     "tag": "socratic original problem",
     "id": "3.OA.C.7-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.C.7",
     "question_sub_num_id": 310,
     "question_order": 0,

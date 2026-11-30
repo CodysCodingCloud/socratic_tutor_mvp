@@ -35,11 +35,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 2 cups of sugar. If you want to make a batch that uses exactly 15 cups of flour, how many cups of sugar are needed? Express your answer as a decimal.",
-    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 15]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 15]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
     "answer": "10",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -60,7 +62,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 15]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 15]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -86,25 +88,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "needed_sugar",
+        "target": "result",
         "depends_on": [
-          "flour_ratio",
-          "sugar_ratio",
-          "target_flour"
+          "needed_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"15\"}, {\"name\": \"multiplier\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"needed_sugar\", \"depends_on\": [\"flour_ratio\", \"sugar_ratio\", \"target_flour\"]}}",
-    "computed_answer_sympy": "{'flour_ratio': 3, 'sugar_ratio': 2, 'target_flour': 15}",
-    "computed_answer": "{'flour_ratio': '3', 'sugar_ratio': '2', 'target_flour': '15'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"15\"}, {\"name\": \"multiplier\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_sugar\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 15]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "repair_note": "answer variable set to 'needed_sugar' (source format: directive)"
   },
   {
     "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using 5 cups of lemon juice, how many cups of water do you need? Express your answer as a mixed number.",
@@ -141,11 +143,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A recipe for chocolate chip cookies calls for a ratio of 3 cups of flour to 2 cups of sugar. If you want to make a batch that uses exactly 9 cups of flour, how many cups of sugar are needed?",
-    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -167,7 +171,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -193,29 +197,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "needed_sugar",
+        "target": "result",
         "depends_on": [
-          "flour_ratio",
-          "sugar_ratio",
-          "target_flour"
+          "needed_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"9\"}, {\"name\": \"multiplier\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"needed_sugar\", \"depends_on\": [\"flour_ratio\", \"sugar_ratio\", \"target_flour\"]}}",
-    "computed_answer_sympy": "{'flour_ratio': 3, 'sugar_ratio': 2, 'target_flour': 9}",
-    "computed_answer": "{'flour_ratio': '3', 'sugar_ratio': '2', 'target_flour': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"9\"}, {\"name\": \"multiplier\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_sugar\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question needed_sugar = ['flour_ratio', 'sugar_ratio', 'target_flour']]]",
+    "repair_note": "answer variable set to 'needed_sugar' (source format: directive)"
   },
   {
     "statement": "A bicycle shop sells two types of bikes: a mountain bike and a road bike. For every 3 mountain bikes sold, the shop sells 5 road bikes. If the shop sold a total of 32 bikes on Saturday, how many road bikes were sold?",
-    "new_symbolic_struct": "[[var m = 3]]\n[[var r = 5]]\n[[var total_bikes = 32]]\n[[var ratio_sum = m + r]]\n[[var multiplier = total_bikes / ratio_sum]]\n[[var road_bikes = r * multiplier]]\n[[question road_bikes = ['m', 'r', 'total_bikes']]]",
+    "new_symbolic_struct": "[[var m = 3]]\n[[var r = 5]]\n[[var total_bikes = 32]]\n[[var ratio_sum = m + r]]\n[[var multiplier = total_bikes / ratio_sum]]\n[[var road_bikes = r * multiplier]]\n[[question result = ['road_bikes']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -236,7 +240,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m = 3]]\n[[var r = 5]]\n[[var total_bikes = 32]]\n[[var ratio_sum = m + r]]\n[[var multiplier = total_bikes / ratio_sum]]\n[[var road_bikes = r * multiplier]]\n[[question road_bikes = ['m', 'r', 'total_bikes']]]",
+    "symbolic_struct_source": "[[var m = 3]]\n[[var r = 5]]\n[[var total_bikes = 32]]\n[[var ratio_sum = m + r]]\n[[var multiplier = total_bikes / ratio_sum]]\n[[var road_bikes = r * multiplier]]\n[[question result = ['road_bikes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -266,29 +270,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "road_bikes",
+        "target": "result",
         "depends_on": [
-          "m",
-          "r",
-          "total_bikes"
+          "road_bikes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"total_bikes\", \"expression\": \"32\"}, {\"name\": \"ratio_sum\", \"expression\": \"m + r\"}, {\"name\": \"multiplier\", \"expression\": \"total_bikes / ratio_sum\"}, {\"name\": \"road_bikes\", \"expression\": \"r * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"road_bikes\", \"depends_on\": [\"m\", \"r\", \"total_bikes\"]}}",
-    "computed_answer_sympy": "{'m': 3, 'r': 5, 'total_bikes': 32}",
-    "computed_answer": "{'m': '3', 'r': '5', 'total_bikes': '32'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"total_bikes\", \"expression\": \"32\"}, {\"name\": \"ratio_sum\", \"expression\": \"m + r\"}, {\"name\": \"multiplier\", \"expression\": \"total_bikes / ratio_sum\"}, {\"name\": \"road_bikes\", \"expression\": \"r * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"road_bikes\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m = 3]]\n[[var r = 5]]\n[[var total_bikes = 32]]\n[[var ratio_sum = m + r]]\n[[var multiplier = total_bikes / ratio_sum]]\n[[var road_bikes = r * multiplier]]\n[[question road_bikes = ['m', 'r', 'total_bikes']]]",
+    "repair_note": "answer variable set to 'road_bikes' (source format: directive)"
   },
   {
     "statement": "A recipe for lemonade calls for a ratio of 2 parts juice to 5 parts water. If you use 10 cups of juice, how many cups of water do you need to maintain this ratio?",
-    "new_symbolic_struct": "[[var j = 2]]\n[[var w = 5]]\n[[var j_used = 10]]\n[[var factor = j_used / j]]\n[[var w_needed = w * factor]]\n[[question w_needed = ['j', 'w', 'j_used']]]",
+    "new_symbolic_struct": "[[var j = 2]]\n[[var w = 5]]\n[[var j_used = 10]]\n[[var factor = j_used / j]]\n[[var w_needed = w * factor]]\n[[question result = ['w_needed']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -309,7 +313,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var j = 2]]\n[[var w = 5]]\n[[var j_used = 10]]\n[[var factor = j_used / j]]\n[[var w_needed = w * factor]]\n[[question w_needed = ['j', 'w', 'j_used']]]",
+    "symbolic_struct_source": "[[var j = 2]]\n[[var w = 5]]\n[[var j_used = 10]]\n[[var factor = j_used / j]]\n[[var w_needed = w * factor]]\n[[question result = ['w_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -335,25 +339,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "w_needed",
+        "target": "result",
         "depends_on": [
-          "j",
-          "w",
-          "j_used"
+          "w_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"j\", \"expression\": \"2\"}, {\"name\": \"w\", \"expression\": \"5\"}, {\"name\": \"j_used\", \"expression\": \"10\"}, {\"name\": \"factor\", \"expression\": \"j_used / j\"}, {\"name\": \"w_needed\", \"expression\": \"w * factor\"}], \"equations\": [], \"question\": {\"target\": \"w_needed\", \"depends_on\": [\"j\", \"w\", \"j_used\"]}}",
-    "computed_answer_sympy": "{'j': 2, 'w': 5, 'j_used': 10}",
-    "computed_answer": "{'j': '2', 'w': '5', 'j_used': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"j\", \"expression\": \"2\"}, {\"name\": \"w\", \"expression\": \"5\"}, {\"name\": \"j_used\", \"expression\": \"10\"}, {\"name\": \"factor\", \"expression\": \"j_used / j\"}, {\"name\": \"w_needed\", \"expression\": \"w * factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"w_needed\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var j = 2]]\n[[var w = 5]]\n[[var j_used = 10]]\n[[var factor = j_used / j]]\n[[var w_needed = w * factor]]\n[[question w_needed = ['j', 'w', 'j_used']]]",
+    "repair_note": "answer variable set to 'w_needed' (source format: directive)"
   },
   {
     "statement": "A car travels 150 miles in 3 hours at a constant speed. At this same rate, how many minutes will it take the car to travel 25 miles?",
@@ -390,11 +394,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A recipe calls for 3 cups of flour to make 12 cookies. If you want to make 48 cookies using the same ratio of ingredients, how many cups of flour do you need? Show your reasoning by setting up an equivalent ratio equation.",
-    "new_symbolic_struct": "[[var flour_initial = 3]]\n[[var cookies_initial = 12]]\n[[var cookies_target = 48]]\n[[var flour_needed = (flour_initial / cookies_initial) * cookies_target]]\n[[question flour_needed = ['flour_initial', 'cookies_initial', 'cookies_target']]]",
+    "new_symbolic_struct": "[[var flour_initial = 3]]\n[[var cookies_initial = 12]]\n[[var cookies_target = 48]]\n[[var flour_needed = (flour_initial / cookies_initial) * cookies_target]]\n[[question result = ['flour_needed']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -415,7 +421,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_initial = 3]]\n[[var cookies_initial = 12]]\n[[var cookies_target = 48]]\n[[var flour_needed = (flour_initial / cookies_initial) * cookies_target]]\n[[question flour_needed = ['flour_initial', 'cookies_initial', 'cookies_target']]]",
+    "symbolic_struct_source": "[[var flour_initial = 3]]\n[[var cookies_initial = 12]]\n[[var cookies_target = 48]]\n[[var flour_needed = (flour_initial / cookies_initial) * cookies_target]]\n[[question result = ['flour_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -437,29 +443,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "flour_needed",
+        "target": "result",
         "depends_on": [
-          "flour_initial",
-          "cookies_initial",
-          "cookies_target"
+          "flour_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_initial\", \"expression\": \"3\"}, {\"name\": \"cookies_initial\", \"expression\": \"12\"}, {\"name\": \"cookies_target\", \"expression\": \"48\"}, {\"name\": \"flour_needed\", \"expression\": \"(flour_initial / cookies_initial) * cookies_target\"}], \"equations\": [], \"question\": {\"target\": \"flour_needed\", \"depends_on\": [\"flour_initial\", \"cookies_initial\", \"cookies_target\"]}}",
-    "computed_answer_sympy": "{'flour_initial': 3, 'cookies_initial': 12, 'cookies_target': 48}",
-    "computed_answer": "{'flour_initial': '3', 'cookies_initial': '12', 'cookies_target': '48'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_initial\", \"expression\": \"3\"}, {\"name\": \"cookies_initial\", \"expression\": \"12\"}, {\"name\": \"cookies_target\", \"expression\": \"48\"}, {\"name\": \"flour_needed\", \"expression\": \"(flour_initial / cookies_initial) * cookies_target\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"flour_needed\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_initial = 3]]\n[[var cookies_initial = 12]]\n[[var cookies_target = 48]]\n[[var flour_needed = (flour_initial / cookies_initial) * cookies_target]]\n[[question flour_needed = ['flour_initial', 'cookies_initial', 'cookies_target']]]",
+    "repair_note": "answer variable set to 'flour_needed' (source format: directive)"
   },
   {
     "statement": "A recipe for lemonade calls for the ratio of cups of water to cups of lemon juice to be 5:1. If you want to make a batch using exactly 3 cups of lemon juice, how many cups of water do you need?",
-    "new_symbolic_struct": "[[var lemon_juice_target = 3]]\n[[var ratio_water_to_lemon = 5]]\n[[var cups_of_water_needed = ratio_water_to_lemon * lemon_juice_target]]\n[[question cups_of_water_needed = ['lemon_juice_target', 'ratio_water_to_lemon']]]",
+    "new_symbolic_struct": "[[var lemon_juice_target = 3]]\n[[var ratio_water_to_lemon = 5]]\n[[var cups_of_water_needed = ratio_water_to_lemon * lemon_juice_target]]\n[[question result = ['cups_of_water_needed']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -480,7 +486,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var lemon_juice_target = 3]]\n[[var ratio_water_to_lemon = 5]]\n[[var cups_of_water_needed = ratio_water_to_lemon * lemon_juice_target]]\n[[question cups_of_water_needed = ['lemon_juice_target', 'ratio_water_to_lemon']]]",
+    "symbolic_struct_source": "[[var lemon_juice_target = 3]]\n[[var ratio_water_to_lemon = 5]]\n[[var cups_of_water_needed = ratio_water_to_lemon * lemon_juice_target]]\n[[question result = ['cups_of_water_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -498,28 +504,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "cups_of_water_needed",
+        "target": "result",
         "depends_on": [
-          "lemon_juice_target",
-          "ratio_water_to_lemon"
+          "cups_of_water_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"lemon_juice_target\", \"expression\": \"3\"}, {\"name\": \"ratio_water_to_lemon\", \"expression\": \"5\"}, {\"name\": \"cups_of_water_needed\", \"expression\": \"ratio_water_to_lemon * lemon_juice_target\"}], \"equations\": [], \"question\": {\"target\": \"cups_of_water_needed\", \"depends_on\": [\"lemon_juice_target\", \"ratio_water_to_lemon\"]}}",
-    "computed_answer_sympy": "{'lemon_juice_target': 3, 'ratio_water_to_lemon': 5}",
-    "computed_answer": "{'lemon_juice_target': '3', 'ratio_water_to_lemon': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"lemon_juice_target\", \"expression\": \"3\"}, {\"name\": \"ratio_water_to_lemon\", \"expression\": \"5\"}, {\"name\": \"cups_of_water_needed\", \"expression\": \"ratio_water_to_lemon * lemon_juice_target\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"cups_of_water_needed\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var lemon_juice_target = 3]]\n[[var ratio_water_to_lemon = 5]]\n[[var cups_of_water_needed = ratio_water_to_lemon * lemon_juice_target]]\n[[question cups_of_water_needed = ['lemon_juice_target', 'ratio_water_to_lemon']]]",
+    "repair_note": "answer variable set to 'cups_of_water_needed' (source format: directive)"
   },
   {
     "statement": "A recipe for blueberry muffins calls for a ratio of 3 cups of flour to 2 cups of sugar. If you want to make a batch that uses exactly 9 cups of flour, how many cups of sugar do you need? Show your reasoning using a table of equivalent ratios or an equation.",
-    "new_symbolic_struct": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var scale_factor = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * scale_factor]]",
+    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var scale_factor = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * scale_factor]]\n[[question result = ['needed_sugar']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -540,23 +547,55 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var scale_factor = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * scale_factor]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var scale_factor = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * scale_factor]]\n[[question result = ['needed_sugar']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "flour_ratio",
+          "expression": "3"
+        },
+        {
+          "name": "sugar_ratio",
+          "expression": "2"
+        },
+        {
+          "name": "target_flour",
+          "expression": "9"
+        },
+        {
+          "name": "scale_factor",
+          "expression": "target_flour / flour_ratio"
+        },
+        {
+          "name": "needed_sugar",
+          "expression": "sugar_ratio * scale_factor"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "needed_sugar"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"9\"}, {\"name\": \"scale_factor\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_sugar\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var scale_factor = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * scale_factor]]",
+    "repair_note": "answer variable set to 'needed_sugar' (source format: directive)"
   },
   {
     "statement": "A recipe for chocolate cake calls for a ratio of 3 cups of flour to 2 cups of sugar. If you want to make a batch that uses exactly 9 cups of flour, how many cups of sugar are needed?",
-    "new_symbolic_struct": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var multiplier = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * multiplier]]",
+    "new_symbolic_struct": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -576,18 +615,50 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var multiplier = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * multiplier]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var flour_ratio = 3]]\n[[var sugar_ratio = 2]]\n[[var target_flour = 9]]\n[[var multiplier = target_flour / flour_ratio]]\n[[var needed_sugar = sugar_ratio * multiplier]]\n[[question result = ['needed_sugar']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "flour_ratio",
+          "expression": "3"
+        },
+        {
+          "name": "sugar_ratio",
+          "expression": "2"
+        },
+        {
+          "name": "target_flour",
+          "expression": "9"
+        },
+        {
+          "name": "multiplier",
+          "expression": "target_flour / flour_ratio"
+        },
+        {
+          "name": "needed_sugar",
+          "expression": "sugar_ratio * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "needed_sugar"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_ratio\", \"expression\": \"3\"}, {\"name\": \"sugar_ratio\", \"expression\": \"2\"}, {\"name\": \"target_flour\", \"expression\": \"9\"}, {\"name\": \"multiplier\", \"expression\": \"target_flour / flour_ratio\"}, {\"name\": \"needed_sugar\", \"expression\": \"sugar_ratio * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_sugar\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_ratio = 3]][[var sugar_ratio = 2]][[var target_flour = 9]][[var multiplier = target_flour / flour_ratio]][[var needed_sugar = sugar_ratio * multiplier]]",
+    "repair_note": "answer variable set to 'needed_sugar' (source format: directive)"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "You are counting by tens: 10, 20, 30, __, 50. What number should go in the blank?",
-    "new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question answer = ['current', 'step']]]",
+    "new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question result = ['answer']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-300-0",
+    "original_new_symbolic_struct": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question answer = ['current', 'step']]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question answer = ['current', 'step']]]",
+    "symbolic_struct_source": "[[var start = 10]]\n[[var step = 10]]\n[[var current = 30]]\n[[var answer = current + step]]\n[[question result = ['answer']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -44,20 +46,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "current",
-          "step"
+          "answer"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"10\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"current\", \"expression\": \"30\"}, {\"name\": \"answer\", \"expression\": \"current + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"current\", \"step\"]}}",
-    "computed_answer_sympy": "{'current': 30, 'step': 10}",
-    "computed_answer": "{'current': '30', 'step': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"10\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"current\", \"expression\": \"30\"}, {\"name\": \"answer\", \"expression\": \"current + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -78,6 +79,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -140,6 +143,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -176,6 +181,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -199,7 +206,7 @@
   },
   {
     "statement": "A student is counting by tens starting at 0. If they count four times, what number do they land on?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question end = ['start', 'step', 'count']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question result = ['end']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -212,6 +219,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-304-0",
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question end = ['start', 'step', 'count']]]",
+    "repair_note": "answer variable set to 'end' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -219,7 +228,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question end = ['start', 'step', 'count']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var count = 4]]\n[[var end = start + (step * count)]]\n[[question result = ['end']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -241,21 +250,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "end",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step",
-          "count"
+          "end"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"count\", \"expression\": \"4\"}, {\"name\": \"end\", \"expression\": \"start + (step * count)\"}], \"equations\": [], \"question\": {\"target\": \"end\", \"depends_on\": [\"start\", \"step\", \"count\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'step': 10, 'count': 4}",
-    "computed_answer": "{'start': '0', 'step': '10', 'count': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"count\", \"expression\": \"4\"}, {\"name\": \"end\", \"expression\": \"start + (step * count)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -263,7 +270,7 @@
   },
   {
     "statement": "Count by ones starting from 1 until you reach 10. How many numbers did you count to get to 10?",
-    "new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question count = ['start', 'target']]]",
+    "new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question result = ['count']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -276,6 +283,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-305-0",
+    "original_new_symbolic_struct": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question count = ['start', 'target']]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -283,7 +292,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question count = ['start', 'target']]]",
+    "symbolic_struct_source": "[[var start = 1]]\n[[var target = 10]]\n[[var count = target - start + 1]]\n[[question result = ['count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -301,20 +310,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count",
+        "target": "result",
         "depends_on": [
-          "start",
-          "target"
+          "count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"1\"}, {\"name\": \"target\", \"expression\": \"10\"}, {\"name\": \"count\", \"expression\": \"target - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"count\", \"depends_on\": [\"start\", \"target\"]}}",
-    "computed_answer_sympy": "{'start': 1, 'target': 10}",
-    "computed_answer": "{'start': '1', 'target': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"1\"}, {\"name\": \"target\", \"expression\": \"10\"}, {\"name\": \"count\", \"expression\": \"target - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -335,6 +343,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -358,7 +368,7 @@
   },
   {
     "statement": "A student counts by tens starting at zero: 0, 10, 20, 30, ..., until reaching 100. How many numbers are in this counting sequence including 0 and 100?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question count_items = ['start', 'end', 'step']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question result = ['count_items']]]",
     "answer": "11",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -373,6 +383,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-307-0",
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question count_items = ['start', 'end', 'step']]]",
+    "repair_note": "answer variable set to 'count_items' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -380,7 +392,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question count_items = ['start', 'end', 'step']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var end = 100]]\n[[var step = 10]]\n[[var count_items = (end - start) / step + 1]]\n[[question result = ['count_items']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -402,21 +414,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count_items",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end",
-          "step"
+          "count_items"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"end\", \"expression\": \"100\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"count_items\", \"expression\": \"(end - start) / step + 1\"}], \"equations\": [], \"question\": {\"target\": \"count_items\", \"depends_on\": [\"start\", \"end\", \"step\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'end': 100, 'step': 10}",
-    "computed_answer": "{'start': '0', 'end': '100', 'step': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"end\", \"expression\": \"100\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"count_items\", \"expression\": \"(end - start) / step + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count_items\"]}}",
+    "computed_answer_sympy": "11",
+    "computed_answer": "11",
+    "computed_answer_fraction": "11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -439,6 +449,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -462,7 +474,7 @@
   },
   {
     "statement": "Count by tens starting from 0 to reach 80. If you count '10, 20, 30, ...', what is the 5th number in this sequence?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -475,6 +487,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-309-0",
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
+    "repair_note": "answer variable set to 'nth_term' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -482,7 +496,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -504,21 +518,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "nth_term",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step",
-          "target_index"
+          "nth_term"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"target_index\", \"expression\": \"5\"}, {\"name\": \"nth_term\", \"expression\": \"(target_index - 1) * step\"}], \"equations\": [], \"question\": {\"target\": \"nth_term\", \"depends_on\": [\"start\", \"step\", \"target_index\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'step': 10, 'target_index': 5}",
-    "computed_answer": "{'start': '0', 'step': '10', 'target_index': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"target_index\", \"expression\": \"5\"}, {\"name\": \"nth_term\", \"expression\": \"(target_index - 1) * step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"nth_term\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -526,7 +538,7 @@
   },
   {
     "statement": "Count by tens starting at zero: What number comes after 40?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question next = ['current', 'step']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question result = ['next']]]",
     "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -539,6 +551,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-310-0",
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question next = ['current', 'step']]]",
+    "repair_note": "answer variable set to 'next' (source format: directive)",
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -546,7 +560,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question next = ['current', 'step']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var current = 40]]\n[[var next = current + step]]\n[[question result = ['next']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -568,20 +582,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "next",
+        "target": "result",
         "depends_on": [
-          "current",
-          "step"
+          "next"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"current\", \"expression\": \"40\"}, {\"name\": \"next\", \"expression\": \"current + step\"}], \"equations\": [], \"question\": {\"target\": \"next\", \"depends_on\": [\"current\", \"step\"]}}",
-    "computed_answer_sympy": "{'current': 40, 'step': 10}",
-    "computed_answer": "{'current': '40', 'step': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"current\", \"expression\": \"40\"}, {\"name\": \"next\", \"expression\": \"current + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -602,6 +615,8 @@
     "standard": "K.CC.A.1",
     "tag": "socratic original problem",
     "id": "K.CC.A.1-311-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.1",
     "question_sub_num_id": 311,
     "question_order": 0,

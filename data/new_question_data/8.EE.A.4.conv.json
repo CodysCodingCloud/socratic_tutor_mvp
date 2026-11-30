@@ -34,7 +34,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist is measuring the thickness of a layer of ice on a glacier. The thickness is recorded as $0.000045$ meters. Express this measurement in scientific notation.",
@@ -92,7 +94,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures the distance between two galaxies as $4.5 \\times 10^6$ light-years. She then measures the distance to a nearby star cluster as $3.2 \\times 10^5$ light-years. If she adds these two distances together, what is the total distance in scientific notation? Express your final answer in the form $a \\times 10^n$, where $1 \\le a < 10$.",
@@ -168,7 +172,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The core of a specific star has a temperature of approximately 15,000,000 degrees Celsius. Express this temperature in scientific notation multiplied by the unit for degrees Celsius. Then, add 3.2 \\times 10^6 to your expression. What is the resulting sum expressed in scientific notation?",
@@ -205,11 +211,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist is measuring the speed at which the Earth's plates are moving apart (seafloor spreading). One plate moves at a rate of $4.5 \\times 10^{-2}$ meters per year, and another nearby plate moves at a rate of $3.2 \\times 10^{-2}$ meters per year. If these plates move in opposite directions relative to a fixed point between them, what is the total distance they separate each other by in one year? Express your final answer in standard decimal notation.",
-    "new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+    "new_symbolic_struct": "[[var rate1 = 4.5e-2]]\n[[var rate2 = 3.2e-2]]\n[[var total_distance = rate1 + rate2]]\n[[question result = ['total_distance']]]",
     "answer": "0.077",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -230,7 +238,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+    "symbolic_struct_source": "[[var rate1 = 4.5e-2]]\n[[var rate2 = 3.2e-2]]\n[[var total_distance = rate1 + rate2]]\n[[question result = ['total_distance']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -248,24 +256,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_distance",
+        "target": "result",
         "depends_on": [
-          "rate1",
-          "rate2"
+          "total_distance"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rate1\", \"expression\": \"4.5e-2\"}, {\"name\": \"rate2\", \"expression\": \"3.2e-2\"}, {\"name\": \"total_distance\", \"expression\": \"rate1 + rate2\"}], \"equations\": [], \"question\": {\"target\": \"total_distance\", \"depends_on\": [\"rate1\", \"rate2\"]}}",
-    "computed_answer_sympy": "{'rate1': 9/200, 'rate2': 4/125}",
-    "computed_answer": "{'rate1': '9/200', 'rate2': '4/125'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rate1\", \"expression\": \"4.5e-2\"}, {\"name\": \"rate2\", \"expression\": \"3.2e-2\"}, {\"name\": \"total_distance\", \"expression\": \"rate1 + rate2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_distance\"]}}",
+    "computed_answer_sympy": "77/1000",
+    "computed_answer": "0.077",
+    "computed_answer_fraction": "77/1000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
+    "repair_note": "answer variable set to 'total_distance' (source format: directive)"
   },
   {
     "statement": "A scientist measured the thickness of a single sheet of paper as approximately $0.000087$ meters. Express this measurement in scientific notation.",
@@ -325,11 +334,13 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures the distance between Earth and the Moon as approximately $384,000,000$ meters. Another measurement for the diameter of a specific cell is $0.0001$ meters. Calculate the sum of these two lengths by first converting the number of zeros in the scientific notation representation of the larger distance ($3.84 \\times 10^8$) and adding it to the value $1 \\times 10^{-4}$.",
-    "new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+    "new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]]\n[[var small_dist = 1 * (10 ** -4)]]\n[[var sum = large_dist + small_dist]]\n[[question result = ['sum']]]",
     "answer": "384000000.0001",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -350,7 +361,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+    "symbolic_struct_source": "[[var large_dist = 3.84 * (10 ** 8)]]\n[[var small_dist = 1 * (10 ** -4)]]\n[[var sum = large_dist + small_dist]]\n[[question result = ['sum']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -368,28 +379,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "sum",
+        "target": "result",
         "depends_on": [
-          "large_dist",
-          "small_dist"
+          "sum"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"large_dist\", \"expression\": \"3.84 * (10 ** 8)\"}, {\"name\": \"small_dist\", \"expression\": \"1 * (10 ** -4)\"}, {\"name\": \"sum\", \"expression\": \"large_dist + small_dist\"}], \"equations\": [], \"question\": {\"target\": \"sum\", \"depends_on\": [\"large_dist\", \"small_dist\"]}}",
-    "computed_answer_sympy": "{'large_dist': 384000000, 'small_dist': 1/10000}",
-    "computed_answer": "{'large_dist': '384000000', 'small_dist': '1/10000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"large_dist\", \"expression\": \"3.84 * (10 ** 8)\"}, {\"name\": \"small_dist\", \"expression\": \"1 * (10 ** -4)\"}, {\"name\": \"sum\", \"expression\": \"large_dist + small_dist\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum\"]}}",
+    "computed_answer_sympy": "3840000000001/10000",
+    "computed_answer": "384000000",
+    "computed_answer_fraction": "3840000000001/10000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
+    "repair_note": "answer variable set to 'sum' (source format: directive)"
   },
   {
     "statement": "The diameter of a typical atom is approximately $9 \\times 10^{-3}$ millimeters. The diameter of a large molecule is approximately $2.5 \\times 10^{-6}$ millimeters. What is the ratio of the diameter of the atom to the diameter of the molecule? Write your answer as a decimal.",
-    "new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+    "new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]]\n[[var molecule_diameter = 2.5 * (10^-6)]]\n[[var ratio = atom_diameter / molecule_diameter]]\n[[question result = ['ratio']]]",
     "answer": "3600",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -411,7 +423,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+    "symbolic_struct_source": "[[var atom_diameter = 9 * (10^-3)]]\n[[var molecule_diameter = 2.5 * (10^-6)]]\n[[var ratio = atom_diameter / molecule_diameter]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -429,24 +441,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "atom_diameter",
-          "molecule_diameter"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"atom_diameter\", \"expression\": \"9 * (10^-3)\"}, {\"name\": \"molecule_diameter\", \"expression\": \"2.5 * (10^-6)\"}, {\"name\": \"ratio\", \"expression\": \"atom_diameter / molecule_diameter\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"atom_diameter\", \"molecule_diameter\"]}}",
-    "computed_answer_sympy": "{'atom_diameter': 9/1000, 'molecule_diameter': 1/400000}",
-    "computed_answer": "{'atom_diameter': '9/1000', 'molecule_diameter': '1/400000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"atom_diameter\", \"expression\": \"9 * (10^-3)\"}, {\"name\": \"molecule_diameter\", \"expression\": \"2.5 * (10^-6)\"}, {\"name\": \"ratio\", \"expression\": \"atom_diameter / molecule_diameter\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "3600",
+    "computed_answer": "3600",
+    "computed_answer_fraction": "3600",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
   {
     "statement": "A virus has a diameter of approximately $0.00000012$ millimeters. Express this measurement in scientific notation.",
@@ -508,7 +521,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures the rate of seafloor spreading to be approximately 45 millimeters per year. Another measurement for a different location is recorded as $3.6 \\times 10^{-3}$ meters per year. First, convert the second measurement into scientific notation with millimeters as the unit. Then, calculate the difference in spreading rates between the two locations, expressing your final answer in scientific notation with millimeters per year.",
@@ -571,7 +586,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measured the thickness of a layer of sediment in a lake as approximately 0.000042 meters. Express this measurement in scientific notation.",
@@ -609,6 +626,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

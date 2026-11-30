@@ -1,7 +1,7 @@
 [
   {
     "statement": "You have a shape made by joining two identical squares along one side to form a rectangle. If each small square has an area of 4 square units, what is the total area of the large rectangular shape? Write your answer as a whole number.",
-    "new_symbolic_struct": "[[var small_square_area = 4]]\n[[var num_squares = 2]]\n[[var total_area = small_square_area * num_squares]]\n[[question total_area = ['small_square_area', 'num_squares']]]",
+    "new_symbolic_struct": "[[var small_square_area = 4]]\n[[var num_squares = 2]]\n[[var total_area = small_square_area * num_squares]]\n[[question result = ['total_area']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-300-0",
+    "original_new_symbolic_struct": "[[var small_square_area = 4]]\n[[var num_squares = 2]]\n[[var total_area = small_square_area * num_squares]]\n[[question total_area = ['small_square_area', 'num_squares']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var small_square_area = 4]]\n[[var num_squares = 2]]\n[[var total_area = small_square_area * num_squares]]\n[[question total_area = ['small_square_area', 'num_squares']]]",
+    "symbolic_struct_source": "[[var small_square_area = 4]]\n[[var num_squares = 2]]\n[[var total_area = small_square_area * num_squares]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "small_square_area",
-          "num_squares"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_square_area\", \"expression\": \"4\"}, {\"name\": \"num_squares\", \"expression\": \"2\"}, {\"name\": \"total_area\", \"expression\": \"small_square_area * num_squares\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"small_square_area\", \"num_squares\"]}}",
-    "computed_answer_sympy": "{'small_square_area': 4, 'num_squares': 2}",
-    "computed_answer": "{'small_square_area': '4', 'num_squares': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_square_area\", \"expression\": \"4\"}, {\"name\": \"num_squares\", \"expression\": \"2\"}, {\"name\": \"total_area\", \"expression\": \"small_square_area * num_squares\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "A large square tile is made by composing four small square tiles together. If each small square tile has a side length of 1 unit, what is the area of the large square tile in square units?",
-    "new_symbolic_struct": "[[var s = 1]]\n[[var n = 4]]\n[[var A_large_side = s * Math.sqrt(n)]]\n[[var area_large = A_large_side * A_large_side]]\n[[question area_large = ['s', 'n']]]",
+    "new_symbolic_struct": "[[var s = 1]]\n[[var n = 4]]\n[[var A_large_side = s * sqrt(n)]]\n[[var area_large = A_large_side * A_large_side]]\n[[question result = ['area_large']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-301-0",
+    "original_new_symbolic_struct": "[[var s = 1]]\n[[var n = 4]]\n[[var A_large_side = s * Math.sqrt(n)]]\n[[var area_large = A_large_side * A_large_side]]\n[[question area_large = ['s', 'n']]]",
+    "repair_note": "answer variable set to 'area_large' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s = 1]]\n[[var n = 4]]\n[[var A_large_side = s * Math.sqrt(n)]]\n[[var area_large = A_large_side * A_large_side]]\n[[question area_large = ['s', 'n']]]",
+    "symbolic_struct_source": "[[var s = 1]]\n[[var n = 4]]\n[[var A_large_side = s * sqrt(n)]]\n[[var area_large = A_large_side * A_large_side]]\n[[question result = ['area_large']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -94,7 +97,7 @@
         },
         {
           "name": "A_large_side",
-          "expression": "s * Math.sqrt(n)"
+          "expression": "s * sqrt(n)"
         },
         {
           "name": "area_large",
@@ -103,20 +106,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area_large",
+        "target": "result",
         "depends_on": [
-          "s",
-          "n"
+          "area_large"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"1\"}, {\"name\": \"n\", \"expression\": \"4\"}, {\"name\": \"A_large_side\", \"expression\": \"s * Math.sqrt(n)\"}, {\"name\": \"area_large\", \"expression\": \"A_large_side * A_large_side\"}], \"equations\": [], \"question\": {\"target\": \"area_large\", \"depends_on\": [\"s\", \"n\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'Symbol' object has no attribute 'sqrt'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"1\"}, {\"name\": \"n\", \"expression\": \"4\"}, {\"name\": \"A_large_side\", \"expression\": \"s * sqrt(n)\"}, {\"name\": \"area_large\", \"expression\": \"A_large_side * A_large_side\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area_large\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -124,7 +126,7 @@
   },
   {
     "statement": "A large rectangle is made by joining two identical smaller rectangles together along their long sides. If each small rectangle has a length of 6 units and a width of 3 units, how many unit squares are needed to cover the entire large rectangle?",
-    "new_symbolic_struct": "[[var small_length = 6]]\n[[var small_width = 3]]\n[[var small_area = small_length * small_width]]\n[[var total_small_rectangles = 2]]\n[[var total_area = small_area * total_small_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'total_small_rectangles']]]",
+    "new_symbolic_struct": "[[var small_length = 6]]\n[[var small_width = 3]]\n[[var small_area = small_length * small_width]]\n[[var total_small_rectangles = 2]]\n[[var total_area = small_area * total_small_rectangles]]\n[[question result = ['total_area']]]",
     "answer": "36",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -138,6 +140,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-302-0",
+    "original_new_symbolic_struct": "[[var small_length = 6]]\n[[var small_width = 3]]\n[[var small_area = small_length * small_width]]\n[[var total_small_rectangles = 2]]\n[[var total_area = small_area * total_small_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'total_small_rectangles']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -145,7 +149,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var small_length = 6]]\n[[var small_width = 3]]\n[[var small_area = small_length * small_width]]\n[[var total_small_rectangles = 2]]\n[[var total_area = small_area * total_small_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'total_small_rectangles']]]",
+    "symbolic_struct_source": "[[var small_length = 6]]\n[[var small_width = 3]]\n[[var small_area = small_length * small_width]]\n[[var total_small_rectangles = 2]]\n[[var total_area = small_area * total_small_rectangles]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -171,21 +175,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "small_length",
-          "small_width",
-          "total_small_rectangles"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_length\", \"expression\": \"6\"}, {\"name\": \"small_width\", \"expression\": \"3\"}, {\"name\": \"small_area\", \"expression\": \"small_length * small_width\"}, {\"name\": \"total_small_rectangles\", \"expression\": \"2\"}, {\"name\": \"total_area\", \"expression\": \"small_area * total_small_rectangles\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"small_length\", \"small_width\", \"total_small_rectangles\"]}}",
-    "computed_answer_sympy": "{'small_length': 6, 'small_width': 3, 'total_small_rectangles': 2}",
-    "computed_answer": "{'small_length': '6', 'small_width': '3', 'total_small_rectangles': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_length\", \"expression\": \"6\"}, {\"name\": \"small_width\", \"expression\": \"3\"}, {\"name\": \"small_area\", \"expression\": \"small_length * small_width\"}, {\"name\": \"total_small_rectangles\", \"expression\": \"2\"}, {\"name\": \"total_area\", \"expression\": \"small_area * total_small_rectangles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "36",
+    "computed_answer": "36",
+    "computed_answer_fraction": "36",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -193,7 +195,7 @@
   },
   {
     "statement": "A triangle has an area of 8 square units. A rectangle has an area of 12 square units. If you combine these two shapes to form a single larger polygon, what is the total area of the new shape?",
-    "new_symbolic_struct": "[[var triangle_area = 8]]\n[[var rectangle_area = 12]]\n[[var total_area = triangle_area + rectangle_area]]\n[[question total_area = ['triangle_area', 'rectangle_area']]]",
+    "new_symbolic_struct": "[[var triangle_area = 8]]\n[[var rectangle_area = 12]]\n[[var total_area = triangle_area + rectangle_area]]\n[[question result = ['total_area']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -206,6 +208,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-303-0",
+    "original_new_symbolic_struct": "[[var triangle_area = 8]]\n[[var rectangle_area = 12]]\n[[var total_area = triangle_area + rectangle_area]]\n[[question total_area = ['triangle_area', 'rectangle_area']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -213,7 +217,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var triangle_area = 8]]\n[[var rectangle_area = 12]]\n[[var total_area = triangle_area + rectangle_area]]\n[[question total_area = ['triangle_area', 'rectangle_area']]]",
+    "symbolic_struct_source": "[[var triangle_area = 8]]\n[[var rectangle_area = 12]]\n[[var total_area = triangle_area + rectangle_area]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -231,20 +235,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "triangle_area",
-          "rectangle_area"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"triangle_area\", \"expression\": \"8\"}, {\"name\": \"rectangle_area\", \"expression\": \"12\"}, {\"name\": \"total_area\", \"expression\": \"triangle_area + rectangle_area\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"triangle_area\", \"rectangle_area\"]}}",
-    "computed_answer_sympy": "{'triangle_area': 8, 'rectangle_area': 12}",
-    "computed_answer": "{'triangle_area': '8', 'rectangle_area': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"triangle_area\", \"expression\": \"8\"}, {\"name\": \"rectangle_area\", \"expression\": \"12\"}, {\"name\": \"total_area\", \"expression\": \"triangle_area + rectangle_area\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -265,6 +268,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -300,7 +305,7 @@
   },
   {
     "statement": "A large square shape is made by composing two identical smaller squares placed side-by-side. If the side length of each small square is 3 units, what is the perimeter of the resulting large rectangle?",
-    "new_symbolic_struct": "[[var s = 3]]\n[[var L = s + s]]\n[[var W = s]]\n[[var P = 2 * (L + W)]]\n[[question P = ['s']]]",
+    "new_symbolic_struct": "[[var s = 3]]\n[[var L = s + s]]\n[[var W = s]]\n[[var P = 2 * (L + W)]]\n[[question result = ['P']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -313,6 +318,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-305-0",
+    "original_new_symbolic_struct": "[[var s = 3]]\n[[var L = s + s]]\n[[var W = s]]\n[[var P = 2 * (L + W)]]\n[[question P = ['s']]]",
+    "repair_note": "answer variable set to 'P' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -320,7 +327,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s = 3]]\n[[var L = s + s]]\n[[var W = s]]\n[[var P = 2 * (L + W)]]\n[[question P = ['s']]]",
+    "symbolic_struct_source": "[[var s = 3]]\n[[var L = s + s]]\n[[var W = s]]\n[[var P = 2 * (L + W)]]\n[[question result = ['P']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -342,18 +349,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "P",
+        "target": "result",
         "depends_on": [
-          "s"
+          "P"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"3\"}, {\"name\": \"L\", \"expression\": \"s + s\"}, {\"name\": \"W\", \"expression\": \"s\"}, {\"name\": \"P\", \"expression\": \"2 * (L + W)\"}], \"equations\": [], \"question\": {\"target\": \"P\", \"depends_on\": [\"s\"]}}",
-    "computed_answer_sympy": "3",
-    "computed_answer": "3",
-    "computed_answer_fraction": "3",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 18, computed 3",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"3\"}, {\"name\": \"L\", \"expression\": \"s + s\"}, {\"name\": \"W\", \"expression\": \"s\"}, {\"name\": \"P\", \"expression\": \"2 * (L + W)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"P\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -362,7 +369,7 @@
   },
   {
     "statement": "A large square shape is made by putting together four small identical squares. If each small square has a side length of 1 unit, what is the total area of the large square in square units?",
-    "new_symbolic_struct": "[[var s_small = 1]]\n[[var count = 4]]\n[[var area_large = s_small * s_small * count]]",
+    "new_symbolic_struct": "[[var s_small = 1]]\n[[var count = 4]]\n[[var area_large = s_small * s_small * count]]\n[[question result = ['area_large']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -376,6 +383,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-306-0",
+    "original_new_symbolic_struct": "[[var s_small = 1]]\n[[var count = 4]]\n[[var area_large = s_small * s_small * count]]",
+    "repair_note": "answer variable set to 'area_large' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -383,15 +392,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s_small = 1]]\n[[var count = 4]]\n[[var area_large = s_small * s_small * count]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var s_small = 1]]\n[[var count = 4]]\n[[var area_large = s_small * s_small * count]]\n[[question result = ['area_large']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s_small",
+          "expression": "1"
+        },
+        {
+          "name": "count",
+          "expression": "4"
+        },
+        {
+          "name": "area_large",
+          "expression": "s_small * s_small * count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "area_large"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s_small\", \"expression\": \"1\"}, {\"name\": \"count\", \"expression\": \"4\"}, {\"name\": \"area_large\", \"expression\": \"s_small * s_small * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area_large\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -399,7 +430,7 @@
   },
   {
     "statement": "A large rectangle is made by putting two identical small rectangles together side-by-side. Each small rectangle has a length of 4 units and a width of 2 units. What is the total area, in square units, of the large rectangle formed?",
-    "new_symbolic_struct": "[[var small_length = 4]]\n[[var small_width = 2]]\n[[var num_rectangles = 2]]\n[[var small_area = small_length * small_width]]\n[[var total_area = small_area * num_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'num_rectangles']]]",
+    "new_symbolic_struct": "[[var small_length = 4]]\n[[var small_width = 2]]\n[[var num_rectangles = 2]]\n[[var small_area = small_length * small_width]]\n[[var total_area = small_area * num_rectangles]]\n[[question result = ['total_area']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -413,6 +444,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-307-0",
+    "original_new_symbolic_struct": "[[var small_length = 4]]\n[[var small_width = 2]]\n[[var num_rectangles = 2]]\n[[var small_area = small_length * small_width]]\n[[var total_area = small_area * num_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'num_rectangles']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -420,7 +453,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var small_length = 4]]\n[[var small_width = 2]]\n[[var num_rectangles = 2]]\n[[var small_area = small_length * small_width]]\n[[var total_area = small_area * num_rectangles]]\n[[question total_area = ['small_length', 'small_width', 'num_rectangles']]]",
+    "symbolic_struct_source": "[[var small_length = 4]]\n[[var small_width = 2]]\n[[var num_rectangles = 2]]\n[[var small_area = small_length * small_width]]\n[[var total_area = small_area * num_rectangles]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -446,21 +479,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "small_length",
-          "small_width",
-          "num_rectangles"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_length\", \"expression\": \"4\"}, {\"name\": \"small_width\", \"expression\": \"2\"}, {\"name\": \"num_rectangles\", \"expression\": \"2\"}, {\"name\": \"small_area\", \"expression\": \"small_length * small_width\"}, {\"name\": \"total_area\", \"expression\": \"small_area * num_rectangles\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"small_length\", \"small_width\", \"num_rectangles\"]}}",
-    "computed_answer_sympy": "{'small_length': 4, 'small_width': 2, 'num_rectangles': 2}",
-    "computed_answer": "{'small_length': '4', 'small_width': '2', 'num_rectangles': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"small_length\", \"expression\": \"4\"}, {\"name\": \"small_width\", \"expression\": \"2\"}, {\"name\": \"num_rectangles\", \"expression\": \"2\"}, {\"name\": \"small_area\", \"expression\": \"small_length * small_width\"}, {\"name\": \"total_area\", \"expression\": \"small_area * num_rectangles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -483,6 +514,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -506,7 +539,7 @@
   },
   {
     "statement": "Sarah wants to make a large rectangle using small square tiles. She places 3 rows of squares, and each row has 4 squares. How many squares does she use in total?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -520,6 +553,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-309-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -527,7 +562,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -545,20 +580,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -566,7 +600,7 @@
   },
   {
     "statement": "Two identical triangles are joined along one side to form a parallelogram. If each triangle has an area of 6 square units, what is the total area of the resulting parallelogram in square units?",
-    "new_symbolic_struct": "[[var triangle_area = 6]]\n[[var total_area = triangle_area * 2]]\n[[question total_area = ['triangle_area']]]",
+    "new_symbolic_struct": "[[var triangle_area = 6]]\n[[var total_area = triangle_area * 2]]\n[[question result = ['total_area']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -580,6 +614,8 @@
     "standard": "K.G.B.6",
     "tag": "socratic original problem",
     "id": "K.G.B.6-310-0",
+    "original_new_symbolic_struct": "[[var triangle_area = 6]]\n[[var total_area = triangle_area * 2]]\n[[question total_area = ['triangle_area']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)",
     "standard_full": "K.G.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -587,7 +623,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var triangle_area = 6]]\n[[var total_area = triangle_area * 2]]\n[[question total_area = ['triangle_area']]]",
+    "symbolic_struct_source": "[[var triangle_area = 6]]\n[[var total_area = triangle_area * 2]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -601,18 +637,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "triangle_area"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"triangle_area\", \"expression\": \"6\"}, {\"name\": \"total_area\", \"expression\": \"triangle_area * 2\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"triangle_area\"]}}",
-    "computed_answer_sympy": "6",
-    "computed_answer": "6",
-    "computed_answer_fraction": "6",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 12, computed 6",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"triangle_area\", \"expression\": \"6\"}, {\"name\": \"total_area\", \"expression\": \"triangle_area * 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

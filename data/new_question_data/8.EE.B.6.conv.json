@@ -68,7 +68,9 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a line in the coordinate plane that passes through the origin (0, 0) and the point (4, 7). Using similar triangles formed by dropping perpendiculars from these points to the x-axis, verify that the ratio of the vertical change (rise) to the horizontal change (run) is constant. Calculate the value of this constant slope $m$. Then, write the equation of the line in the form $y = mx + b$, identifying the values for $m$ and $b$.",
@@ -105,11 +107,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A line passes through the origin $(0,0)$ and the point $(-3, 6)$. Using similar triangles formed by dropping perpendiculars from these points to the x-axis, determine the slope $m$ of this line. Then, write the equation for this line in the form $y = mx + b$, identifying the values of $m$ and $b$.",
-    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = -3]]\n[[var y2 = 6]]\n[[var run = x2 - x1]]\n[[var rise = y2 - y1]]\n[[var m = rise / run]]\n[[var b = 0]]\n[[question equation = \"y = \" + m + \"x + \" + b]]",
+    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = -3]]\n[[var y2 = 6]]\n[[var run = x2 - x1]]\n[[var rise = y2 - y1]]\n[[var m = rise / run]]\n[[var b = 0]]\n[[question result = ['m']]]",
     "answer": "-2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -130,23 +134,67 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = -3]]\n[[var y2 = 6]]\n[[var run = x2 - x1]]\n[[var rise = y2 - y1]]\n[[var m = rise / run]]\n[[var b = 0]]\n[[question equation = \"y = \" + m + \"x + \" + b]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: equation = \"y = \" + m + \"x + \" + b",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = -3]]\n[[var y2 = 6]]\n[[var run = x2 - x1]]\n[[var rise = y2 - y1]]\n[[var m = rise / run]]\n[[var b = 0]]\n[[question result = ['m']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "0"
+        },
+        {
+          "name": "y1",
+          "expression": "0"
+        },
+        {
+          "name": "x2",
+          "expression": "-3"
+        },
+        {
+          "name": "y2",
+          "expression": "6"
+        },
+        {
+          "name": "run",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "rise",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "m",
+          "expression": "rise / run"
+        },
+        {
+          "name": "b",
+          "expression": "0"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "m"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"0\"}, {\"name\": \"x2\", \"expression\": \"-3\"}, {\"name\": \"y2\", \"expression\": \"6\"}, {\"name\": \"run\", \"expression\": \"x2 - x1\"}, {\"name\": \"rise\", \"expression\": \"y2 - y1\"}, {\"name\": \"m\", \"expression\": \"rise / run\"}, {\"name\": \"b\", \"expression\": \"0\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "-2",
+    "computed_answer": "-2",
+    "computed_answer_fraction": "-2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = -3]]\n[[var y2 = 6]]\n[[var run = x2 - x1]]\n[[var rise = y2 - y1]]\n[[var m = rise / run]]\n[[var b = 0]]\n[[question equation = \"y = \" + m + \"x + \" + b]]",
+    "repair_note": "answer variable set to 'm' (source format: directive)"
   },
   {
     "statement": "Consider a line in the coordinate plane that passes through the origin (0, 0) and the point (4, 3). Let m be the slope of this line. Calculate the value of y when x = 8 for this specific line using the equation y = mx.",
-    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = 3]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var x_target = 8]]\n[[var y_target = m * x_target]]\n[[question y_target = ['m', 'x_target']]]",
+    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = 3]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var x_target = 8]]\n[[var y_target = m * x_target]]\n[[question result = ['y_target']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -167,7 +215,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = 3]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var x_target = 8]]\n[[var y_target = m * x_target]]\n[[question y_target = ['m', 'x_target']]]",
+    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = 3]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var x_target = 8]]\n[[var y_target = m * x_target]]\n[[question result = ['y_target']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -201,24 +249,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "y_target",
+        "target": "result",
         "depends_on": [
-          "m",
-          "x_target"
+          "y_target"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"0\"}, {\"name\": \"x2\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"3\"}, {\"name\": \"m\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"x_target\", \"expression\": \"8\"}, {\"name\": \"y_target\", \"expression\": \"m * x_target\"}], \"equations\": [], \"question\": {\"target\": \"y_target\", \"depends_on\": [\"m\", \"x_target\"]}}",
-    "computed_answer_sympy": "{'m': 3/4, 'x_target': 8}",
-    "computed_answer": "{'m': '3/4', 'x_target': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"0\"}, {\"name\": \"x2\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"3\"}, {\"name\": \"m\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"x_target\", \"expression\": \"8\"}, {\"name\": \"y_target\", \"expression\": \"m * x_target\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y_target\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = 3]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var x_target = 8]]\n[[var y_target = m * x_target]]\n[[question y_target = ['m', 'x_target']]]",
+    "repair_note": "answer variable set to 'y_target' (source format: directive)"
   },
   {
     "statement": "Consider a line in the coordinate plane that passes through the origin (0, 0) and the point (4, 3). Using similar triangles formed by dropping perpendiculars to the axes, explain why the slope is constant between any two points on this line. Then, use the definition of slope $m = \\frac{\\text{rise}}{\\text{run}}$ derived from these similar triangles to write the equation for this specific line in the form $y = mx$. What is the value of $m$, and what is the final equation?",
@@ -256,7 +305,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a line that passes through the origin (0,0) and the point (4, 5). A student draws two similar right triangles on this line to verify the slope is constant. The first triangle has a horizontal leg of length 4 and a vertical leg of length 5. A second, larger similar triangle is formed by extending from the origin to x = 8 along the same line. If the vertical leg of this second triangle corresponds to y, what is the value of y? Then, using the pattern observed with these similar triangles, write the equation that relates y to x for any point on this specific line.",
@@ -293,11 +344,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A line passes through the origin $(0,0)$ and the point $(4, -6)$. Using the concept of similar triangles formed by these points on the coordinate plane, determine the slope $m$ of this line and write its equation in the form $y = mx$.",
-    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = -6]]\n[[var rise = y2 - y1]]\n[[var run = x2 - x1]]\n[[var m = rise / run]]\n[[question equation = 'y = ''' + str(m) + ''' * x']]}",
+    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = -6]]\n[[var rise = y2 - y1]]\n[[var run = x2 - x1]]\n[[var m = rise / run]]\n[[question result = ['m']]]",
     "answer": "-1.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -318,19 +371,59 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = -6]]\n[[var rise = y2 - y1]]\n[[var run = x2 - x1]]\n[[var m = rise / run]]\n[[question equation = 'y = ''' + str(m) + ''' * x']]}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: \"\\n[[question equation = 'y = ''' + str(m) + ''' * x']]}\"",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = -6]]\n[[var rise = y2 - y1]]\n[[var run = x2 - x1]]\n[[var m = rise / run]]\n[[question result = ['m']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "0"
+        },
+        {
+          "name": "y1",
+          "expression": "0"
+        },
+        {
+          "name": "x2",
+          "expression": "4"
+        },
+        {
+          "name": "y2",
+          "expression": "-6"
+        },
+        {
+          "name": "rise",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "run",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "m",
+          "expression": "rise / run"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "m"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"0\"}, {\"name\": \"x2\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"-6\"}, {\"name\": \"rise\", \"expression\": \"y2 - y1\"}, {\"name\": \"run\", \"expression\": \"x2 - x1\"}, {\"name\": \"m\", \"expression\": \"rise / run\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "-3/2",
+    "computed_answer": "-1.5",
+    "computed_answer_fraction": "-3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 0]]\n[[var x2 = 4]]\n[[var y2 = -6]]\n[[var rise = y2 - y1]]\n[[var run = x2 - x1]]\n[[var m = rise / run]]\n[[question equation = 'y = ''' + str(m) + ''' * x']]}",
+    "repair_note": "answer variable set to 'm' (source format: directive)"
   },
   {
     "statement": "Consider a line in the coordinate plane that passes through the origin (0,0) and the point (4, 3). Using similar triangles formed by dropping perpendiculars from these points to the axes, determine the slope m of this line. Then, write the equation of the line in the form y = mx + b.",
@@ -367,7 +460,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a line that passes through the origin $(0,0)$ and the point $(4, 7)$. Use similar triangles to explain why the slope is constant between any two points on this line, then derive the equation for this specific line in the form $y = mx$.",
@@ -403,7 +498,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a line in the coordinate plane that passes through the origin (0, 0) and the point (4, 3). Using similar triangles, explain why the slope between these two points is equal to the ratio of the vertical change to the horizontal change. Then, write the equation for this specific line in the form y = mx.",
@@ -439,7 +536,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two similar triangles are used to model a line passing through the origin (0,0) in the coordinate plane. The first triangle has vertices at (0,0), (1,0), and (1,3). The second triangle has vertices at (0,0), (2,0), and (2,m). Since the triangles are similar, the ratio of their corresponding vertical sides to horizontal sides must be equal. If the slope m represents the value such that the point (2, m) lies on this line, what is the value of m?",
@@ -531,6 +630,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

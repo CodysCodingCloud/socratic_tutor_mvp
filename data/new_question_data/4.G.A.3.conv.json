@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has four equal sides and four right angles. How many different lines of symmetry does a square have? Draw or describe these lines.",
@@ -70,7 +72,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has four sides of equal length. Draw a line that divides the square into two identical halves so that one half fits perfectly on top of the other when folded along the line. This line is called a line of symmetry. If the square is placed on a coordinate grid with vertices at (0,0), (4,0), (4,4), and (0,4), find the equation of the vertical line of symmetry for this square.",
@@ -166,7 +170,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has a line of symmetry drawn from the midpoint of its top side to the midpoint of its bottom side. If the side length of the square is 8 units, what is the total length of this line of symmetry? Round to the nearest whole number if necessary.",
@@ -221,7 +227,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a square with vertices labeled A, B, C, and D in clockwise order. Draw a line that divides the square into two identical halves so that one half is a perfect mirror image of the other. If you draw this line vertically down the center of the square, does it count as a line of symmetry? Explain why or why not by describing how the two parts match.",
@@ -257,7 +265,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has a line of symmetry that passes through its center and connects the midpoints of opposite sides. If the side length of this square is 8 units, what is the total length of this specific line of symmetry?",
@@ -311,11 +321,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle has a length of 8 units and a width of 3 units. Draw or imagine folding this rectangle in half down its exact center line so that one side matches the other perfectly. How many lines of symmetry does this specific rectangle have?",
-    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question total_symmetry = ['sym_horizontal', 'sym_vertical']]]",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question result = ['total_symmetry']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -335,7 +347,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question total_symmetry = ['sym_horizontal', 'sym_vertical']]]",
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question result = ['total_symmetry']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -361,24 +373,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_symmetry",
+        "target": "result",
         "depends_on": [
-          "sym_horizontal",
-          "sym_vertical"
+          "total_symmetry"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"sym_horizontal\", \"expression\": \"1\"}, {\"name\": \"sym_vertical\", \"expression\": \"1\"}, {\"name\": \"total_symmetry\", \"expression\": \"sym_horizontal + sym_vertical\"}], \"equations\": [], \"question\": {\"target\": \"total_symmetry\", \"depends_on\": [\"sym_horizontal\", \"sym_vertical\"]}}",
-    "computed_answer_sympy": "{'sym_horizontal': 1, 'sym_vertical': 1}",
-    "computed_answer": "{'sym_horizontal': '1', 'sym_vertical': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"sym_horizontal\", \"expression\": \"1\"}, {\"name\": \"sym_vertical\", \"expression\": \"1\"}, {\"name\": \"total_symmetry\", \"expression\": \"sym_horizontal + sym_vertical\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_symmetry\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 3]]\n[[var sym_horizontal = 1]]\n[[var sym_vertical = 1]]\n[[var total_symmetry = sym_horizontal + sym_vertical]]\n[[question total_symmetry = ['sym_horizontal', 'sym_vertical']]]",
+    "repair_note": "answer variable set to 'total_symmetry' (source format: directive)"
   },
   {
     "statement": "A square has four sides of equal length and four right angles. If you draw a line from the top vertex to the bottom vertex, does this line divide the square into two matching parts? Explain whether this line is a line of symmetry for the square.",
@@ -415,7 +428,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has four sides of equal length. Draw a line through the center of the square that divides it into two identical, matching halves. If you fold the square along this line, one half will perfectly cover the other. How many different lines can you draw on a square to achieve this? List the number of such lines.",
@@ -474,11 +489,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square has a side length of 6 units. The square is folded in half along a vertical line down the middle. Does this fold create a line of symmetry for the square? If yes, state the length of the segment from the top corner to the bottom corner along that line.",
-    "new_symbolic_struct": "[[var shape = \"square\"]][[var side_length = 6]][[var distance_top_to_bottom = side_length]]",
+    "new_symbolic_struct": "[[var side_length = 6]]\n[[var distance_top_to_bottom = side_length]]\n[[question result = ['distance_top_to_bottom']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -499,19 +516,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var shape = \"square\"]][[var side_length = 6]][[var distance_top_to_bottom = side_length]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var side_length = 6]]\n[[var distance_top_to_bottom = side_length]]\n[[question result = ['distance_top_to_bottom']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "side_length",
+          "expression": "6"
+        },
+        {
+          "name": "distance_top_to_bottom",
+          "expression": "side_length"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "distance_top_to_bottom"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"6\"}, {\"name\": \"distance_top_to_bottom\", \"expression\": \"side_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance_top_to_bottom\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var shape = \"square\"]][[var side_length = 6]][[var distance_top_to_bottom = side_length]]",
+    "repair_note": "answer variable set to 'distance_top_to_bottom' (last calculated variable; source format: directive)"
   },
   {
     "statement": "A square piece of paper has side lengths of 5 inches. How many different lines of symmetry does this square have? Draw or describe each line if you can.",
@@ -548,6 +585,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah has 5 stickers. Her friend gives her 7 more stickers, and then she finds 4 more stickers under her chair. How many stickers does Sarah have in total? Show your work using an equation with a symbol for the unknown number.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"a + b + c\"\n    }\n  ],\n  \"question\": \"total = ['a', 'b', 'c']\"\n}",
+    "new_symbolic_struct": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question result = ['total']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-300-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"a + b + c\"\n    }\n  ],\n  \"question\": \"total = ['a', 'b', 'c']\"\n}",
+    "repair_note": "answer variable set to 'total' (source format: json)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,172 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"a + b + c\"\n    }\n  ],\n  \"question\": \"total = ['a', 'b', 'c']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"a\",\\n      \"expression\": \"5\"\\n    },\\n    {\\n      \"name\": \"b\",\\n      \"expression\": \"7\"\\n    },\\n    {\\n      \"name\": \"c\",\\n      \"expression\": \"4\"\\n    },\\n    {\\n      \"name\": \"total\",\\n      \"expression\": \"a + b + c\"\\n    }\\n  ],\\n  \"question\": \"total = [\\'a\\', \\'b\\', \\'c\\']\"\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
-    "normalized_decimal_literals": [],
-    "equation_count": 0
-  },
-  {
-    "statement": "Sarah has 5 red blocks and 6 blue blocks. Her friend gives her 8 green blocks. How many blocks does Sarah have in total? Use an equation with a symbol for the unknown number to solve.",
-    "new_symbolic_struct": "\n[[var a = 5]]\n[[var b = 6]]\n[[var c = 8]]\n[[var x = a + b + c]]\n[[question x = ['a', 'b', 'c']]]",
-    "answer": "19",
-    "answer_type": "integer",
-    "accepted_answer_types": [
-      "integer"
-    ],
-    "grade": "1",
-    "domain": "OA",
-    "cluster": "A",
-    "standard_num": "2",
-    "standard": "1.OA.A.2",
-    "tag": "socratic original problem",
-    "id": "1.OA.A.2-301-0",
-    "standard_full": "1.OA.A.2",
-    "question_sub_num_id": 301,
-    "question_order": 0,
-    "answer_type_hint": null,
-    "answer_type_source": "explicit",
-    "is_followup": false,
-    "parent_id": null,
-    "symbolic_struct_source": "\n[[var a = 5]]\n[[var b = 6]]\n[[var c = 8]]\n[[var x = a + b + c]]\n[[question x = ['a', 'b', 'c']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "a",
-          "expression": "5"
-        },
-        {
-          "name": "b",
-          "expression": "6"
-        },
-        {
-          "name": "c",
-          "expression": "8"
-        },
-        {
-          "name": "x",
-          "expression": "a + b + c"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "x",
-        "depends_on": [
-          "a",
-          "b",
-          "c"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"6\"}, {\"name\": \"c\", \"expression\": \"8\"}, {\"name\": \"x\", \"expression\": \"a + b + c\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"a\", \"b\", \"c\"]}}",
-    "computed_answer_sympy": "{'a': 5, 'b': 6, 'c': 8}",
-    "computed_answer": "{'a': '5', 'b': '6', 'c': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
-    "normalized_decimal_literals": [],
-    "equation_count": 0
-  },
-  {
-    "statement": "Sarah has 4 red marbles, 5 blue marbles, and 6 green marbles in her jar. How many marbles does she have in total? Use an equation with a symbol for the unknown number to solve the problem.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 6]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
-    "answer": "15",
-    "answer_type": "integer",
-    "accepted_answer_types": [
-      "integer",
-      "whole number"
-    ],
-    "grade": "1",
-    "domain": "OA",
-    "cluster": "A",
-    "standard_num": "2",
-    "standard": "1.OA.A.2",
-    "tag": "socratic original problem",
-    "id": "1.OA.A.2-302-0",
-    "standard_full": "1.OA.A.2",
-    "question_sub_num_id": 302,
-    "question_order": 0,
-    "answer_type_hint": null,
-    "answer_type_source": "explicit",
-    "is_followup": false,
-    "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 6]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "r",
-          "expression": "4"
-        },
-        {
-          "name": "b",
-          "expression": "5"
-        },
-        {
-          "name": "g",
-          "expression": "6"
-        },
-        {
-          "name": "total",
-          "expression": "r + b + g"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "total",
-        "depends_on": [
-          "r",
-          "b",
-          "g"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"g\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"r\", \"b\", \"g\"]}}",
-    "computed_answer_sympy": "{'r': 4, 'b': 5, 'g': 6}",
-    "computed_answer": "{'r': '4', 'b': '5', 'g': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
-    "normalized_decimal_literals": [],
-    "equation_count": 0
-  },
-  {
-    "statement": "Sam has 5 red blocks. He adds 7 blue blocks to his collection, and then he adds 4 green blocks. How many blocks does Sam have in total?",
-    "new_symbolic_struct": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question total = ['a', 'b', 'c']]]",
-    "answer": "16",
-    "answer_type": "integer",
-    "accepted_answer_types": [
-      "integer"
-    ],
-    "grade": "1",
-    "domain": "OA",
-    "cluster": "A",
-    "standard_num": "2",
-    "standard": "1.OA.A.2",
-    "tag": "socratic original problem",
-    "id": "1.OA.A.2-303-0",
-    "standard_full": "1.OA.A.2",
-    "question_sub_num_id": 303,
-    "question_order": 0,
-    "answer_type_hint": null,
-    "answer_type_source": "explicit",
-    "is_followup": false,
-    "parent_id": null,
-    "symbolic_struct_source": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question total = ['a', 'b', 'c']]]",
+    "symbolic_struct_source": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -208,21 +45,212 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b",
-          "c"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"7\"}, {\"name\": \"c\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"a + b + c\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"a\", \"b\", \"c\"]}}",
-    "computed_answer_sympy": "{'a': 5, 'b': 7, 'c': 4}",
-    "computed_answer": "{'a': '5', 'b': '7', 'c': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"7\"}, {\"name\": \"c\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"a + b + c\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 5 red blocks and 6 blue blocks. Her friend gives her 8 green blocks. How many blocks does Sarah have in total? Use an equation with a symbol for the unknown number to solve.",
+    "new_symbolic_struct": "[[var a = 5]]\n[[var b = 6]]\n[[var c = 8]]\n[[var x = a + b + c]]\n[[question result = ['x']]]",
+    "answer": "19",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "1",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "1.OA.A.2",
+    "tag": "socratic original problem",
+    "id": "1.OA.A.2-301-0",
+    "original_new_symbolic_struct": "\n[[var a = 5]]\n[[var b = 6]]\n[[var c = 8]]\n[[var x = a + b + c]]\n[[question x = ['a', 'b', 'c']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
+    "standard_full": "1.OA.A.2",
+    "question_sub_num_id": 301,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 5]]\n[[var b = 6]]\n[[var c = 8]]\n[[var x = a + b + c]]\n[[question result = ['x']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "5"
+        },
+        {
+          "name": "b",
+          "expression": "6"
+        },
+        {
+          "name": "c",
+          "expression": "8"
+        },
+        {
+          "name": "x",
+          "expression": "a + b + c"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "x"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"6\"}, {\"name\": \"c\", \"expression\": \"8\"}, {\"name\": \"x\", \"expression\": \"a + b + c\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "19",
+    "computed_answer": "19",
+    "computed_answer_fraction": "19",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sarah has 4 red marbles, 5 blue marbles, and 6 green marbles in her jar. How many marbles does she have in total? Use an equation with a symbol for the unknown number to solve the problem.",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 6]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
+    "answer": "15",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "1",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "1.OA.A.2",
+    "tag": "socratic original problem",
+    "id": "1.OA.A.2-302-0",
+    "original_new_symbolic_struct": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 6]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "standard_full": "1.OA.A.2",
+    "question_sub_num_id": 302,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 6]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "4"
+        },
+        {
+          "name": "b",
+          "expression": "5"
+        },
+        {
+          "name": "g",
+          "expression": "6"
+        },
+        {
+          "name": "total",
+          "expression": "r + b + g"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"g\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Sam has 5 red blocks. He adds 7 blue blocks to his collection, and then he adds 4 green blocks. How many blocks does Sam have in total?",
+    "new_symbolic_struct": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question result = ['total']]]",
+    "answer": "16",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer"
+    ],
+    "grade": "1",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "1.OA.A.2",
+    "tag": "socratic original problem",
+    "id": "1.OA.A.2-303-0",
+    "original_new_symbolic_struct": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question total = ['a', 'b', 'c']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "standard_full": "1.OA.A.2",
+    "question_sub_num_id": 303,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 5]]\n[[var b = 7]]\n[[var c = 4]]\n[[var total = a + b + c]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "5"
+        },
+        {
+          "name": "b",
+          "expression": "7"
+        },
+        {
+          "name": "c",
+          "expression": "4"
+        },
+        {
+          "name": "total",
+          "expression": "a + b + c"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"7\"}, {\"name\": \"c\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"a + b + c\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -230,7 +258,7 @@
   },
   {
     "statement": "Sarah has 5 red blocks, 6 blue blocks, and 4 green blocks. How many blocks does she have in total?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"red\", \"value\": 5},\n    {\"name\": \"blue\", \"value\": 6},\n    {\"name\": \"green\", \"value\": 4},\n    {\"name\": \"total\", \"expression\": \"red + blue + green\"}\n  ],\n  \"question_target\": \"total\"\n}",
+    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 6]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[var question_target = total]]\n[[question result = ['question_target']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -244,6 +272,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-304-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"red\", \"value\": 5},\n    {\"name\": \"blue\", \"value\": 6},\n    {\"name\": \"green\", \"value\": 4},\n    {\"name\": \"total\", \"expression\": \"red + blue + green\"}\n  ],\n  \"question_target\": \"total\"\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -251,15 +281,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"red\", \"value\": 5},\n    {\"name\": \"blue\", \"value\": 6},\n    {\"name\": \"green\", \"value\": 4},\n    {\"name\": \"total\", \"expression\": \"red + blue + green\"}\n  ],\n  \"question_target\": \"total\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"red\", \"value\": 5},\\n    {\"name\": \"blue\", \"value\": 6},\\n    {\"name\": \"green\", \"value\": 4},\\n    {\"name\": \"total\", \"expression\": \"red + blue + green\"}\\n  ],\\n  \"question_target\": \"total\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 6]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[var question_target = total]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red",
+          "expression": "5"
+        },
+        {
+          "name": "blue",
+          "expression": "6"
+        },
+        {
+          "name": "green",
+          "expression": "4"
+        },
+        {
+          "name": "total",
+          "expression": "red + blue + green"
+        },
+        {
+          "name": "question_target",
+          "expression": "total"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"6\"}, {\"name\": \"green\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}, {\"name\": \"question_target\", \"expression\": \"total\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -280,6 +340,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -303,7 +365,7 @@
   },
   {
     "statement": "Emma has 5 red crayons and 3 blue crayons. Her brother gives her 4 green crayons. How many crayons does Emma have in total? Use a drawing or objects to help you, then write an equation with a symbol (like 'x') for the unknown number to solve it.",
-    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[question x = ['red', 'blue', 'green']]]",
+    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -316,6 +378,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-306-0",
+    "original_new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[question x = ['red', 'blue', 'green']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -323,7 +387,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[question x = ['red', 'blue', 'green']]]",
+    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 4]]\n[[var total = red + blue + green]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -345,21 +409,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue",
-          "green"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"3\"}, {\"name\": \"green\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"red\", \"blue\", \"green\"]}}",
-    "computed_answer_sympy": "{'red': 5, 'blue': 3, 'green': 4}",
-    "computed_answer": "{'red': '5', 'blue': '3', 'green': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"3\"}, {\"name\": \"green\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -367,7 +429,7 @@
   },
   {
     "statement": "Sally has 5 red blocks. She adds 4 blue blocks to her collection. Then she adds 7 green blocks. How many blocks does Sally have in total? Use a drawing or an equation with a symbol for the unknown number (like x) to solve.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total_blocks = r + b + g]]\n[[question total_blocks = ['r', 'b', 'g']]]",
+    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total_blocks = r + b + g]]\n[[question result = ['total_blocks']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -381,6 +443,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-307-0",
+    "original_new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total_blocks = r + b + g]]\n[[question total_blocks = ['r', 'b', 'g']]]",
+    "repair_note": "answer variable set to 'total_blocks' (source format: directive)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -388,7 +452,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total_blocks = r + b + g]]\n[[question total_blocks = ['r', 'b', 'g']]]",
+    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total_blocks = r + b + g]]\n[[question result = ['total_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -410,21 +474,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_blocks",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b",
-          "g"
+          "total_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"g\", \"expression\": \"7\"}, {\"name\": \"total_blocks\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"total_blocks\", \"depends_on\": [\"r\", \"b\", \"g\"]}}",
-    "computed_answer_sympy": "{'r': 5, 'b': 4, 'g': 7}",
-    "computed_answer": "{'r': '5', 'b': '4', 'g': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"g\", \"expression\": \"7\"}, {\"name\": \"total_blocks\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_blocks\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -432,7 +494,7 @@
   },
   {
     "statement": "Sarah has 4 red blocks. She adds 5 blue blocks to her pile. Then she adds 3 green blocks. How many blocks does Sarah have in total? Show your work using an equation like 4 + 5 + ? = __.",
-    "new_symbolic_struct": "[[var r = 4]][[var b = 5]][[var g = 3]][[var total = r + b + g]][[question total = ['r', 'b', 'g']]]",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 3]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -445,6 +507,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-308-0",
+    "original_new_symbolic_struct": "[[var r = 4]][[var b = 5]][[var g = 3]][[var total = r + b + g]][[question total = ['r', 'b', 'g']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -452,7 +516,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]][[var b = 5]][[var g = 3]][[var total = r + b + g]][[question total = ['r', 'b', 'g']]]",
+    "symbolic_struct_source": "[[var r = 4]]\n[[var b = 5]]\n[[var g = 3]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -474,21 +538,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b",
-          "g"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"g\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"r\", \"b\", \"g\"]}}",
-    "computed_answer_sympy": "{'r': 4, 'b': 5, 'g': 3}",
-    "computed_answer": "{'r': '4', 'b': '5', 'g': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"g\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -496,7 +558,7 @@
   },
   {
     "statement": "Sarah has 5 red blocks and 4 blue blocks. Her friend gives her 7 green blocks. How many blocks does Sarah have in total? Use an equation with a letter for the unknown number to show your work.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -509,6 +571,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-309-0",
+    "original_new_symbolic_struct": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -516,7 +580,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 4]]\n[[var g = 7]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -538,21 +602,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b",
-          "g"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"g\", \"expression\": \"7\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"r\", \"b\", \"g\"]}}",
-    "computed_answer_sympy": "{'r': 5, 'b': 4, 'g': 7}",
-    "computed_answer": "{'r': '5', 'b': '4', 'g': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"g\", \"expression\": \"7\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -560,7 +622,7 @@
   },
   {
     "statement": "Sara has 5 red blocks and 7 blue blocks. Her friend gives her 4 green blocks. How many blocks does Sara have in total? Use an equation with a symbol for the unknown number (like b) to represent the problem.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 7]]\n[[var g = 4]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "new_symbolic_struct": "[[var r = 5]]\n[[var b = 7]]\n[[var g = 4]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -573,6 +635,8 @@
     "standard": "1.OA.A.2",
     "tag": "socratic original problem",
     "id": "1.OA.A.2-310-0",
+    "original_new_symbolic_struct": "[[var r = 5]]\n[[var b = 7]]\n[[var g = 4]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -580,7 +644,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 7]]\n[[var g = 4]]\n[[var total = r + b + g]]\n[[question total = ['r', 'b', 'g']]]",
+    "symbolic_struct_source": "[[var r = 5]]\n[[var b = 7]]\n[[var g = 4]]\n[[var total = r + b + g]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -602,21 +666,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b",
-          "g"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"7\"}, {\"name\": \"g\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"r\", \"b\", \"g\"]}}",
-    "computed_answer_sympy": "{'r': 5, 'b': 7, 'g': 4}",
-    "computed_answer": "{'r': '5', 'b': '7', 'g': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"b\", \"expression\": \"7\"}, {\"name\": \"g\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"r + b + g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Add up to four two-digit numbers: 23 + 45 + 12 + 8. What is the sum?",
-    "new_symbolic_struct": "[[var a = 23]]\n[[var b = 45]]\n[[var c = 12]]\n[[var d = 8]]\n[[var total = a + b + c + d]]\n[[question total = ['a', 'b', 'c', 'd']]]",
+    "new_symbolic_struct": "[[var a = 23]]\n[[var b = 45]]\n[[var c = 12]]\n[[var d = 8]]\n[[var total = a + b + c + d]]\n[[question result = ['total']]]",
     "answer": "88",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-300-0",
+    "original_new_symbolic_struct": "[[var a = 23]]\n[[var b = 45]]\n[[var c = 12]]\n[[var d = 8]]\n[[var total = a + b + c + d]]\n[[question total = ['a', 'b', 'c', 'd']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 23]]\n[[var b = 45]]\n[[var c = 12]]\n[[var d = 8]]\n[[var total = a + b + c + d]]\n[[question total = ['a', 'b', 'c', 'd']]]",
+    "symbolic_struct_source": "[[var a = 23]]\n[[var b = 45]]\n[[var c = 12]]\n[[var d = 8]]\n[[var total = a + b + c + d]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -47,22 +49,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b",
-          "c",
-          "d"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"23\"}, {\"name\": \"b\", \"expression\": \"45\"}, {\"name\": \"c\", \"expression\": \"12\"}, {\"name\": \"d\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"a + b + c + d\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"a\", \"b\", \"c\", \"d\"]}}",
-    "computed_answer_sympy": "{'a': 23, 'b': 45, 'c': 12, 'd': 8}",
-    "computed_answer": "{'a': '23', 'b': '45', 'c': '12', 'd': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"23\"}, {\"name\": \"b\", \"expression\": \"45\"}, {\"name\": \"c\", \"expression\": \"12\"}, {\"name\": \"d\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"a + b + c + d\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "88",
+    "computed_answer": "88",
+    "computed_answer_fraction": "88",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -84,6 +83,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -151,6 +152,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -174,7 +177,7 @@
   },
   {
     "statement": "Add the four two-digit numbers: 24, 35, 18, and 27. What is their sum?",
-    "new_symbolic_struct": "[[var a = 24]][[var b = 35]][[var c = 18]][[var d = 27]][[var total = a + b + c + d]][[question total = ['a', 'b', 'c', 'd']]]",
+    "new_symbolic_struct": "[[var a = 24]]\n[[var b = 35]]\n[[var c = 18]]\n[[var d = 27]]\n[[var total = a + b + c + d]]\n[[question result = ['total']]]",
     "answer": "104",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -188,6 +191,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-303-0",
+    "original_new_symbolic_struct": "[[var a = 24]][[var b = 35]][[var c = 18]][[var d = 27]][[var total = a + b + c + d]][[question total = ['a', 'b', 'c', 'd']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -195,7 +200,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 24]][[var b = 35]][[var c = 18]][[var d = 27]][[var total = a + b + c + d]][[question total = ['a', 'b', 'c', 'd']]]",
+    "symbolic_struct_source": "[[var a = 24]]\n[[var b = 35]]\n[[var c = 18]]\n[[var d = 27]]\n[[var total = a + b + c + d]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -221,22 +226,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b",
-          "c",
-          "d"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"24\"}, {\"name\": \"b\", \"expression\": \"35\"}, {\"name\": \"c\", \"expression\": \"18\"}, {\"name\": \"d\", \"expression\": \"27\"}, {\"name\": \"total\", \"expression\": \"a + b + c + d\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"a\", \"b\", \"c\", \"d\"]}}",
-    "computed_answer_sympy": "{'a': 24, 'b': 35, 'c': 18, 'd': 27}",
-    "computed_answer": "{'a': '24', 'b': '35', 'c': '18', 'd': '27'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"24\"}, {\"name\": \"b\", \"expression\": \"35\"}, {\"name\": \"c\", \"expression\": \"18\"}, {\"name\": \"d\", \"expression\": \"27\"}, {\"name\": \"total\", \"expression\": \"a + b + c + d\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "104",
+    "computed_answer": "104",
+    "computed_answer_fraction": "104",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -244,7 +246,7 @@
   },
   {
     "statement": "A school store sold 24 pencils on Monday, 36 pencils on Tuesday, 18 pencils on Wednesday, and 42 pencils on Thursday. How many pencils were sold in total during these four days?",
-    "new_symbolic_struct": "[[var monday = 24]]\n[[var tuesday = 36]]\n[[var wednesday = 18]]\n[[var thursday = 42]]\n[[var total = monday + tuesday + wednesday + thursday]]",
+    "new_symbolic_struct": "[[var monday = 24]]\n[[var tuesday = 36]]\n[[var wednesday = 18]]\n[[var thursday = 42]]\n[[var total = monday + tuesday + wednesday + thursday]]\n[[question result = ['total']]]",
     "answer": "120",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -258,6 +260,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-304-0",
+    "original_new_symbolic_struct": "[[var monday = 24]]\n[[var tuesday = 36]]\n[[var wednesday = 18]]\n[[var thursday = 42]]\n[[var total = monday + tuesday + wednesday + thursday]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -265,15 +269,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var monday = 24]]\n[[var tuesday = 36]]\n[[var wednesday = 18]]\n[[var thursday = 42]]\n[[var total = monday + tuesday + wednesday + thursday]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var monday = 24]]\n[[var tuesday = 36]]\n[[var wednesday = 18]]\n[[var thursday = 42]]\n[[var total = monday + tuesday + wednesday + thursday]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "monday",
+          "expression": "24"
+        },
+        {
+          "name": "tuesday",
+          "expression": "36"
+        },
+        {
+          "name": "wednesday",
+          "expression": "18"
+        },
+        {
+          "name": "thursday",
+          "expression": "42"
+        },
+        {
+          "name": "total",
+          "expression": "monday + tuesday + wednesday + thursday"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday\", \"expression\": \"24\"}, {\"name\": \"tuesday\", \"expression\": \"36\"}, {\"name\": \"wednesday\", \"expression\": \"18\"}, {\"name\": \"thursday\", \"expression\": \"42\"}, {\"name\": \"total\", \"expression\": \"monday + tuesday + wednesday + thursday\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "120",
+    "computed_answer": "120",
+    "computed_answer_fraction": "120",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -281,7 +315,7 @@
   },
   {
     "statement": "A classroom has three groups of students playing a game. The first group has 24 students, the second group has 35 students, and the third group has 18 students. If you add these numbers together (24 + 35 + 18), how many students are there in total? Show your work by breaking the addition into steps based on place value.",
-    "new_symbolic_struct": "[[var group1 = 24]]\n[[var group2 = 35]]\n[[var group3 = 18]]\n[[var sum1 = group1 + group2]]\n[[var total = sum1 + group3]]\n[[question total = ['group1', 'group2', 'group3']]]",
+    "new_symbolic_struct": "[[var group1 = 24]]\n[[var group2 = 35]]\n[[var group3 = 18]]\n[[var sum1 = group1 + group2]]\n[[var total = sum1 + group3]]\n[[question result = ['total']]]",
     "answer": "77",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -294,6 +328,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-305-0",
+    "original_new_symbolic_struct": "[[var group1 = 24]]\n[[var group2 = 35]]\n[[var group3 = 18]]\n[[var sum1 = group1 + group2]]\n[[var total = sum1 + group3]]\n[[question total = ['group1', 'group2', 'group3']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -301,7 +337,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var group1 = 24]]\n[[var group2 = 35]]\n[[var group3 = 18]]\n[[var sum1 = group1 + group2]]\n[[var total = sum1 + group3]]\n[[question total = ['group1', 'group2', 'group3']]]",
+    "symbolic_struct_source": "[[var group1 = 24]]\n[[var group2 = 35]]\n[[var group3 = 18]]\n[[var sum1 = group1 + group2]]\n[[var total = sum1 + group3]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -327,21 +363,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "group1",
-          "group2",
-          "group3"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"group1\", \"expression\": \"24\"}, {\"name\": \"group2\", \"expression\": \"35\"}, {\"name\": \"group3\", \"expression\": \"18\"}, {\"name\": \"sum1\", \"expression\": \"group1 + group2\"}, {\"name\": \"total\", \"expression\": \"sum1 + group3\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"group1\", \"group2\", \"group3\"]}}",
-    "computed_answer_sympy": "{'group1': 24, 'group2': 35, 'group3': 18}",
-    "computed_answer": "{'group1': '24', 'group2': '35', 'group3': '18'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"group1\", \"expression\": \"24\"}, {\"name\": \"group2\", \"expression\": \"35\"}, {\"name\": \"group3\", \"expression\": \"18\"}, {\"name\": \"sum1\", \"expression\": \"group1 + group2\"}, {\"name\": \"total\", \"expression\": \"sum1 + group3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "77",
+    "computed_answer": "77",
+    "computed_answer_fraction": "77",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -349,7 +383,7 @@
   },
   {
     "statement": "Sarah has 24 stamps. Her brother gives her 18 more stamps, and then she buys a set of 35 stamps. How many stamps does Sarah have in total?",
-    "new_symbolic_struct": "[[var first_addend = 24]]\n[[var second_addend = 18]]\n[[var third_addend = 35]]\n[[var sum = first_addend + second_addend + third_addend]]\n[[question sum = ['first_addend', 'second_addend', 'third_addend']]]",
+    "new_symbolic_struct": "[[var first_addend = 24]]\n[[var second_addend = 18]]\n[[var third_addend = 35]]\n[[var sum = first_addend + second_addend + third_addend]]\n[[question result = ['sum']]]",
     "answer": "77",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -363,6 +397,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-306-0",
+    "original_new_symbolic_struct": "[[var first_addend = 24]]\n[[var second_addend = 18]]\n[[var third_addend = 35]]\n[[var sum = first_addend + second_addend + third_addend]]\n[[question sum = ['first_addend', 'second_addend', 'third_addend']]]",
+    "repair_note": "answer variable set to 'sum' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -370,7 +406,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var first_addend = 24]]\n[[var second_addend = 18]]\n[[var third_addend = 35]]\n[[var sum = first_addend + second_addend + third_addend]]\n[[question sum = ['first_addend', 'second_addend', 'third_addend']]]",
+    "symbolic_struct_source": "[[var first_addend = 24]]\n[[var second_addend = 18]]\n[[var third_addend = 35]]\n[[var sum = first_addend + second_addend + third_addend]]\n[[question result = ['sum']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -392,21 +428,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "sum",
+        "target": "result",
         "depends_on": [
-          "first_addend",
-          "second_addend",
-          "third_addend"
+          "sum"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"first_addend\", \"expression\": \"24\"}, {\"name\": \"second_addend\", \"expression\": \"18\"}, {\"name\": \"third_addend\", \"expression\": \"35\"}, {\"name\": \"sum\", \"expression\": \"first_addend + second_addend + third_addend\"}], \"equations\": [], \"question\": {\"target\": \"sum\", \"depends_on\": [\"first_addend\", \"second_addend\", \"third_addend\"]}}",
-    "computed_answer_sympy": "{'first_addend': 24, 'second_addend': 18, 'third_addend': 35}",
-    "computed_answer": "{'first_addend': '24', 'second_addend': '18', 'third_addend': '35'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"first_addend\", \"expression\": \"24\"}, {\"name\": \"second_addend\", \"expression\": \"18\"}, {\"name\": \"third_addend\", \"expression\": \"35\"}, {\"name\": \"sum\", \"expression\": \"first_addend + second_addend + third_addend\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum\"]}}",
+    "computed_answer_sympy": "77",
+    "computed_answer": "77",
+    "computed_answer_fraction": "77",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -414,7 +448,7 @@
   },
   {
     "statement": "Find the total number of stickers by adding together four groups: one group with 24 stickers, a second group with 35 stickers, a third group with 18 stickers, and a fourth group with 22 stickers.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"g1\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"g2\",\n      \"value\": \"35\"\n    },\n    {\n      \"name\": \"g3\",\n      \"value\": \"18\"\n    },\n    {\n      \"name\": \"g4\",\n      \"value\": \"22\"\n    },\n    {\n      \"name\": \"total\",\n      \"value\": \"g1 + g2 + g3 + g4\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"dependencies\": [\n    \"g1\",\n    \"g2\",\n    \"g3\",\n    \"g4\"\n  ]\n}",
+    "new_symbolic_struct": "[[var g1 = 24]]\n[[var g2 = 35]]\n[[var g3 = 18]]\n[[var g4 = 22]]\n[[var total = g1 + g2 + g3 + g4]]\n[[var question_target = total]]\n[[question result = ['question_target']]]",
     "answer": "99",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -428,6 +462,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-307-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"g1\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"g2\",\n      \"value\": \"35\"\n    },\n    {\n      \"name\": \"g3\",\n      \"value\": \"18\"\n    },\n    {\n      \"name\": \"g4\",\n      \"value\": \"22\"\n    },\n    {\n      \"name\": \"total\",\n      \"value\": \"g1 + g2 + g3 + g4\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"dependencies\": [\n    \"g1\",\n    \"g2\",\n    \"g3\",\n    \"g4\"\n  ]\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -435,15 +471,49 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"g1\",\n      \"value\": \"24\"\n    },\n    {\n      \"name\": \"g2\",\n      \"value\": \"35\"\n    },\n    {\n      \"name\": \"g3\",\n      \"value\": \"18\"\n    },\n    {\n      \"name\": \"g4\",\n      \"value\": \"22\"\n    },\n    {\n      \"name\": \"total\",\n      \"value\": \"g1 + g2 + g3 + g4\"\n    }\n  ],\n  \"question_target\": \"total\",\n  \"dependencies\": [\n    \"g1\",\n    \"g2\",\n    \"g3\",\n    \"g4\"\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"g1\",\\n      \"value\": \"24\"\\n    },\\n    {\\n      \"name\": \"g2\",\\n      \"value\": \"35\"\\n    },\\n    {\\n      \"name\": \"g3\",\\n      \"value\": \"18\"\\n    },\\n    {\\n      \"name\": \"g4\",\\n      \"value\": \"22\"\\n    },\\n    {\\n      \"name\": \"total\",\\n      \"value\": \"g1 + g2 + g3 + g4\"\\n    }\\n  ],\\n  \"question_target\": \"total\",\\n  \"dependencies\": [\\n    \"g1\",\\n    \"g2\",\\n    \"g3\",\\n    \"g4\"\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var g1 = 24]]\n[[var g2 = 35]]\n[[var g3 = 18]]\n[[var g4 = 22]]\n[[var total = g1 + g2 + g3 + g4]]\n[[var question_target = total]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "g1",
+          "expression": "24"
+        },
+        {
+          "name": "g2",
+          "expression": "35"
+        },
+        {
+          "name": "g3",
+          "expression": "18"
+        },
+        {
+          "name": "g4",
+          "expression": "22"
+        },
+        {
+          "name": "total",
+          "expression": "g1 + g2 + g3 + g4"
+        },
+        {
+          "name": "question_target",
+          "expression": "total"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"g1\", \"expression\": \"24\"}, {\"name\": \"g2\", \"expression\": \"35\"}, {\"name\": \"g3\", \"expression\": \"18\"}, {\"name\": \"g4\", \"expression\": \"22\"}, {\"name\": \"total\", \"expression\": \"g1 + g2 + g3 + g4\"}, {\"name\": \"question_target\", \"expression\": \"total\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "99",
+    "computed_answer": "99",
+    "computed_answer_fraction": "99",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -451,7 +521,7 @@
   },
   {
     "statement": "Maria has 24 stickers, her brother has 32 stickers, her sister has 15 stickers, and her friend has 18 stickers. How many stickers do they have in total?",
-    "new_symbolic_struct": "[[var n1 = 24]][[var n2 = 32]][[var n3 = 15]][[var n4 = 18]][[var total = n1 + n2 + n3 + n4]][[question total = ['n1', 'n2', 'n3', 'n4']]]",
+    "new_symbolic_struct": "[[var n1 = 24]]\n[[var n2 = 32]]\n[[var n3 = 15]]\n[[var n4 = 18]]\n[[var total = n1 + n2 + n3 + n4]]\n[[question result = ['total']]]",
     "answer": "89",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -465,6 +535,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-308-0",
+    "original_new_symbolic_struct": "[[var n1 = 24]][[var n2 = 32]][[var n3 = 15]][[var n4 = 18]][[var total = n1 + n2 + n3 + n4]][[question total = ['n1', 'n2', 'n3', 'n4']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -472,7 +544,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n1 = 24]][[var n2 = 32]][[var n3 = 15]][[var n4 = 18]][[var total = n1 + n2 + n3 + n4]][[question total = ['n1', 'n2', 'n3', 'n4']]]",
+    "symbolic_struct_source": "[[var n1 = 24]]\n[[var n2 = 32]]\n[[var n3 = 15]]\n[[var n4 = 18]]\n[[var total = n1 + n2 + n3 + n4]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -498,22 +570,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "n1",
-          "n2",
-          "n3",
-          "n4"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"24\"}, {\"name\": \"n2\", \"expression\": \"32\"}, {\"name\": \"n3\", \"expression\": \"15\"}, {\"name\": \"n4\", \"expression\": \"18\"}, {\"name\": \"total\", \"expression\": \"n1 + n2 + n3 + n4\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"n1\", \"n2\", \"n3\", \"n4\"]}}",
-    "computed_answer_sympy": "{'n1': 24, 'n2': 32, 'n3': 15, 'n4': 18}",
-    "computed_answer": "{'n1': '24', 'n2': '32', 'n3': '15', 'n4': '18'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"24\"}, {\"name\": \"n2\", \"expression\": \"32\"}, {\"name\": \"n3\", \"expression\": \"15\"}, {\"name\": \"n4\", \"expression\": \"18\"}, {\"name\": \"total\", \"expression\": \"n1 + n2 + n3 + n4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "89",
+    "computed_answer": "89",
+    "computed_answer_fraction": "89",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -521,7 +590,7 @@
   },
   {
     "statement": "Samantha wants to buy a toy that costs $48. She has saved $23 in her piggy bank, her brother gave her $15, and her sister gave her $12. How much money does Samantha have in total?",
-    "new_symbolic_struct": "[[var amount_savings = 23]]\n[[var amount_brother = 15]]\n[[var amount_sister = 12]]\n[[var total_money = amount_savings + amount_brother + amount_sister]]\n[[question total_money = ['amount_savings', 'amount_brother', 'amount_sister']]]",
+    "new_symbolic_struct": "[[var amount_savings = 23]]\n[[var amount_brother = 15]]\n[[var amount_sister = 12]]\n[[var total_money = amount_savings + amount_brother + amount_sister]]\n[[question result = ['total_money']]]",
     "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -535,6 +604,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-309-0",
+    "original_new_symbolic_struct": "[[var amount_savings = 23]]\n[[var amount_brother = 15]]\n[[var amount_sister = 12]]\n[[var total_money = amount_savings + amount_brother + amount_sister]]\n[[question total_money = ['amount_savings', 'amount_brother', 'amount_sister']]]",
+    "repair_note": "answer variable set to 'total_money' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -542,7 +613,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var amount_savings = 23]]\n[[var amount_brother = 15]]\n[[var amount_sister = 12]]\n[[var total_money = amount_savings + amount_brother + amount_sister]]\n[[question total_money = ['amount_savings', 'amount_brother', 'amount_sister']]]",
+    "symbolic_struct_source": "[[var amount_savings = 23]]\n[[var amount_brother = 15]]\n[[var amount_sister = 12]]\n[[var total_money = amount_savings + amount_brother + amount_sister]]\n[[question result = ['total_money']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -564,21 +635,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_money",
+        "target": "result",
         "depends_on": [
-          "amount_savings",
-          "amount_brother",
-          "amount_sister"
+          "total_money"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"amount_savings\", \"expression\": \"23\"}, {\"name\": \"amount_brother\", \"expression\": \"15\"}, {\"name\": \"amount_sister\", \"expression\": \"12\"}, {\"name\": \"total_money\", \"expression\": \"amount_savings + amount_brother + amount_sister\"}], \"equations\": [], \"question\": {\"target\": \"total_money\", \"depends_on\": [\"amount_savings\", \"amount_brother\", \"amount_sister\"]}}",
-    "computed_answer_sympy": "{'amount_savings': 23, 'amount_brother': 15, 'amount_sister': 12}",
-    "computed_answer": "{'amount_savings': '23', 'amount_brother': '15', 'amount_sister': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"amount_savings\", \"expression\": \"23\"}, {\"name\": \"amount_brother\", \"expression\": \"15\"}, {\"name\": \"amount_sister\", \"expression\": \"12\"}, {\"name\": \"total_money\", \"expression\": \"amount_savings + amount_brother + amount_sister\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_money\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -586,7 +655,7 @@
   },
   {
     "statement": "Sarah has 24 stamps. Her brother gives her 18 more stamps, and then her sister gives her 35 more stamps. Finally, a friend gives her 22 stamps. How many stamps does Sarah have in total?",
-    "new_symbolic_struct": "[[var s1 = 24]][[var s2 = 18]][[var s3 = 35]][[var s4 = 22]][[var total = s1 + s2 + s3 + s4]][[question total = ['s1', 's2', 's3', 's4']]]",
+    "new_symbolic_struct": "[[var s1 = 24]]\n[[var s2 = 18]]\n[[var s3 = 35]]\n[[var s4 = 22]]\n[[var total = s1 + s2 + s3 + s4]]\n[[question result = ['total']]]",
     "answer": "99",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -599,6 +668,8 @@
     "standard": "2.NBT.B.6",
     "tag": "socratic original problem",
     "id": "2.NBT.B.6-310-0",
+    "original_new_symbolic_struct": "[[var s1 = 24]][[var s2 = 18]][[var s3 = 35]][[var s4 = 22]][[var total = s1 + s2 + s3 + s4]][[question total = ['s1', 's2', 's3', 's4']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -606,7 +677,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s1 = 24]][[var s2 = 18]][[var s3 = 35]][[var s4 = 22]][[var total = s1 + s2 + s3 + s4]][[question total = ['s1', 's2', 's3', 's4']]]",
+    "symbolic_struct_source": "[[var s1 = 24]]\n[[var s2 = 18]]\n[[var s3 = 35]]\n[[var s4 = 22]]\n[[var total = s1 + s2 + s3 + s4]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -632,22 +703,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "s1",
-          "s2",
-          "s3",
-          "s4"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s1\", \"expression\": \"24\"}, {\"name\": \"s2\", \"expression\": \"18\"}, {\"name\": \"s3\", \"expression\": \"35\"}, {\"name\": \"s4\", \"expression\": \"22\"}, {\"name\": \"total\", \"expression\": \"s1 + s2 + s3 + s4\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"s1\", \"s2\", \"s3\", \"s4\"]}}",
-    "computed_answer_sympy": "{'s1': 24, 's2': 18, 's3': 35, 's4': 22}",
-    "computed_answer": "{'s1': '24', 's2': '18', 's3': '35', 's4': '22'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s1\", \"expression\": \"24\"}, {\"name\": \"s2\", \"expression\": \"18\"}, {\"name\": \"s3\", \"expression\": \"35\"}, {\"name\": \"s4\", \"expression\": \"22\"}, {\"name\": \"total\", \"expression\": \"s1 + s2 + s3 + s4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "99",
+    "computed_answer": "99",
+    "computed_answer_fraction": "99",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

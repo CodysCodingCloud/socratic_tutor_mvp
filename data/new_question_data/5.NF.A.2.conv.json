@@ -84,11 +84,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has a garden plot that is divided into two sections. One section covers $3/8$ of the total area, and the other section covers $1/4$ of the total area. What fraction of the total garden plot does Sarah have if she combines both sections? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+    "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question result = ['total_area']]]",
     "answer": "5/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -110,7 +112,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+    "symbolic_struct_source": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -136,24 +138,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "part1",
-          "converted_part2"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"3/8\"}, {\"name\": \"part2\", \"expression\": \"1/4\"}, {\"name\": \"common_denominator\", \"expression\": \"8\"}, {\"name\": \"converted_part2\", \"expression\": \"2/8\"}, {\"name\": \"total_area\", \"expression\": \"part1 + converted_part2\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"part1\", \"converted_part2\"]}}",
-    "computed_answer_sympy": "{'part1': 3/8, 'converted_part2': 1/4}",
-    "computed_answer": "{'part1': '3/8', 'converted_part2': '1/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"3/8\"}, {\"name\": \"part2\", \"expression\": \"1/4\"}, {\"name\": \"common_denominator\", \"expression\": \"8\"}, {\"name\": \"converted_part2\", \"expression\": \"2/8\"}, {\"name\": \"total_area\", \"expression\": \"part1 + converted_part2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "5/8",
+    "computed_answer": "5/8",
+    "computed_answer_fraction": "5/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)"
   },
   {
     "statement": "Sarah has \\frac{3}{4} of a pizza left. She eats \\frac{1}{8} of the pizza at lunch and then eats another \\frac{1}{8} of the pizza at dinner. What fraction of the original pizza is left?",
@@ -191,11 +194,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sally ate 1/2 of a pizza on Monday and 3/8 of the same pizza on Tuesday. How much more of the pizza did she eat on Monday than on Tuesday?",
-    "new_symbolic_struct": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
+    "new_symbolic_struct": "[[var monday = 1/2]]\n[[var tuesday = 3/8]]\n[[var diff = monday - tuesday]]\n[[question result = ['diff']]]",
     "answer": "1/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -216,23 +221,47 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: diff",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var monday = 1/2]]\n[[var tuesday = 3/8]]\n[[var diff = monday - tuesday]]\n[[question result = ['diff']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "monday",
+          "expression": "1/2"
+        },
+        {
+          "name": "tuesday",
+          "expression": "3/8"
+        },
+        {
+          "name": "diff",
+          "expression": "monday - tuesday"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "diff"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday\", \"expression\": \"1/2\"}, {\"name\": \"tuesday\", \"expression\": \"3/8\"}, {\"name\": \"diff\", \"expression\": \"monday - tuesday\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "1/8",
+    "computed_answer": "1/8",
+    "computed_answer_fraction": "1/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var monday = 1/2]][[var tuesday = 3/8]][[var diff = monday - tuesday]][[question diff]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Sarah has 2/3 of a pizza left over from lunch. Her brother eats 1/4 of the same pizza for dinner. How much of the pizza is left? Represent your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
+    "new_symbolic_struct": "[[var part1 = 2/3]]\n[[var part2 = 1/4]]\n[[var denominator_lcm = 12]]\n[[var part1_converted = 8/12]]\n[[var part2_converted = 3/12]]\n[[var remaining = part1_converted - part2_converted]]\n[[question result = ['remaining']]]",
     "answer": "5/12",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -253,23 +282,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var part1 = 2/3]]\n[[var part2 = 1/4]]\n[[var denominator_lcm = 12]]\n[[var part1_converted = 8/12]]\n[[var part2_converted = 3/12]]\n[[var remaining = part1_converted - part2_converted]]\n[[question result = ['remaining']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "2/3"
+        },
+        {
+          "name": "part2",
+          "expression": "1/4"
+        },
+        {
+          "name": "denominator_lcm",
+          "expression": "12"
+        },
+        {
+          "name": "part1_converted",
+          "expression": "8/12"
+        },
+        {
+          "name": "part2_converted",
+          "expression": "3/12"
+        },
+        {
+          "name": "remaining",
+          "expression": "part1_converted - part2_converted"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "remaining"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"2/3\"}, {\"name\": \"part2\", \"expression\": \"1/4\"}, {\"name\": \"denominator_lcm\", \"expression\": \"12\"}, {\"name\": \"part1_converted\", \"expression\": \"8/12\"}, {\"name\": \"part2_converted\", \"expression\": \"3/12\"}, {\"name\": \"remaining\", \"expression\": \"part1_converted - part2_converted\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining\"]}}",
+    "computed_answer_sympy": "5/12",
+    "computed_answer": "5/12",
+    "computed_answer_fraction": "5/12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 2/3]][[var part2 = 1/4]][[var denominator_lcm = 12]][[var part1_converted = 8/12]][[var part2_converted = 3/12]][[var remaining = part1_converted - part2_converted]]",
+    "repair_note": "answer variable set to 'remaining' (source format: directive)"
   },
   {
     "statement": "Liam ate 1/2 of a pizza for dinner and then ate another 3/4 of a pizza for breakfast. How much more pizza did Liam eat at breakfast than at dinner?",
-    "new_symbolic_struct": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
+    "new_symbolic_struct": "[[var dinner = 1/2]]\n[[var breakfast = 3/4]]\n[[var diff = breakfast - dinner]]\n[[question result = ['diff']]]",
     "answer": "1/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -290,23 +355,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: diff",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var dinner = 1/2]]\n[[var breakfast = 3/4]]\n[[var diff = breakfast - dinner]]\n[[question result = ['diff']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "dinner",
+          "expression": "1/2"
+        },
+        {
+          "name": "breakfast",
+          "expression": "3/4"
+        },
+        {
+          "name": "diff",
+          "expression": "breakfast - dinner"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "diff"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dinner\", \"expression\": \"1/2\"}, {\"name\": \"breakfast\", \"expression\": \"3/4\"}, {\"name\": \"diff\", \"expression\": \"breakfast - dinner\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var dinner = 1/2]][[var breakfast = 3/4]][[var diff = breakfast - dinner]][[question diff]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Sarah has two different sized jars of chocolate chips. One jar contains 3/4 of a cup, and the other jar contains 2/3 of a cup. Sarah wants to know how many cups of chocolate chips she has in total. What is the sum of these two amounts?",
-    "new_symbolic_struct": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
+    "new_symbolic_struct": "[[var sum = 9/12 + 8/12]]\n[[question result = ['sum']]]",
     "answer": "17/12",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -328,19 +417,35 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: sum",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var sum = 9/12 + 8/12]]\n[[question result = ['sum']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "sum",
+          "expression": "9/12 + 8/12"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "sum"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sum\", \"expression\": \"9/12 + 8/12\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum\"]}}",
+    "computed_answer_sympy": "17/12",
+    "computed_answer": "17/12",
+    "computed_answer_fraction": "17/12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var fraction1 = '3/4']][[var fraction2 = '2/3']][[var sum = '9/12 + 8/12']][[question sum]]",
+    "repair_note": "answer variable set to 'sum' (last calculated variable; source format: directive)"
   },
   {
     "statement": "Sarah has two pizzas. The first pizza is cut into 4 equal slices, and she eats 1 slice. The second pizza is cut into 8 equal slices, and she eats 3 slices. What fraction of the total amount of pizza (from both pies) did Sarah eat? Write your answer as a simplified fraction.",
@@ -377,7 +482,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah ate 3/8 of a pizza, and her brother ate 1/4 of the same pizza. How much of the pizza did they eat in total? Express your answer as a simplified fraction.",
@@ -445,7 +552,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has two pizzas cut into different sizes. The first pizza is divided into 4 equal pieces, and she eats 1 piece. The second pizza is divided into 6 equal pieces, and she eats 2 pieces. What fraction of the total amount of pizza (both pizzas combined) did Sarah eat? Express your answer as a simplified fraction.",
@@ -484,11 +593,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah ate 1/4 of a pizza. Her brother then ate 3/8 of the same pizza. How much of the pizza did they eat in total?",
-    "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+    "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question result = ['total_eaten']]]",
     "answer": "5/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -508,7 +619,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+    "symbolic_struct_source": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question result = ['total_eaten']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -534,23 +645,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_eaten",
+        "target": "result",
         "depends_on": [
-          "part1",
-          "part2"
+          "total_eaten"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"1/4\"}, {\"name\": \"part2\", \"expression\": \"3/8\"}, {\"name\": \"common_denominator\", \"expression\": \"8\"}, {\"name\": \"converted_part1\", \"expression\": \"2/8\"}, {\"name\": \"total_eaten\", \"expression\": \"converted_part1 + part2\"}], \"equations\": [], \"question\": {\"target\": \"total_eaten\", \"depends_on\": [\"part1\", \"part2\"]}}",
-    "computed_answer_sympy": "{'part1': 1/4, 'part2': 3/8}",
-    "computed_answer": "{'part1': '1/4', 'part2': '3/8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"1/4\"}, {\"name\": \"part2\", \"expression\": \"3/8\"}, {\"name\": \"common_denominator\", \"expression\": \"8\"}, {\"name\": \"converted_part1\", \"expression\": \"2/8\"}, {\"name\": \"total_eaten\", \"expression\": \"converted_part1 + part2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_eaten\"]}}",
+    "computed_answer_sympy": "5/8",
+    "computed_answer": "5/8",
+    "computed_answer_fraction": "5/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
+    "repair_note": "answer variable set to 'total_eaten' (source format: directive)"
   }
 ]

@@ -77,11 +77,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A bag contains 3 red marbles, 5 blue marbles, and 2 green marbles. A student randomly selects one marble from the bag, records its color, and puts it back before selecting a second marble. Based on this probability model, what is the probability that both selected marbles are blue?",
-    "new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question prob_both_blue = ['red', 'blue', 'green']]]",
+    "new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question result = ['prob_both_blue']]]",
     "answer": "0.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -102,7 +104,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question prob_both_blue = ['red', 'blue', 'green']]]",
+    "symbolic_struct_source": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question result = ['prob_both_blue']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -132,25 +134,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "prob_both_blue",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue",
-          "green"
+          "prob_both_blue"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"3\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"green\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}, {\"name\": \"p_blue\", \"expression\": \"blue / total\"}, {\"name\": \"prob_both_blue\", \"expression\": \"p_blue * p_blue\"}], \"equations\": [], \"question\": {\"target\": \"prob_both_blue\", \"depends_on\": [\"red\", \"blue\", \"green\"]}}",
-    "computed_answer_sympy": "{'red': 3, 'blue': 5, 'green': 2}",
-    "computed_answer": "{'red': '3', 'blue': '5', 'green': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"3\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"green\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}, {\"name\": \"p_blue\", \"expression\": \"blue / total\"}, {\"name\": \"prob_both_blue\", \"expression\": \"p_blue * p_blue\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob_both_blue\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "0.25",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var red = 3]]\n[[var blue = 5]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var p_blue = blue / total]]\n[[var prob_both_blue = p_blue * p_blue]]\n[[question prob_both_blue = ['red', 'blue', 'green']]]",
+    "repair_note": "answer variable set to 'prob_both_blue' (source format: directive)"
   },
   {
     "statement": "A bag contains 5 red marbles and 3 blue marbles. A marble is drawn at random, its color is recorded, and then it is placed back in the bag. This process is repeated 20 times. The results are: Red, Blue, Red, Red, Blue, Red, Red, Red, Blue, Red, Red, Blue, Red, Red, Red, Blue, Red, Red, Blue, Red.\n\n1. Create a probability model for this experiment by calculating the theoretical probability of drawing a red marble and the theoretical probability of drawing a blue marble.\n2. Calculate the experimental frequency (relative frequency) of drawing a red marble based on the 20 trials listed above.\n3. Compare the theoretical probability of drawing a red marble to the experimental relative frequency.",
@@ -187,11 +189,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. Based on a theoretical model, the probability of landing on any specific letter is 0.25. In an experiment, the spinner was spun 100 times, and it landed on letter D only 12 times.\n\nCalculate the observed frequency of landing on D.\nThen, compare the theoretical probability (0.25) with the observed frequency. Explain why these two values might not be exactly the same.",
-    "new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question freq_observed = ['count_D_observed', 'total_tries']]]",
+    "new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question result = ['freq_observed']]]",
     "answer": "0.12",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -212,7 +216,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question freq_observed = ['count_D_observed', 'total_tries']]]",
+    "symbolic_struct_source": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question result = ['freq_observed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -234,24 +238,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "freq_observed",
+        "target": "result",
         "depends_on": [
-          "count_D_observed",
-          "total_tries"
+          "freq_observed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_tries\", \"expression\": \"100\"}, {\"name\": \"count_D_observed\", \"expression\": \"12\"}, {\"name\": \"prob_theoretical\", \"expression\": \"0.25\"}, {\"name\": \"freq_observed\", \"expression\": \"count_D_observed / total_tries\"}], \"equations\": [], \"question\": {\"target\": \"freq_observed\", \"depends_on\": [\"count_D_observed\", \"total_tries\"]}}",
-    "computed_answer_sympy": "{'count_D_observed': 12, 'total_tries': 100}",
-    "computed_answer": "{'count_D_observed': '12', 'total_tries': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_tries\", \"expression\": \"100\"}, {\"name\": \"count_D_observed\", \"expression\": \"12\"}, {\"name\": \"prob_theoretical\", \"expression\": \"0.25\"}, {\"name\": \"freq_observed\", \"expression\": \"count_D_observed / total_tries\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"freq_observed\"]}}",
+    "computed_answer_sympy": "3/25",
+    "computed_answer": "0.12",
+    "computed_answer_fraction": "3/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var total_tries = 100]]\n[[var count_D_observed = 12]]\n[[var prob_theoretical = 0.25]]\n[[var freq_observed = count_D_observed / total_tries]]\n[[question freq_observed = ['count_D_observed', 'total_tries']]]",
+    "repair_note": "answer variable set to 'freq_observed' (source format: directive)"
   },
   {
     "statement": "A bag contains 5 red marbles, 3 blue marbles, and 2 green marbles. A student draws one marble at random, records its color, and then returns it to the bag. This process is repeated 100 times. \n\nPart A: Develop a theoretical probability model for this experiment by creating a probability distribution for each color. What is the probability of drawing a red marble?\n\nPart B: The student's observed frequencies after 100 trials are: Red = 28, Blue = 45, Green = 27. Compare the theoretical probability from Part A to the observed frequency of drawing a red marble (expressed as a decimal). Explain one possible reason for any discrepancy between the model and the observation.",
@@ -330,7 +335,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class of 25 students conducted an experiment to estimate the probability of rolling a sum of 7 with two standard six-sided dice. The theoretical probability model predicts that there are 6 favorable outcomes (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) out of 36 total possible outcomes.\n\nCalculate the theoretical probability of rolling a sum of 7 using this model. Then, suppose the students observed that their actual experiment resulted in a sum of 7 exactly 8 times out of 50 rolls. Compare the theoretical probability to the observed frequency (expressed as a decimal). If the agreement is not good, explain one possible source of the discrepancy between the model and the observation.",
@@ -407,7 +414,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. Based on a theoretical model where each section is equally likely, the probability of landing on any specific section is 1/4. In an experiment, the spinner was spun 50 times, and it landed on section A exactly 8 times. Compare the theoretical probability to the observed frequency. What is the difference between the theoretical probability (expressed as a decimal) and the observed relative frequency of landing on A? Round your answer to the nearest hundredth.",
@@ -443,11 +452,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class of 25 students played a game where they flipped a coin 10 times each. The table below shows the number of heads obtained by each student in their first 10 flips.\n\nStudent A: 3 heads\nStudent B: 5 heads\nStudent C: 4 heads\nStudent D: 6 heads\nStudent E: 2 heads\nStudent F: 7 heads\nStudent G: 5 heads\nStudent H: 3 heads\nStudent I: 4 heads\nStudent J: 5 heads\nStudent K: 6 heads\nStudent L: 4 heads\nStudent M: 3 heads\nStudent N: 5 heads\nStudent O: 2 heads\nStudent P: 7 heads\nStudent Q: 4 heads\nStudent R: 5 heads\nStudent S: 3 heads\nStudent T: 4 heads\nStudent U: 6 heads\nStudent V: 5 heads\nStudent W: 3 heads\nStudent X: 4 heads\nStudent Y: 5 heads\nStudent Z: 4 heads\n\nBased on this model of observed frequencies, what is the probability that a randomly selected student from this list will have obtained exactly 5 heads? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question prob_model = ['count_5_heads', 'n_students']]]",
+    "new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question result = ['prob_model']]]",
     "answer": "8/25",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -469,7 +480,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question prob_model = ['count_5_heads', 'n_students']]]",
+    "symbolic_struct_source": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question result = ['prob_model']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -487,28 +498,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "prob_model",
+        "target": "result",
         "depends_on": [
-          "count_5_heads",
-          "n_students"
+          "prob_model"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n_students\", \"expression\": \"25\"}, {\"name\": \"count_5_heads\", \"expression\": \"8\"}, {\"name\": \"prob_model\", \"expression\": \"count_5_heads / n_students\"}], \"equations\": [], \"question\": {\"target\": \"prob_model\", \"depends_on\": [\"count_5_heads\", \"n_students\"]}}",
-    "computed_answer_sympy": "{'count_5_heads': 8, 'n_students': 25}",
-    "computed_answer": "{'count_5_heads': '8', 'n_students': '25'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n_students\", \"expression\": \"25\"}, {\"name\": \"count_5_heads\", \"expression\": \"8\"}, {\"name\": \"prob_model\", \"expression\": \"count_5_heads / n_students\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob_model\"]}}",
+    "computed_answer_sympy": "8/25",
+    "computed_answer": "8/25",
+    "computed_answer_fraction": "8/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var n_students = 25]]\n[[var count_5_heads = 8]]\n[[var prob_model = count_5_heads / n_students]]\n[[question prob_model = ['count_5_heads', 'n_students']]]",
+    "repair_note": "answer variable set to 'prob_model' (source format: directive)"
   },
   {
     "statement": "A bag contains 5 red marbles, 3 blue marbles, and 2 green marbles. If one marble is drawn at random from the bag, what is the theoretical probability that the marble is blue? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
+    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question result = ['prob_blue']]]",
     "answer": "3/10",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -529,7 +541,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
+    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question result = ['prob_blue']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -555,24 +567,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "prob_blue",
+        "target": "result",
         "depends_on": [
-          "blue",
-          "total"
+          "prob_blue"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"3\"}, {\"name\": \"green\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}, {\"name\": \"prob_blue\", \"expression\": \"blue / total\"}], \"equations\": [], \"question\": {\"target\": \"prob_blue\", \"depends_on\": [\"blue\", \"total\"]}}",
-    "computed_answer_sympy": "{'blue': 3, 'total': 10}",
-    "computed_answer": "{'blue': '3', 'total': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"3\"}, {\"name\": \"green\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"red + blue + green\"}, {\"name\": \"prob_blue\", \"expression\": \"blue / total\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob_blue\"]}}",
+    "computed_answer_sympy": "3/10",
+    "computed_answer": "3/10",
+    "computed_answer_fraction": "3/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var red = 5]]\n[[var blue = 3]]\n[[var green = 2]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
+    "repair_note": "answer variable set to 'prob_blue' (source format: directive)"
   },
   {
     "statement": "A student rolls a fair number cube numbered 1 through 6 many times. They record that the number 4 appears 25 times out of 100 total rolls. \n\nPart A: Construct a probability model for rolling a 4 on a fair number cube by listing all possible outcomes and their theoretical probabilities.\n\nPart B: Compare the theoretical probability of rolling a 4 from your model to the observed frequency (25%). Explain why these two values might be different.",
@@ -609,7 +622,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A spinner is divided into four equal sections labeled Red, Blue, Green, and Yellow. A student spins the spinner 50 times and records the results: Red 12 times, Blue 13 times, Green 13 times, and Yellow 12 times.\n\nFirst, create a theoretical probability model for this spinner assuming each color is equally likely to be landed on. Calculate the probability of landing on Red using your model.\n\nSecond, calculate the experimental probability of landing on Red based on the 50 spins recorded above.\n\nCompare the two probabilities. Are they equal? If not, explain one possible reason for the difference.",
@@ -645,6 +660,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

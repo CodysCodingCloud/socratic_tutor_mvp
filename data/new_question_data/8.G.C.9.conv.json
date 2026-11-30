@@ -1,7 +1,7 @@
 [
   {
     "statement": "A storage tank in the shape of a cylinder has a radius of 4 meters and a height of 10 meters. Calculate the volume of this cylindrical tank using the formula V = πr²h. Use 3.14 for the value of π.",
-    "new_symbolic_struct": "[[var r = 4]][[var h = 10]][[var pi = 3.14]][[var V = pi * (r ** 2) * h]][[question V = ['r', 'h', 'pi']]]",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var pi = 3.14]]\n[[var V = pi * (r ** 2) * h]]\n[[question result = ['V']]]",
     "answer": "502.4",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-300-0",
+    "original_new_symbolic_struct": "[[var r = 4]][[var h = 10]][[var pi = 3.14]][[var V = pi * (r ** 2) * h]][[question V = ['r', 'h', 'pi']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)",
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,7 +25,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]][[var h = 10]][[var pi = 3.14]][[var V = pi * (r ** 2) * h]][[question V = ['r', 'h', 'pi']]]",
+    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var pi = 3.14]]\n[[var V = pi * (r ** 2) * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -45,29 +47,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "r",
-          "h",
-          "pi"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"pi\", \"expression\": \"3.14\"}, {\"name\": \"V\", \"expression\": \"pi * (r ** 2) * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"r\", \"h\", \"pi\"]}}",
-    "computed_answer_sympy": "{'r': 4, 'h': 10, 'pi': 157/50}",
-    "computed_answer": "{'r': '4', 'h': '10', 'pi': '157/50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"pi\", \"expression\": \"3.14\"}, {\"name\": \"V\", \"expression\": \"pi * (r ** 2) * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "2512/5",
+    "computed_answer": "502.4",
+    "computed_answer_fraction": "2512/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. Calculate the volume of this tank in cubic meters.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question V = ['r', 'h']]]",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question result = ['V']]]",
     "answer": "502.4",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -82,6 +82,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-301-0",
+    "original_new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question V = ['r', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)",
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -89,7 +91,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question V = ['r', 'h']]]",
+    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -107,21 +109,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "r",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"V\", \"expression\": \"(3.14 * r^2 * h)\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"r\", \"h\"]}}",
-    "computed_answer_sympy": "{'r': 4, 'h': 10}",
-    "computed_answer": "{'r': '4', 'h': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"V\", \"expression\": \"(3.14 * r^2 * h)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "2512/5",
+    "computed_answer": "502.4",
+    "computed_answer_fraction": "2512/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -141,6 +142,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -178,6 +181,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -215,6 +220,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -252,6 +259,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -312,6 +321,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -363,7 +374,7 @@
   },
   {
     "statement": "A right circular cylinder has a radius of 4 cm and a height of 6 cm. A cone has the same radius of 4 cm and the same height of 6 cm. If you melt the cone down completely and pour it into the cylinder, what fraction of the cylinder's total volume will be filled? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 6]]\n[[var V_cylinder = pi * r^2 * h]]\n[[var V_cone = (1/3) * pi * r^2 * h]]\n[[var fraction = V_cone / V_cylinder]]",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 6]]\n[[var V_cylinder = pi * r^2 * h]]\n[[var V_cone = (1/3) * pi * r^2 * h]]\n[[var fraction = V_cone / V_cylinder]]\n[[question result = ['fraction']]]",
     "answer": "1/3",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -378,6 +389,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-307-0",
+    "original_new_symbolic_struct": "[[var r = 4]]\n[[var h = 6]]\n[[var V_cylinder = pi * r^2 * h]]\n[[var V_cone = (1/3) * pi * r^2 * h]]\n[[var fraction = V_cone / V_cylinder]]",
+    "repair_note": "answer variable set to 'fraction' (source format: directive)",
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -385,15 +398,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 6]]\n[[var V_cylinder = pi * r^2 * h]]\n[[var V_cone = (1/3) * pi * r^2 * h]]\n[[var fraction = V_cone / V_cylinder]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 6]]\n[[var V_cylinder = pi * r^2 * h]]\n[[var V_cone = (1/3) * pi * r^2 * h]]\n[[var fraction = V_cone / V_cylinder]]\n[[question result = ['fraction']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "4"
+        },
+        {
+          "name": "h",
+          "expression": "6"
+        },
+        {
+          "name": "V_cylinder",
+          "expression": "pi * r^2 * h"
+        },
+        {
+          "name": "V_cone",
+          "expression": "(1/3) * pi * r^2 * h"
+        },
+        {
+          "name": "fraction",
+          "expression": "V_cone / V_cylinder"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "fraction"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"6\"}, {\"name\": \"V_cylinder\", \"expression\": \"pi * r^2 * h\"}, {\"name\": \"V_cone\", \"expression\": \"(1/3) * pi * r^2 * h\"}, {\"name\": \"fraction\", \"expression\": \"V_cone / V_cylinder\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction\"]}}",
+    "computed_answer_sympy": "1/3",
+    "computed_answer": "1/3",
+    "computed_answer_fraction": "1/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -401,7 +444,7 @@
   },
   {
     "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. Calculate the volume of this tank in cubic meters.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question V = ['pi_approx', 'r', 'h']]]",
+    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question result = ['V']]]",
     "answer": "502.4",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -414,6 +457,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-308-0",
+    "original_new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question V = ['pi_approx', 'r', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)",
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -421,7 +466,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question V = ['pi_approx', 'r', 'h']]]",
+    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -443,22 +488,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "pi_approx",
-          "r",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"pi_approx\", \"expression\": \"3.14\"}, {\"name\": \"V\", \"expression\": \"pi_approx * r * r * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"pi_approx\", \"r\", \"h\"]}}",
-    "computed_answer_sympy": "{'pi_approx': 157/50, 'r': 4, 'h': 10}",
-    "computed_answer": "{'pi_approx': '157/50', 'r': '4', 'h': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"pi_approx\", \"expression\": \"3.14\"}, {\"name\": \"V\", \"expression\": \"pi_approx * r * r * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "2512/5",
+    "computed_answer": "502.4",
+    "computed_answer_fraction": "2512/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -478,6 +521,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -549,6 +594,8 @@
     "standard": "8.G.C.9",
     "tag": "socratic original problem",
     "id": "8.G.C.9-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "8.G.C.9",
     "question_sub_num_id": 310,
     "question_order": 0,

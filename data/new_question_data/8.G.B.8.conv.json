@@ -75,11 +75,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, point A is located at (-3, 4) and point B is located at (2, -1). Find the distance between point A and point B. Round your answer to the nearest tenth.",
-    "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]",
+    "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]\n[[question result = ['distance']]]",
     "answer": "7.3",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -99,19 +101,63 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
+    "symbolic_struct_source": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]\n[[question result = ['distance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "-3"
+        },
+        {
+          "name": "y1",
+          "expression": "4"
+        },
+        {
+          "name": "x2",
+          "expression": "2"
+        },
+        {
+          "name": "y2",
+          "expression": "-1"
+        },
+        {
+          "name": "dx",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "dy",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "d_squared",
+          "expression": "dx * dx + dy * dy"
+        },
+        {
+          "name": "distance",
+          "expression": "sqrt(d_squared)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "distance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-3\"}, {\"name\": \"y1\", \"expression\": \"4\"}, {\"name\": \"x2\", \"expression\": \"2\"}, {\"name\": \"y2\", \"expression\": \"-1\"}, {\"name\": \"dx\", \"expression\": \"x2 - x1\"}, {\"name\": \"dy\", \"expression\": \"y2 - y1\"}, {\"name\": \"d_squared\", \"expression\": \"dx * dx + dy * dy\"}, {\"name\": \"distance\", \"expression\": \"sqrt(d_squared)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "5*sqrt(2)",
+    "computed_answer": "7.07107",
     "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference 73/10 - 5*sqrt(2)",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
     "statement": "Two points are plotted on a coordinate grid: Point A is at (1, 4) and Point B is at (5, 8). Using the Pythagorean Theorem, calculate the straight-line distance between Point A and Point B.",
@@ -191,7 +237,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Point A is located at coordinates (1, 2) and Point B is located at coordinates (5, 7). If these two points represent opposite corners of a rectangle on a grid, what is the length of the diagonal connecting them? Use the Pythagorean Theorem to calculate the distance between the points.",
@@ -271,7 +319,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, Point A is located at (1, 2) and Point B is located at (6, 8). Use the Pythagorean Theorem to calculate the straight-line distance between Point A and Point B.",
@@ -309,11 +359,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, Point A is located at (3, 1) and Point B is located at (8, 5). Use the Pythagorean Theorem to find the distance between Point A and Point B. Round your answer to two decimal places.",
-    "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_squared = dx*dx + dy*dy]]\n[[var distance = sqrt(distance_squared)]]",
+    "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_squared = dx*dx + dy*dy]]\n[[var distance = sqrt(distance_squared)]]\n[[question result = ['distance']]]",
     "answer": "6.40",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -333,19 +385,63 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_squared = dx*dx + dy*dy]]\n[[var distance = sqrt(distance_squared)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
+    "symbolic_struct_source": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_squared = dx*dx + dy*dy]]\n[[var distance = sqrt(distance_squared)]]\n[[question result = ['distance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "3"
+        },
+        {
+          "name": "y1",
+          "expression": "1"
+        },
+        {
+          "name": "x2",
+          "expression": "8"
+        },
+        {
+          "name": "y2",
+          "expression": "5"
+        },
+        {
+          "name": "dx",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "dy",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "distance_squared",
+          "expression": "dx*dx + dy*dy"
+        },
+        {
+          "name": "distance",
+          "expression": "sqrt(distance_squared)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "distance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"1\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"dx\", \"expression\": \"x2 - x1\"}, {\"name\": \"dy\", \"expression\": \"y2 - y1\"}, {\"name\": \"distance_squared\", \"expression\": \"dx*dx + dy*dy\"}, {\"name\": \"distance\", \"expression\": \"sqrt(distance_squared)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "sqrt(41)",
+    "computed_answer": "6.40312",
     "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference -32/5 + sqrt(41)",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_squared = dx*dx + dy*dy]]\n[[var distance = sqrt(distance_squared)]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
     "statement": "In a coordinate plane, point A is located at (3, 1) and point B is located at (7, 6). Calculate the distance between point A and point B using the Pythagorean Theorem.",
@@ -427,11 +523,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, Point A is located at (-3, 4) and Point B is located at (5, 1). Use the Pythagorean Theorem to find the distance between Point A and Point B. Round your answer to the nearest tenth.",
-    "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]",
+    "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]\n[[question result = ['distance']]]",
     "answer": "8.6",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -452,19 +550,71 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
+    "symbolic_struct_source": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]\n[[question result = ['distance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "-3"
+        },
+        {
+          "name": "y1",
+          "expression": "4"
+        },
+        {
+          "name": "x2",
+          "expression": "5"
+        },
+        {
+          "name": "y2",
+          "expression": "1"
+        },
+        {
+          "name": "dx",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "dy",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "squared_dx",
+          "expression": "dx * dx"
+        },
+        {
+          "name": "squared_dy",
+          "expression": "dy * dy"
+        },
+        {
+          "name": "sum_squares",
+          "expression": "squared_dx + squared_dy"
+        },
+        {
+          "name": "distance",
+          "expression": "sqrt(sum_squares)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "distance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-3\"}, {\"name\": \"y1\", \"expression\": \"4\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"1\"}, {\"name\": \"dx\", \"expression\": \"x2 - x1\"}, {\"name\": \"dy\", \"expression\": \"y2 - y1\"}, {\"name\": \"squared_dx\", \"expression\": \"dx * dx\"}, {\"name\": \"squared_dy\", \"expression\": \"dy * dy\"}, {\"name\": \"sum_squares\", \"expression\": \"squared_dx + squared_dy\"}, {\"name\": \"distance\", \"expression\": \"sqrt(sum_squares)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "sqrt(73)",
+    "computed_answer": "8.544",
     "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference 43/5 - sqrt(73)",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
     "statement": "Point A is located at coordinates (1, 2) and Point B is located at coordinates (5, 6). Use the Pythagorean Theorem to find the distance between Point A and Point B.",
@@ -543,7 +693,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, points A and B are located at coordinates (-1, 2) and (4, -3) respectively. Apply the Pythagorean Theorem to find the distance between point A and point B.",
@@ -580,7 +732,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In a coordinate plane, point A is located at (3, 4) and point B is located at (12, 9). Use the Pythagorean Theorem to find the distance between point A and point B. Round your answer to two decimal places.",
@@ -616,6 +770,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

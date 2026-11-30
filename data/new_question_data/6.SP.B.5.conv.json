@@ -33,11 +33,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of books read by five students in their last month. \n\nStudent A: 12 books\nStudent B: 8 books\nStudent C: 15 books\nStudent D: 9 books\nStudent E: 10 books\n\nCalculate the mean (average) number of books read by these five students.",
-    "new_symbolic_struct": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question mean_books = ['sum_books', 'n_students']]]",
+    "new_symbolic_struct": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question result = ['mean_books']]]",
     "answer": "10.8",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -59,7 +61,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question mean_books = ['sum_books', 'n_students']]]",
+    "symbolic_struct_source": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question result = ['mean_books']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -97,24 +99,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean_books",
+        "target": "result",
         "depends_on": [
-          "sum_books",
-          "n_students"
+          "mean_books"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s1\", \"expression\": \"12\"}, {\"name\": \"s2\", \"expression\": \"8\"}, {\"name\": \"s3\", \"expression\": \"15\"}, {\"name\": \"s4\", \"expression\": \"9\"}, {\"name\": \"s5\", \"expression\": \"10\"}, {\"name\": \"sum_books\", \"expression\": \"s1 + s2 + s3 + s4 + s5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_books\", \"expression\": \"sum_books / n_students\"}], \"equations\": [], \"question\": {\"target\": \"mean_books\", \"depends_on\": [\"sum_books\", \"n_students\"]}}",
-    "computed_answer_sympy": "{'sum_books': 54, 'n_students': 5}",
-    "computed_answer": "{'sum_books': '54', 'n_students': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s1\", \"expression\": \"12\"}, {\"name\": \"s2\", \"expression\": \"8\"}, {\"name\": \"s3\", \"expression\": \"15\"}, {\"name\": \"s4\", \"expression\": \"9\"}, {\"name\": \"s5\", \"expression\": \"10\"}, {\"name\": \"sum_books\", \"expression\": \"s1 + s2 + s3 + s4 + s5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_books\", \"expression\": \"sum_books / n_students\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean_books\"]}}",
+    "computed_answer_sympy": "54/5",
+    "computed_answer": "10.8",
+    "computed_answer_fraction": "54/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var s1 = 12]]\n[[var s2 = 8]]\n[[var s3 = 15]]\n[[var s4 = 9]]\n[[var s5 = 10]]\n[[var sum_books = s1 + s2 + s3 + s4 + s5]]\n[[var n_students = 5]]\n[[var mean_books = sum_books / n_students]]\n[[question mean_books = ['sum_books', 'n_students']]]",
+    "repair_note": "answer variable set to 'mean_books' (source format: directive)"
   },
   {
     "statement": "The number of hours students spent studying for a math test is shown in the table below:\n\n| Hours Studied | Number of Students |\n| :---: | :---: |\n| 0-2 | 3 |\n| 3-5 | 8 |\n| 6-8 | 12 |\n| 9-11 | 5 |\n\nA student claims that the median number of hours studied is 7. Explain whether this claim is correct or incorrect based on the data in the table.",
@@ -219,7 +222,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A survey asked 20 students how many hours they spent on homework last week. The data set is: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. What is the median number of hours spent on homework?",
@@ -255,11 +260,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class surveyed students about how many hours they spent reading last weekend. The results are: 2, 3, 1, 4, 2, 3, 5, 2, 1, 3. If these data represent the number of hours read by each student in a group of 10 students, what is the mean (average) number of hours spent reading for this group?",
-    "new_symbolic_struct": "[[var data = [2, 3, 1, 4, 2, 3, 5, 2, 1, 3]]][[var n = 10]][[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]][[var mean = sum / n]][[question mean = ['sum', 'n']]]",
+    "new_symbolic_struct": "[[var n = 10]]\n[[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]]\n[[var mean = sum / n]]\n[[question result = ['mean']]]",
     "answer": "2.6",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -280,13 +287,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var data = [2, 3, 1, 4, 2, 3, 5, 2, 1, 3]]][[var n = 10]][[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]][[var mean = sum / n]][[question mean = ['sum', 'n']]]",
+    "symbolic_struct_source": "[[var n = 10]]\n[[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]]\n[[var mean = sum / n]]\n[[question result = ['mean']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "data",
-          "expression": "[2, 3, 1, 4, 2, 3, 5, 2, 1, 3]"
-        },
         {
           "name": "n",
           "expression": "10"
@@ -302,24 +305,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean",
+        "target": "result",
         "depends_on": [
-          "sum",
-          "n"
+          "mean"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"data\", \"expression\": \"[2, 3, 1, 4, 2, 3, 5, 2, 1, 3]\"}, {\"name\": \"n\", \"expression\": \"10\"}, {\"name\": \"sum\", \"expression\": \"2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3\"}, {\"name\": \"mean\", \"expression\": \"sum / n\"}], \"equations\": [], \"question\": {\"target\": \"mean\", \"depends_on\": [\"sum\", \"n\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"10\"}, {\"name\": \"sum\", \"expression\": \"2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3\"}, {\"name\": \"mean\", \"expression\": \"sum / n\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean\"]}}",
+    "computed_answer_sympy": "13/5",
+    "computed_answer": "2.6",
+    "computed_answer_fraction": "13/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var data = [2, 3, 1, 4, 2, 3, 5, 2, 1, 3]]][[var n = 10]][[var sum = 2 + 3 + 1 + 4 + 2 + 3 + 5 + 2 + 1 + 3]][[var mean = sum / n]][[question mean = ['sum', 'n']]]",
+    "repair_note": "answer variable set to 'mean' (question target; source format: directive)"
   },
   {
     "statement": "The table below shows the number of points scored by five different basketball teams in their first game.\n\nTeam A: 58 points\nTeam B: 62 points\nTeam C: 49 points\nTeam D: 60 points\nTeam E: 58 points\n\nFind the mean (average) number of points scored by these five teams.",
@@ -395,11 +399,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A survey was conducted to find the number of students in a class who own pets. The results are shown in the table below:\n\n| Number of Pets | Number of Students |\n| :--- | :--- |\n| 0 | 12 |\n| 1 | 8 |\n| 2 | 5 |\n| 3 | 2 |\n\nWhat is the total number of students in the class?",
-    "new_symbolic_struct": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question total_students = ['students_0', 'students_1', 'students_2', 'students_3']]]",
+    "new_symbolic_struct": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question result = ['total_students']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -419,7 +425,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question total_students = ['students_0', 'students_1', 'students_2', 'students_3']]]",
+    "symbolic_struct_source": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question result = ['total_students']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -445,30 +451,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_students",
+        "target": "result",
         "depends_on": [
-          "students_0",
-          "students_1",
-          "students_2",
-          "students_3"
+          "total_students"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"students_0\", \"expression\": \"12\"}, {\"name\": \"students_1\", \"expression\": \"8\"}, {\"name\": \"students_2\", \"expression\": \"5\"}, {\"name\": \"students_3\", \"expression\": \"2\"}, {\"name\": \"total_students\", \"expression\": \"students_0 + students_1 + students_2 + students_3\"}], \"equations\": [], \"question\": {\"target\": \"total_students\", \"depends_on\": [\"students_0\", \"students_1\", \"students_2\", \"students_3\"]}}",
-    "computed_answer_sympy": "{'students_0': 12, 'students_1': 8, 'students_2': 5, 'students_3': 2}",
-    "computed_answer": "{'students_0': '12', 'students_1': '8', 'students_2': '5', 'students_3': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"students_0\", \"expression\": \"12\"}, {\"name\": \"students_1\", \"expression\": \"8\"}, {\"name\": \"students_2\", \"expression\": \"5\"}, {\"name\": \"students_3\", \"expression\": \"2\"}, {\"name\": \"total_students\", \"expression\": \"students_0 + students_1 + students_2 + students_3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_students\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var students_0 = 12]]\n[[var students_1 = 8]]\n[[var students_2 = 5]]\n[[var students_3 = 2]]\n[[var total_students = students_0 + students_1 + students_2 + students_3]]\n[[question total_students = ['students_0', 'students_1', 'students_2', 'students_3']]]",
+    "repair_note": "answer variable set to 'total_students' (source format: directive)"
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading each day last week.\n\nStudent A: 45 minutes\nStudent B: 60 minutes\nStudent C: 30 minutes\nStudent D: 75 minutes\nStudent E: 90 minutes\n\nCalculate the mean (average) number of minutes these students spent reading. Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question meanMinutes = ['studentA', 'studentB', 'studentC', 'studentD', 'studentE']]]",
+    "new_symbolic_struct": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question result = ['meanMinutes']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -489,7 +494,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question meanMinutes = ['studentA', 'studentB', 'studentC', 'studentD', 'studentE']]]",
+    "symbolic_struct_source": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question result = ['meanMinutes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -527,27 +532,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "meanMinutes",
+        "target": "result",
         "depends_on": [
-          "studentA",
-          "studentB",
-          "studentC",
-          "studentD",
-          "studentE"
+          "meanMinutes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"studentA\", \"expression\": \"45\"}, {\"name\": \"studentB\", \"expression\": \"60\"}, {\"name\": \"studentC\", \"expression\": \"30\"}, {\"name\": \"studentD\", \"expression\": \"75\"}, {\"name\": \"studentE\", \"expression\": \"90\"}, {\"name\": \"sumMinutes\", \"expression\": \"studentA + studentB + studentC + studentD + studentE\"}, {\"name\": \"countStudents\", \"expression\": \"5\"}, {\"name\": \"meanMinutes\", \"expression\": \"sumMinutes / countStudents\"}], \"equations\": [], \"question\": {\"target\": \"meanMinutes\", \"depends_on\": [\"studentA\", \"studentB\", \"studentC\", \"studentD\", \"studentE\"]}}",
-    "computed_answer_sympy": "{'studentA': 45, 'studentB': 60, 'studentC': 30, 'studentD': 75, 'studentE': 90}",
-    "computed_answer": "{'studentA': '45', 'studentB': '60', 'studentC': '30', 'studentD': '75', 'studentE': '90'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"studentA\", \"expression\": \"45\"}, {\"name\": \"studentB\", \"expression\": \"60\"}, {\"name\": \"studentC\", \"expression\": \"30\"}, {\"name\": \"studentD\", \"expression\": \"75\"}, {\"name\": \"studentE\", \"expression\": \"90\"}, {\"name\": \"sumMinutes\", \"expression\": \"studentA + studentB + studentC + studentD + studentE\"}, {\"name\": \"countStudents\", \"expression\": \"5\"}, {\"name\": \"meanMinutes\", \"expression\": \"sumMinutes / countStudents\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"meanMinutes\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var studentA = 45]]\n[[var studentB = 60]]\n[[var studentC = 30]]\n[[var studentD = 75]]\n[[var studentE = 90]]\n[[var sumMinutes = studentA + studentB + studentC + studentD + studentE]]\n[[var countStudents = 5]]\n[[var meanMinutes = sumMinutes / countStudents]]\n[[question meanMinutes = ['studentA', 'studentB', 'studentC', 'studentD', 'studentE']]]",
+    "repair_note": "answer variable set to 'meanMinutes' (source format: directive)"
   },
   {
     "statement": "A school collected data on the number of minutes students spent reading each day last week. The recorded times were: 25, 30, 45, 60, 75, and 90 minutes. What is the mean (average) amount of time the students spent reading?",
@@ -584,7 +587,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class recorded the number of minutes each student spent reading last week. The data set is: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Calculate the mean (average) amount of time, in minutes, that the students spent reading.",
@@ -621,11 +626,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 45 minutes\nStudent B: 30 minutes\nStudent C: 60 minutes\nStudent D: 15 minutes\nStudent E: 75 minutes\n\nCalculate the mean (average) reading time for these five students. Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question mean_time = ['t1', 't2', 't3', 't4', 't5']]]",
+    "new_symbolic_struct": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question result = ['mean_time']]]",
     "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -645,7 +652,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question mean_time = ['t1', 't2', 't3', 't4', 't5']]]",
+    "symbolic_struct_source": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question result = ['mean_time']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -683,26 +690,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean_time",
+        "target": "result",
         "depends_on": [
-          "t1",
-          "t2",
-          "t3",
-          "t4",
-          "t5"
+          "mean_time"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t1\", \"expression\": \"45\"}, {\"name\": \"t2\", \"expression\": \"30\"}, {\"name\": \"t3\", \"expression\": \"60\"}, {\"name\": \"t4\", \"expression\": \"15\"}, {\"name\": \"t5\", \"expression\": \"75\"}, {\"name\": \"sum_time\", \"expression\": \"t1 + t2 + t3 + t4 + t5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_time\", \"expression\": \"sum_time / n_students\"}], \"equations\": [], \"question\": {\"target\": \"mean_time\", \"depends_on\": [\"t1\", \"t2\", \"t3\", \"t4\", \"t5\"]}}",
-    "computed_answer_sympy": "{'t1': 45, 't2': 30, 't3': 60, 't4': 15, 't5': 75}",
-    "computed_answer": "{'t1': '45', 't2': '30', 't3': '60', 't4': '15', 't5': '75'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t1\", \"expression\": \"45\"}, {\"name\": \"t2\", \"expression\": \"30\"}, {\"name\": \"t3\", \"expression\": \"60\"}, {\"name\": \"t4\", \"expression\": \"15\"}, {\"name\": \"t5\", \"expression\": \"75\"}, {\"name\": \"sum_time\", \"expression\": \"t1 + t2 + t3 + t4 + t5\"}, {\"name\": \"n_students\", \"expression\": \"5\"}, {\"name\": \"mean_time\", \"expression\": \"sum_time / n_students\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean_time\"]}}",
+    "computed_answer_sympy": "45",
+    "computed_answer": "45",
+    "computed_answer_fraction": "45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var t1 = 45]]\n[[var t2 = 30]]\n[[var t3 = 60]]\n[[var t4 = 15]]\n[[var t5 = 75]]\n[[var sum_time = t1 + t2 + t3 + t4 + t5]]\n[[var n_students = 5]]\n[[var mean_time = sum_time / n_students]]\n[[question mean_time = ['t1', 't2', 't3', 't4', 't5']]]",
+    "repair_note": "answer variable set to 'mean_time' (source format: directive)"
   }
 ]

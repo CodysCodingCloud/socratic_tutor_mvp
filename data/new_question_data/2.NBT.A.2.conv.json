@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Skip-count by 10s starting from 300. What is the number that comes after 470 in this sequence?",
@@ -70,11 +72,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has a jar of marbles. She counts them by skipping every 50 marbles. After counting 4 times, how many marbles are in the jar?",
-    "new_symbolic_struct": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+    "new_symbolic_struct": "[[var count_per_step = 50]]\n[[var num_steps = 4]]\n[[var total_marbles = count_per_step * num_steps]]\n[[question result = ['total_marbles']]]",
     "answer": "200",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -94,7 +98,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+    "symbolic_struct_source": "[[var count_per_step = 50]]\n[[var num_steps = 4]]\n[[var total_marbles = count_per_step * num_steps]]\n[[question result = ['total_marbles']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -112,24 +116,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_marbles",
+        "target": "result",
         "depends_on": [
-          "count_per_step",
-          "num_steps"
+          "total_marbles"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"count_per_step\", \"expression\": \"50\"}, {\"name\": \"num_steps\", \"expression\": \"4\"}, {\"name\": \"total_marbles\", \"expression\": \"count_per_step * num_steps\"}], \"equations\": [], \"question\": {\"target\": \"total_marbles\", \"depends_on\": [\"count_per_step\", \"num_steps\"]}}",
-    "computed_answer_sympy": "{'count_per_step': 50, 'num_steps': 4}",
-    "computed_answer": "{'count_per_step': '50', 'num_steps': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"count_per_step\", \"expression\": \"50\"}, {\"name\": \"num_steps\", \"expression\": \"4\"}, {\"name\": \"total_marbles\", \"expression\": \"count_per_step * num_steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_marbles\"]}}",
+    "computed_answer_sympy": "200",
+    "computed_answer": "200",
+    "computed_answer_fraction": "200",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var count_per_step = 50]][[var num_steps = 4]][[var total_marbles = count_per_step * num_steps]][[question total_marbles = ['count_per_step', 'num_steps']]]",
+    "repair_note": "answer variable set to 'total_marbles' (source format: directive)"
   },
   {
     "statement": "A number line starts at 0 and ends at 1000, with marks every 100 units. If you start at 0 and skip-count by 100s until you reach 800, what is the total number of steps taken? Then, continue skip-counting by 100s from 800 to reach 900. How many additional steps are needed?",
@@ -204,11 +209,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Count by 10s starting from 340. What is the number you land on after counting 7 times?",
-    "new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+    "new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question result = ['final_number']]]",
     "answer": "410",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -228,7 +235,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+    "symbolic_struct_source": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question result = ['final_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -254,25 +261,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_number",
+        "target": "result",
         "depends_on": [
-          "start",
-          "count_steps",
-          "step_value"
+          "final_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"count_steps\", \"expression\": \"7\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"step_value * count_steps\"}, {\"name\": \"final_number\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"final_number\", \"depends_on\": [\"start\", \"count_steps\", \"step_value\"]}}",
-    "computed_answer_sympy": "{'start': 340, 'count_steps': 7, 'step_value': 10}",
-    "computed_answer": "{'start': '340', 'count_steps': '7', 'step_value': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"count_steps\", \"expression\": \"7\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"step_value * count_steps\"}, {\"name\": \"final_number\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_number\"]}}",
+    "computed_answer_sympy": "410",
+    "computed_answer": "410",
+    "computed_answer_fraction": "410",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 340]]\n[[var count_steps = 7]]\n[[var step_value = 10]]\n[[var total_added = step_value * count_steps]]\n[[var final_number = start + total_added]]\n[[question final_number = ['start', 'count_steps', 'step_value']]]",
+    "repair_note": "answer variable set to 'final_number' (source format: directive)"
   },
   {
     "statement": "Start at the number 300. Skip-count by 10s until you reach a number greater than 400. What is that number?",
@@ -342,7 +349,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Skip-count by 5s starting at 235. What is the number in the 10th position of the counting sequence?",
@@ -378,11 +387,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Skip-count by 10s starting at 250. What is the number you land on after counting exactly 4 times?",
-    "new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+    "new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question result = ['final_answer']]]",
     "answer": "290",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -402,7 +413,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+    "symbolic_struct_source": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question result = ['final_answer']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -428,29 +439,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_answer",
+        "target": "result",
         "depends_on": [
-          "start",
-          "count_steps",
-          "step_value"
+          "final_answer"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"250\"}, {\"name\": \"count_steps\", \"expression\": \"4\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"count_steps * step_value\"}, {\"name\": \"final_answer\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"final_answer\", \"depends_on\": [\"start\", \"count_steps\", \"step_value\"]}}",
-    "computed_answer_sympy": "{'start': 250, 'count_steps': 4, 'step_value': 10}",
-    "computed_answer": "{'start': '250', 'count_steps': '4', 'step_value': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"250\"}, {\"name\": \"count_steps\", \"expression\": \"4\"}, {\"name\": \"step_value\", \"expression\": \"10\"}, {\"name\": \"total_added\", \"expression\": \"count_steps * step_value\"}, {\"name\": \"final_answer\", \"expression\": \"start + total_added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_answer\"]}}",
+    "computed_answer_sympy": "290",
+    "computed_answer": "290",
+    "computed_answer_fraction": "290",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 250]]\n[[var count_steps = 4]]\n[[var step_value = 10]]\n[[var total_added = count_steps * step_value]]\n[[var final_answer = start + total_added]]\n[[question final_answer = ['start', 'count_steps', 'step_value']]]",
+    "repair_note": "answer variable set to 'final_answer' (source format: directive)"
   },
   {
     "statement": "Skip-count by 5s starting from 0. What is the number in the 20th position of this counting sequence?",
-    "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+    "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['result']]]",
     "answer": "100",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -471,7 +482,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+    "symbolic_struct_source": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -491,26 +502,27 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "step",
-          "count"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"20\"}, {\"name\": \"result\", \"expression\": \"step * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"step\", \"count\"]}}",
-    "computed_answer_sympy": "{'step': 5, 'count': 20}",
-    "computed_answer": "{'step': '5', 'count': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"20\"}, {\"name\": \"result\", \"expression\": \"step * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "100",
+    "computed_answer": "100",
+    "computed_answer_fraction": "100",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Start at the number 200. Count forward by 50s three times. What is the final number you land on?",
-    "new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+    "new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['result']]]",
     "answer": "350",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -530,7 +542,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+    "symbolic_struct_source": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -554,23 +566,23 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "step",
-          "count"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"200\"}, {\"name\": \"step\", \"expression\": \"50\"}, {\"name\": \"count\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"start + (step * count)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"step\", \"count\"]}}",
-    "computed_answer_sympy": "{'start': 200, 'step': 50, 'count': 3}",
-    "computed_answer": "{'start': '200', 'step': '50', 'count': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"200\"}, {\"name\": \"step\", \"expression\": \"50\"}, {\"name\": \"count\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"start + (step * count)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "350",
+    "computed_answer": "350",
+    "computed_answer_fraction": "350",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 200]]\n[[var step = 50]]\n[[var count = 3]]\n[[var result = start + (step * count)]]\n[[question result = ['start', 'step', 'count']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Start at the number 100. Skip-count by 5s until you reach 300. How many numbers did you count in total, including the starting number?",
@@ -606,6 +618,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

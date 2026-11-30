@@ -35,11 +35,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scuba diver starts at an elevation of -42 feet relative to sea level. The diver then ascends to an elevation of 18 feet above sea level. How many feet did the diver travel in total?",
-    "new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
+    "new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question result = ['distance']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -60,23 +62,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: distance",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question result = ['distance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "-42"
+        },
+        {
+          "name": "end",
+          "expression": "18"
+        },
+        {
+          "name": "distance",
+          "expression": "end - start"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "distance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"-42\"}, {\"name\": \"end\", \"expression\": \"18\"}, {\"name\": \"distance\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
     "statement": "A diver starts at an elevation of -12 meters below sea level. The diver then ascends to a position that is 8 meters higher than the starting point. What is the diver's final elevation in meters?",
-    "new_symbolic_struct": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
+    "new_symbolic_struct": "[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question result = ['final_elevation']]]",
     "answer": "-4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -96,7 +122,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
+    "symbolic_struct_source": "[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question result = ['final_elevation']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -114,24 +140,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_elevation",
+        "target": "result",
         "depends_on": [
-          "start_elevation",
-          "ascent_amount"
+          "final_elevation"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_elevation\", \"expression\": \"-12\"}, {\"name\": \"ascent_amount\", \"expression\": \"8\"}, {\"name\": \"final_elevation\", \"expression\": \"start_elevation + ascent_amount\"}], \"equations\": [], \"question\": {\"target\": \"final_elevation\", \"depends_on\": [\"start_elevation\", \"ascent_amount\"]}}",
-    "computed_answer_sympy": "{'start_elevation': -12, 'ascent_amount': 8}",
-    "computed_answer": "{'start_elevation': '-12', 'ascent_amount': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_elevation\", \"expression\": \"-12\"}, {\"name\": \"ascent_amount\", \"expression\": \"8\"}, {\"name\": \"final_elevation\", \"expression\": \"start_elevation + ascent_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_elevation\"]}}",
+    "computed_answer_sympy": "-4",
+    "computed_answer": "-4",
+    "computed_answer_fraction": "-4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
+    "repair_note": "answer variable set to 'final_elevation' (source format: directive)"
   },
   {
     "statement": "A submarine is at an elevation of -120 meters below sea level. It descends another 45 meters and then ascends 65 meters. What is the submarine's final elevation in meters?",
@@ -195,11 +222,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scuba diver is at a depth of -18 meters relative to sea level. She descends another 5.5 meters and then ascends 12.25 meters. What is her final depth relative to sea level?",
-    "new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
+    "new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question result = ['final_depth']]]",
     "answer": "-11.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -222,7 +251,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
+    "symbolic_struct_source": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question result = ['final_depth']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -244,29 +273,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_depth",
+        "target": "result",
         "depends_on": [
-          "start_depth",
-          "descent",
-          "ascent"
+          "final_depth"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_depth\", \"expression\": \"-18\"}, {\"name\": \"descent\", \"expression\": \"-5.5\"}, {\"name\": \"ascent\", \"expression\": \"12.25\"}, {\"name\": \"final_depth\", \"expression\": \"start_depth + descent + ascent\"}], \"equations\": [], \"question\": {\"target\": \"final_depth\", \"depends_on\": [\"start_depth\", \"descent\", \"ascent\"]}}",
-    "computed_answer_sympy": "{'start_depth': -18, 'descent': -11/2, 'ascent': 49/4}",
-    "computed_answer": "{'start_depth': '-18', 'descent': '-11/2', 'ascent': '49/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_depth\", \"expression\": \"-18\"}, {\"name\": \"descent\", \"expression\": \"-5.5\"}, {\"name\": \"ascent\", \"expression\": \"12.25\"}, {\"name\": \"final_depth\", \"expression\": \"start_depth + descent + ascent\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_depth\"]}}",
+    "computed_answer_sympy": "-45/4",
+    "computed_answer": "-11.25",
+    "computed_answer_fraction": "-45/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
+    "repair_note": "answer variable set to 'final_depth' (source format: directive)"
   },
   {
     "statement": "Elena bought a video game for $-15.50$ (representing a debt or credit card charge) and then received a refund of $8.25$. She also spent $4.75$ on extra accessories. What is the total change in her account balance? Express your answer as a decimal.",
-    "new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
+    "new_symbolic_struct": "[[var cost_game = -15.50]]\n[[var refund = 8.25]]\n[[var accessories = 4.75]]\n[[var total_change = cost_game + refund - accessories]]\n[[question result = ['total_change']]]",
     "answer": "-12.0",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -287,7 +316,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
+    "symbolic_struct_source": "[[var cost_game = -15.50]]\n[[var refund = 8.25]]\n[[var accessories = 4.75]]\n[[var total_change = cost_game + refund - accessories]]\n[[question result = ['total_change']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -309,29 +338,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_change",
+        "target": "result",
         "depends_on": [
-          "cost_game",
-          "refund",
-          "accessories"
+          "total_change"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_game\", \"expression\": \"-15.50\"}, {\"name\": \"refund\", \"expression\": \"8.25\"}, {\"name\": \"accessories\", \"expression\": \"4.75\"}, {\"name\": \"total_change\", \"expression\": \"cost_game + refund - accessories\"}], \"equations\": [], \"question\": {\"target\": \"total_change\", \"depends_on\": [\"cost_game\", \"refund\", \"accessories\"]}}",
-    "computed_answer_sympy": "{'cost_game': -31/2, 'refund': 33/4, 'accessories': 19/4}",
-    "computed_answer": "{'cost_game': '-31/2', 'refund': '33/4', 'accessories': '19/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_game\", \"expression\": \"-15.50\"}, {\"name\": \"refund\", \"expression\": \"8.25\"}, {\"name\": \"accessories\", \"expression\": \"4.75\"}, {\"name\": \"total_change\", \"expression\": \"cost_game + refund - accessories\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_change\"]}}",
+    "computed_answer_sympy": "-12",
+    "computed_answer": "-12",
+    "computed_answer_fraction": "-12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
+    "repair_note": "answer variable set to 'total_change' (source format: directive)"
   },
   {
     "statement": "A scuba diver starts at a depth of -12 meters relative to sea level. She then descends another 5 meters and ascends 3 meters. Finally, she dives down an additional 8 meters. What is her final position in meters relative to sea level?",
-    "new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
+    "new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question result = ['final_position']]]",
     "answer": "-22",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -352,7 +381,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
+    "symbolic_struct_source": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question result = ['final_position']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -382,26 +411,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_position",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step1",
-          "step2",
-          "step3"
+          "final_position"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"-12\"}, {\"name\": \"step1\", \"expression\": \"-5\"}, {\"name\": \"step2\", \"expression\": \"3\"}, {\"name\": \"step3\", \"expression\": \"-8\"}, {\"name\": \"total_change\", \"expression\": \"step1 + step2 + step3\"}, {\"name\": \"final_position\", \"expression\": \"start + total_change\"}], \"equations\": [], \"question\": {\"target\": \"final_position\", \"depends_on\": [\"start\", \"step1\", \"step2\", \"step3\"]}}",
-    "computed_answer_sympy": "{'start': -12, 'step1': -5, 'step2': 3, 'step3': -8}",
-    "computed_answer": "{'start': '-12', 'step1': '-5', 'step2': '3', 'step3': '-8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"-12\"}, {\"name\": \"step1\", \"expression\": \"-5\"}, {\"name\": \"step2\", \"expression\": \"3\"}, {\"name\": \"step3\", \"expression\": \"-8\"}, {\"name\": \"total_change\", \"expression\": \"step1 + step2 + step3\"}, {\"name\": \"final_position\", \"expression\": \"start + total_change\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_position\"]}}",
+    "computed_answer_sympy": "-22",
+    "computed_answer": "-22",
+    "computed_answer_fraction": "-22",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
+    "repair_note": "answer variable set to 'final_position' (source format: directive)"
   },
   {
     "statement": "A scuba diver starts at a depth of -12 feet below sea level. The diver then descends 4.5 feet and subsequently ascends 3.75 feet. What is the diver's final position relative to sea level?",
@@ -440,7 +468,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 20 more meters to reach the surface. What is her final position relative to sea level?",
@@ -518,11 +548,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scuba diver is at an elevation of -120 feet relative to sea level. The diver then ascends 45 feet and descends 67.5 feet. What is the diver's final elevation in feet?",
-    "new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
+    "new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question result = ['end']]]",
     "answer": "-142.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -542,7 +574,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
+    "symbolic_struct_source": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question result = ['end']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -564,25 +596,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "end",
+        "target": "result",
         "depends_on": [
-          "start",
-          "up",
-          "down"
+          "end"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"-120\"}, {\"name\": \"up\", \"expression\": \"45\"}, {\"name\": \"down\", \"expression\": \"67.5\"}, {\"name\": \"end\", \"expression\": \"start + up - down\"}], \"equations\": [], \"question\": {\"target\": \"end\", \"depends_on\": [\"start\", \"up\", \"down\"]}}",
-    "computed_answer_sympy": "{'start': -120, 'up': 45, 'down': 135/2}",
-    "computed_answer": "{'start': '-120', 'up': '45', 'down': '135/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"-120\"}, {\"name\": \"up\", \"expression\": \"45\"}, {\"name\": \"down\", \"expression\": \"67.5\"}, {\"name\": \"end\", \"expression\": \"start + up - down\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end\"]}}",
+    "computed_answer_sympy": "-285/2",
+    "computed_answer": "-142.5",
+    "computed_answer_fraction": "-285/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
+    "repair_note": "answer variable set to 'end' (source format: directive)"
   },
   {
     "statement": "A scuba diver is currently at an elevation of -180 feet relative to sea level. The diver then descends another 25 feet and subsequently ascends 42 feet. What is the diver's final elevation relative to sea level?",
@@ -619,6 +651,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

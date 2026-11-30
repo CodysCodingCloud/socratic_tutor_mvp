@@ -56,7 +56,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression (12 + 8) × 3 - 5.",
@@ -92,7 +94,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the numerical expression using the correct order of operations: 2 × (5 + 3) - 4.",
@@ -152,7 +156,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the numerical expression: (12 + 5) × 3 - 8.",
@@ -212,11 +218,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression 3 + (12 - 4) * 2. First, identify the operations inside the parentheses, then perform multiplication, and finally addition to find the result.",
-    "new_symbolic_struct": "[[var part1 = 12 - 4]][[var part2 = part1 * 2]][[var answer = 3 + part2]]",
+    "new_symbolic_struct": "[[var part1 = 12 - 4]]\n[[var part2 = part1 * 2]]\n[[var answer = 3 + part2]]\n[[question result = ['answer']]]",
     "answer": "19",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -237,19 +245,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 12 - 4]][[var part2 = part1 * 2]][[var answer = 3 + part2]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var part1 = 12 - 4]]\n[[var part2 = part1 * 2]]\n[[var answer = 3 + part2]]\n[[question result = ['answer']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "12 - 4"
+        },
+        {
+          "name": "part2",
+          "expression": "part1 * 2"
+        },
+        {
+          "name": "answer",
+          "expression": "3 + part2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "answer"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"12 - 4\"}, {\"name\": \"part2\", \"expression\": \"part1 * 2\"}, {\"name\": \"answer\", \"expression\": \"3 + part2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "19",
+    "computed_answer": "19",
+    "computed_answer_fraction": "19",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 12 - 4]][[var part2 = part1 * 2]][[var answer = 3 + part2]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)"
   },
   {
     "statement": "Evaluate the numerical expression: 12 + (8 - 3) x 4.",
@@ -286,11 +318,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression by adding 12 to the product of 3 and 4, then subtracting that sum from 50.",
-    "new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]",
+    "new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]\n[[question result = ['final_result']]]",
     "answer": "26",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -310,23 +344,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]\n[[question result = ['final_result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "part1",
+          "expression": "3 * 4"
+        },
+        {
+          "name": "sum_val",
+          "expression": "part1 + 12"
+        },
+        {
+          "name": "final_result",
+          "expression": "50 - sum_val"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "final_result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"3 * 4\"}, {\"name\": \"sum_val\", \"expression\": \"part1 + 12\"}, {\"name\": \"final_result\", \"expression\": \"50 - sum_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_result\"]}}",
+    "computed_answer_sympy": "26",
+    "computed_answer": "26",
+    "computed_answer_fraction": "26",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var sum_val = part1 + 12]]\n[[var final_result = 50 - sum_val]]",
+    "repair_note": "answer variable set to 'final_result' (source format: directive)"
   },
   {
     "statement": "Evaluate the expression: [ ( -8 + 3 ) × 4 ]. Show your steps by first calculating the value inside the parentheses, then multiplying the result by 4.",
-    "new_symbolic_struct": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
+    "new_symbolic_struct": "[[var step1 = -8 + 3]]\n[[var final_expr = step1 * 4]]\n[[question result = ['final_expr']]]",
     "answer": "-20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -347,7 +405,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
+    "symbolic_struct_source": "[[var step1 = -8 + 3]]\n[[var final_expr = step1 * 4]]\n[[question result = ['final_expr']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -361,23 +419,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_expr",
+        "target": "result",
         "depends_on": [
-          "step1"
+          "final_expr"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step1\", \"expression\": \"-8 + 3\"}, {\"name\": \"final_expr\", \"expression\": \"step1 * 4\"}], \"equations\": [], \"question\": {\"target\": \"final_expr\", \"depends_on\": [\"step1\"]}}",
-    "computed_answer_sympy": "-5",
-    "computed_answer": "-5",
-    "computed_answer_fraction": "-5",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source -20, computed -5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step1\", \"expression\": \"-8 + 3\"}, {\"name\": \"final_expr\", \"expression\": \"step1 * 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_expr\"]}}",
+    "computed_answer_sympy": "-20",
+    "computed_answer": "-20",
+    "computed_answer_fraction": "-20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
+    "repair_note": "answer variable set to 'final_expr' (source format: directive)"
   },
   {
     "statement": "Evaluate the expression (12 + 4) × 3 - 5. Use parentheses to group the addition first, then multiply by 3, and finally subtract 5.",
@@ -436,7 +496,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression by following the order of operations: first multiply 4 by 2, then subtract that result from 15, and finally add 3. Write your final answer as a whole number.\n\nThe expression is: 15 - (4 * 2) + 3",
@@ -496,11 +558,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression by adding parentheses to group the multiplication before the addition: (2 × 3) + 4.",
-    "new_symbolic_struct": "[[var term1 = 2 * 3]][[var result = term1 + 4]][[question result]]",
+    "new_symbolic_struct": "[[var term1 = 2 * 3]]\n[[var result = term1 + 4]]\n[[question result = ['result']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -520,18 +584,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var term1 = 2 * 3]][[var result = term1 + 4]][[question result]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: result",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var term1 = 2 * 3]]\n[[var result = term1 + 4]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "term1",
+          "expression": "2 * 3"
+        },
+        {
+          "name": "result",
+          "expression": "term1 + 4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"term1\", \"expression\": \"2 * 3\"}, {\"name\": \"result\", \"expression\": \"term1 + 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var term1 = 2 * 3]][[var result = term1 + 4]][[question result]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Find the number that makes 10 when added to 3. Record your answer with an equation.",
-    "new_symbolic_struct": "[[var given_number = 3]]\n[[var target_sum = 10]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['given_number', 'target_sum']]]",
+    "new_symbolic_struct": "[[var given_number = 3]]\n[[var target_sum = 10]]\n[[var missing_addend = target_sum - given_number]]\n[[question result = ['missing_addend']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-300-0",
+    "original_new_symbolic_struct": "[[var given_number = 3]]\n[[var target_sum = 10]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['given_number', 'target_sum']]]",
+    "repair_note": "answer variable set to 'missing_addend' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var given_number = 3]]\n[[var target_sum = 10]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['given_number', 'target_sum']]]",
+    "symbolic_struct_source": "[[var given_number = 3]]\n[[var target_sum = 10]]\n[[var missing_addend = target_sum - given_number]]\n[[question result = ['missing_addend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "missing_addend",
+        "target": "result",
         "depends_on": [
-          "given_number",
-          "target_sum"
+          "missing_addend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"3\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"missing_addend\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"missing_addend\", \"depends_on\": [\"given_number\", \"target_sum\"]}}",
-    "computed_answer_sympy": "{'given_number': 3, 'target_sum': 10}",
-    "computed_answer": "{'given_number': '3', 'target_sum': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"3\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"missing_addend\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing_addend\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 7. If you have 7 apples and need 10 apples in total, how many more apples do you need?",
-    "new_symbolic_struct": "[[var given_number = 7]]\n[[var target_sum = 10]]\n[[var missing_number = target_sum - given_number]]\n[[question missing_number = ['given_number', 'target_sum']]]",
+    "new_symbolic_struct": "[[var given_number = 7]]\n[[var target_sum = 10]]\n[[var missing_number = target_sum - given_number]]\n[[question result = ['missing_number']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-301-0",
+    "original_new_symbolic_struct": "[[var given_number = 7]]\n[[var target_sum = 10]]\n[[var missing_number = target_sum - given_number]]\n[[question missing_number = ['given_number', 'target_sum']]]",
+    "repair_note": "answer variable set to 'missing_number' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var given_number = 7]]\n[[var target_sum = 10]]\n[[var missing_number = target_sum - given_number]]\n[[question missing_number = ['given_number', 'target_sum']]]",
+    "symbolic_struct_source": "[[var given_number = 7]]\n[[var target_sum = 10]]\n[[var missing_number = target_sum - given_number]]\n[[question result = ['missing_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -99,20 +102,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "missing_number",
+        "target": "result",
         "depends_on": [
-          "given_number",
-          "target_sum"
+          "missing_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"7\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"missing_number\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"missing_number\", \"depends_on\": [\"given_number\", \"target_sum\"]}}",
-    "computed_answer_sympy": "{'given_number': 7, 'target_sum': 10}",
-    "computed_answer": "{'given_number': '7', 'target_sum': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"7\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"missing_number\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing_number\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -134,6 +136,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -190,6 +194,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -227,6 +233,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -273,7 +281,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 6. If you use a drawing, show how many more blocks you need to add to 6 blocks to make a total of 10 blocks.",
-    "new_symbolic_struct": "[[var target = 10]][[var given = 6]][[var missing = target - given]][[question missing = ['target', 'given']]]",
+    "new_symbolic_struct": "[[var target = 10]]\n[[var given = 6]]\n[[var missing = target - given]]\n[[question result = ['missing']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -287,6 +295,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-305-0",
+    "original_new_symbolic_struct": "[[var target = 10]][[var given = 6]][[var missing = target - given]][[question missing = ['target', 'given']]]",
+    "repair_note": "answer variable set to 'missing' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -294,7 +304,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target = 10]][[var given = 6]][[var missing = target - given]][[question missing = ['target', 'given']]]",
+    "symbolic_struct_source": "[[var target = 10]]\n[[var given = 6]]\n[[var missing = target - given]]\n[[question result = ['missing']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -312,20 +322,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "missing",
+        "target": "result",
         "depends_on": [
-          "target",
-          "given"
+          "missing"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target\", \"expression\": \"10\"}, {\"name\": \"given\", \"expression\": \"6\"}, {\"name\": \"missing\", \"expression\": \"target - given\"}], \"equations\": [], \"question\": {\"target\": \"missing\", \"depends_on\": [\"target\", \"given\"]}}",
-    "computed_answer_sympy": "{'target': 10, 'given': 6}",
-    "computed_answer": "{'target': '10', 'given': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target\", \"expression\": \"10\"}, {\"name\": \"given\", \"expression\": \"6\"}, {\"name\": \"missing\", \"expression\": \"target - given\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -347,6 +356,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -393,7 +404,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 6. Record your answer with an equation.",
-    "new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown = target_sum - given_number]]\n[[question unknown = ['given_number', 'target_sum']]]",
+    "new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown = target_sum - given_number]]\n[[question result = ['unknown']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -406,6 +417,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-307-0",
+    "original_new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown = target_sum - given_number]]\n[[question unknown = ['given_number', 'target_sum']]]",
+    "repair_note": "answer variable set to 'unknown' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -413,7 +426,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown = target_sum - given_number]]\n[[question unknown = ['given_number', 'target_sum']]]",
+    "symbolic_struct_source": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown = target_sum - given_number]]\n[[question result = ['unknown']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -431,20 +444,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "unknown",
+        "target": "result",
         "depends_on": [
-          "given_number",
-          "target_sum"
+          "unknown"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"6\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"unknown\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"unknown\", \"depends_on\": [\"given_number\", \"target_sum\"]}}",
-    "computed_answer_sympy": "{'given_number': 6, 'target_sum': 10}",
-    "computed_answer": "{'given_number': '6', 'target_sum': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"6\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"unknown\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unknown\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -452,7 +464,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 6. Record your answer with an equation.",
-    "new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown_number = target_sum - given_number]]\n[[question unknown_number = ['given_number', 'target_sum']]]",
+    "new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown_number = target_sum - given_number]]\n[[question result = ['unknown_number']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -466,6 +478,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-308-0",
+    "original_new_symbolic_struct": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown_number = target_sum - given_number]]\n[[question unknown_number = ['given_number', 'target_sum']]]",
+    "repair_note": "answer variable set to 'unknown_number' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -473,7 +487,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown_number = target_sum - given_number]]\n[[question unknown_number = ['given_number', 'target_sum']]]",
+    "symbolic_struct_source": "[[var given_number = 6]]\n[[var target_sum = 10]]\n[[var unknown_number = target_sum - given_number]]\n[[question result = ['unknown_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -491,20 +505,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "unknown_number",
+        "target": "result",
         "depends_on": [
-          "given_number",
-          "target_sum"
+          "unknown_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"6\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"unknown_number\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"unknown_number\", \"depends_on\": [\"given_number\", \"target_sum\"]}}",
-    "computed_answer_sympy": "{'given_number': 6, 'target_sum': 10}",
-    "computed_answer": "{'given_number': '6', 'target_sum': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"given_number\", \"expression\": \"6\"}, {\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"unknown_number\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unknown_number\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -512,7 +525,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 3.",
-    "new_symbolic_struct": "[[var target_sum = 10]]\n[[var given_number = 3]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['target_sum', 'given_number']]]",
+    "new_symbolic_struct": "[[var target_sum = 10]]\n[[var given_number = 3]]\n[[var missing_addend = target_sum - given_number]]\n[[question result = ['missing_addend']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -526,6 +539,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-309-0",
+    "original_new_symbolic_struct": "[[var target_sum = 10]]\n[[var given_number = 3]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['target_sum', 'given_number']]]",
+    "repair_note": "answer variable set to 'missing_addend' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -533,7 +548,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target_sum = 10]]\n[[var given_number = 3]]\n[[var missing_addend = target_sum - given_number]]\n[[question missing_addend = ['target_sum', 'given_number']]]",
+    "symbolic_struct_source": "[[var target_sum = 10]]\n[[var given_number = 3]]\n[[var missing_addend = target_sum - given_number]]\n[[question result = ['missing_addend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -551,20 +566,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "missing_addend",
+        "target": "result",
         "depends_on": [
-          "target_sum",
-          "given_number"
+          "missing_addend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"given_number\", \"expression\": \"3\"}, {\"name\": \"missing_addend\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"missing_addend\", \"depends_on\": [\"target_sum\", \"given_number\"]}}",
-    "computed_answer_sympy": "{'target_sum': 10, 'given_number': 3}",
-    "computed_answer": "{'target_sum': '10', 'given_number': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"given_number\", \"expression\": \"3\"}, {\"name\": \"missing_addend\", \"expression\": \"target_sum - given_number\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing_addend\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -572,7 +586,7 @@
   },
   {
     "statement": "For any number from 1 to 9, find the number that makes 10 when added to the given number.",
-    "new_symbolic_struct": "[[var x = 3]]\n[[var y = 10 - x]]\n[[question ans = ['x', 'y']]]",
+    "new_symbolic_struct": "[[var x = 3]]\n[[var y = 10 - x]]\n[[question result = ['y']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -585,6 +599,8 @@
     "standard": "K.OA.A.4",
     "tag": "socratic original problem",
     "id": "K.OA.A.4-310-0",
+    "original_new_symbolic_struct": "[[var x = 3]]\n[[var y = 10 - x]]\n[[question ans = ['x', 'y']]]",
+    "repair_note": "answer variable set to 'y' (source format: directive)",
     "standard_full": "K.OA.A.4",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -592,7 +608,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 3]]\n[[var y = 10 - x]]\n[[question ans = ['x', 'y']]]",
+    "symbolic_struct_source": "[[var x = 3]]\n[[var y = 10 - x]]\n[[question result = ['y']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -606,20 +622,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "ans",
+        "target": "result",
         "depends_on": [
-          "x",
           "y"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y\", \"expression\": \"10 - x\"}], \"equations\": [], \"question\": {\"target\": \"ans\", \"depends_on\": [\"x\", \"y\"]}}",
-    "computed_answer_sympy": "{'x': 3, 'y': 7}",
-    "computed_answer": "{'x': '3', 'y': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y\", \"expression\": \"10 - x\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -1,7 +1,7 @@
 [
   {
     "statement": "A chef needs to convert 4 liters of soup into milliliters for a recipe. Since there are 1,000 milliliters in 1 liter, how many total milliliters of soup does the chef have?",
-    "new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+    "new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question result = ['total_ml']]]",
     "answer": "4000",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-300-0",
+    "original_new_symbolic_struct": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+    "repair_note": "answer variable set to 'total_ml' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question total_ml = ['liters', 'conversion_factor']]]",
+    "symbolic_struct_source": "[[var liters = 4]]\n[[var conversion_factor = 1000]]\n[[var total_ml = liters * conversion_factor]]\n[[question result = ['total_ml']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_ml",
+        "target": "result",
         "depends_on": [
-          "liters",
-          "conversion_factor"
+          "total_ml"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"liters\", \"expression\": \"4\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"total_ml\", \"expression\": \"liters * conversion_factor\"}], \"equations\": [], \"question\": {\"target\": \"total_ml\", \"depends_on\": [\"liters\", \"conversion_factor\"]}}",
-    "computed_answer_sympy": "{'liters': 4, 'conversion_factor': 1000}",
-    "computed_answer": "{'liters': '4', 'conversion_factor': '1000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"liters\", \"expression\": \"4\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"total_ml\", \"expression\": \"liters * conversion_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_ml\"]}}",
+    "computed_answer_sympy": "4000",
+    "computed_answer": "4000",
+    "computed_answer_fraction": "4000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "A runner plans to run a total of 15 kilometers for the week. She has already run 4,500 meters on Monday and 3,200 meters on Tuesday. How many more meters does she need to run to reach her goal of 15 kilometers?",
-    "new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+    "new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question result = ['needed']]]",
     "answer": "7300",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-301-0",
+    "original_new_symbolic_struct": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+    "repair_note": "answer variable set to 'needed' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question needed = ['goal_meters', 'mon_meters', 'tue_meters']]]",
+    "symbolic_struct_source": "[[var goal_km = 15]]\n[[var goal_meters = goal_km * 1000]]\n[[var mon_meters = 4500]]\n[[var tue_meters = 3200]]\n[[var total_run = mon_meters + tue_meters]]\n[[var needed = goal_meters - total_run]]\n[[question result = ['needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -111,21 +114,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "needed",
+        "target": "result",
         "depends_on": [
-          "goal_meters",
-          "mon_meters",
-          "tue_meters"
+          "needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"goal_km\", \"expression\": \"15\"}, {\"name\": \"goal_meters\", \"expression\": \"goal_km * 1000\"}, {\"name\": \"mon_meters\", \"expression\": \"4500\"}, {\"name\": \"tue_meters\", \"expression\": \"3200\"}, {\"name\": \"total_run\", \"expression\": \"mon_meters + tue_meters\"}, {\"name\": \"needed\", \"expression\": \"goal_meters - total_run\"}], \"equations\": [], \"question\": {\"target\": \"needed\", \"depends_on\": [\"goal_meters\", \"mon_meters\", \"tue_meters\"]}}",
-    "computed_answer_sympy": "{'goal_meters': 15000, 'mon_meters': 4500, 'tue_meters': 3200}",
-    "computed_answer": "{'goal_meters': '15000', 'mon_meters': '4500', 'tue_meters': '3200'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"goal_km\", \"expression\": \"15\"}, {\"name\": \"goal_meters\", \"expression\": \"goal_km * 1000\"}, {\"name\": \"mon_meters\", \"expression\": \"4500\"}, {\"name\": \"tue_meters\", \"expression\": \"3200\"}, {\"name\": \"total_run\", \"expression\": \"mon_meters + tue_meters\"}, {\"name\": \"needed\", \"expression\": \"goal_meters - total_run\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed\"]}}",
+    "computed_answer_sympy": "7300",
+    "computed_answer": "7300",
+    "computed_answer_fraction": "7300",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -133,7 +134,7 @@
   },
   {
     "statement": "A recipe calls for 2 cups of flour. If you want to make half of the recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
-    "new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
+    "new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question result = ['needed_cups']]]",
     "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -147,6 +148,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-302-0",
+    "original_new_symbolic_struct": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
+    "repair_note": "answer variable set to 'needed_cups' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -154,15 +157,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question needed_cups]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: needed_cups",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var full_cups = 2]]\n[[var fraction_needed = 0.5]]\n[[var needed_cups = full_cups * fraction_needed]]\n[[question result = ['needed_cups']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "full_cups",
+          "expression": "2"
+        },
+        {
+          "name": "fraction_needed",
+          "expression": "0.5"
+        },
+        {
+          "name": "needed_cups",
+          "expression": "full_cups * fraction_needed"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "needed_cups"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"full_cups\", \"expression\": \"2\"}, {\"name\": \"fraction_needed\", \"expression\": \"0.5\"}, {\"name\": \"needed_cups\", \"expression\": \"full_cups * fraction_needed\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_cups\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -170,7 +195,7 @@
   },
   {
     "statement": "A recipe calls for 4 cups of milk. You want to make a smaller batch that uses half as much milk. If you then need to add an additional 0.5 cup of milk to account for evaporation, how many total cups of milk do you need? First convert the initial amount needed from cups to fluid ounces (1 cup = 8 fluid ounces), calculate the reduced amount in cups, convert that back to fluid ounces if necessary or keep in cups, and then add the extra amount. Express your final answer in cups.",
-    "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+    "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question result = ['total_cups']]]",
     "answer": "2.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -184,6 +209,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-303-0",
+    "original_new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+    "repair_note": "answer variable set to 'total_cups' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -191,7 +218,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question total_cups = ['original_cups', 'reduction_factor', 'evaporation_addition']]]",
+    "symbolic_struct_source": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question result = ['total_cups']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -217,29 +244,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_cups",
+        "target": "result",
         "depends_on": [
-          "original_cups",
-          "reduction_factor",
-          "evaporation_addition"
+          "total_cups"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_cups\", \"expression\": \"4\"}, {\"name\": \"reduction_factor\", \"expression\": \"0.5\"}, {\"name\": \"reduced_cups\", \"expression\": \"original_cups * reduction_factor\"}, {\"name\": \"evaporation_addition\", \"expression\": \"0.5\"}, {\"name\": \"total_cups\", \"expression\": \"reduced_cups + evaporation_addition\"}], \"equations\": [], \"question\": {\"target\": \"total_cups\", \"depends_on\": [\"original_cups\", \"reduction_factor\", \"evaporation_addition\"]}}",
-    "computed_answer_sympy": "{'original_cups': 4, 'reduction_factor': 1/2, 'evaporation_addition': 1/2}",
-    "computed_answer": "{'original_cups': '4', 'reduction_factor': '1/2', 'evaporation_addition': '1/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_cups\", \"expression\": \"4\"}, {\"name\": \"reduction_factor\", \"expression\": \"0.5\"}, {\"name\": \"reduced_cups\", \"expression\": \"original_cups * reduction_factor\"}, {\"name\": \"evaporation_addition\", \"expression\": \"0.5\"}, {\"name\": \"total_cups\", \"expression\": \"reduced_cups + evaporation_addition\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cups\"]}}",
+    "computed_answer_sympy": "5/2",
+    "computed_answer": "2.5",
+    "computed_answer_fraction": "5/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A recipe calls for 3/4 cup of sugar. If you want to double the recipe, how many cups of sugar will you need? Express your answer as a mixed number.",
-    "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
+    "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]\n[[question result = ['final_amount']]]",
     "answer": "6/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -254,6 +279,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-304-0",
+    "original_new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
+    "repair_note": "answer variable set to 'final_amount' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -261,15 +288,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]\n[[question result = ['final_amount']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_amount",
+          "expression": "3/4"
+        },
+        {
+          "name": "multiplier",
+          "expression": "2"
+        },
+        {
+          "name": "final_amount",
+          "expression": "initial_amount * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "final_amount"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"final_amount\", \"expression\": \"initial_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_amount\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "3/2",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -290,6 +339,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -313,7 +364,7 @@
   },
   {
     "statement": "A recipe requires 3/4 cup of flour. You want to make half of this recipe. How many cups of flour do you need? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
+    "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]\n[[question result = ['new_amount']]]",
     "answer": "3/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -328,6 +379,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-306-0",
+    "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
+    "repair_note": "answer variable set to 'new_amount' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -335,15 +388,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var original_amount = 3/4]]\n[[var factor = 1/2]]\n[[var new_amount = original_amount * factor]]\n[[question result = ['new_amount']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_amount",
+          "expression": "3/4"
+        },
+        {
+          "name": "factor",
+          "expression": "1/2"
+        },
+        {
+          "name": "new_amount",
+          "expression": "original_amount * factor"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "new_amount"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_amount\", \"expression\": \"3/4\"}, {\"name\": \"factor\", \"expression\": \"1/2\"}, {\"name\": \"new_amount\", \"expression\": \"original_amount * factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"new_amount\"]}}",
+    "computed_answer_sympy": "3/8",
+    "computed_answer": "3/8",
+    "computed_answer_fraction": "3/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -351,7 +426,7 @@
   },
   {
     "statement": "A recipe for baking cookies calls for 3/4 cup of chocolate chips. If you want to make twice as many cookies, how many cups of chocolate chips will you need? Express your answer as a fraction in simplest form.",
-    "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
+    "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question result = ['total_amount']]]",
     "answer": "6/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -366,6 +441,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-307-0",
+    "original_new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
+    "repair_note": "answer variable set to 'total_amount' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -373,15 +450,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question total_amount]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: total_amount",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question result = ['total_amount']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_amount",
+          "expression": "3/4"
+        },
+        {
+          "name": "multiplier",
+          "expression": "2"
+        },
+        {
+          "name": "total_amount",
+          "expression": "original_amount * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_amount"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_amount\", \"expression\": \"original_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_amount\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "3/2",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -402,6 +501,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -439,6 +540,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -462,7 +565,7 @@
   },
   {
     "statement": "A recipe for apple pie requires 2 and 1/4 cups of flour. You want to make 3 batches of this pie. If each cup of flour weighs 120 grams, how many total grams of flour will you need? First, convert the mixed number to an improper fraction or decimal, then multiply by the number of batches, and finally convert the total cups to grams.",
-    "new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+    "new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question result = ['total_grams']]]",
     "answer": "810",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -477,6 +580,8 @@
     "standard": "5.MD.A.1",
     "tag": "socratic original problem",
     "id": "5.MD.A.1-310-0",
+    "original_new_symbolic_struct": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+    "repair_note": "answer variable set to 'total_grams' (source format: directive)",
     "standard_full": "5.MD.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -484,7 +589,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question total_grams = ['total_cups', 'grams_per_cup']]]",
+    "symbolic_struct_source": "[[var cups_per_batch = 2.25]]\n[[var num_batches = 3]]\n[[var grams_per_cup = 120]]\n[[var total_cups = cups_per_batch * num_batches]]\n[[var total_grams = total_cups * grams_per_cup]]\n[[question result = ['total_grams']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -510,20 +615,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_grams",
+        "target": "result",
         "depends_on": [
-          "total_cups",
-          "grams_per_cup"
+          "total_grams"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cups_per_batch\", \"expression\": \"2.25\"}, {\"name\": \"num_batches\", \"expression\": \"3\"}, {\"name\": \"grams_per_cup\", \"expression\": \"120\"}, {\"name\": \"total_cups\", \"expression\": \"cups_per_batch * num_batches\"}, {\"name\": \"total_grams\", \"expression\": \"total_cups * grams_per_cup\"}], \"equations\": [], \"question\": {\"target\": \"total_grams\", \"depends_on\": [\"total_cups\", \"grams_per_cup\"]}}",
-    "computed_answer_sympy": "{'total_cups': 27/4, 'grams_per_cup': 120}",
-    "computed_answer": "{'total_cups': '27/4', 'grams_per_cup': '120'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cups_per_batch\", \"expression\": \"2.25\"}, {\"name\": \"num_batches\", \"expression\": \"3\"}, {\"name\": \"grams_per_cup\", \"expression\": \"120\"}, {\"name\": \"total_cups\", \"expression\": \"cups_per_batch * num_batches\"}, {\"name\": \"total_grams\", \"expression\": \"total_cups * grams_per_cup\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_grams\"]}}",
+    "computed_answer_sympy": "810",
+    "computed_answer": "810",
+    "computed_answer_fraction": "810",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

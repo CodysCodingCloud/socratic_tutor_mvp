@@ -35,7 +35,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square shape has a total area of 12 square units. If you divide this shape into 4 equal parts, what unit fraction represents the area of one part? Express your answer as a unit fraction.",
@@ -105,7 +107,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into two equal parts by a line down the middle. If the area of the whole rectangle is 1 square unit, what unit fraction represents the area of one of the parts?",
@@ -166,7 +170,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into 8 equal parts. If one part represents a unit fraction of the whole area, what fraction of the whole area is represented by 3 of these parts? Express your answer as a unit fraction if possible, or as a simplified fraction.",
@@ -204,7 +210,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into 4 equal parts. If the area of the whole rectangle is 1, what unit fraction represents the area of one part?",
@@ -267,7 +275,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square piece of paper has an area of 120 square inches. If you cut the paper into 4 equal parts, what unit fraction of the whole paper does each part represent? Express your answer as a fraction.",
@@ -305,7 +315,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square tile has an area of 1 whole unit. If you divide this square tile into 4 equal smaller squares, what fraction of the whole tile does one small square represent? Express your answer as a unit fraction.",
@@ -343,7 +355,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into 8 equal smaller rectangles. One of these smaller rectangles is shaded. If the area of the entire large rectangle is considered to be the whole (1), what unit fraction represents the area of the shaded part?",
@@ -381,7 +395,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square tile has an area of 12 square inches. If you divide this tile into two equal parts, what unit fraction represents the area of one part? (Note: The whole is 1, so express your answer as a unit fraction of the whole tile.",
@@ -419,7 +435,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into 4 equal parts. If the area of one part is $\\frac{1}{4}$ of the whole rectangle, what fraction of the whole rectangle is represented by 2 of these parts?",
@@ -488,11 +506,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is divided into 8 equal parts. If one of these parts is shaded, what unit fraction represents the area of the shaded part compared to the whole rectangle?",
-    "new_symbolic_struct": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question fraction = ['shaded_parts', 'total_parts']]]",
+    "new_symbolic_struct": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question result = ['fraction']]]",
     "answer": "1/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -515,7 +535,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question fraction = ['shaded_parts', 'total_parts']]]",
+    "symbolic_struct_source": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question result = ['fraction']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -533,23 +553,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "fraction",
+        "target": "result",
         "depends_on": [
-          "shaded_parts",
-          "total_parts"
+          "fraction"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"8\"}, {\"name\": \"shaded_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"shaded_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"fraction\", \"depends_on\": [\"shaded_parts\", \"total_parts\"]}}",
-    "computed_answer_sympy": "{'shaded_parts': 1, 'total_parts': 8}",
-    "computed_answer": "{'shaded_parts': '1', 'total_parts': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"8\"}, {\"name\": \"shaded_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"shaded_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction\"]}}",
+    "computed_answer_sympy": "1/8",
+    "computed_answer": "1/8",
+    "computed_answer_fraction": "1/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var total_parts = 8]]\n[[var shaded_parts = 1]]\n[[var fraction = shaded_parts / total_parts]]\n[[question fraction = ['shaded_parts', 'total_parts']]]",
+    "repair_note": "answer variable set to 'fraction' (source format: directive)"
   }
 ]

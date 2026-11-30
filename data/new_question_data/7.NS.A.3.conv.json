@@ -1,7 +1,7 @@
 [
   {
     "statement": "A student owes $12 to a friend and then earns $8.50 from a chore. If she uses this money to pay off part of her debt, what is her remaining debt? Represent the debt as a negative number.",
-    "new_symbolic_struct": "[[var debt = -12]][[var earnings = 8.5]][[var remaining_debt = debt + earnings]][[question remaining_debt = ['debt', 'earnings']]]",
+    "new_symbolic_struct": "[[var debt = -12]]\n[[var earnings = 8.5]]\n[[var remaining_debt = debt + earnings]]\n[[question result = ['remaining_debt']]]",
     "answer": "-3.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -17,6 +17,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-300-0",
+    "original_new_symbolic_struct": "[[var debt = -12]][[var earnings = 8.5]][[var remaining_debt = debt + earnings]][[question remaining_debt = ['debt', 'earnings']]]",
+    "repair_note": "answer variable set to 'remaining_debt' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -24,7 +26,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var debt = -12]][[var earnings = 8.5]][[var remaining_debt = debt + earnings]][[question remaining_debt = ['debt', 'earnings']]]",
+    "symbolic_struct_source": "[[var debt = -12]]\n[[var earnings = 8.5]]\n[[var remaining_debt = debt + earnings]]\n[[question result = ['remaining_debt']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -42,21 +44,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_debt",
+        "target": "result",
         "depends_on": [
-          "debt",
-          "earnings"
+          "remaining_debt"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"debt\", \"expression\": \"-12\"}, {\"name\": \"earnings\", \"expression\": \"8.5\"}, {\"name\": \"remaining_debt\", \"expression\": \"debt + earnings\"}], \"equations\": [], \"question\": {\"target\": \"remaining_debt\", \"depends_on\": [\"debt\", \"earnings\"]}}",
-    "computed_answer_sympy": "{'debt': -12, 'earnings': 17/2}",
-    "computed_answer": "{'debt': '-12', 'earnings': '17/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"debt\", \"expression\": \"-12\"}, {\"name\": \"earnings\", \"expression\": \"8.5\"}, {\"name\": \"remaining_debt\", \"expression\": \"debt + earnings\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_debt\"]}}",
+    "computed_answer_sympy": "-7/2",
+    "computed_answer": "-3.5",
+    "computed_answer_fraction": "-7/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -79,6 +80,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -138,6 +141,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -161,7 +166,7 @@
   },
   {
     "statement": "A bakery uses 3/4 cup of sugar for every batch of cookies. The baker makes 5 batches on Monday and 2 batches on Tuesday. How much total sugar did the baker use?",
-    "new_symbolic_struct": "\n[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question total_sugar = ['batch_monday', 'batches_monday', 'batch_tuesday', 'batches_tuesday']]]",
+    "new_symbolic_struct": "[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question result = ['total_sugar']]]",
     "answer": "5.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -176,6 +181,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-303-0",
+    "original_new_symbolic_struct": "\n[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question total_sugar = ['batch_monday', 'batches_monday', 'batch_tuesday', 'batches_tuesday']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -183,7 +190,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question total_sugar = ['batch_monday', 'batches_monday', 'batch_tuesday', 'batches_tuesday']]]",
+    "symbolic_struct_source": "[[var batch_monday = 3/4]]\n[[var batches_monday = 5]]\n[[var batch_tuesday = 3/4]]\n[[var batches_tuesday = 2]]\n[[var sugar_monday = batch_monday * batches_monday]]\n[[var sugar_tuesday = batch_tuesday * batches_tuesday]]\n[[var total_sugar = sugar_monday + sugar_tuesday]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -217,30 +224,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "batch_monday",
-          "batches_monday",
-          "batch_tuesday",
-          "batches_tuesday"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_monday\", \"expression\": \"3/4\"}, {\"name\": \"batches_monday\", \"expression\": \"5\"}, {\"name\": \"batch_tuesday\", \"expression\": \"3/4\"}, {\"name\": \"batches_tuesday\", \"expression\": \"2\"}, {\"name\": \"sugar_monday\", \"expression\": \"batch_monday * batches_monday\"}, {\"name\": \"sugar_tuesday\", \"expression\": \"batch_tuesday * batches_tuesday\"}, {\"name\": \"total_sugar\", \"expression\": \"sugar_monday + sugar_tuesday\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"batch_monday\", \"batches_monday\", \"batch_tuesday\", \"batches_tuesday\"]}}",
-    "computed_answer_sympy": "{'batch_monday': 3/4, 'batches_monday': 5, 'batch_tuesday': 3/4, 'batches_tuesday': 2}",
-    "computed_answer": "{'batch_monday': '3/4', 'batches_monday': '5', 'batch_tuesday': '3/4', 'batches_tuesday': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_monday\", \"expression\": \"3/4\"}, {\"name\": \"batches_monday\", \"expression\": \"5\"}, {\"name\": \"batch_tuesday\", \"expression\": \"3/4\"}, {\"name\": \"batches_tuesday\", \"expression\": \"2\"}, {\"name\": \"sugar_monday\", \"expression\": \"batch_monday * batches_monday\"}, {\"name\": \"sugar_tuesday\", \"expression\": \"batch_tuesday * batches_tuesday\"}, {\"name\": \"total_sugar\", \"expression\": \"sugar_monday + sugar_tuesday\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "21/4",
+    "computed_answer": "5.25",
+    "computed_answer_fraction": "21/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A school fundraiser collected $145.50 in donations and spent $89.25 on supplies. How much money does the school have left?",
-    "new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question remaining = ['donation', 'expense']]]",
+    "new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question result = ['remaining']]]",
     "answer": "56.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -256,6 +260,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-304-0",
+    "original_new_symbolic_struct": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question remaining = ['donation', 'expense']]]",
+    "repair_note": "answer variable set to 'remaining' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -263,7 +269,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question remaining = ['donation', 'expense']]]",
+    "symbolic_struct_source": "[[var donation = 145.50]]\n[[var expense = 89.25]]\n[[var remaining = donation - expense]]\n[[question result = ['remaining']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -281,28 +287,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining",
+        "target": "result",
         "depends_on": [
-          "donation",
-          "expense"
+          "remaining"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"donation\", \"expression\": \"145.50\"}, {\"name\": \"expense\", \"expression\": \"89.25\"}, {\"name\": \"remaining\", \"expression\": \"donation - expense\"}], \"equations\": [], \"question\": {\"target\": \"remaining\", \"depends_on\": [\"donation\", \"expense\"]}}",
-    "computed_answer_sympy": "{'donation': 291/2, 'expense': 357/4}",
-    "computed_answer": "{'donation': '291/2', 'expense': '357/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"donation\", \"expression\": \"145.50\"}, {\"name\": \"expense\", \"expression\": \"89.25\"}, {\"name\": \"remaining\", \"expression\": \"donation - expense\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining\"]}}",
+    "computed_answer_sympy": "225/4",
+    "computed_answer": "56.25",
+    "computed_answer_fraction": "225/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "Liam needs to calculate his total spending for the week. He bought a video game for -$45.50 (representing a cost), spent $12.75 on snacks, and spent $8.25 on a soda. What is the sum of these three amounts?",
-    "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
+    "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
     "answer": "-24.50",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -319,6 +324,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-305-0",
+    "original_new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
+    "repair_note": "answer variable set to 'total_spending' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -326,7 +333,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
+    "symbolic_struct_source": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -348,29 +355,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_spending",
+        "target": "result",
         "depends_on": [
-          "cost_game",
-          "cost_snacks",
-          "cost_soda"
+          "total_spending"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_game\", \"expression\": \"-45.50\"}, {\"name\": \"cost_snacks\", \"expression\": \"12.75\"}, {\"name\": \"cost_soda\", \"expression\": \"8.25\"}, {\"name\": \"total_spending\", \"expression\": \"cost_game + cost_snacks + cost_soda\"}], \"equations\": [], \"question\": {\"target\": \"total_spending\", \"depends_on\": [\"cost_game\", \"cost_snacks\", \"cost_soda\"]}}",
-    "computed_answer_sympy": "{'cost_game': -91/2, 'cost_snacks': 51/4, 'cost_soda': 33/4}",
-    "computed_answer": "{'cost_game': '-91/2', 'cost_snacks': '51/4', 'cost_soda': '33/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_game\", \"expression\": \"-45.50\"}, {\"name\": \"cost_snacks\", \"expression\": \"12.75\"}, {\"name\": \"cost_soda\", \"expression\": \"8.25\"}, {\"name\": \"total_spending\", \"expression\": \"cost_game + cost_snacks + cost_soda\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_spending\"]}}",
+    "computed_answer_sympy": "-49/2",
+    "computed_answer": "-24.5",
+    "computed_answer_fraction": "-49/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A company has a budget of -$450 for quarterly expenses. They spent $120 on supplies, $85 on travel, and $95 on software subscriptions. What is the company's remaining budget balance after these transactions?",
-    "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
+    "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question result = ['remaining_budget']]]",
     "answer": "-750",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -385,6 +390,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-306-0",
+    "original_new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
+    "repair_note": "answer variable set to 'remaining_budget' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -392,7 +399,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
+    "symbolic_struct_source": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question result = ['remaining_budget']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -422,22 +429,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_budget",
+        "target": "result",
         "depends_on": [
-          "start_budget",
-          "expense_supplies",
-          "expense_travel",
-          "expense_software"
+          "remaining_budget"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_budget\", \"expression\": \"-450\"}, {\"name\": \"expense_supplies\", \"expression\": \"120\"}, {\"name\": \"expense_travel\", \"expression\": \"85\"}, {\"name\": \"expense_software\", \"expression\": \"95\"}, {\"name\": \"total_expenses\", \"expression\": \"expense_supplies + expense_travel + expense_software\"}, {\"name\": \"remaining_budget\", \"expression\": \"start_budget - total_expenses\"}], \"equations\": [], \"question\": {\"target\": \"remaining_budget\", \"depends_on\": [\"start_budget\", \"expense_supplies\", \"expense_travel\", \"expense_software\"]}}",
-    "computed_answer_sympy": "{'start_budget': -450, 'expense_supplies': 120, 'expense_travel': 85, 'expense_software': 95}",
-    "computed_answer": "{'start_budget': '-450', 'expense_supplies': '120', 'expense_travel': '85', 'expense_software': '95'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_budget\", \"expression\": \"-450\"}, {\"name\": \"expense_supplies\", \"expression\": \"120\"}, {\"name\": \"expense_travel\", \"expression\": \"85\"}, {\"name\": \"expense_software\", \"expression\": \"95\"}, {\"name\": \"total_expenses\", \"expression\": \"expense_supplies + expense_travel + expense_software\"}, {\"name\": \"remaining_budget\", \"expression\": \"start_budget - total_expenses\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_budget\"]}}",
+    "computed_answer_sympy": "-750",
+    "computed_answer": "-750",
+    "computed_answer_fraction": "-750",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -445,7 +449,7 @@
   },
   {
     "statement": "A student owes $150 to a friend. The student then receives a gift card worth $45 and deposits it into their bank account, but immediately spends $60 on supplies. Finally, the student pays off $80 of the debt. If we represent money owed as negative values and money possessed as positive values, what is the student's final balance?",
-    "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
+    "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
     "answer": "-245",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -460,6 +464,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-307-0",
+    "original_new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
+    "repair_note": "answer variable set to 'final_balance' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -467,15 +473,49 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_debt",
+          "expression": "-150"
+        },
+        {
+          "name": "gift_card",
+          "expression": "45"
+        },
+        {
+          "name": "supplies",
+          "expression": "-60"
+        },
+        {
+          "name": "payment",
+          "expression": "-80"
+        },
+        {
+          "name": "total_change",
+          "expression": "gift_card + supplies + payment"
+        },
+        {
+          "name": "final_balance",
+          "expression": "initial_debt + total_change"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "final_balance"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_debt\", \"expression\": \"-150\"}, {\"name\": \"gift_card\", \"expression\": \"45\"}, {\"name\": \"supplies\", \"expression\": \"-60\"}, {\"name\": \"payment\", \"expression\": \"-80\"}, {\"name\": \"total_change\", \"expression\": \"gift_card + supplies + payment\"}, {\"name\": \"final_balance\", \"expression\": \"initial_debt + total_change\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_balance\"]}}",
+    "computed_answer_sympy": "-245",
+    "computed_answer": "-245",
+    "computed_answer_fraction": "-245",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -483,7 +523,7 @@
   },
   {
     "statement": "A scuba diver is at an elevation of -18.5 meters below sea level. The diver then ascends to a position that is 12.75 meters higher than their starting point. What is the diver's new elevation?",
-    "new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question final_elevation = ['start_elevation', 'ascent_distance']]]",
+    "new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question result = ['final_elevation']]]",
     "answer": "-5.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -498,6 +538,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-308-0",
+    "original_new_symbolic_struct": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question final_elevation = ['start_elevation', 'ascent_distance']]]",
+    "repair_note": "answer variable set to 'final_elevation' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -505,7 +547,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question final_elevation = ['start_elevation', 'ascent_distance']]]",
+    "symbolic_struct_source": "[[var start_elevation = -18.5]]\n[[var ascent_distance = 12.75]]\n[[var final_elevation = start_elevation + ascent_distance]]\n[[question result = ['final_elevation']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -523,28 +565,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_elevation",
+        "target": "result",
         "depends_on": [
-          "start_elevation",
-          "ascent_distance"
+          "final_elevation"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_elevation\", \"expression\": \"-18.5\"}, {\"name\": \"ascent_distance\", \"expression\": \"12.75\"}, {\"name\": \"final_elevation\", \"expression\": \"start_elevation + ascent_distance\"}], \"equations\": [], \"question\": {\"target\": \"final_elevation\", \"depends_on\": [\"start_elevation\", \"ascent_distance\"]}}",
-    "computed_answer_sympy": "{'start_elevation': -37/2, 'ascent_distance': 51/4}",
-    "computed_answer": "{'start_elevation': '-37/2', 'ascent_distance': '51/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_elevation\", \"expression\": \"-18.5\"}, {\"name\": \"ascent_distance\", \"expression\": \"12.75\"}, {\"name\": \"final_elevation\", \"expression\": \"start_elevation + ascent_distance\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_elevation\"]}}",
+    "computed_answer_sympy": "-23/4",
+    "computed_answer": "-5.75",
+    "computed_answer_fraction": "-23/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A submarine dives down 150 feet below sea level, which is represented by -150. Then, it ascends 42 feet. Write an expression to represent the change in the submarine's position and calculate its final depth relative to sea level.",
-    "new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question final_depth = ['initial_depth', 'ascent']]]",
+    "new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question result = ['final_depth']]]",
     "answer": "-108",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -558,6 +599,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-309-0",
+    "original_new_symbolic_struct": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question final_depth = ['initial_depth', 'ascent']]]",
+    "repair_note": "answer variable set to 'final_depth' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -565,7 +608,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question final_depth = ['initial_depth', 'ascent']]]",
+    "symbolic_struct_source": "[[var initial_depth = -150]]\n[[var ascent = 42]]\n[[var final_depth = initial_depth + ascent]]\n[[question result = ['final_depth']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -583,20 +626,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_depth",
+        "target": "result",
         "depends_on": [
-          "initial_depth",
-          "ascent"
+          "final_depth"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_depth\", \"expression\": \"-150\"}, {\"name\": \"ascent\", \"expression\": \"42\"}, {\"name\": \"final_depth\", \"expression\": \"initial_depth + ascent\"}], \"equations\": [], \"question\": {\"target\": \"final_depth\", \"depends_on\": [\"initial_depth\", \"ascent\"]}}",
-    "computed_answer_sympy": "{'initial_depth': -150, 'ascent': 42}",
-    "computed_answer": "{'initial_depth': '-150', 'ascent': '42'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_depth\", \"expression\": \"-150\"}, {\"name\": \"ascent\", \"expression\": \"42\"}, {\"name\": \"final_depth\", \"expression\": \"initial_depth + ascent\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_depth\"]}}",
+    "computed_answer_sympy": "-108",
+    "computed_answer": "-108",
+    "computed_answer_fraction": "-108",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -604,7 +646,7 @@
   },
   {
     "statement": "A submarine starts at a depth of -40 meters below sea level. It then ascends 25 meters, descends 18 meters, and finally ascends another 32 meters. What is the submarine's final position relative to sea level?",
-    "new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question final_position = ['initial_depth', 'ascent_1', 'descent', 'ascent_2']]]",
+    "new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question result = ['final_position']]]",
     "answer": "-1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -618,6 +660,8 @@
     "standard": "7.NS.A.3",
     "tag": "socratic original problem",
     "id": "7.NS.A.3-310-0",
+    "original_new_symbolic_struct": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question final_position = ['initial_depth', 'ascent_1', 'descent', 'ascent_2']]]",
+    "repair_note": "answer variable set to 'final_position' (source format: directive)",
     "standard_full": "7.NS.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -625,7 +669,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question final_position = ['initial_depth', 'ascent_1', 'descent', 'ascent_2']]]",
+    "symbolic_struct_source": "[[var initial_depth = -40]]\n[[var ascent_1 = 25]]\n[[var descent = -18]]\n[[var ascent_2 = 32]]\n[[var final_position = initial_depth + ascent_1 + descent + ascent_2]]\n[[question result = ['final_position']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -651,22 +695,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_position",
+        "target": "result",
         "depends_on": [
-          "initial_depth",
-          "ascent_1",
-          "descent",
-          "ascent_2"
+          "final_position"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_depth\", \"expression\": \"-40\"}, {\"name\": \"ascent_1\", \"expression\": \"25\"}, {\"name\": \"descent\", \"expression\": \"-18\"}, {\"name\": \"ascent_2\", \"expression\": \"32\"}, {\"name\": \"final_position\", \"expression\": \"initial_depth + ascent_1 + descent + ascent_2\"}], \"equations\": [], \"question\": {\"target\": \"final_position\", \"depends_on\": [\"initial_depth\", \"ascent_1\", \"descent\", \"ascent_2\"]}}",
-    "computed_answer_sympy": "{'initial_depth': -40, 'ascent_1': 25, 'descent': -18, 'ascent_2': 32}",
-    "computed_answer": "{'initial_depth': '-40', 'ascent_1': '25', 'descent': '-18', 'ascent_2': '32'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_depth\", \"expression\": \"-40\"}, {\"name\": \"ascent_1\", \"expression\": \"25\"}, {\"name\": \"descent\", \"expression\": \"-18\"}, {\"name\": \"ascent_2\", \"expression\": \"32\"}, {\"name\": \"final_position\", \"expression\": \"initial_depth + ascent_1 + descent + ascent_2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_position\"]}}",
+    "computed_answer_sympy": "-1",
+    "computed_answer": "-1",
+    "computed_answer_fraction": "-1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -63,7 +63,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Three students measured the lengths of their pencils to the nearest whole unit. The lengths were 3 inches, 4 inches, and 5 inches. Make a line plot to represent this data using a number line from 0 to 6. How many X marks should be placed above the number 4 on the number line?",
@@ -127,11 +129,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Lina measured the lengths of four leaves to the nearest whole centimeter. She found that two leaves were 3 cm long and two leaves were 4 cm long. If she adds these four measurements together, what is the total length in centimeters?",
-    "new_symbolic_struct": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "new_symbolic_struct": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question result = ['total_length']]]",
     "answer": "14",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -151,7 +155,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "symbolic_struct_source": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question result = ['total_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -177,30 +181,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "leaf1",
-          "leaf2",
-          "leaf3",
-          "leaf4"
+          "total_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"3\"}, {\"name\": \"leaf2\", \"expression\": \"3\"}, {\"name\": \"leaf3\", \"expression\": \"4\"}, {\"name\": \"leaf4\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"leaf1\", \"leaf2\", \"leaf3\", \"leaf4\"]}}",
-    "computed_answer_sympy": "{'leaf1': 3, 'leaf2': 3, 'leaf3': 4, 'leaf4': 4}",
-    "computed_answer": "{'leaf1': '3', 'leaf2': '3', 'leaf3': '4', 'leaf4': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"3\"}, {\"name\": \"leaf2\", \"expression\": \"3\"}, {\"name\": \"leaf3\", \"expression\": \"4\"}, {\"name\": \"leaf4\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_length\"]}}",
+    "computed_answer_sympy": "14",
+    "computed_answer": "14",
+    "computed_answer_fraction": "14",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "repair_note": "answer variable set to 'total_length' (source format: directive)"
   },
   {
     "statement": "Three students measured the lengths of their pencils to the nearest whole centimeter. One student found a pencil that is 3 cm long, another found a pencil that is 5 cm long, and the third found a pencil that is 4 cm long. If they place all three pencils end-to-end in a straight line, what is the total length of the line?",
-    "new_symbolic_struct": "[[var p1 = 3]][[var p2 = 5]][[var p3 = 4]][[var total = p1 + p2 + p3]][[question total = ['p1', 'p2', 'p3']]]",
+    "new_symbolic_struct": "[[var p1 = 3]]\n[[var p2 = 5]]\n[[var p3 = 4]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -221,7 +224,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = 3]][[var p2 = 5]][[var p3 = 4]][[var total = p1 + p2 + p3]][[question total = ['p1', 'p2', 'p3']]]",
+    "symbolic_struct_source": "[[var p1 = 3]]\n[[var p2 = 5]]\n[[var p3 = 4]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -243,29 +246,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "p1",
-          "p2",
-          "p3"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3\"}, {\"name\": \"p2\", \"expression\": \"5\"}, {\"name\": \"p3\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"p1\", \"p2\", \"p3\"]}}",
-    "computed_answer_sympy": "{'p1': 3, 'p2': 5, 'p3': 4}",
-    "computed_answer": "{'p1': '3', 'p2': '5', 'p3': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3\"}, {\"name\": \"p2\", \"expression\": \"5\"}, {\"name\": \"p3\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var p1 = 3]][[var p2 = 5]][[var p3 = 4]][[var total = p1 + p2 + p3]][[question total = ['p1', 'p2', 'p3']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Measure the lengths of three pencils to the nearest whole unit. The first pencil is 5 cm long, the second is 7 cm long, and the third is 6 cm long. If you add these lengths together, what is the total length in centimeters?",
-    "new_symbolic_struct": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "new_symbolic_struct": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -285,7 +288,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "symbolic_struct_source": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -307,29 +310,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "p1",
-          "p2",
-          "p3"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"5\"}, {\"name\": \"p2\", \"expression\": \"7\"}, {\"name\": \"p3\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"p1\", \"p2\", \"p3\"]}}",
-    "computed_answer_sympy": "{'p1': 5, 'p2': 7, 'p3': 6}",
-    "computed_answer": "{'p1': '5', 'p2': '7', 'p3': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"5\"}, {\"name\": \"p2\", \"expression\": \"7\"}, {\"name\": \"p3\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Lina measured the lengths of four ribbons to make a line plot. She recorded the following lengths: 2 cm, 3 cm, 4 cm, and 5 cm. How many more ribbons are 4 cm long than ribbons that are 2 cm long?",
-    "new_symbolic_struct": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question diff = ['count3', 'count1']]]",
+    "new_symbolic_struct": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question result = ['diff']]]",
     "answer": "0",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -349,7 +352,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question diff = ['count3', 'count1']]]",
+    "symbolic_struct_source": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -391,28 +394,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "count3",
-          "count1"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length1\", \"expression\": \"2\"}, {\"name\": \"count1\", \"expression\": \"1\"}, {\"name\": \"length2\", \"expression\": \"3\"}, {\"name\": \"count2\", \"expression\": \"1\"}, {\"name\": \"length3\", \"expression\": \"4\"}, {\"name\": \"count3\", \"expression\": \"1\"}, {\"name\": \"length4\", \"expression\": \"5\"}, {\"name\": \"count4\", \"expression\": \"1\"}, {\"name\": \"diff\", \"expression\": \"count3 - count1\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"count3\", \"count1\"]}}",
-    "computed_answer_sympy": "{'count3': 1, 'count1': 1}",
-    "computed_answer": "{'count3': '1', 'count1': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length1\", \"expression\": \"2\"}, {\"name\": \"count1\", \"expression\": \"1\"}, {\"name\": \"length2\", \"expression\": \"3\"}, {\"name\": \"count2\", \"expression\": \"1\"}, {\"name\": \"length3\", \"expression\": \"4\"}, {\"name\": \"count3\", \"expression\": \"1\"}, {\"name\": \"length4\", \"expression\": \"5\"}, {\"name\": \"count4\", \"expression\": \"1\"}, {\"name\": \"diff\", \"expression\": \"count3 - count1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "0",
+    "computed_answer": "0",
+    "computed_answer_fraction": "0",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question diff = ['count3', 'count1']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Measure the lengths of three pencils to the nearest whole unit. The lengths are 4 centimeters, 6 centimeters, and 7 centimeters. How many more centimeters is the longest pencil than the shortest pencil?",
-    "new_symbolic_struct": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]",
+    "new_symbolic_struct": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]\n[[question result = ['difference']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -433,19 +437,55 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]\n[[question result = ['difference']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length1",
+          "expression": "4"
+        },
+        {
+          "name": "length2",
+          "expression": "6"
+        },
+        {
+          "name": "length3",
+          "expression": "7"
+        },
+        {
+          "name": "longest",
+          "expression": "length3"
+        },
+        {
+          "name": "shortest",
+          "expression": "length1"
+        },
+        {
+          "name": "difference",
+          "expression": "longest - shortest"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "difference"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length1\", \"expression\": \"4\"}, {\"name\": \"length2\", \"expression\": \"6\"}, {\"name\": \"length3\", \"expression\": \"7\"}, {\"name\": \"longest\", \"expression\": \"length3\"}, {\"name\": \"shortest\", \"expression\": \"length1\"}, {\"name\": \"difference\", \"expression\": \"longest - shortest\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)"
   },
   {
     "statement": "Lina measured the lengths of three pencils in centimeters. She found that one pencil is 4 cm long, a second pencil is 6 cm long, and a third pencil is 5 cm long. What is the total length of these three pencils combined?",
@@ -482,11 +522,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Lina measured the lengths of four pencils to the nearest whole centimeter. She recorded 3 cm, 4 cm, 3 cm, and 5 cm. If she adds these four measurements together, what is the total length in centimeters?",
-    "new_symbolic_struct": "[[var p1 = 3]][[var p2 = 4]][[var p3 = 3]][[var p4 = 5]][[var total = p1 + p2 + p3 + p4]][[question total = ['p1', 'p2', 'p3', 'p4']]]",
+    "new_symbolic_struct": "[[var p1 = 3]]\n[[var p2 = 4]]\n[[var p3 = 3]]\n[[var p4 = 5]]\n[[var total = p1 + p2 + p3 + p4]]\n[[question result = ['total']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -506,7 +548,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = 3]][[var p2 = 4]][[var p3 = 3]][[var p4 = 5]][[var total = p1 + p2 + p3 + p4]][[question total = ['p1', 'p2', 'p3', 'p4']]]",
+    "symbolic_struct_source": "[[var p1 = 3]]\n[[var p2 = 4]]\n[[var p3 = 3]]\n[[var p4 = 5]]\n[[var total = p1 + p2 + p3 + p4]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -532,30 +574,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "p1",
-          "p2",
-          "p3",
-          "p4"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3\"}, {\"name\": \"p2\", \"expression\": \"4\"}, {\"name\": \"p3\", \"expression\": \"3\"}, {\"name\": \"p4\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3 + p4\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"p1\", \"p2\", \"p3\", \"p4\"]}}",
-    "computed_answer_sympy": "{'p1': 3, 'p2': 4, 'p3': 3, 'p4': 5}",
-    "computed_answer": "{'p1': '3', 'p2': '4', 'p3': '3', 'p4': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3\"}, {\"name\": \"p2\", \"expression\": \"4\"}, {\"name\": \"p3\", \"expression\": \"3\"}, {\"name\": \"p4\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3 + p4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var p1 = 3]][[var p2 = 4]][[var p3 = 3]][[var p4 = 5]][[var total = p1 + p2 + p3 + p4]][[question total = ['p1', 'p2', 'p3', 'p4']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "A student measures the lengths of four leaves to the nearest whole centimeter. The lengths are 3 cm, 5 cm, 4 cm, and 6 cm. If the student adds these measurements together, what is the total length of all four leaves combined?",
-    "new_symbolic_struct": "[[var leaf1 = 3]][[var leaf2 = 5]][[var leaf3 = 4]][[var leaf4 = 6]][[var total = leaf1 + leaf2 + leaf3 + leaf4]][[question total = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "new_symbolic_struct": "[[var leaf1 = 3]]\n[[var leaf2 = 5]]\n[[var leaf3 = 4]]\n[[var leaf4 = 6]]\n[[var total = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question result = ['total']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -575,7 +616,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var leaf1 = 3]][[var leaf2 = 5]][[var leaf3 = 4]][[var leaf4 = 6]][[var total = leaf1 + leaf2 + leaf3 + leaf4]][[question total = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "symbolic_struct_source": "[[var leaf1 = 3]]\n[[var leaf2 = 5]]\n[[var leaf3 = 4]]\n[[var leaf4 = 6]]\n[[var total = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -601,26 +642,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "leaf1",
-          "leaf2",
-          "leaf3",
-          "leaf4"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"3\"}, {\"name\": \"leaf2\", \"expression\": \"5\"}, {\"name\": \"leaf3\", \"expression\": \"4\"}, {\"name\": \"leaf4\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"leaf1\", \"leaf2\", \"leaf3\", \"leaf4\"]}}",
-    "computed_answer_sympy": "{'leaf1': 3, 'leaf2': 5, 'leaf3': 4, 'leaf4': 6}",
-    "computed_answer": "{'leaf1': '3', 'leaf2': '5', 'leaf3': '4', 'leaf4': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"3\"}, {\"name\": \"leaf2\", \"expression\": \"5\"}, {\"name\": \"leaf3\", \"expression\": \"4\"}, {\"name\": \"leaf4\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var leaf1 = 3]][[var leaf2 = 5]][[var leaf3 = 4]][[var leaf4 = 6]][[var total = leaf1 + leaf2 + leaf3 + leaf4]][[question total = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Lina measured the lengths of four leaves to the nearest whole centimeter. She found the lengths to be 3 cm, 5 cm, 3 cm, and 7 cm. If she puts a mark on a number line for each measurement, how many marks will be exactly at the value 3?",
@@ -656,6 +696,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

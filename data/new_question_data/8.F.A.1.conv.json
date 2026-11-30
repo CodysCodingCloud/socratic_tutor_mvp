@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the function rule f(x) = 2x + 1, where x represents the input. If the input is -3, what is the corresponding output? Express your answer as an ordered pair (x, y).",
@@ -71,11 +73,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider a function where the input $x$ is assigned to an output $y$. The rule for this function is given by the equation $y = x^2 - 4$. If the input value is $3$, what is the corresponding output value?",
-    "new_symbolic_struct": "[[var x_val = 3]]\n[[var y_expr = \"x**2 - 4\"]]\n[[var y_val = x_val**2 - 4]]\n[[question y_val = ['x_val']]]",
+    "new_symbolic_struct": "[[var x_val = 3]]\n[[var y_val = x_val**2 - 4]]\n[[question result = ['y_val']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -96,16 +100,12 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_val = 3]]\n[[var y_expr = \"x**2 - 4\"]]\n[[var y_val = x_val**2 - 4]]\n[[question y_val = ['x_val']]]",
+    "symbolic_struct_source": "[[var x_val = 3]]\n[[var y_val = x_val**2 - 4]]\n[[question result = ['y_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "x_val",
           "expression": "3"
-        },
-        {
-          "name": "y_expr",
-          "expression": "\"x**2 - 4\""
         },
         {
           "name": "y_val",
@@ -114,23 +114,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "y_val",
+        "target": "result",
         "depends_on": [
-          "x_val"
+          "y_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_val\", \"expression\": \"3\"}, {\"name\": \"y_expr\", \"expression\": \"\\\"x**2 - 4\\\"\"}, {\"name\": \"y_val\", \"expression\": \"x_val**2 - 4\"}], \"equations\": [], \"question\": {\"target\": \"y_val\", \"depends_on\": [\"x_val\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_val\", \"expression\": \"3\"}, {\"name\": \"y_val\", \"expression\": \"x_val**2 - 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y_val\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x_val = 3]]\n[[var y_expr = \"x**2 - 4\"]]\n[[var y_val = x_val**2 - 4]]\n[[question y_val = ['x_val']]]",
+    "repair_note": "answer variable set to 'y_val' (question target; source format: directive)"
   },
   {
     "statement": "A machine takes an input number, multiplies it by 3, and then adds 5 to get an output. Create a table of values for this function using inputs x = -2, x = 0, and x = 4. Then, determine the output when the input is 10.",
@@ -167,7 +169,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The temperature of a cup of coffee is recorded over time. At t = 0 minutes, the temperature is 180°F. At t = 1 minute, the temperature is 175°F. At t = 2 minutes, the temperature is 170°F. If this pattern continues linearly, what is the output (temperature) when the input (time) is 5 minutes?",
@@ -232,11 +236,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A machine takes an input number $x$ and performs the following steps to produce an output $y$: it multiplies the input by 4 and then subtracts 5. If the input is 3, what is the output? Show that this rule assigns exactly one output to the input.",
-    "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question y = ['x']]]",
+    "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question result = ['y']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -257,7 +263,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question y = ['x']]]",
+    "symbolic_struct_source": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question result = ['y']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -271,23 +277,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "y",
+        "target": "result",
         "depends_on": [
-          "x"
+          "y"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y\", \"expression\": \"4 * x - 5\"}], \"equations\": [], \"question\": {\"target\": \"y\", \"depends_on\": [\"x\"]}}",
-    "computed_answer_sympy": "3",
-    "computed_answer": "3",
-    "computed_answer_fraction": "3",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 7, computed 3",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y\", \"expression\": \"4 * x - 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question y = ['x']]]",
+    "repair_note": "answer variable set to 'y' (source format: directive)"
   },
   {
     "statement": "A robot arm moves in a coordinate plane where the horizontal position is denoted by x (in inches) and the vertical position is denoted by y (in inches). The movement of the arm follows the rule y = 2x - 5.\n\n1. If the robot arm is at horizontal position x = 4, what is the corresponding vertical position y?\n2. If the robot arm is at horizontal position x = 7, what is the corresponding vertical position y?",
@@ -355,11 +363,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The temperature at a ski resort is recorded as -4°F in the morning and 7.25°F in the afternoon. If we define a function $f$ where the input represents the time of day (morning or afternoon) and the output represents the temperature, what is the value of $f(\\text{afternoon}) - f(\\text{morning})$?",
-    "new_symbolic_struct": "[[var morning_temp = -4]][[var afternoon_temp = 7.25]][[var difference = afternoon_temp - morning_temp]][[question difference = ['afternoon_temp', 'morning_temp']]]",
+    "new_symbolic_struct": "[[var morning_temp = -4]]\n[[var afternoon_temp = 7.25]]\n[[var difference = afternoon_temp - morning_temp]]\n[[question result = ['difference']]]",
     "answer": "11.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -380,7 +390,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var morning_temp = -4]][[var afternoon_temp = 7.25]][[var difference = afternoon_temp - morning_temp]][[question difference = ['afternoon_temp', 'morning_temp']]]",
+    "symbolic_struct_source": "[[var morning_temp = -4]]\n[[var afternoon_temp = 7.25]]\n[[var difference = afternoon_temp - morning_temp]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -398,24 +408,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "afternoon_temp",
-          "morning_temp"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"morning_temp\", \"expression\": \"-4\"}, {\"name\": \"afternoon_temp\", \"expression\": \"7.25\"}, {\"name\": \"difference\", \"expression\": \"afternoon_temp - morning_temp\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"afternoon_temp\", \"morning_temp\"]}}",
-    "computed_answer_sympy": "{'afternoon_temp': 29/4, 'morning_temp': -4}",
-    "computed_answer": "{'afternoon_temp': '29/4', 'morning_temp': '-4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"morning_temp\", \"expression\": \"-4\"}, {\"name\": \"afternoon_temp\", \"expression\": \"7.25\"}, {\"name\": \"difference\", \"expression\": \"afternoon_temp - morning_temp\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "45/4",
+    "computed_answer": "11.25",
+    "computed_answer_fraction": "45/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var morning_temp = -4]][[var afternoon_temp = 7.25]][[var difference = afternoon_temp - morning_temp]][[question difference = ['afternoon_temp', 'morning_temp']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)"
   },
   {
     "statement": "Consider the function $f(x) = 3x - 5$. If the input value is $x = 4$, what is the corresponding output value of the function? Show your work by first calculating $3(4)$, then subtracting 5.",
@@ -452,11 +463,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A vending machine has a rule that adds exactly 15 cents to every dollar inserted. If you insert $0, the output is $0. If you insert $1, the output is $1.15. Complete the table for an input of $2 and an input of $3. What is the output value when the input is $2?",
-    "new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]",
+    "new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]\n[[question result = ['output_target']]]",
     "answer": "2.30",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -478,19 +491,59 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]\n[[question result = ['output_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "input_1",
+          "expression": "0"
+        },
+        {
+          "name": "output_1",
+          "expression": "0"
+        },
+        {
+          "name": "input_2",
+          "expression": "1"
+        },
+        {
+          "name": "output_2",
+          "expression": "1.15"
+        },
+        {
+          "name": "rule_increment",
+          "expression": "0.15"
+        },
+        {
+          "name": "input_target",
+          "expression": "2"
+        },
+        {
+          "name": "output_target",
+          "expression": "input_target + (input_target * rule_increment)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "output_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"input_1\", \"expression\": \"0\"}, {\"name\": \"output_1\", \"expression\": \"0\"}, {\"name\": \"input_2\", \"expression\": \"1\"}, {\"name\": \"output_2\", \"expression\": \"1.15\"}, {\"name\": \"rule_increment\", \"expression\": \"0.15\"}, {\"name\": \"input_target\", \"expression\": \"2\"}, {\"name\": \"output_target\", \"expression\": \"input_target + (input_target * rule_increment)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"output_target\"]}}",
+    "computed_answer_sympy": "23/10",
+    "computed_answer": "2.3",
+    "computed_answer_fraction": "23/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var input_1 = 0]]\n[[var output_1 = 0]]\n[[var input_2 = 1]]\n[[var output_2 = 1.15]]\n[[var rule_increment = 0.15]]\n[[var input_target = 2]]\n[[var output_target = input_target + (input_target * rule_increment)]]",
+    "repair_note": "answer variable set to 'output_target' (source format: directive)"
   },
   {
     "statement": "A roller coaster car's height above the ground can be modeled by the function h(t) = -4.9t^2 + 20, where t represents time in seconds after launch and h(t) represents height in meters. If the function is defined for t >= 0, how many distinct input values of t result in an output (height) of exactly 11.1 meters?",
@@ -553,6 +606,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Three students measured their pencil lengths using rulers marked in fourths of an inch. The measurements were 2 1/4 inches, 2 3/4 inches, and 3 inches. If you make a line plot to show this data, what is the total number of pencils that measure between 2 1/4 inches and 3 3/4 inches (inclusive)?",
-    "new_symbolic_struct": "[[var m1 = 9/4]][[var m2 = 11/4]][[var m3 = 12/4]][[var count_below_3_and_quarter = 2]][[var total_count = count_below_3_and_quarter + 1]][[question total_count]]",
+    "new_symbolic_struct": "[[var m1 = 9/4]]\n[[var m2 = 11/4]]\n[[var m3 = 12/4]]\n[[var count_below_3_and_quarter = 2]]\n[[var total_count = count_below_3_and_quarter + 1]]\n[[question result = ['total_count']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-300-0",
+    "original_new_symbolic_struct": "[[var m1 = 9/4]][[var m2 = 11/4]][[var m3 = 12/4]][[var count_below_3_and_quarter = 2]][[var total_count = count_below_3_and_quarter + 1]][[question total_count]]",
+    "repair_note": "answer variable set to 'total_count' (source format: directive)",
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,15 +24,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m1 = 9/4]][[var m2 = 11/4]][[var m3 = 12/4]][[var count_below_3_and_quarter = 2]][[var total_count = count_below_3_and_quarter + 1]][[question total_count]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: total_count",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var m1 = 9/4]]\n[[var m2 = 11/4]]\n[[var m3 = 12/4]]\n[[var count_below_3_and_quarter = 2]]\n[[var total_count = count_below_3_and_quarter + 1]]\n[[question result = ['total_count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "m1",
+          "expression": "9/4"
+        },
+        {
+          "name": "m2",
+          "expression": "11/4"
+        },
+        {
+          "name": "m3",
+          "expression": "12/4"
+        },
+        {
+          "name": "count_below_3_and_quarter",
+          "expression": "2"
+        },
+        {
+          "name": "total_count",
+          "expression": "count_below_3_and_quarter + 1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m1\", \"expression\": \"9/4\"}, {\"name\": \"m2\", \"expression\": \"11/4\"}, {\"name\": \"m3\", \"expression\": \"12/4\"}, {\"name\": \"count_below_3_and_quarter\", \"expression\": \"2\"}, {\"name\": \"total_count\", \"expression\": \"count_below_3_and_quarter + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_count\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -51,6 +83,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -87,6 +121,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -123,6 +159,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -168,7 +206,7 @@
   },
   {
     "statement": "Liam measured the lengths of five leaves in inches. The lengths were 1/2, 1/4, 3/4, 1/2, and 1/4 inch. Find the total length of these five leaves combined.",
-    "new_symbolic_struct": "[[var leaf1 = 0.5]][[var leaf2 = 0.25]][[var leaf3 = 0.75]][[var leaf4 = 0.5]][[var leaf5 = 0.25]][[var total = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]",
+    "new_symbolic_struct": "[[var leaf1 = 0.5]]\n[[var leaf2 = 0.25]]\n[[var leaf3 = 0.75]]\n[[var leaf4 = 0.5]]\n[[var leaf5 = 0.25]]\n[[var total = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]\n[[question result = ['total']]]",
     "answer": "2.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -183,6 +221,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-304-0",
+    "original_new_symbolic_struct": "[[var leaf1 = 0.5]][[var leaf2 = 0.25]][[var leaf3 = 0.75]][[var leaf4 = 0.5]][[var leaf5 = 0.25]][[var total = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -190,16 +230,50 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var leaf1 = 0.5]][[var leaf2 = 0.25]][[var leaf3 = 0.75]][[var leaf4 = 0.5]][[var leaf5 = 0.25]][[var total = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var leaf1 = 0.5]]\n[[var leaf2 = 0.25]]\n[[var leaf3 = 0.75]]\n[[var leaf4 = 0.5]]\n[[var leaf5 = 0.25]]\n[[var total = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "leaf1",
+          "expression": "0.5"
+        },
+        {
+          "name": "leaf2",
+          "expression": "0.25"
+        },
+        {
+          "name": "leaf3",
+          "expression": "0.75"
+        },
+        {
+          "name": "leaf4",
+          "expression": "0.5"
+        },
+        {
+          "name": "leaf5",
+          "expression": "0.25"
+        },
+        {
+          "name": "total",
+          "expression": "leaf1 + leaf2 + leaf3 + leaf4 + leaf5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"0.5\"}, {\"name\": \"leaf2\", \"expression\": \"0.25\"}, {\"name\": \"leaf3\", \"expression\": \"0.75\"}, {\"name\": \"leaf4\", \"expression\": \"0.5\"}, {\"name\": \"leaf5\", \"expression\": \"0.25\"}, {\"name\": \"total\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4 + leaf5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "9/4",
+    "computed_answer": "2.25",
+    "computed_answer_fraction": "9/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -219,6 +293,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -255,6 +331,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -291,6 +369,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -327,6 +407,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -350,7 +432,7 @@
   },
   {
     "statement": "Three students measured the length of their pencils in inches. The first student's pencil is 3 and 1/4 inches long. The second student's pencil is 2 and 3/4 inches long. The third student's pencil is 4 and 1/2 inches long. If you line up all three pencils end to end, what is the total length of the row of pencils in inches?",
-    "new_symbolic_struct": "[[var p1 = 3 + 1/4]]\n[[var p2 = 2 + 3/4]]\n[[var p3 = 4 + 1/2]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "new_symbolic_struct": "[[var p1 = 3 + 1/4]]\n[[var p2 = 2 + 3/4]]\n[[var p3 = 4 + 1/2]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "answer": "10.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -364,6 +446,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-309-0",
+    "original_new_symbolic_struct": "[[var p1 = 3 + 1/4]]\n[[var p2 = 2 + 3/4]]\n[[var p3 = 4 + 1/2]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -371,7 +455,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = 3 + 1/4]]\n[[var p2 = 2 + 3/4]]\n[[var p3 = 4 + 1/2]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "symbolic_struct_source": "[[var p1 = 3 + 1/4]]\n[[var p2 = 2 + 3/4]]\n[[var p3 = 4 + 1/2]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -393,22 +477,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "p1",
-          "p2",
-          "p3"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3 + 1/4\"}, {\"name\": \"p2\", \"expression\": \"2 + 3/4\"}, {\"name\": \"p3\", \"expression\": \"4 + 1/2\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"p1\", \"p2\", \"p3\"]}}",
-    "computed_answer_sympy": "{'p1': 13/4, 'p2': 11/4, 'p3': 9/2}",
-    "computed_answer": "{'p1': '13/4', 'p2': '11/4', 'p3': '9/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"3 + 1/4\"}, {\"name\": \"p2\", \"expression\": \"2 + 3/4\"}, {\"name\": \"p3\", \"expression\": \"4 + 1/2\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "21/2",
+    "computed_answer": "10.5",
+    "computed_answer_fraction": "21/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -428,6 +510,8 @@
     "standard": "3.MD.B.4",
     "tag": "socratic original problem",
     "id": "3.MD.B.4-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.B.4",
     "question_sub_num_id": 310,
     "question_order": 0,

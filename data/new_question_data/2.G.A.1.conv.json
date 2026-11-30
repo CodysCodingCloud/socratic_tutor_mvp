@@ -57,7 +57,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a shape that has exactly 4 sides and 4 angles of equal measure. What is the name of this shape?",
@@ -93,7 +95,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a shape that has exactly 4 angles and 4 sides. What is the name of this shape?",
@@ -150,7 +154,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a shape that has exactly 4 equal sides. What is the name of this shape?",
@@ -206,7 +212,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a polygon that has exactly 5 angles. Count the number of sides your polygon has.",
@@ -242,7 +250,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a shape that has exactly 4 angles. What is this shape called?",
@@ -278,7 +288,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a shape that has exactly 5 sides and 5 angles. What is the name of this shape?",
@@ -315,7 +327,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the shape below. Count the number of corners (angles) on this shape. How many corners does it have?",
@@ -364,11 +378,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at a regular hexagon. How many equal sides does it have?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"shape_name\",\n      \"value\": \"hexagon\"\n    },\n    {\n      \"name\": \"equal_sides_count\",\n      \"value\": \"6\"\n    }\n  ],\n  \"question_target\": \"equal_sides_count\",\n  \"dependencies\": []\n}",
+    "new_symbolic_struct": "[[var equal_sides_count = 6]]\n[[var question_target = equal_sides_count]]\n[[question result = ['question_target']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -388,19 +404,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"shape_name\",\n      \"value\": \"hexagon\"\n    },\n    {\n      \"name\": \"equal_sides_count\",\n      \"value\": \"6\"\n    }\n  ],\n  \"question_target\": \"equal_sides_count\",\n  \"dependencies\": []\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"shape_name\",\\n      \"value\": \"hexagon\"\\n    },\\n    {\\n      \"name\": \"equal_sides_count\",\\n      \"value\": \"6\"\\n    }\\n  ],\\n  \"question_target\": \"equal_sides_count\",\\n  \"dependencies\": []\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var equal_sides_count = 6]]\n[[var question_target = equal_sides_count]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "equal_sides_count",
+          "expression": "6"
+        },
+        {
+          "name": "question_target",
+          "expression": "equal_sides_count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"equal_sides_count\", \"expression\": \"6\"}, {\"name\": \"question_target\", \"expression\": \"equal_sides_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"shape_name\",\n      \"value\": \"hexagon\"\n    },\n    {\n      \"name\": \"equal_sides_count\",\n      \"value\": \"6\"\n    }\n  ],\n  \"question_target\": \"equal_sides_count\",\n  \"dependencies\": []\n}",
+    "repair_note": "answer variable set to 'question_target' (last calculated variable; source format: json)"
   },
   {
     "statement": "Draw a shape that has exactly 4 equal sides and 4 equal angles. This shape is called a square. Now, draw a different shape that has exactly 4 sides but not all sides are equal and not all angles are equal. What is the name of this second shape?",
@@ -437,7 +473,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A shape has exactly 3 angles. Which shape could it be? A) Circle B) Square C) Triangle D) Rectangle",
@@ -473,6 +511,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

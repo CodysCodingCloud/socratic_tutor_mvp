@@ -34,11 +34,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "When you multiply 4.5 by 100, how many zeros are in the product? Explain the pattern relating the number of zeros in 100 to the placement of the decimal point in the result.",
-    "new_symbolic_struct": "[[var base = 4.5]]\n[[var multiplier = 100]]\n[[var zeros_count = 2]]\n[[var result = base * multiplier]]\n[[question target_zeros = ['zeros_count']]]",
+    "new_symbolic_struct": "[[var base = 4.5]]\n[[var multiplier = 100]]\n[[var zeros_count = 2]]\n[[var result = base * multiplier]]\n[[question result = ['result']]]",
     "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -58,7 +60,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 4.5]]\n[[var multiplier = 100]]\n[[var zeros_count = 2]]\n[[var result = base * multiplier]]\n[[question target_zeros = ['zeros_count']]]",
+    "symbolic_struct_source": "[[var base = 4.5]]\n[[var multiplier = 100]]\n[[var zeros_count = 2]]\n[[var result = base * multiplier]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -80,27 +82,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "target_zeros",
+        "target": "result",
         "depends_on": [
-          "zeros_count"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"4.5\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"zeros_count\", \"expression\": \"2\"}, {\"name\": \"result\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"target_zeros\", \"depends_on\": [\"zeros_count\"]}}",
-    "computed_answer_sympy": "2",
-    "computed_answer": "2",
-    "computed_answer_fraction": "2",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 450, computed 2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"4.5\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"zeros_count\", \"expression\": \"2\"}, {\"name\": \"result\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 4.5]]\n[[var multiplier = 100]]\n[[var zeros_count = 2]]\n[[var result = base * multiplier]]\n[[question target_zeros = ['zeros_count']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4.5 and 100. Explain how multiplying by 100 changes the placement of the decimal point in 4.5.",
-    "new_symbolic_struct": "[[var original_number = 4.5]]\n[[var multiplier = 100]]\n[[var product = original_number * multiplier]]",
+    "new_symbolic_struct": "[[var original_number = 4.5]]\n[[var multiplier = 100]]\n[[var product = original_number * multiplier]]\n[[question result = ['product']]]",
     "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -121,19 +125,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 4.5]]\n[[var multiplier = 100]]\n[[var product = original_number * multiplier]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var original_number = 4.5]]\n[[var multiplier = 100]]\n[[var product = original_number * multiplier]]\n[[question result = ['product']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_number",
+          "expression": "4.5"
+        },
+        {
+          "name": "multiplier",
+          "expression": "100"
+        },
+        {
+          "name": "product",
+          "expression": "original_number * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "product"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"4.5\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"product\", \"expression\": \"original_number * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"product\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var original_number = 4.5]]\n[[var multiplier = 100]]\n[[var product = original_number * multiplier]]",
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "A number is multiplied by 100. The product has 2 more zeros than the original whole number factor. If the product is written as 8,500, what was the original number? Explain your reasoning using place value patterns.",
@@ -193,11 +221,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Calculate the product of 4.5 and 100. How many zeros are in the factor 100, and how does this relate to the number of digits added after the decimal point in the final answer compared to the original number 4.5?",
-    "new_symbolic_struct": "[[var base = 4.5]]\n[[var power_of_10 = 100]]\n[[var zeros_in_power = 2]]\n[[var product = base * power_of_10]]",
+    "new_symbolic_struct": "[[var base = 4.5]]\n[[var power_of_10 = 100]]\n[[var zeros_in_power = 2]]\n[[var product = base * power_of_10]]\n[[question result = ['product']]]",
     "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -218,19 +248,47 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 4.5]]\n[[var power_of_10 = 100]]\n[[var zeros_in_power = 2]]\n[[var product = base * power_of_10]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var base = 4.5]]\n[[var power_of_10 = 100]]\n[[var zeros_in_power = 2]]\n[[var product = base * power_of_10]]\n[[question result = ['product']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base",
+          "expression": "4.5"
+        },
+        {
+          "name": "power_of_10",
+          "expression": "100"
+        },
+        {
+          "name": "zeros_in_power",
+          "expression": "2"
+        },
+        {
+          "name": "product",
+          "expression": "base * power_of_10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "product"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"4.5\"}, {\"name\": \"power_of_10\", \"expression\": \"100\"}, {\"name\": \"zeros_in_power\", \"expression\": \"2\"}, {\"name\": \"product\", \"expression\": \"base * power_of_10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"product\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 4.5]]\n[[var power_of_10 = 100]]\n[[var zeros_in_power = 2]]\n[[var product = base * power_of_10]]",
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "When you multiply 0.4 by 100, how many zeros are in the product? Explain your reasoning by describing the pattern relating the number of zeros in the multiplier to the placement of the decimal point.",
@@ -289,11 +347,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Calculate the product of 4.25 and 100. Explain your reasoning by describing how multiplying by a power of 10 affects the placement of the decimal point.",
-    "new_symbolic_struct": "[[var base = 4.25]]\n[[var multiplier = 100]]\n[[var result = base * multiplier]]\n[[question result = ['base', 'multiplier']]]",
+    "new_symbolic_struct": "[[var base = 4.25]]\n[[var multiplier = 100]]\n[[var result = base * multiplier]]\n[[question result = ['result']]]",
     "answer": "425",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -314,7 +374,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 4.25]]\n[[var multiplier = 100]]\n[[var result = base * multiplier]]\n[[question result = ['base', 'multiplier']]]",
+    "symbolic_struct_source": "[[var base = 4.25]]\n[[var multiplier = 100]]\n[[var result = base * multiplier]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -334,22 +394,23 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "base",
-          "multiplier"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"4.25\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"base\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'base': 17/4, 'multiplier': 100}",
-    "computed_answer": "{'base': '17/4', 'multiplier': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"4.25\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "425",
+    "computed_answer": "425",
+    "computed_answer_fraction": "425",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 4.25]]\n[[var multiplier = 100]]\n[[var result = base * multiplier]]\n[[question result = ['base', 'multiplier']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Explain the pattern in the placement of the decimal point for the product: 3.5 × 10². First, calculate the product without using a calculator. Then, explain how many places the decimal point moved compared to the original number 3.5.",
@@ -385,7 +446,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Explain why the product of $3.4$ and $100$ has two more zeros (or places shifted) than the original number $3.4$, and calculate the exact value of $3.4 \\times 100$.",
@@ -423,11 +486,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Calculate the product of 0.45 and 100. Explain how the number of zeros in the power of 10 affects the placement of the decimal point in the final answer.",
-    "new_symbolic_struct": "[[var base = 0.45]]\n[[var multiplier = 100]]\n[[var product = base * multiplier]]\n[[question product = ['base', 'multiplier']]]",
+    "new_symbolic_struct": "[[var base = 0.45]]\n[[var multiplier = 100]]\n[[var product = base * multiplier]]\n[[question result = ['product']]]",
     "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -447,7 +512,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 0.45]]\n[[var multiplier = 100]]\n[[var product = base * multiplier]]\n[[question product = ['base', 'multiplier']]]",
+    "symbolic_struct_source": "[[var base = 0.45]]\n[[var multiplier = 100]]\n[[var product = base * multiplier]]\n[[question result = ['product']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -465,28 +530,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "product",
+        "target": "result",
         "depends_on": [
-          "base",
-          "multiplier"
+          "product"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"0.45\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"product\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"product\", \"depends_on\": [\"base\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'base': 9/20, 'multiplier': 100}",
-    "computed_answer": "{'base': '9/20', 'multiplier': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"0.45\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"product\", \"expression\": \"base * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"product\"]}}",
+    "computed_answer_sympy": "45",
+    "computed_answer": "45",
+    "computed_answer_fraction": "45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 0.45]]\n[[var multiplier = 100]]\n[[var product = base * multiplier]]\n[[question product = ['base', 'multiplier']]]",
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4.56 and 100. When you multiply 4.56 by 100, how many places does the decimal point move to the right? Write the final product.",
-    "new_symbolic_struct": "[[var original_number = 4.56]]\n[[var multiplier = 100]]\n[[var power_of_10 = 2]]\n[[var answer = original_number * multiplier]]",
+    "new_symbolic_struct": "[[var original_number = 4.56]]\n[[var multiplier = 100]]\n[[var power_of_10 = 2]]\n[[var answer = original_number * multiplier]]\n[[question result = ['answer']]]",
     "answer": "456",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -507,18 +573,46 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 4.56]]\n[[var multiplier = 100]]\n[[var power_of_10 = 2]]\n[[var answer = original_number * multiplier]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var original_number = 4.56]]\n[[var multiplier = 100]]\n[[var power_of_10 = 2]]\n[[var answer = original_number * multiplier]]\n[[question result = ['answer']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_number",
+          "expression": "4.56"
+        },
+        {
+          "name": "multiplier",
+          "expression": "100"
+        },
+        {
+          "name": "power_of_10",
+          "expression": "2"
+        },
+        {
+          "name": "answer",
+          "expression": "original_number * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "answer"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"4.56\"}, {\"name\": \"multiplier\", \"expression\": \"100\"}, {\"name\": \"power_of_10\", \"expression\": \"2\"}, {\"name\": \"answer\", \"expression\": \"original_number * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "456",
+    "computed_answer": "456",
+    "computed_answer_fraction": "456",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var original_number = 4.56]]\n[[var multiplier = 100]]\n[[var power_of_10 = 2]]\n[[var answer = original_number * multiplier]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Two classes, Class A and Class B, took a math quiz. The average score (center) of Class A was 85 points, and the average score of Class B was 92 points. The spread (variability) of scores in both classes is represented by 4 points. How many times larger is the difference between the two class averages compared to the spread of one class?",
-    "new_symbolic_struct": "[[var avg_A = 85]]\n[[var avg_B = 92]]\n[[var variability = 4]]\n[[var diff = avg_B - avg_A]]\n[[var ratio = diff / variability]]\n[[question ratio = ['diff', 'variability']]]",
+    "new_symbolic_struct": "[[var avg_A = 85]]\n[[var avg_B = 92]]\n[[var variability = 4]]\n[[var diff = avg_B - avg_A]]\n[[var ratio = diff / variability]]\n[[question result = ['ratio']]]",
     "answer": "1.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-300-0",
+    "original_new_symbolic_struct": "[[var avg_A = 85]]\n[[var avg_B = 92]]\n[[var variability = 4]]\n[[var diff = avg_B - avg_A]]\n[[var ratio = diff / variability]]\n[[question ratio = ['diff', 'variability']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,7 +25,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var avg_A = 85]]\n[[var avg_B = 92]]\n[[var variability = 4]]\n[[var diff = avg_B - avg_A]]\n[[var ratio = diff / variability]]\n[[question ratio = ['diff', 'variability']]]",
+    "symbolic_struct_source": "[[var avg_A = 85]]\n[[var avg_B = 92]]\n[[var variability = 4]]\n[[var diff = avg_B - avg_A]]\n[[var ratio = diff / variability]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -49,28 +51,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "diff",
-          "variability"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"avg_A\", \"expression\": \"85\"}, {\"name\": \"avg_B\", \"expression\": \"92\"}, {\"name\": \"variability\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"avg_B - avg_A\"}, {\"name\": \"ratio\", \"expression\": \"diff / variability\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"diff\", \"variability\"]}}",
-    "computed_answer_sympy": "{'diff': 7, 'variability': 4}",
-    "computed_answer": "{'diff': '7', 'variability': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"avg_A\", \"expression\": \"85\"}, {\"name\": \"avg_B\", \"expression\": \"92\"}, {\"name\": \"variability\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"avg_B - avg_A\"}, {\"name\": \"ratio\", \"expression\": \"diff / variability\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "7/4",
+    "computed_answer": "1.75",
+    "computed_answer_fraction": "7/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "Two sixth-grade classes took a math quiz. The scores for Class A had a mean of 85 points with a mean absolute deviation (MAD) of 3 points. The scores for Class B had a mean of 90 points with a MAD of 3 points. How many times larger is the difference between the means than the mean absolute deviation?",
-    "new_symbolic_struct": "[[var meanA = 85]]\n[[var meanB = 90]]\n[[var mad = 3]]\n[[var diff = meanB - meanA]]\n[[var ratio = diff / mad]]\n[[question ratio = ['diff', 'mad']]]",
+    "new_symbolic_struct": "[[var meanA = 85]]\n[[var meanB = 90]]\n[[var mad = 3]]\n[[var diff = meanB - meanA]]\n[[var ratio = diff / mad]]\n[[question result = ['ratio']]]",
     "answer": "1.67",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -84,6 +85,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-301-0",
+    "original_new_symbolic_struct": "[[var meanA = 85]]\n[[var meanB = 90]]\n[[var mad = 3]]\n[[var diff = meanB - meanA]]\n[[var ratio = diff / mad]]\n[[question ratio = ['diff', 'mad']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -91,7 +94,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var meanA = 85]]\n[[var meanB = 90]]\n[[var mad = 3]]\n[[var diff = meanB - meanA]]\n[[var ratio = diff / mad]]\n[[question ratio = ['diff', 'mad']]]",
+    "symbolic_struct_source": "[[var meanA = 85]]\n[[var meanB = 90]]\n[[var mad = 3]]\n[[var diff = meanB - meanA]]\n[[var ratio = diff / mad]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -117,28 +120,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "diff",
-          "mad"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"meanA\", \"expression\": \"85\"}, {\"name\": \"meanB\", \"expression\": \"90\"}, {\"name\": \"mad\", \"expression\": \"3\"}, {\"name\": \"diff\", \"expression\": \"meanB - meanA\"}, {\"name\": \"ratio\", \"expression\": \"diff / mad\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"diff\", \"mad\"]}}",
-    "computed_answer_sympy": "{'diff': 5, 'mad': 3}",
-    "computed_answer": "{'diff': '5', 'mad': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"meanA\", \"expression\": \"85\"}, {\"name\": \"meanB\", \"expression\": \"90\"}, {\"name\": \"mad\", \"expression\": \"3\"}, {\"name\": \"diff\", \"expression\": \"meanB - meanA\"}, {\"name\": \"ratio\", \"expression\": \"diff / mad\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "5/3",
+    "computed_answer": "1.66667",
+    "computed_answer_fraction": "5/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "Two classes of students measured the height of their plants in centimeters. Class A had a mean height of 12 cm with a standard deviation of 2 cm. Class B had a mean height of 16 cm with a standard deviation of 2 cm.\n\nCalculate the difference between the centers (means) of the two distributions. Then, express this difference as a multiple of the measure of variability (standard deviation).",
-    "new_symbolic_struct": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]",
+    "new_symbolic_struct": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]\n[[question result = ['multiplier']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -151,6 +153,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-302-0",
+    "original_new_symbolic_struct": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]",
+    "repair_note": "answer variable set to 'multiplier' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -158,15 +162,49 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]\n[[question result = ['multiplier']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mean_A",
+          "expression": "12"
+        },
+        {
+          "name": "std_A",
+          "expression": "2"
+        },
+        {
+          "name": "mean_B",
+          "expression": "16"
+        },
+        {
+          "name": "std_B",
+          "expression": "2"
+        },
+        {
+          "name": "diff_means",
+          "expression": "mean_B - mean_A"
+        },
+        {
+          "name": "multiplier",
+          "expression": "diff_means / std_A"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "multiplier"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"12\"}, {\"name\": \"std_A\", \"expression\": \"2\"}, {\"name\": \"mean_B\", \"expression\": \"16\"}, {\"name\": \"std_B\", \"expression\": \"2\"}, {\"name\": \"diff_means\", \"expression\": \"mean_B - mean_A\"}, {\"name\": \"multiplier\", \"expression\": \"diff_means / std_A\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"multiplier\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -187,6 +225,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -240,7 +280,7 @@
   },
   {
     "statement": "Two different groups of students measured their heights in centimeters. The median height for Group A is 150 cm and the mean absolute deviation (MAD) is 5 cm. The median height for Group B is 165 cm and the MAD is 5 cm.\n\nIf you express the difference between the centers of these two distributions as a multiple of the variability, what integer multiple of the MAD represents the difference between the medians?",
-    "new_symbolic_struct": "[[var median_A = 150]]\n[[var median_B = 165]]\n[[var MAD = 5]]\n[[var diff = median_B - median_A]]\n[[var multiple = diff / MAD]]\n[[question multiple = ['median_A', 'median_B', 'MAD']]]",
+    "new_symbolic_struct": "[[var median_A = 150]]\n[[var median_B = 165]]\n[[var MAD = 5]]\n[[var diff = median_B - median_A]]\n[[var multiple = diff / MAD]]\n[[question result = ['multiple']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -253,6 +293,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-304-0",
+    "original_new_symbolic_struct": "[[var median_A = 150]]\n[[var median_B = 165]]\n[[var MAD = 5]]\n[[var diff = median_B - median_A]]\n[[var multiple = diff / MAD]]\n[[question multiple = ['median_A', 'median_B', 'MAD']]]",
+    "repair_note": "answer variable set to 'multiple' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -260,7 +302,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var median_A = 150]]\n[[var median_B = 165]]\n[[var MAD = 5]]\n[[var diff = median_B - median_A]]\n[[var multiple = diff / MAD]]\n[[question multiple = ['median_A', 'median_B', 'MAD']]]",
+    "symbolic_struct_source": "[[var median_A = 150]]\n[[var median_B = 165]]\n[[var MAD = 5]]\n[[var diff = median_B - median_A]]\n[[var multiple = diff / MAD]]\n[[question result = ['multiple']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -286,21 +328,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "multiple",
+        "target": "result",
         "depends_on": [
-          "median_A",
-          "median_B",
-          "MAD"
+          "multiple"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"median_A\", \"expression\": \"150\"}, {\"name\": \"median_B\", \"expression\": \"165\"}, {\"name\": \"MAD\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"median_B - median_A\"}, {\"name\": \"multiple\", \"expression\": \"diff / MAD\"}], \"equations\": [], \"question\": {\"target\": \"multiple\", \"depends_on\": [\"median_A\", \"median_B\", \"MAD\"]}}",
-    "computed_answer_sympy": "{'median_A': 150, 'median_B': 165, 'MAD': 5}",
-    "computed_answer": "{'median_A': '150', 'median_B': '165', 'MAD': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"median_A\", \"expression\": \"150\"}, {\"name\": \"median_B\", \"expression\": \"165\"}, {\"name\": \"MAD\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"median_B - median_A\"}, {\"name\": \"multiple\", \"expression\": \"diff / MAD\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"multiple\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -308,7 +348,7 @@
   },
   {
     "statement": "Two classes collected data on the number of minutes students spent studying last week. Class A has a center (mean) at 45 minutes and a variability (standard deviation) of 5 minutes. Class B has a center (mean) at 60 minutes and a variability (standard deviation) of 5 minutes.\n\nCalculate how many standard deviations the difference between the centers of the two classes represents.",
-    "new_symbolic_struct": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question ratio = ['diff_centers', 'sd_A']]]",
+    "new_symbolic_struct": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question result = ['ratio']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -322,6 +362,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-305-0",
+    "original_new_symbolic_struct": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question ratio = ['diff_centers', 'sd_A']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -329,7 +371,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question ratio = ['diff_centers', 'sd_A']]]",
+    "symbolic_struct_source": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -359,20 +401,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "diff_centers",
-          "sd_A"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"45\"}, {\"name\": \"sd_A\", \"expression\": \"5\"}, {\"name\": \"mean_B\", \"expression\": \"60\"}, {\"name\": \"sd_B\", \"expression\": \"5\"}, {\"name\": \"diff_centers\", \"expression\": \"mean_B - mean_A\"}, {\"name\": \"ratio\", \"expression\": \"diff_centers / sd_A\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"diff_centers\", \"sd_A\"]}}",
-    "computed_answer_sympy": "{'diff_centers': 15, 'sd_A': 5}",
-    "computed_answer": "{'diff_centers': '15', 'sd_A': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"45\"}, {\"name\": \"sd_A\", \"expression\": \"5\"}, {\"name\": \"mean_B\", \"expression\": \"60\"}, {\"name\": \"sd_B\", \"expression\": \"5\"}, {\"name\": \"diff_centers\", \"expression\": \"mean_B - mean_A\"}, {\"name\": \"ratio\", \"expression\": \"diff_centers / sd_A\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -393,6 +434,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -451,7 +494,7 @@
   },
   {
     "statement": "Two classes measured the height of their students in inches.\n\nClass A has a mean height of 64 inches and a mean absolute deviation (MAD) of 3 inches.\nClass B has a mean height of 68 inches and a mean absolute deviation (MAD) of 3 inches.\n\nIf we consider the difference between the centers (means) as a multiple of the variability (MAD), how many times larger is the difference in means compared to the MAD?",
-    "new_symbolic_struct": "[[var mean_A = 64]]\n[[var mean_B = 68]]\n[[var mad = 3]]\n[[var diff = mean_B - mean_A]]\n[[var multiple = diff / mad]]\n[[question multiple = ['diff', 'mad']]]",
+    "new_symbolic_struct": "[[var mean_A = 64]]\n[[var mean_B = 68]]\n[[var mad = 3]]\n[[var diff = mean_B - mean_A]]\n[[var multiple = diff / mad]]\n[[question result = ['multiple']]]",
     "answer": "1.33",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -466,6 +509,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-307-0",
+    "original_new_symbolic_struct": "[[var mean_A = 64]]\n[[var mean_B = 68]]\n[[var mad = 3]]\n[[var diff = mean_B - mean_A]]\n[[var multiple = diff / mad]]\n[[question multiple = ['diff', 'mad']]]",
+    "repair_note": "answer variable set to 'multiple' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -473,7 +518,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mean_A = 64]]\n[[var mean_B = 68]]\n[[var mad = 3]]\n[[var diff = mean_B - mean_A]]\n[[var multiple = diff / mad]]\n[[question multiple = ['diff', 'mad']]]",
+    "symbolic_struct_source": "[[var mean_A = 64]]\n[[var mean_B = 68]]\n[[var mad = 3]]\n[[var diff = mean_B - mean_A]]\n[[var multiple = diff / mad]]\n[[question result = ['multiple']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -499,21 +544,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "multiple",
+        "target": "result",
         "depends_on": [
-          "diff",
-          "mad"
+          "multiple"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"64\"}, {\"name\": \"mean_B\", \"expression\": \"68\"}, {\"name\": \"mad\", \"expression\": \"3\"}, {\"name\": \"diff\", \"expression\": \"mean_B - mean_A\"}, {\"name\": \"multiple\", \"expression\": \"diff / mad\"}], \"equations\": [], \"question\": {\"target\": \"multiple\", \"depends_on\": [\"diff\", \"mad\"]}}",
-    "computed_answer_sympy": "{'diff': 4, 'mad': 3}",
-    "computed_answer": "{'diff': '4', 'mad': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"64\"}, {\"name\": \"mean_B\", \"expression\": \"68\"}, {\"name\": \"mad\", \"expression\": \"3\"}, {\"name\": \"diff\", \"expression\": \"mean_B - mean_A\"}, {\"name\": \"multiple\", \"expression\": \"diff / mad\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"multiple\"]}}",
+    "computed_answer_sympy": "4/3",
+    "computed_answer": "1.33333",
+    "computed_answer_fraction": "4/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -534,6 +578,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -557,7 +603,7 @@
   },
   {
     "statement": "Two classes measured their test scores. Class A has a mean score of 85 with a standard deviation of 4. Class B has a mean score of 79 with a standard deviation of 4. How many standard deviations is the difference between the two means?",
-    "new_symbolic_struct": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question answer]]",
+    "new_symbolic_struct": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question result = ['answer']]]",
     "answer": "1.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -572,6 +618,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-309-0",
+    "original_new_symbolic_struct": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question answer]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -579,23 +627,53 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question answer]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: answer",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question result = ['answer']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mean_A",
+          "expression": "85"
+        },
+        {
+          "name": "mean_B",
+          "expression": "79"
+        },
+        {
+          "name": "std_dev",
+          "expression": "4"
+        },
+        {
+          "name": "diff",
+          "expression": "mean_A - mean_B"
+        },
+        {
+          "name": "answer",
+          "expression": "diff / std_dev"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "answer"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean_A\", \"expression\": \"85\"}, {\"name\": \"mean_B\", \"expression\": \"79\"}, {\"name\": \"std_dev\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"mean_A - mean_B\"}, {\"name\": \"answer\", \"expression\": \"diff / std_dev\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "1.5",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "Two data sets, Set A and Set B, both have a mean of 50 and a standard deviation of 5. The center of Set A is located at 50, and the center of Set B is located at 60.\n\n1. Calculate the difference between the centers (means) of Set A and Set B.\n2. Express this difference as a multiple of the standard deviation.",
-    "new_symbolic_struct": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question multiple = ['diff', 'setA_std_dev']]]",
+    "new_symbolic_struct": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question result = ['multiple']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -608,6 +686,8 @@
     "standard": "7.SP.B.3",
     "tag": "socratic original problem",
     "id": "7.SP.B.3-310-0",
+    "original_new_symbolic_struct": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question multiple = ['diff', 'setA_std_dev']]]",
+    "repair_note": "answer variable set to 'multiple' (source format: directive)",
     "standard_full": "7.SP.B.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -615,7 +695,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question multiple = ['diff', 'setA_std_dev']]]",
+    "symbolic_struct_source": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question result = ['multiple']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -641,20 +721,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "multiple",
+        "target": "result",
         "depends_on": [
-          "diff",
-          "setA_std_dev"
+          "multiple"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"setA_mean\", \"expression\": \"50\"}, {\"name\": \"setB_mean\", \"expression\": \"60\"}, {\"name\": \"setA_std_dev\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"setB_mean - setA_mean\"}, {\"name\": \"multiple\", \"expression\": \"diff / setA_std_dev\"}], \"equations\": [], \"question\": {\"target\": \"multiple\", \"depends_on\": [\"diff\", \"setA_std_dev\"]}}",
-    "computed_answer_sympy": "{'diff': 10, 'setA_std_dev': 5}",
-    "computed_answer": "{'diff': '10', 'setA_std_dev': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"setA_mean\", \"expression\": \"50\"}, {\"name\": \"setB_mean\", \"expression\": \"60\"}, {\"name\": \"setA_std_dev\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"setB_mean - setA_mean\"}, {\"name\": \"multiple\", \"expression\": \"diff / setA_std_dev\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"multiple\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

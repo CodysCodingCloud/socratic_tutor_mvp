@@ -69,7 +69,9 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Draw a number line from 0 to 1 divided into fourths. Then, mark and label the point that represents the fraction one-half.",
@@ -105,7 +107,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A number line shows a point labeled A between 0 and 1. The interval from 0 to 1 is divided into 4 equal parts. Point A is located at the third tick mark after 0. What fraction represents the position of point A?",
@@ -164,7 +168,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Plot the fraction one-half on a number line. First, draw a number line from 0 to 1. Then, divide the space between 0 and 1 into two equal parts. Mark the point that represents the fraction.",
@@ -200,11 +206,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Mark draws a number line from 0 to 1. He marks the fraction one-fourth (1/4) on the line. Then, he marks the fraction three-fourths (3/4) on the same line. How many fourths apart are these two points on the number line?",
-    "new_symbolic_struct": "[[var denom = 4]][[var point1 = 1]][[var point2 = 3]][[var distance = point2 - point1]][[question distance = ['point1', 'point2']]]",
+    "new_symbolic_struct": "[[var denom = 4]]\n[[var point1 = 1]]\n[[var point2 = 3]]\n[[var distance = point2 - point1]]\n[[question result = ['distance']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -225,7 +233,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var denom = 4]][[var point1 = 1]][[var point2 = 3]][[var distance = point2 - point1]][[question distance = ['point1', 'point2']]]",
+    "symbolic_struct_source": "[[var denom = 4]]\n[[var point1 = 1]]\n[[var point2 = 3]]\n[[var distance = point2 - point1]]\n[[question result = ['distance']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -247,24 +255,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "distance",
+        "target": "result",
         "depends_on": [
-          "point1",
-          "point2"
+          "distance"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"denom\", \"expression\": \"4\"}, {\"name\": \"point1\", \"expression\": \"1\"}, {\"name\": \"point2\", \"expression\": \"3\"}, {\"name\": \"distance\", \"expression\": \"point2 - point1\"}], \"equations\": [], \"question\": {\"target\": \"distance\", \"depends_on\": [\"point1\", \"point2\"]}}",
-    "computed_answer_sympy": "{'point1': 1, 'point2': 3}",
-    "computed_answer": "{'point1': '1', 'point2': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"denom\", \"expression\": \"4\"}, {\"name\": \"point1\", \"expression\": \"1\"}, {\"name\": \"point2\", \"expression\": \"3\"}, {\"name\": \"distance\", \"expression\": \"point2 - point1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var denom = 4]][[var point1 = 1]][[var point2 = 3]][[var distance = point2 - point1]][[question distance = ['point1', 'point2']]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
     "statement": "Point F is located at -1/2 on a number line. Point G is located at 3/8 on the same number line. What is the distance between point F and point G?",
@@ -301,11 +310,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "On a number line from 0 to 1, the fraction 3/4 is represented by a point. If you divide the interval from 0 to 1 into 4 equal parts, where is the point for 3/4 located? Specifically, what is the value of the point that represents adding three jumps of size 1/4 starting from 0?",
-    "new_symbolic_struct": "[[var unit_interval = 1]][[var denominator = 4]][[var numerator = 3]][[var fraction_value = numerator / denominator]][[question fraction_value = ['numerator', 'denominator']]]",
+    "new_symbolic_struct": "[[var unit_interval = 1]]\n[[var denominator = 4]]\n[[var numerator = 3]]\n[[var fraction_value = numerator / denominator]]\n[[question result = ['fraction_value']]]",
     "answer": "0.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -326,7 +337,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit_interval = 1]][[var denominator = 4]][[var numerator = 3]][[var fraction_value = numerator / denominator]][[question fraction_value = ['numerator', 'denominator']]]",
+    "symbolic_struct_source": "[[var unit_interval = 1]]\n[[var denominator = 4]]\n[[var numerator = 3]]\n[[var fraction_value = numerator / denominator]]\n[[question result = ['fraction_value']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -348,28 +359,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "fraction_value",
+        "target": "result",
         "depends_on": [
-          "numerator",
-          "denominator"
+          "fraction_value"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_interval\", \"expression\": \"1\"}, {\"name\": \"denominator\", \"expression\": \"4\"}, {\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"fraction_value\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"fraction_value\", \"depends_on\": [\"numerator\", \"denominator\"]}}",
-    "computed_answer_sympy": "{'numerator': 3, 'denominator': 4}",
-    "computed_answer": "{'numerator': '3', 'denominator': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit_interval\", \"expression\": \"1\"}, {\"name\": \"denominator\", \"expression\": \"4\"}, {\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"fraction_value\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction_value\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "0.75",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var unit_interval = 1]][[var denominator = 4]][[var numerator = 3]][[var fraction_value = numerator / denominator]][[question fraction_value = ['numerator', 'denominator']]]",
+    "repair_note": "answer variable set to 'fraction_value' (source format: directive)"
   },
   {
     "statement": "Draw a number line from 0 to 1 divided into four equal parts. Mark the position of the fraction $\\frac{3}{4}$ on this number line and explain why that location represents $\\frac{3}{4}$.",
-    "new_symbolic_struct": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
+    "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 4]]\n[[var target_fraction = numerator / denominator]]\n[[question result = ['target_fraction']]]",
     "answer": "0.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -390,19 +402,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var numerator = 3]]\n[[var denominator = 4]]\n[[var target_fraction = numerator / denominator]]\n[[question result = ['target_fraction']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "numerator",
+          "expression": "3"
+        },
+        {
+          "name": "denominator",
+          "expression": "4"
+        },
+        {
+          "name": "target_fraction",
+          "expression": "numerator / denominator"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target_fraction"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"denominator\", \"expression\": \"4\"}, {\"name\": \"target_fraction\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_fraction\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "0.75",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
+    "repair_note": "answer variable set to 'target_fraction' (source format: directive)"
   },
   {
     "statement": "On a number line from 0 to 1, point A is at the first tick mark after 0 (representing 1/2) and point B is at the third tick mark after 0 (representing 3/4). If each tick mark represents an interval of 1/4, what is the distance between point A and point B?",
@@ -439,7 +475,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Plot the fraction 3/4 on a number line diagram. First, divide the space between 0 and 1 into 4 equal parts so each part represents 1/4. Then, mark the point that is 3 of those parts away from 0.",
@@ -476,11 +514,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A number line shows points A, B, C, and D. Point A is at 0 and point B is at 1. The interval from 0 to 1 is divided into 4 equal parts. If point C is located at the third mark after 0, what fraction does point C represent? Write your answer as a numerator over a denominator.",
-    "new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question answer = ['numerator', 'denominator']]]",
+    "new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question result = ['answer']]]",
     "answer": "3/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -501,7 +541,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question answer = ['numerator', 'denominator']]]",
+    "symbolic_struct_source": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question result = ['answer']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -531,23 +571,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "numerator",
-          "denominator"
+          "answer"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit\", \"expression\": \"1\"}, {\"name\": \"total_parts\", \"expression\": \"4\"}, {\"name\": \"marks_from_zero\", \"expression\": \"3\"}, {\"name\": \"numerator\", \"expression\": \"marks_from_zero\"}, {\"name\": \"denominator\", \"expression\": \"total_parts\"}, {\"name\": \"answer\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"numerator\", \"denominator\"]}}",
-    "computed_answer_sympy": "{'numerator': 3, 'denominator': 4}",
-    "computed_answer": "{'numerator': '3', 'denominator': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unit\", \"expression\": \"1\"}, {\"name\": \"total_parts\", \"expression\": \"4\"}, {\"name\": \"marks_from_zero\", \"expression\": \"3\"}, {\"name\": \"numerator\", \"expression\": \"marks_from_zero\"}, {\"name\": \"denominator\", \"expression\": \"total_parts\"}, {\"name\": \"answer\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var unit = 1]]\n[[var total_parts = 4]]\n[[var marks_from_zero = 3]]\n[[var numerator = marks_from_zero]]\n[[var denominator = total_parts]]\n[[var answer = numerator / denominator]]\n[[question answer = ['numerator', 'denominator']]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)"
   }
 ]

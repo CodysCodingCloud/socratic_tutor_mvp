@@ -36,7 +36,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Use a number line to compare the two rational numbers -3/4 and 0.5. Which statement correctly describes their relationship?\nA) -3/4 is to the right of 0.5, so -3/4 > 0.5\nB) -3/4 is to the left of 0.5, so -3/4 < 0.5\nC) -3/4 and 0.5 are at the same position on the number line\nD) The position cannot be determined from the given information",
@@ -72,7 +74,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Order the following rational numbers from least to greatest: -3.5, 0, 2/3, and -1/4.",
@@ -137,7 +141,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Compare the absolute values of -8.5 and -3.2. Which number has the greater absolute value?",
@@ -202,7 +208,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Compare the absolute values of -12 and -8. Which number has the greater absolute value?",
@@ -272,11 +280,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the absolute value of -12.8. What is the result?",
-    "new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
+    "new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question result = ['y']]]",
     "answer": "12.8",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -296,7 +306,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
+    "symbolic_struct_source": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question result = ['y']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -310,23 +320,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "y",
+        "target": "result",
         "depends_on": [
-          "x"
+          "y"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"-12.8\"}, {\"name\": \"y\", \"expression\": \"abs(x)\"}], \"equations\": [], \"question\": {\"target\": \"y\", \"depends_on\": [\"x\"]}}",
-    "computed_answer_sympy": "-64/5",
-    "computed_answer": "-12.8",
-    "computed_answer_fraction": "-64/5",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Decimal mismatch: source 64/5, computed -64/5, difference 128/5 > tolerance 5",
-    "answer_verification_method": "decimal_precision",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"-12.8\"}, {\"name\": \"y\", \"expression\": \"abs(x)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "64/5",
+    "computed_answer": "12.8",
+    "computed_answer_fraction": "64/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
+    "repair_note": "answer variable set to 'y' (source format: directive)"
   },
   {
     "statement": "Use a number line to represent -3/4 and 2/5. Which of these two rational numbers is greater?",
@@ -383,7 +395,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the rational numbers -15 and -8 on a number line.\n(a) Which number is to the left of the other?\n(b) What is the absolute value of -15?\n(c) What is the absolute value of -8?\n(d) Order the two numbers from least to greatest based on their positions on the number line.",
@@ -419,11 +433,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A submarine is at sea level (0 meters). It descends 145 meters, then ascends 89 meters. What is the submarine's final position relative to sea level?",
-    "new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
+    "new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question result = ['final_position']]]",
     "answer": "-56",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -444,7 +460,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
+    "symbolic_struct_source": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question result = ['final_position']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -462,24 +478,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_position",
+        "target": "result",
         "depends_on": [
-          "depth",
-          "ascent"
+          "final_position"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"depth\", \"expression\": \"-145\"}, {\"name\": \"ascent\", \"expression\": \"89\"}, {\"name\": \"final_position\", \"expression\": \"depth + ascent\"}], \"equations\": [], \"question\": {\"target\": \"final_position\", \"depends_on\": [\"depth\", \"ascent\"]}}",
-    "computed_answer_sympy": "{'depth': -145, 'ascent': 89}",
-    "computed_answer": "{'depth': '-145', 'ascent': '89'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"depth\", \"expression\": \"-145\"}, {\"name\": \"ascent\", \"expression\": \"89\"}, {\"name\": \"final_position\", \"expression\": \"depth + ascent\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_position\"]}}",
+    "computed_answer_sympy": "-56",
+    "computed_answer": "-56",
+    "computed_answer_fraction": "-56",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
+    "repair_note": "answer variable set to 'final_position' (source format: directive)"
   },
   {
     "statement": "Order the following rational numbers from least to greatest: -8, 3/4, -2.5, and 0. Which list represents the correct order?",
@@ -556,11 +573,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "On a number line, point A is located at -3.5 and point B is located at 1.75. What is the absolute value of the difference between the coordinates of point A and point B? In other words, calculate |A - B|. Round your answer to two decimal places.",
-    "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
+    "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]\n[[question result = ['abs_diff']]]",
     "answer": "5.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -582,18 +601,46 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]\n[[question result = ['abs_diff']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "-3.5"
+        },
+        {
+          "name": "b",
+          "expression": "1.75"
+        },
+        {
+          "name": "diff",
+          "expression": "a - b"
+        },
+        {
+          "name": "abs_diff",
+          "expression": "abs(diff)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "abs_diff"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3.5\"}, {\"name\": \"b\", \"expression\": \"1.75\"}, {\"name\": \"diff\", \"expression\": \"a - b\"}, {\"name\": \"abs_diff\", \"expression\": \"abs(diff)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"abs_diff\"]}}",
+    "computed_answer_sympy": "21/4",
+    "computed_answer": "5.25",
+    "computed_answer_fraction": "21/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
+    "repair_note": "answer variable set to 'abs_diff' (source format: directive)"
   }
 ]

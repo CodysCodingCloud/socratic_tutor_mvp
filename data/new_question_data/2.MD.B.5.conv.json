@@ -1,7 +1,7 @@
 [
   {
     "statement": "Emma has a ribbon that is 45 centimeters long. She cuts off a piece that is 20 centimeters long to make a bow. How many centimeters of ribbon does she have left?",
-    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-300-0",
+    "original_new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "original_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"original_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'original_length': 45, 'cut_length': 20}",
-    "computed_answer": "{'original_length': '45', 'cut_length': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "Sam has a ribbon that is 45 centimeters long. He cuts off a piece that is 20 centimeters long. How many centimeters of ribbon does Sam have left?",
-    "new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -75,6 +76,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-301-0",
+    "original_new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -82,7 +85,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -100,20 +103,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "initial_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"initial_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'initial_length': 45, 'cut_length': 20}",
-    "computed_answer": "{'initial_length': '45', 'cut_length': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -121,7 +123,7 @@
   },
   {
     "statement": "Sarah has a ribbon that is 45 centimeters long. She cuts off a piece that is 20 centimeters long to make a bow. How many centimeters of ribbon are left?",
-    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -135,6 +137,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-302-0",
+    "original_new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -142,7 +146,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -160,20 +164,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "original_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"original_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'original_length': 45, 'cut_length': 20}",
-    "computed_answer": "{'original_length': '45', 'cut_length': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -181,7 +184,7 @@
   },
   {
     "statement": "Sarah has a ribbon that is 45 centimeters long. She cuts off a piece that is 20 centimeters long. How many centimeters of ribbon does Sarah have left? Use addition or subtraction to solve the problem.",
-    "new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -197,6 +200,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-303-0",
+    "original_new_symbolic_struct": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -204,7 +209,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var initial_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -222,20 +227,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "initial_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"initial_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'initial_length': 45, 'cut_length': 20}",
-    "computed_answer": "{'initial_length': '45', 'cut_length': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -243,7 +247,7 @@
   },
   {
     "statement": "A ribbon is 45 centimeters long. Another ribbon is 20 centimeters long. How many centimeters longer is the first ribbon than the second ribbon?",
-    "new_symbolic_struct": "[[var ribbon1 = 45]][[var ribbon2 = 20]][[var diff = ribbon1 - ribbon2]][[question diff = ['ribbon1', 'ribbon2']]]",
+    "new_symbolic_struct": "[[var ribbon1 = 45]]\n[[var ribbon2 = 20]]\n[[var diff = ribbon1 - ribbon2]]\n[[question result = ['diff']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -257,6 +261,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-304-0",
+    "original_new_symbolic_struct": "[[var ribbon1 = 45]][[var ribbon2 = 20]][[var diff = ribbon1 - ribbon2]][[question diff = ['ribbon1', 'ribbon2']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -264,7 +270,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ribbon1 = 45]][[var ribbon2 = 20]][[var diff = ribbon1 - ribbon2]][[question diff = ['ribbon1', 'ribbon2']]]",
+    "symbolic_struct_source": "[[var ribbon1 = 45]]\n[[var ribbon2 = 20]]\n[[var diff = ribbon1 - ribbon2]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -282,20 +288,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "ribbon1",
-          "ribbon2"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"45\"}, {\"name\": \"ribbon2\", \"expression\": \"20\"}, {\"name\": \"diff\", \"expression\": \"ribbon1 - ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"ribbon1\", \"ribbon2\"]}}",
-    "computed_answer_sympy": "{'ribbon1': 45, 'ribbon2': 20}",
-    "computed_answer": "{'ribbon1': '45', 'ribbon2': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"45\"}, {\"name\": \"ribbon2\", \"expression\": \"20\"}, {\"name\": \"diff\", \"expression\": \"ribbon1 - ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -303,7 +308,7 @@
   },
   {
     "statement": "Sarah has a ribbon that is 45 centimeters long. She cuts off a piece that is 20 centimeters long. How many centimeters of ribbon does Sarah have left? Use addition or subtraction to solve the problem.",
-    "new_symbolic_struct": "[[var start_length = 45]][[var cut_length = 20]][[var remaining_length = start_length - cut_length]][[question remaining_length = ['start_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var start_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = start_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -317,6 +322,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-305-0",
+    "original_new_symbolic_struct": "[[var start_length = 45]][[var cut_length = 20]][[var remaining_length = start_length - cut_length]][[question remaining_length = ['start_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -324,7 +331,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_length = 45]][[var cut_length = 20]][[var remaining_length = start_length - cut_length]][[question remaining_length = ['start_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var start_length = 45]]\n[[var cut_length = 20]]\n[[var remaining_length = start_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -342,20 +349,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "start_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"start_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"start_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'start_length': 45, 'cut_length': 20}",
-    "computed_answer": "{'start_length': '45', 'cut_length': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"20\"}, {\"name\": \"remaining_length\", \"expression\": \"start_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -363,7 +369,7 @@
   },
   {
     "statement": "A ribbon is 45 centimeters long. A second ribbon is 28 centimeters long. How many centimeters longer is the first ribbon than the second ribbon?",
-    "new_symbolic_struct": "[[var ribbon1 = 45]]\n[[var ribbon2 = 28]]\n[[var difference = ribbon1 - ribbon2]]\n[[question difference = ['ribbon1', 'ribbon2']]]",
+    "new_symbolic_struct": "[[var ribbon1 = 45]]\n[[var ribbon2 = 28]]\n[[var difference = ribbon1 - ribbon2]]\n[[question result = ['difference']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -376,6 +382,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-306-0",
+    "original_new_symbolic_struct": "[[var ribbon1 = 45]]\n[[var ribbon2 = 28]]\n[[var difference = ribbon1 - ribbon2]]\n[[question difference = ['ribbon1', 'ribbon2']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -383,7 +391,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ribbon1 = 45]]\n[[var ribbon2 = 28]]\n[[var difference = ribbon1 - ribbon2]]\n[[question difference = ['ribbon1', 'ribbon2']]]",
+    "symbolic_struct_source": "[[var ribbon1 = 45]]\n[[var ribbon2 = 28]]\n[[var difference = ribbon1 - ribbon2]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -401,20 +409,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "ribbon1",
-          "ribbon2"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"45\"}, {\"name\": \"ribbon2\", \"expression\": \"28\"}, {\"name\": \"difference\", \"expression\": \"ribbon1 - ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"ribbon1\", \"ribbon2\"]}}",
-    "computed_answer_sympy": "{'ribbon1': 45, 'ribbon2': 28}",
-    "computed_answer": "{'ribbon1': '45', 'ribbon2': '28'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"45\"}, {\"name\": \"ribbon2\", \"expression\": \"28\"}, {\"name\": \"difference\", \"expression\": \"ribbon1 - ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -422,7 +429,7 @@
   },
   {
     "statement": "Sarah has a ribbon that is 80 centimeters long. She cuts off a piece that is 25 centimeters to make a bow. How many centimeters of ribbon are left?",
-    "new_symbolic_struct": "[[var initial_length = 80]]\n[[var cut_length = 25]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var initial_length = 80]]\n[[var cut_length = 25]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "55",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -436,6 +443,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-307-0",
+    "original_new_symbolic_struct": "[[var initial_length = 80]]\n[[var cut_length = 25]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -443,7 +452,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_length = 80]]\n[[var cut_length = 25]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var initial_length = 80]]\n[[var cut_length = 25]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -461,20 +470,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "initial_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"80\"}, {\"name\": \"cut_length\", \"expression\": \"25\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"initial_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'initial_length': 80, 'cut_length': 25}",
-    "computed_answer": "{'initial_length': '80', 'cut_length': '25'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"80\"}, {\"name\": \"cut_length\", \"expression\": \"25\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "55",
+    "computed_answer": "55",
+    "computed_answer_fraction": "55",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -482,7 +490,7 @@
   },
   {
     "statement": "A worm is 6 centimeters long. It grows by another 4 centimeters on Tuesday. How many centimeters long is the worm now?",
-    "new_symbolic_struct": "[[var initial_length = 6]][[var growth = 4]][[var final_length = initial_length + growth]][[question final_length = ['initial_length', 'growth']]]",
+    "new_symbolic_struct": "[[var initial_length = 6]]\n[[var growth = 4]]\n[[var final_length = initial_length + growth]]\n[[question result = ['final_length']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -495,6 +503,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-308-0",
+    "original_new_symbolic_struct": "[[var initial_length = 6]][[var growth = 4]][[var final_length = initial_length + growth]][[question final_length = ['initial_length', 'growth']]]",
+    "repair_note": "answer variable set to 'final_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -502,7 +512,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_length = 6]][[var growth = 4]][[var final_length = initial_length + growth]][[question final_length = ['initial_length', 'growth']]]",
+    "symbolic_struct_source": "[[var initial_length = 6]]\n[[var growth = 4]]\n[[var final_length = initial_length + growth]]\n[[question result = ['final_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -520,20 +530,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_length",
+        "target": "result",
         "depends_on": [
-          "initial_length",
-          "growth"
+          "final_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"6\"}, {\"name\": \"growth\", \"expression\": \"4\"}, {\"name\": \"final_length\", \"expression\": \"initial_length + growth\"}], \"equations\": [], \"question\": {\"target\": \"final_length\", \"depends_on\": [\"initial_length\", \"growth\"]}}",
-    "computed_answer_sympy": "{'initial_length': 6, 'growth': 4}",
-    "computed_answer": "{'initial_length': '6', 'growth': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"6\"}, {\"name\": \"growth\", \"expression\": \"4\"}, {\"name\": \"final_length\", \"expression\": \"initial_length + growth\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_length\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -541,7 +550,7 @@
   },
   {
     "statement": "Maria has a ribbon that is 45 centimeters long. She cuts off a piece that is 12 centimeters long. How many centimeters of ribbon are left?",
-    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 12]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 12]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "33",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -555,6 +564,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-309-0",
+    "original_new_symbolic_struct": "[[var original_length = 45]]\n[[var cut_length = 12]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -562,7 +573,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 12]]\n[[var remaining_length = original_length - cut_length]]\n[[question remaining_length = ['original_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var original_length = 45]]\n[[var cut_length = 12]]\n[[var remaining_length = original_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -580,20 +591,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "original_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"12\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"original_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'original_length': 45, 'cut_length': 12}",
-    "computed_answer": "{'original_length': '45', 'cut_length': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"45\"}, {\"name\": \"cut_length\", \"expression\": \"12\"}, {\"name\": \"remaining_length\", \"expression\": \"original_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "33",
+    "computed_answer": "33",
+    "computed_answer_fraction": "33",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -614,6 +624,8 @@
     "standard": "2.MD.B.5",
     "tag": "socratic original problem",
     "id": "2.MD.B.5-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.MD.B.5",
     "question_sub_num_id": 310,
     "question_order": 0,

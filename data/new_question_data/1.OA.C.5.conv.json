@@ -55,11 +55,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the number 10. Count forward by 3 to find a new number, then count back from that new number by 2 to find the final answer.",
-    "new_symbolic_struct": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
+    "new_symbolic_struct": "[[var start = 10]]\n[[var step_forward = 3]]\n[[var current = start + step_forward]]\n[[var step_back = 2]]\n[[var result = current - step_back]]\n[[question result = ['result']]]",
     "answer": "11",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -79,19 +81,51 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: result",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 10]]\n[[var step_forward = 3]]\n[[var current = start + step_forward]]\n[[var step_back = 2]]\n[[var result = current - step_back]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "10"
+        },
+        {
+          "name": "step_forward",
+          "expression": "3"
+        },
+        {
+          "name": "current",
+          "expression": "start + step_forward"
+        },
+        {
+          "name": "step_back",
+          "expression": "2"
+        },
+        {
+          "name": "result",
+          "expression": "current - step_back"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"10\"}, {\"name\": \"step_forward\", \"expression\": \"3\"}, {\"name\": \"current\", \"expression\": \"start + step_forward\"}, {\"name\": \"step_back\", \"expression\": \"2\"}, {\"name\": \"result\", \"expression\": \"current - step_back\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "11",
+    "computed_answer": "11",
+    "computed_answer_fraction": "11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Start with the number 8. First, count forward by 3 to find the next number in the sequence. Then, from that new number, count backward by 2 to find the final result. What is the final number?",
@@ -127,7 +161,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the number 8. Count up by ones until you reach 15, then count back down by ones until you reach 7. How many numbers did you count in total? (Include both the starting number and the ending number in your count.)",
@@ -163,11 +199,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the number 15. Count forward by 3 to find the next number, then count forward by 2 more to find the final number. What is the final number?",
-    "new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
+    "new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question result = ['final']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -187,7 +225,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
+    "symbolic_struct_source": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question result = ['final']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -213,29 +251,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step1",
-          "step2"
+          "final"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"15\"}, {\"name\": \"step1\", \"expression\": \"3\"}, {\"name\": \"temp\", \"expression\": \"start + step1\"}, {\"name\": \"step2\", \"expression\": \"2\"}, {\"name\": \"final\", \"expression\": \"temp + step2\"}], \"equations\": [], \"question\": {\"target\": \"final\", \"depends_on\": [\"start\", \"step1\", \"step2\"]}}",
-    "computed_answer_sympy": "{'start': 15, 'step1': 3, 'step2': 2}",
-    "computed_answer": "{'start': '15', 'step1': '3', 'step2': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"15\"}, {\"name\": \"step1\", \"expression\": \"3\"}, {\"name\": \"temp\", \"expression\": \"start + step1\"}, {\"name\": \"step2\", \"expression\": \"2\"}, {\"name\": \"final\", \"expression\": \"temp + step2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
+    "repair_note": "answer variable set to 'final' (source format: directive)"
   },
   {
     "statement": "You have 3 blocks. You add 5 more blocks to your pile. Then you take away 2 blocks. How many blocks do you have now?",
-    "new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question result = ['total']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -255,7 +293,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
+    "symbolic_struct_source": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -277,29 +315,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "start",
-          "add",
-          "sub"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"add\", \"expression\": \"5\"}, {\"name\": \"sub\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"start + add - sub\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"start\", \"add\", \"sub\"]}}",
-    "computed_answer_sympy": "{'start': 3, 'add': 5, 'sub': 2}",
-    "computed_answer": "{'start': '3', 'add': '5', 'sub': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"add\", \"expression\": \"5\"}, {\"name\": \"sub\", \"expression\": \"2\"}, {\"name\": \"total\", \"expression\": \"start + add - sub\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Start with the number 8. Count forward by 1 four times to add. Then, from that result, count backward by 1 three times to subtract. What is the final number?",
-    "new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
+    "new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['result']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -319,7 +357,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
+    "symbolic_struct_source": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -347,27 +385,27 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "added_count",
-          "sub_count"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"8\"}, {\"name\": \"added_count\", \"expression\": \"4\"}, {\"name\": \"sub_count\", \"expression\": \"3\"}, {\"name\": \"intermediate\", \"expression\": \"start + added_count\"}, {\"name\": \"result\", \"expression\": \"intermediate - sub_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"added_count\", \"sub_count\"]}}",
-    "computed_answer_sympy": "{'start': 8, 'added_count': 4, 'sub_count': 3}",
-    "computed_answer": "{'start': '8', 'added_count': '4', 'sub_count': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"8\"}, {\"name\": \"added_count\", \"expression\": \"4\"}, {\"name\": \"sub_count\", \"expression\": \"3\"}, {\"name\": \"intermediate\", \"expression\": \"start + added_count\"}, {\"name\": \"result\", \"expression\": \"intermediate - sub_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Start with the number 14. Count forward 3 numbers to find a total, then count back 2 numbers from that total to find your final number. What is your final number?",
-    "new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
+    "new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question result = ['final']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -387,7 +425,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
+    "symbolic_struct_source": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question result = ['final']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -413,29 +451,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final",
+        "target": "result",
         "depends_on": [
-          "start",
-          "add_count",
-          "sub_count"
+          "final"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"14\"}, {\"name\": \"add_count\", \"expression\": \"3\"}, {\"name\": \"intermediate\", \"expression\": \"start + add_count\"}, {\"name\": \"sub_count\", \"expression\": \"2\"}, {\"name\": \"final\", \"expression\": \"intermediate - sub_count\"}], \"equations\": [], \"question\": {\"target\": \"final\", \"depends_on\": [\"start\", \"add_count\", \"sub_count\"]}}",
-    "computed_answer_sympy": "{'start': 14, 'add_count': 3, 'sub_count': 2}",
-    "computed_answer": "{'start': '14', 'add_count': '3', 'sub_count': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"14\"}, {\"name\": \"add_count\", \"expression\": \"3\"}, {\"name\": \"intermediate\", \"expression\": \"start + add_count\"}, {\"name\": \"sub_count\", \"expression\": \"2\"}, {\"name\": \"final\", \"expression\": \"intermediate - sub_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
+    "repair_note": "answer variable set to 'final' (source format: directive)"
   },
   {
     "statement": "Sarah has 8 red marbles and 5 blue marbles in a jar. She puts them all into one pile. How many marbles are there in the pile? Use addition to solve the problem.",
-    "new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
+    "new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question result = ['total_marbles']]]",
     "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -455,7 +493,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
+    "symbolic_struct_source": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question result = ['total_marbles']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -473,24 +511,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_marbles",
+        "target": "result",
         "depends_on": [
-          "red_marbles",
-          "blue_marbles"
+          "total_marbles"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_marbles\", \"expression\": \"8\"}, {\"name\": \"blue_marbles\", \"expression\": \"5\"}, {\"name\": \"total_marbles\", \"expression\": \"red_marbles + blue_marbles\"}], \"equations\": [], \"question\": {\"target\": \"total_marbles\", \"depends_on\": [\"red_marbles\", \"blue_marbles\"]}}",
-    "computed_answer_sympy": "{'red_marbles': 8, 'blue_marbles': 5}",
-    "computed_answer": "{'red_marbles': '8', 'blue_marbles': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_marbles\", \"expression\": \"8\"}, {\"name\": \"blue_marbles\", \"expression\": \"5\"}, {\"name\": \"total_marbles\", \"expression\": \"red_marbles + blue_marbles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_marbles\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
+    "repair_note": "answer variable set to 'total_marbles' (source format: directive)"
   },
   {
     "statement": "A student counts forward by 3 starting from 2 to find the total number of items in a group. The sequence is 2, 5, 8, 11, 14, 17. How many numbers are in this sequence?",
@@ -552,11 +591,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "There are 8 red apples on the table. Then, 5 green apples are added to the pile. How many apples are there in total?",
-    "new_symbolic_struct": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -576,7 +617,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -594,23 +635,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"8\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 8, 'b': 5}",
-    "computed_answer": "{'a': '8', 'b': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"8\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)"
   }
 ]

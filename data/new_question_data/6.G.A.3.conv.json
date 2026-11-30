@@ -1,7 +1,7 @@
 [
   {
     "statement": "A rectangular garden has a top-left corner at point $(-3, 4)$ and a bottom-right corner at point $(5, -2)$. If the sides of the rectangle are parallel to the x-axis and y-axis, what is the length of the vertical side of this garden?",
-    "new_symbolic_struct": "[[var x1 = -3]][[var x2 = 5]][[var y1 = 4]][[var y2 = -2]][[var height = y1 - y2]][[question height = ['y1', 'y2']]]",
+    "new_symbolic_struct": "[[var x1 = -3]]\n[[var x2 = 5]]\n[[var y1 = 4]]\n[[var y2 = -2]]\n[[var height = y1 - y2]]\n[[question result = ['height']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-300-0",
+    "original_new_symbolic_struct": "[[var x1 = -3]][[var x2 = 5]][[var y1 = 4]][[var y2 = -2]][[var height = y1 - y2]][[question height = ['y1', 'y2']]]",
+    "repair_note": "answer variable set to 'height' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = -3]][[var x2 = 5]][[var y1 = 4]][[var y2 = -2]][[var height = y1 - y2]][[question height = ['y1', 'y2']]]",
+    "symbolic_struct_source": "[[var x1 = -3]]\n[[var x2 = 5]]\n[[var y1 = 4]]\n[[var y2 = -2]]\n[[var height = y1 - y2]]\n[[question result = ['height']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -47,20 +49,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "height",
+        "target": "result",
         "depends_on": [
-          "y1",
-          "y2"
+          "height"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-3\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y1\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"-2\"}, {\"name\": \"height\", \"expression\": \"y1 - y2\"}], \"equations\": [], \"question\": {\"target\": \"height\", \"depends_on\": [\"y1\", \"y2\"]}}",
-    "computed_answer_sympy": "{'y1': 4, 'y2': -2}",
-    "computed_answer": "{'y1': '4', 'y2': '-2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-3\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y1\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"-2\"}, {\"name\": \"height\", \"expression\": \"y1 - y2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"height\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -68,7 +69,7 @@
   },
   {
     "statement": "On a coordinate plane, point A is located at (-2, 5) and point B is located at (4, 5). Calculate the length of the side joining points A and B.",
-    "new_symbolic_struct": "[[var x1 = -2]]\n[[var y1 = 5]]\n[[var x2 = 4]]\n[[var y2 = 5]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'x2']]]",
+    "new_symbolic_struct": "[[var x1 = -2]]\n[[var y1 = 5]]\n[[var x2 = 4]]\n[[var y2 = 5]]\n[[var distance = x2 - x1]]\n[[question result = ['distance']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -81,6 +82,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-301-0",
+    "original_new_symbolic_struct": "[[var x1 = -2]]\n[[var y1 = 5]]\n[[var x2 = 4]]\n[[var y2 = 5]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'x2']]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -88,7 +91,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = -2]]\n[[var y1 = 5]]\n[[var x2 = 4]]\n[[var y2 = 5]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'x2']]]",
+    "symbolic_struct_source": "[[var x1 = -2]]\n[[var y1 = 5]]\n[[var x2 = 4]]\n[[var y2 = 5]]\n[[var distance = x2 - x1]]\n[[question result = ['distance']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -114,20 +117,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "distance",
+        "target": "result",
         "depends_on": [
-          "x1",
-          "x2"
+          "distance"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"distance\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"distance\", \"depends_on\": [\"x1\", \"x2\"]}}",
-    "computed_answer_sympy": "{'x1': -2, 'x2': 4}",
-    "computed_answer": "{'x1': '-2', 'x2': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"4\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"distance\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -135,7 +137,7 @@
   },
   {
     "statement": "A rectangular garden in a coordinate plane has vertices at points A(1, 2), B(6, 2), C(6, 9), and D(1, 9). Find the length of the side connecting point A(1, 2) and point B(6, 2).",
-    "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 2]]\n[[var length_side_AB = x2 - x1]]\n[[question length_side_AB = ['x1', 'x2']]]",
+    "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 2]]\n[[var length_side_AB = x2 - x1]]\n[[question result = ['length_side_AB']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -148,6 +150,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-302-0",
+    "original_new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 2]]\n[[var length_side_AB = x2 - x1]]\n[[question length_side_AB = ['x1', 'x2']]]",
+    "repair_note": "answer variable set to 'length_side_AB' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -155,7 +159,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 2]]\n[[var length_side_AB = x2 - x1]]\n[[question length_side_AB = ['x1', 'x2']]]",
+    "symbolic_struct_source": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 2]]\n[[var length_side_AB = x2 - x1]]\n[[question result = ['length_side_AB']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -181,20 +185,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "length_side_AB",
+        "target": "result",
         "depends_on": [
-          "x1",
-          "x2"
+          "length_side_AB"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"1\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"6\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length_side_AB\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"length_side_AB\", \"depends_on\": [\"x1\", \"x2\"]}}",
-    "computed_answer_sympy": "{'x1': 1, 'x2': 6}",
-    "computed_answer": "{'x1': '1', 'x2': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"1\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"6\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length_side_AB\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length_side_AB\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -202,7 +205,7 @@
   },
   {
     "statement": "A rectangular garden is plotted on a coordinate plane. Two corners of the garden are located at points (2, 5) and (8, 5). The width of the garden is 4 units. What is the area of this rectangular garden in square units?",
-    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var length = x2 - x1]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var length = x2 - x1]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -216,6 +219,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-303-0",
+    "original_new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var length = x2 - x1]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -223,7 +228,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var length = x2 - x1]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var length = x2 - x1]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -257,20 +262,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 6, 'width': 4}",
-    "computed_answer": "{'length': '6', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -278,7 +282,7 @@
   },
   {
     "statement": "A rectangular garden plot has corners at coordinates (2, 5) and (8, 5). Another corner is at (8, 10). If the fourth corner is at (2, 10), calculate the total area of this rectangular garden in square units.",
-    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var x3 = 8]]\n[[var y3 = 10]]\n[[var x4 = 2]]\n[[var y4 = 10]]\n[[var length = x2 - x1]]\n[[var width = y3 - y1]]\n[[var area = length * width]]",
+    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var x3 = 8]]\n[[var y3 = 10]]\n[[var x4 = 2]]\n[[var y4 = 10]]\n[[var length = x2 - x1]]\n[[var width = y3 - y1]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -292,6 +296,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-304-0",
+    "original_new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var x3 = 8]]\n[[var y3 = 10]]\n[[var x4 = 2]]\n[[var y4 = 10]]\n[[var length = x2 - x1]]\n[[var width = y3 - y1]]\n[[var area = length * width]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -299,15 +305,69 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var x3 = 8]]\n[[var y3 = 10]]\n[[var x4 = 2]]\n[[var y4 = 10]]\n[[var length = x2 - x1]]\n[[var width = y3 - y1]]\n[[var area = length * width]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 5]]\n[[var x3 = 8]]\n[[var y3 = 10]]\n[[var x4 = 2]]\n[[var y4 = 10]]\n[[var length = x2 - x1]]\n[[var width = y3 - y1]]\n[[var area = length * width]]\n[[question result = ['area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "2"
+        },
+        {
+          "name": "y1",
+          "expression": "5"
+        },
+        {
+          "name": "x2",
+          "expression": "8"
+        },
+        {
+          "name": "y2",
+          "expression": "5"
+        },
+        {
+          "name": "x3",
+          "expression": "8"
+        },
+        {
+          "name": "y3",
+          "expression": "10"
+        },
+        {
+          "name": "x4",
+          "expression": "2"
+        },
+        {
+          "name": "y4",
+          "expression": "10"
+        },
+        {
+          "name": "length",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "width",
+          "expression": "y3 - y1"
+        },
+        {
+          "name": "area",
+          "expression": "length * width"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"5\"}, {\"name\": \"x3\", \"expression\": \"8\"}, {\"name\": \"y3\", \"expression\": \"10\"}, {\"name\": \"x4\", \"expression\": \"2\"}, {\"name\": \"y4\", \"expression\": \"10\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}, {\"name\": \"width\", \"expression\": \"y3 - y1\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -315,7 +375,7 @@
   },
   {
     "statement": "A rectangular garden plot has corners located at coordinates (2, 5), (8, 5), (8, 10), and (2, 10) on a coordinate grid where each unit represents one foot. Determine the area of this garden in square feet.",
-    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]",
+    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -328,6 +388,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-305-0",
+    "original_new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -335,15 +397,53 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]\n[[question result = ['area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x1",
+          "expression": "2"
+        },
+        {
+          "name": "y1",
+          "expression": "5"
+        },
+        {
+          "name": "x2",
+          "expression": "8"
+        },
+        {
+          "name": "y2",
+          "expression": "10"
+        },
+        {
+          "name": "length",
+          "expression": "x2 - x1"
+        },
+        {
+          "name": "width",
+          "expression": "y2 - y1"
+        },
+        {
+          "name": "area",
+          "expression": "length * width"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"10\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}, {\"name\": \"width\", \"expression\": \"y2 - y1\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -364,6 +464,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -426,7 +528,7 @@
   },
   {
     "statement": "A rectangular garden plot has vertices at coordinates (2, 3), (8, 3), (8, 7), and (2, 7) on a coordinate plane where each unit represents one foot. If you walk along the side of the garden that connects the points (2, 3) and (8, 3), how many feet do you travel?",
-    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 3]]\n[[var x2 = 8]]\n[[var y2 = 3]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'y1', 'x2', 'y2']]]",
+    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 3]]\n[[var x2 = 8]]\n[[var y2 = 3]]\n[[var distance = x2 - x1]]\n[[question result = ['distance']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -440,6 +542,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-307-0",
+    "original_new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 3]]\n[[var x2 = 8]]\n[[var y2 = 3]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'y1', 'x2', 'y2']]]",
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -447,7 +551,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 3]]\n[[var x2 = 8]]\n[[var y2 = 3]]\n[[var distance = x2 - x1]]\n[[question distance = ['x1', 'y1', 'x2', 'y2']]]",
+    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 3]]\n[[var x2 = 8]]\n[[var y2 = 3]]\n[[var distance = x2 - x1]]\n[[question result = ['distance']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -473,22 +577,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "distance",
+        "target": "result",
         "depends_on": [
-          "x1",
-          "y1",
-          "x2",
-          "y2"
+          "distance"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"3\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"3\"}, {\"name\": \"distance\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"distance\", \"depends_on\": [\"x1\", \"y1\", \"x2\", \"y2\"]}}",
-    "computed_answer_sympy": "{'x1': 2, 'y1': 3, 'x2': 8, 'y2': 3}",
-    "computed_answer": "{'x1': '2', 'y1': '3', 'x2': '8', 'y2': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"3\"}, {\"name\": \"x2\", \"expression\": \"8\"}, {\"name\": \"y2\", \"expression\": \"3\"}, {\"name\": \"distance\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -509,6 +610,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -532,7 +635,7 @@
   },
   {
     "statement": "A rectangular garden has vertices at coordinates (0, 2), (5, 2), (5, 7), and (0, 7). What is the length of the side joining the points (0, 2) and (5, 2)?",
-    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question result = ['length']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -545,6 +648,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-309-0",
+    "original_new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -552,7 +657,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "symbolic_struct_source": "[[var x1 = 0]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question result = ['length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -578,20 +683,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "length",
+        "target": "result",
         "depends_on": [
-          "x1",
-          "x2"
+          "length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"length\", \"depends_on\": [\"x1\", \"x2\"]}}",
-    "computed_answer_sympy": "{'x1': 0, 'x2': 5}",
-    "computed_answer": "{'x1': '0', 'x2': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -599,7 +703,7 @@
   },
   {
     "statement": "A rectangular garden is plotted on a coordinate plane. Two corners of the rectangle are located at points (-4, 2) and (3, 2). What is the length of the side connecting these two corners?",
-    "new_symbolic_struct": "[[var x1 = -4]]\n[[var y1 = 2]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "new_symbolic_struct": "[[var x1 = -4]]\n[[var y1 = 2]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question result = ['length']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -613,6 +717,8 @@
     "standard": "6.G.A.3",
     "tag": "socratic original problem",
     "id": "6.G.A.3-310-0",
+    "original_new_symbolic_struct": "[[var x1 = -4]]\n[[var y1 = 2]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)",
     "standard_full": "6.G.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -620,7 +726,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = -4]]\n[[var y1 = 2]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question length = ['x1', 'x2']]]",
+    "symbolic_struct_source": "[[var x1 = -4]]\n[[var y1 = 2]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var length = x2 - x1]]\n[[question result = ['length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -646,20 +752,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "length",
+        "target": "result",
         "depends_on": [
-          "x1",
-          "x2"
+          "length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-4\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"3\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"length\", \"depends_on\": [\"x1\", \"x2\"]}}",
-    "computed_answer_sympy": "{'x1': -4, 'x2': 3}",
-    "computed_answer": "{'x1': '-4', 'x2': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"-4\"}, {\"name\": \"y1\", \"expression\": \"2\"}, {\"name\": \"x2\", \"expression\": \"3\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"length\", \"expression\": \"x2 - x1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

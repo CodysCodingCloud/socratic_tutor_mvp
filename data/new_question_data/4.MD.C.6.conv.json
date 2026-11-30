@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah uses a protractor to draw an angle that measures exactly 45 degrees. She then adds another segment to create a second adjacent angle measuring 30 degrees. What is the total measure of the combined angle formed by these two adjacent angles?",
-    "new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 30]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = 30]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "answer": "75",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-300-0",
+    "original_new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 30]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "repair_note": "answer variable set to 'total_angle' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 45]][[var angle2 = 30]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "symbolic_struct_source": "[[var angle1 = 45]]\n[[var angle2 = 30]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_angle",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "angle2"
+          "total_angle"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"30\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"total_angle\", \"depends_on\": [\"angle1\", \"angle2\"]}}",
-    "computed_answer_sympy": "{'angle1': 45, 'angle2': 30}",
-    "computed_answer": "{'angle1': '45', 'angle2': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"30\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_angle\"]}}",
+    "computed_answer_sympy": "75",
+    "computed_answer": "75",
+    "computed_answer_fraction": "75",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -73,6 +74,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -96,7 +99,7 @@
   },
   {
     "statement": "A student uses a protractor to draw an angle. The measure of the angle is 125 degrees. If the student then draws a second angle that is 30 degrees less than the first angle, what is the measure of the second angle in degrees?",
-    "new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question angle2 = ['angle1', 'difference']]]",
+    "new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question result = ['angle2']]]",
     "answer": "95",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -110,6 +113,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-302-0",
+    "original_new_symbolic_struct": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question angle2 = ['angle1', 'difference']]]",
+    "repair_note": "answer variable set to 'angle2' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -117,7 +122,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question angle2 = ['angle1', 'difference']]]",
+    "symbolic_struct_source": "[[var angle1 = 125]]\n[[var difference = 30]]\n[[var angle2 = angle1 - difference]]\n[[question result = ['angle2']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -135,20 +140,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle2",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "difference"
+          "angle2"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"125\"}, {\"name\": \"difference\", \"expression\": \"30\"}, {\"name\": \"angle2\", \"expression\": \"angle1 - difference\"}], \"equations\": [], \"question\": {\"target\": \"angle2\", \"depends_on\": [\"angle1\", \"difference\"]}}",
-    "computed_answer_sympy": "{'angle1': 125, 'difference': 30}",
-    "computed_answer": "{'angle1': '125', 'difference': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"125\"}, {\"name\": \"difference\", \"expression\": \"30\"}, {\"name\": \"angle2\", \"expression\": \"angle1 - difference\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle2\"]}}",
+    "computed_answer_sympy": "95",
+    "computed_answer": "95",
+    "computed_answer_fraction": "95",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -169,6 +173,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -217,6 +223,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -254,7 +262,7 @@
   },
   {
     "statement": "A student measures an angle with a protractor and finds it is 45 degrees. She then sketches a second angle that is twice as large as the first angle. What is the measure of the second angle in degrees?",
-    "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question angle2 = ['angle1']]]",
+    "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question result = ['angle2']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -267,6 +275,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-305-0",
+    "original_new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question angle2 = ['angle1']]]",
+    "repair_note": "answer variable set to 'angle2' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -274,7 +284,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question angle2 = ['angle1']]]",
+    "symbolic_struct_source": "[[var angle1 = 45]]\n[[var angle2 = angle1 * 2]]\n[[question result = ['angle2']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -288,18 +298,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "angle2",
+        "target": "result",
         "depends_on": [
-          "angle1"
+          "angle2"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"angle1 * 2\"}], \"equations\": [], \"question\": {\"target\": \"angle2\", \"depends_on\": [\"angle1\"]}}",
-    "computed_answer_sympy": "45",
-    "computed_answer": "45",
-    "computed_answer_fraction": "45",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 90, computed 45",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"angle1 * 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle2\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -322,6 +332,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -376,7 +388,7 @@
   },
   {
     "statement": "A student uses a protractor to measure an angle. The angle measures 45 degrees. Another angle is drawn that measures 90 degrees. What is the sum of these two angles in degrees?",
-    "new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 90]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "new_symbolic_struct": "[[var angle1 = 45]]\n[[var angle2 = 90]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "answer": "135",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -389,6 +401,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-307-0",
+    "original_new_symbolic_struct": "[[var angle1 = 45]][[var angle2 = 90]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "repair_note": "answer variable set to 'total_angle' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -396,7 +410,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 45]][[var angle2 = 90]][[var total_angle = angle1 + angle2]][[question total_angle = ['angle1', 'angle2']]]",
+    "symbolic_struct_source": "[[var angle1 = 45]]\n[[var angle2 = 90]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -414,20 +428,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_angle",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "angle2"
+          "total_angle"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"90\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"total_angle\", \"depends_on\": [\"angle1\", \"angle2\"]}}",
-    "computed_answer_sympy": "{'angle1': 45, 'angle2': 90}",
-    "computed_answer": "{'angle1': '45', 'angle2': '90'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"45\"}, {\"name\": \"angle2\", \"expression\": \"90\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_angle\"]}}",
+    "computed_answer_sympy": "135",
+    "computed_answer": "135",
+    "computed_answer_fraction": "135",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -435,7 +448,7 @@
   },
   {
     "statement": "A student needs to draw an angle that measures exactly 45 degrees. If the student starts with a ray pointing straight up (0 degrees) and rotates it clockwise, they pass the 30-degree mark. How many more degrees must they rotate past the 30-degree mark to reach their goal of 45 degrees?",
-    "new_symbolic_struct": "[[var start_angle = 30]][[var target_angle = 45]][[var additional_rotation = target_angle - start_angle]][[question additional_rotation]]",
+    "new_symbolic_struct": "[[var start_angle = 30]]\n[[var target_angle = 45]]\n[[var additional_rotation = target_angle - start_angle]]\n[[question result = ['additional_rotation']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -449,6 +462,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-308-0",
+    "original_new_symbolic_struct": "[[var start_angle = 30]][[var target_angle = 45]][[var additional_rotation = target_angle - start_angle]][[question additional_rotation]]",
+    "repair_note": "answer variable set to 'additional_rotation' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -456,15 +471,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_angle = 30]][[var target_angle = 45]][[var additional_rotation = target_angle - start_angle]][[question additional_rotation]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: additional_rotation",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start_angle = 30]]\n[[var target_angle = 45]]\n[[var additional_rotation = target_angle - start_angle]]\n[[question result = ['additional_rotation']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_angle",
+          "expression": "30"
+        },
+        {
+          "name": "target_angle",
+          "expression": "45"
+        },
+        {
+          "name": "additional_rotation",
+          "expression": "target_angle - start_angle"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "additional_rotation"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_angle\", \"expression\": \"30\"}, {\"name\": \"target_angle\", \"expression\": \"45\"}, {\"name\": \"additional_rotation\", \"expression\": \"target_angle - start_angle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"additional_rotation\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -485,6 +522,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -508,7 +547,7 @@
   },
   {
     "statement": "A student draws an angle that measures exactly 75 degrees. If the student adds another angle of 40 degrees to it, what is the total measure of the new combined angle in degrees?",
-    "new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question total_angle = ['angle1', 'angle2']]]",
+    "new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "answer": "115",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -522,6 +561,8 @@
     "standard": "4.MD.C.6",
     "tag": "socratic original problem",
     "id": "4.MD.C.6-310-0",
+    "original_new_symbolic_struct": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question total_angle = ['angle1', 'angle2']]]",
+    "repair_note": "answer variable set to 'total_angle' (source format: directive)",
     "standard_full": "4.MD.C.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -529,7 +570,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question total_angle = ['angle1', 'angle2']]]",
+    "symbolic_struct_source": "[[var angle1 = 75]]\n[[var angle2 = 40]]\n[[var total_angle = angle1 + angle2]]\n[[question result = ['total_angle']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -547,20 +588,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_angle",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "angle2"
+          "total_angle"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"75\"}, {\"name\": \"angle2\", \"expression\": \"40\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"total_angle\", \"depends_on\": [\"angle1\", \"angle2\"]}}",
-    "computed_answer_sympy": "{'angle1': 75, 'angle2': 40}",
-    "computed_answer": "{'angle1': '75', 'angle2': '40'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"75\"}, {\"name\": \"angle2\", \"expression\": \"40\"}, {\"name\": \"total_angle\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_angle\"]}}",
+    "computed_answer_sympy": "115",
+    "computed_answer": "115",
+    "computed_answer_fraction": "115",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

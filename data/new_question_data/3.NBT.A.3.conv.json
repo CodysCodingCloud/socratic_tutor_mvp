@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Find the product of 8 and 40 by first writing 40 as 4 times 10, then multiplying 8 by 4, and finally attaching a zero to the result.",
@@ -70,11 +72,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Multiply 6 by 40. What is the product?",
-    "new_symbolic_struct": "[[var a = 6]][[var b = 40]][[var c = a * b]][[question c]]",
+    "new_symbolic_struct": "[[var a = 6]]\n[[var b = 40]]\n[[var c = a * b]]\n[[question result = ['c']]]",
     "answer": "240",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -94,23 +98,47 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 6]][[var b = 40]][[var c = a * b]][[question c]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: c",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 6]]\n[[var b = 40]]\n[[var c = a * b]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "6"
+        },
+        {
+          "name": "b",
+          "expression": "40"
+        },
+        {
+          "name": "c",
+          "expression": "a * b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"6\"}, {\"name\": \"b\", \"expression\": \"40\"}, {\"name\": \"c\", \"expression\": \"a * b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "240",
+    "computed_answer": "240",
+    "computed_answer_fraction": "240",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = 6]][[var b = 40]][[var c = a * b]][[question c]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4 and 60 by thinking about place value.",
-    "new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result]]",
+    "new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result = ['result']]]",
     "answer": "240",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -131,23 +159,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: result",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "multiplier",
+          "expression": "4"
+        },
+        {
+          "name": "factor",
+          "expression": "60"
+        },
+        {
+          "name": "result",
+          "expression": "multiplier * factor"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"factor\", \"expression\": \"60\"}, {\"name\": \"result\", \"expression\": \"multiplier * factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "240",
+    "computed_answer": "240",
+    "computed_answer_fraction": "240",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 8 and 60. Show your thinking by using a multiplication strategy based on place value.",
-    "new_symbolic_struct": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
+    "new_symbolic_struct": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question result = ['product']]]",
     "answer": "480",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -167,7 +219,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
+    "symbolic_struct_source": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question result = ['product']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -185,28 +237,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "product",
+        "target": "result",
         "depends_on": [
-          "factor1",
-          "factor2"
+          "product"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"8\"}, {\"name\": \"factor2\", \"expression\": \"60\"}, {\"name\": \"product\", \"expression\": \"factor1 * factor2\"}], \"equations\": [], \"question\": {\"target\": \"product\", \"depends_on\": [\"factor1\", \"factor2\"]}}",
-    "computed_answer_sympy": "{'factor1': 8, 'factor2': 60}",
-    "computed_answer": "{'factor1': '8', 'factor2': '60'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"8\"}, {\"name\": \"factor2\", \"expression\": \"60\"}, {\"name\": \"product\", \"expression\": \"factor1 * factor2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"product\"]}}",
+    "computed_answer_sympy": "480",
+    "computed_answer": "480",
+    "computed_answer_fraction": "480",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "Find the product of 4 and 50 using place value strategies.",
-    "new_symbolic_struct": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['result']]]",
     "answer": "200",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -226,7 +279,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -246,26 +299,27 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"a * b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 4, 'b': 50}",
-    "computed_answer": "{'a': '4', 'b': '50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"4\"}, {\"name\": \"b\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"a * b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "200",
+    "computed_answer": "200",
+    "computed_answer_fraction": "200",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 7 and 80. Show your work by breaking 80 into groups of ten.",
-    "new_symbolic_struct": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]",
+    "new_symbolic_struct": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]\n[[question result = ['product']]]",
     "answer": "560",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -286,23 +340,51 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]\n[[question result = ['product']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "factor1",
+          "expression": "7"
+        },
+        {
+          "name": "factor2",
+          "expression": "80"
+        },
+        {
+          "name": "tens_count",
+          "expression": "8"
+        },
+        {
+          "name": "product",
+          "expression": "factor1 * tens_count * 10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "product"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"7\"}, {\"name\": \"factor2\", \"expression\": \"80\"}, {\"name\": \"tens_count\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"factor1 * tens_count * 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"product\"]}}",
+    "computed_answer_sympy": "560",
+    "computed_answer": "560",
+    "computed_answer_fraction": "560",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]",
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4 and 30. Show that you understand place value by thinking about 30 as 3 tens.",
-    "new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['factor1', 'factor2']]]",
+    "new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['result']]]",
     "answer": "120",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -322,7 +404,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['factor1', 'factor2']]]",
+    "symbolic_struct_source": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -342,26 +424,27 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "factor1",
-          "factor2"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"4\"}, {\"name\": \"factor2\", \"expression\": \"30\"}, {\"name\": \"result\", \"expression\": \"factor1 * factor2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"factor1\", \"factor2\"]}}",
-    "computed_answer_sympy": "{'factor1': 4, 'factor2': 30}",
-    "computed_answer": "{'factor1': '4', 'factor2': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"4\"}, {\"name\": \"factor2\", \"expression\": \"30\"}, {\"name\": \"result\", \"expression\": \"factor1 * factor2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "120",
+    "computed_answer": "120",
+    "computed_answer_fraction": "120",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['factor1', 'factor2']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "A baker has a bag of flour that weighs 50 grams. She needs to make 8 batches of cookies, and each batch requires exactly one amount equal to the weight of the single bag. How many total grams of flour does she need for all 8 batches?",
-    "new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
+    "new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question result = ['total_flour_needed']]]",
     "answer": "400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -382,7 +465,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
+    "symbolic_struct_source": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question result = ['total_flour_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -400,24 +483,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_flour_needed",
+        "target": "result",
         "depends_on": [
-          "single_bag_weight",
-          "number_of_batches"
+          "total_flour_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"single_bag_weight\", \"expression\": \"50\"}, {\"name\": \"number_of_batches\", \"expression\": \"8\"}, {\"name\": \"total_flour_needed\", \"expression\": \"single_bag_weight * number_of_batches\"}], \"equations\": [], \"question\": {\"target\": \"total_flour_needed\", \"depends_on\": [\"single_bag_weight\", \"number_of_batches\"]}}",
-    "computed_answer_sympy": "{'single_bag_weight': 50, 'number_of_batches': 8}",
-    "computed_answer": "{'single_bag_weight': '50', 'number_of_batches': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"single_bag_weight\", \"expression\": \"50\"}, {\"name\": \"number_of_batches\", \"expression\": \"8\"}, {\"name\": \"total_flour_needed\", \"expression\": \"single_bag_weight * number_of_batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_flour_needed\"]}}",
+    "computed_answer_sympy": "400",
+    "computed_answer": "400",
+    "computed_answer_fraction": "400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
+    "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)"
   },
   {
     "statement": "Multiply 4 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens and consider that 4 times 3 equals 12.)",
@@ -482,11 +566,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A baker has 4 boxes of cookies. Each box contains 30 cookies. How many cookies does the baker have in total? Show your multiplication strategy using place value (e.g., thinking about 3 tens times 4).",
-    "new_symbolic_struct": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question total_cookies = ['multiplier', 'multiple_of_10']]]",
+    "new_symbolic_struct": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question result = ['total_cookies']]]",
     "answer": "120",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -507,7 +593,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question total_cookies = ['multiplier', 'multiple_of_10']]]",
+    "symbolic_struct_source": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question result = ['total_cookies']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -525,23 +611,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_cookies",
+        "target": "result",
         "depends_on": [
-          "multiplier",
-          "multiple_of_10"
+          "total_cookies"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"multiple_of_10\", \"expression\": \"30\"}, {\"name\": \"total_cookies\", \"expression\": \"multiplier * multiple_of_10\"}], \"equations\": [], \"question\": {\"target\": \"total_cookies\", \"depends_on\": [\"multiplier\", \"multiple_of_10\"]}}",
-    "computed_answer_sympy": "{'multiplier': 4, 'multiple_of_10': 30}",
-    "computed_answer": "{'multiplier': '4', 'multiple_of_10': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"multiple_of_10\", \"expression\": \"30\"}, {\"name\": \"total_cookies\", \"expression\": \"multiplier * multiple_of_10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cookies\"]}}",
+    "computed_answer_sympy": "120",
+    "computed_answer": "120",
+    "computed_answer_fraction": "120",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question total_cookies = ['multiplier', 'multiple_of_10']]]",
+    "repair_note": "answer variable set to 'total_cookies' (source format: directive)"
   }
 ]

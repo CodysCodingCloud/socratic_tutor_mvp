@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle PQR has vertices at P(-2, -1), Q(0, 3), and R(-5, 4). Triangle XYZ is similar to Triangle PQR with a scale factor of 2.5. If Triangle XYZ is created by first rotating Triangle PQR 90 degrees counterclockwise about the origin, then dilating from the origin, find the coordinates of vertex Y.",
@@ -70,7 +72,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle PQR has vertices at coordinates P(2, 3), Q(6, 3), and R(4, 7). Triangle XYZ has vertices at X(-4, 3), Y(-4, -1), and Z(-2, 5). Describe a single sequence of rigid transformations (rotations, reflections, or translations) followed by a dilation that maps triangle PQR onto triangle XYZ. First, determine the scale factor of the dilation, then specify the exact rotation, reflection, translation, or combination needed.",
@@ -106,7 +110,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle PQR has vertices at P(1, 2), Q(3, 6), and R(6, 4). Triangle XYZ has vertices at X(5, 2), Y(7, 6), and Z(10, 4). Describe a sequence of rigid motions (translations, rotations, reflections) and/or dilations that maps triangle PQR onto triangle XYZ. Specifically, determine the scale factor of the dilation and the translation vector needed after the dilation to map the image of PQR exactly onto XYZ.",
@@ -144,11 +150,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle PQR has side lengths of 6, 8, and 10 units. Triangle XYZ is similar to Triangle PQR. The shortest side of Triangle XYZ is 4.5 units. If Triangle XYZ was obtained from Triangle PQR by a sequence of rigid motions (rotations, reflections, translations) followed by exactly one dilation centered at the origin, what was the scale factor of the dilation?",
-    "new_symbolic_struct": "[[var side1 = 6]]\n[[var side2 = 8]]\n[[var side3 = 10]]\n[[var new_side_shortest = 4.5]]\n[[var scale_factor = new_side_shortest / side1]]\n[[question scale_factor = ['side1', 'new_side_shortest']]]",
+    "new_symbolic_struct": "[[var side1 = 6]]\n[[var side2 = 8]]\n[[var side3 = 10]]\n[[var new_side_shortest = 4.5]]\n[[var scale_factor = new_side_shortest / side1]]\n[[question result = ['scale_factor']]]",
     "answer": "0.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -170,7 +178,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side1 = 6]]\n[[var side2 = 8]]\n[[var side3 = 10]]\n[[var new_side_shortest = 4.5]]\n[[var scale_factor = new_side_shortest / side1]]\n[[question scale_factor = ['side1', 'new_side_shortest']]]",
+    "symbolic_struct_source": "[[var side1 = 6]]\n[[var side2 = 8]]\n[[var side3 = 10]]\n[[var new_side_shortest = 4.5]]\n[[var scale_factor = new_side_shortest / side1]]\n[[question result = ['scale_factor']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -196,24 +204,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "scale_factor",
+        "target": "result",
         "depends_on": [
-          "side1",
-          "new_side_shortest"
+          "scale_factor"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side1\", \"expression\": \"6\"}, {\"name\": \"side2\", \"expression\": \"8\"}, {\"name\": \"side3\", \"expression\": \"10\"}, {\"name\": \"new_side_shortest\", \"expression\": \"4.5\"}, {\"name\": \"scale_factor\", \"expression\": \"new_side_shortest / side1\"}], \"equations\": [], \"question\": {\"target\": \"scale_factor\", \"depends_on\": [\"side1\", \"new_side_shortest\"]}}",
-    "computed_answer_sympy": "{'side1': 6, 'new_side_shortest': 9/2}",
-    "computed_answer": "{'side1': '6', 'new_side_shortest': '9/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side1\", \"expression\": \"6\"}, {\"name\": \"side2\", \"expression\": \"8\"}, {\"name\": \"side3\", \"expression\": \"10\"}, {\"name\": \"new_side_shortest\", \"expression\": \"4.5\"}, {\"name\": \"scale_factor\", \"expression\": \"new_side_shortest / side1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"scale_factor\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "0.75",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side1 = 6]]\n[[var side2 = 8]]\n[[var side3 = 10]]\n[[var new_side_shortest = 4.5]]\n[[var scale_factor = new_side_shortest / side1]]\n[[question scale_factor = ['side1', 'new_side_shortest']]]",
+    "repair_note": "answer variable set to 'scale_factor' (source format: directive)"
   },
   {
     "statement": "Triangle ABC has vertices at A(1, 2), B(4, 5), and C(3, 0). Triangle DEF has vertices at D(2, 4), E(8, 10), and F(6, 0). Describe a sequence of transformations consisting of translations, rotations, reflections, and dilations that maps triangle ABC onto triangle DEF.",
@@ -249,7 +258,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle ABC has vertices at A(2, 3), B(4, 5), and C(1, 6). Triangle DEF is similar to Triangle ABC with a scale factor of 0.5. If Triangle ABC is translated 3 units right and 1 unit up before being dilated by the scale factor of 0.5 centered at the origin to form Triangle DEF, what are the coordinates of vertex D corresponding to vertex A?",
@@ -285,7 +296,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Triangle ABC has vertices at A(2, 2), B(4, 2), and C(2, 5). Triangle XYZ has vertices at X(-2, -1), Y(-6, -1), and Z(-2, -4). Describe a sequence of rigid motions (rotations, reflections, translations) followed by one dilation that maps triangle ABC onto triangle XYZ. Specifically, identify the center of rotation/reflection needed if you reflect across the y-axis, then translate, then dilate. First, translate A(2, 2) to (-2, -1). What translation vector is required? Then determine the scale factor for the dilation centered at the origin.",
@@ -322,7 +335,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Figure A is a triangle with vertices at coordinates (1, 2), (4, 2), and (4, 5). Figure B is a triangle with vertices at coordinates (-3, -4), (0, -4), and (0, -1). Describe a sequence of transformations (rotations, reflections, translations, or dilations) that maps Figure A onto Figure B.",
@@ -358,7 +373,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Figure A is a triangle with vertices at coordinates (0, 0), (4, 0), and (0, 3). Figure B is a triangle with vertices at coordinates (0, 0), (-6, 0), and (0, -4.5).\n\nDescribe a sequence of transformations consisting of one dilation centered at the origin and one rotation about the origin that maps Figure A onto Figure B.",
@@ -394,6 +411,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

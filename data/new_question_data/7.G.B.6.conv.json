@@ -85,11 +85,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 5 units. Calculate the total surface area of this prism.",
-    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var side_area_1 = 2 * (l * w)]]\n[[var side_area_2 = 2 * (l * h)]]\n[[var side_area_3 = 2 * (w * h)]]\n[[var total_surface_area = side_area_1 + side_area_2 + side_area_3]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var side_area_1 = 2 * (l * w)]]\n[[var side_area_2 = 2 * (l * h)]]\n[[var side_area_3 = 2 * (w * h)]]\n[[var total_surface_area = side_area_1 + side_area_2 + side_area_3]]\n[[question result = ['total_surface_area']]]",
     "answer": "94",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -110,19 +112,71 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var side_area_1 = 2 * (l * w)]]\n[[var side_area_2 = 2 * (l * h)]]\n[[var side_area_3 = 2 * (w * h)]]\n[[var total_surface_area = side_area_1 + side_area_2 + side_area_3]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var side_area_1 = 2 * (l * w)]]\n[[var side_area_2 = 2 * (l * h)]]\n[[var side_area_3 = 2 * (w * h)]]\n[[var total_surface_area = side_area_1 + side_area_2 + side_area_3]]\n[[question result = ['total_surface_area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "4"
+        },
+        {
+          "name": "w",
+          "expression": "3"
+        },
+        {
+          "name": "h",
+          "expression": "5"
+        },
+        {
+          "name": "base_area_1",
+          "expression": "l * w"
+        },
+        {
+          "name": "base_area_2",
+          "expression": "l * h"
+        },
+        {
+          "name": "base_area_3",
+          "expression": "w * h"
+        },
+        {
+          "name": "side_area_1",
+          "expression": "2 * (l * w)"
+        },
+        {
+          "name": "side_area_2",
+          "expression": "2 * (l * h)"
+        },
+        {
+          "name": "side_area_3",
+          "expression": "2 * (w * h)"
+        },
+        {
+          "name": "total_surface_area",
+          "expression": "side_area_1 + side_area_2 + side_area_3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_surface_area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"base_area_1\", \"expression\": \"l * w\"}, {\"name\": \"base_area_2\", \"expression\": \"l * h\"}, {\"name\": \"base_area_3\", \"expression\": \"w * h\"}, {\"name\": \"side_area_1\", \"expression\": \"2 * (l * w)\"}, {\"name\": \"side_area_2\", \"expression\": \"2 * (l * h)\"}, {\"name\": \"side_area_3\", \"expression\": \"2 * (w * h)\"}, {\"name\": \"total_surface_area\", \"expression\": \"side_area_1 + side_area_2 + side_area_3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_surface_area\"]}}",
+    "computed_answer_sympy": "94",
+    "computed_answer": "94",
+    "computed_answer_fraction": "94",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var side_area_1 = 2 * (l * w)]]\n[[var side_area_2 = 2 * (l * h)]]\n[[var side_area_3 = 2 * (w * h)]]\n[[var total_surface_area = side_area_1 + side_area_2 + side_area_3]]",
+    "repair_note": "answer variable set to 'total_surface_area' (source format: directive)"
   },
   {
     "statement": "A right prism has a square base with side length 4 cm and a height of 10 cm. If the material used for the top, bottom, and four sides costs $2 per square centimeter, what is the total cost to cover the entire surface of the prism?",
@@ -203,11 +257,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A storage container is shaped like a right prism with a rectangular base. The length of the base is 4 meters, the width of the base is 3 meters, and the height of the prism is 2 meters. What is the volume of this container in cubic meters?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var base_area = length * width]]\n[[var volume = base_area * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var base_area = length * width]]\n[[var volume = base_area * height]]\n[[question result = ['volume']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -227,7 +283,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var base_area = length * width]]\n[[var volume = base_area * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var base_area = length * width]]\n[[var volume = base_area * height]]\n[[question result = ['volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -253,29 +309,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "volume",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width",
-          "height"
+          "volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"base_area\", \"expression\": \"length * width\"}, {\"name\": \"volume\", \"expression\": \"base_area * height\"}], \"equations\": [], \"question\": {\"target\": \"volume\", \"depends_on\": [\"length\", \"width\", \"height\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3, 'height': 2}",
-    "computed_answer": "{'length': '4', 'width': '3', 'height': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"base_area\", \"expression\": \"length * width\"}, {\"name\": \"volume\", \"expression\": \"base_area * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var base_area = length * width]]\n[[var volume = base_area * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "repair_note": "answer variable set to 'volume' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. The prism is made of unit cubes. If you paint all six faces of the prism red, how many total unit cube faces are painted? (Hint: The number of painted faces equals the surface area of the prism in square units.)",
-    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var face1 = l * w]]\n[[var face2 = l * h]]\n[[var face3 = w * h]]\n[[var area_front_back = 2 * face1]]\n[[var area_top_bottom = 2 * face2]]\n[[var area_left_right = 2 * face3]]\n[[var total_surface_area = area_front_back + area_top_bottom + area_left_right]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var face1 = l * w]]\n[[var face2 = l * h]]\n[[var face3 = w * h]]\n[[var area_front_back = 2 * face1]]\n[[var area_top_bottom = 2 * face2]]\n[[var area_left_right = 2 * face3]]\n[[var total_surface_area = area_front_back + area_top_bottom + area_left_right]]\n[[question result = ['total_surface_area']]]",
     "answer": "52",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -296,7 +352,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var face1 = l * w]]\n[[var face2 = l * h]]\n[[var face3 = w * h]]\n[[var area_front_back = 2 * face1]]\n[[var area_top_bottom = 2 * face2]]\n[[var area_left_right = 2 * face3]]\n[[var total_surface_area = area_front_back + area_top_bottom + area_left_right]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var face1 = l * w]]\n[[var face2 = l * h]]\n[[var face3 = w * h]]\n[[var area_front_back = 2 * face1]]\n[[var area_top_bottom = 2 * face2]]\n[[var area_left_right = 2 * face3]]\n[[var total_surface_area = area_front_back + area_top_bottom + area_left_right]]\n[[question result = ['total_surface_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -342,29 +398,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_surface_area",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "total_surface_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"face1\", \"expression\": \"l * w\"}, {\"name\": \"face2\", \"expression\": \"l * h\"}, {\"name\": \"face3\", \"expression\": \"w * h\"}, {\"name\": \"area_front_back\", \"expression\": \"2 * face1\"}, {\"name\": \"area_top_bottom\", \"expression\": \"2 * face2\"}, {\"name\": \"area_left_right\", \"expression\": \"2 * face3\"}, {\"name\": \"total_surface_area\", \"expression\": \"area_front_back + area_top_bottom + area_left_right\"}], \"equations\": [], \"question\": {\"target\": \"total_surface_area\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 2}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"face1\", \"expression\": \"l * w\"}, {\"name\": \"face2\", \"expression\": \"l * h\"}, {\"name\": \"face3\", \"expression\": \"w * h\"}, {\"name\": \"area_front_back\", \"expression\": \"2 * face1\"}, {\"name\": \"area_top_bottom\", \"expression\": \"2 * face2\"}, {\"name\": \"area_left_right\", \"expression\": \"2 * face3\"}, {\"name\": \"total_surface_area\", \"expression\": \"area_front_back + area_top_bottom + area_left_right\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_surface_area\"]}}",
+    "computed_answer_sympy": "52",
+    "computed_answer": "52",
+    "computed_answer_fraction": "52",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var face1 = l * w]]\n[[var face2 = l * h]]\n[[var face3 = w * h]]\n[[var area_front_back = 2 * face1]]\n[[var area_top_bottom = 2 * face2]]\n[[var area_left_right = 2 * face3]]\n[[var total_surface_area = area_front_back + area_top_bottom + area_left_right]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'total_surface_area' (source format: directive)"
   },
   {
     "statement": "A storage box is shaped like a right rectangular prism with a length of 6 inches, a width of 4 inches, and a height of 5 inches. What is the total surface area of this box in square inches?",
-    "new_symbolic_struct": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 5]]\n[[var base_area = l * w]]\n[[var side_area_1 = l * h]]\n[[var side_area_2 = w * h]]\n[[var total_surface_area = 2 * (base_area + side_area_1 + side_area_2)]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 5]]\n[[var base_area = l * w]]\n[[var side_area_1 = l * h]]\n[[var side_area_2 = w * h]]\n[[var total_surface_area = 2 * (base_area + side_area_1 + side_area_2)]]\n[[question result = ['total_surface_area']]]",
     "answer": "148",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -384,7 +440,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 5]]\n[[var base_area = l * w]]\n[[var side_area_1 = l * h]]\n[[var side_area_2 = w * h]]\n[[var total_surface_area = 2 * (base_area + side_area_1 + side_area_2)]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 5]]\n[[var base_area = l * w]]\n[[var side_area_1 = l * h]]\n[[var side_area_2 = w * h]]\n[[var total_surface_area = 2 * (base_area + side_area_1 + side_area_2)]]\n[[question result = ['total_surface_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -418,25 +474,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_surface_area",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "total_surface_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"6\"}, {\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"base_area\", \"expression\": \"l * w\"}, {\"name\": \"side_area_1\", \"expression\": \"l * h\"}, {\"name\": \"side_area_2\", \"expression\": \"w * h\"}, {\"name\": \"total_surface_area\", \"expression\": \"2 * (base_area + side_area_1 + side_area_2)\"}], \"equations\": [], \"question\": {\"target\": \"total_surface_area\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 6, 'w': 4, 'h': 5}",
-    "computed_answer": "{'l': '6', 'w': '4', 'h': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"6\"}, {\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"base_area\", \"expression\": \"l * w\"}, {\"name\": \"side_area_1\", \"expression\": \"l * h\"}, {\"name\": \"side_area_2\", \"expression\": \"w * h\"}, {\"name\": \"total_surface_area\", \"expression\": \"2 * (base_area + side_area_1 + side_area_2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_surface_area\"]}}",
+    "computed_answer_sympy": "148",
+    "computed_answer": "148",
+    "computed_answer_fraction": "148",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 5]]\n[[var base_area = l * w]]\n[[var side_area_1 = l * h]]\n[[var side_area_2 = w * h]]\n[[var total_surface_area = 2 * (base_area + side_area_1 + side_area_2)]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'total_surface_area' (source format: directive)"
   },
   {
     "statement": "A storage container is designed as a right prism with a square base. The length of each side of the square base is 4 meters, and the height of the prism is 3 meters. To paint the outside of the container (excluding the bottom), a worker needs to cover the area of the four vertical sides and the top face. What is the total surface area that needs to be painted in square meters?",
@@ -507,11 +563,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A storage container is a right prism with a rectangular base. The length of the rectangle is 10 meters and the width is 6 meters. If the height of the prism is 4 meters, what is the total volume of the container in cubic meters?",
-    "new_symbolic_struct": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var base_area = l * w]]\n[[var volume = base_area * h]]\n[[question volume = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var base_area = l * w]]\n[[var volume = base_area * h]]\n[[question result = ['volume']]]",
     "answer": "240",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -532,7 +590,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var base_area = l * w]]\n[[var volume = base_area * h]]\n[[question volume = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var base_area = l * w]]\n[[var volume = base_area * h]]\n[[question result = ['volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -558,29 +616,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "volume",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"10\"}, {\"name\": \"w\", \"expression\": \"6\"}, {\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"base_area\", \"expression\": \"l * w\"}, {\"name\": \"volume\", \"expression\": \"base_area * h\"}], \"equations\": [], \"question\": {\"target\": \"volume\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 10, 'w': 6, 'h': 4}",
-    "computed_answer": "{'l': '10', 'w': '6', 'h': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"10\"}, {\"name\": \"w\", \"expression\": \"6\"}, {\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"base_area\", \"expression\": \"l * w\"}, {\"name\": \"volume\", \"expression\": \"base_area * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
+    "computed_answer_sympy": "240",
+    "computed_answer": "240",
+    "computed_answer_fraction": "240",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var base_area = l * w]]\n[[var volume = base_area * h]]\n[[question volume = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'volume' (source format: directive)"
   },
   {
     "statement": "A storage container is shaped like a right prism with a square base. Each side of the square base measures 4 meters, and the height of the container is 3 meters. Calculate the volume of this container in cubic meters.",
-    "new_symbolic_struct": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area = side_length * side_length]]\n[[var volume = base_area * height]]\n[[question volume = ['side_length', 'height']]]",
+    "new_symbolic_struct": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area = side_length * side_length]]\n[[var volume = base_area * height]]\n[[question result = ['volume']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -601,7 +659,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area = side_length * side_length]]\n[[var volume = base_area * height]]\n[[question volume = ['side_length', 'height']]]",
+    "symbolic_struct_source": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area = side_length * side_length]]\n[[var volume = base_area * height]]\n[[question result = ['volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -623,24 +681,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "volume",
+        "target": "result",
         "depends_on": [
-          "side_length",
-          "height"
+          "volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"3\"}, {\"name\": \"base_area\", \"expression\": \"side_length * side_length\"}, {\"name\": \"volume\", \"expression\": \"base_area * height\"}], \"equations\": [], \"question\": {\"target\": \"volume\", \"depends_on\": [\"side_length\", \"height\"]}}",
-    "computed_answer_sympy": "{'side_length': 4, 'height': 3}",
-    "computed_answer": "{'side_length': '4', 'height': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side_length\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"3\"}, {\"name\": \"base_area\", \"expression\": \"side_length * side_length\"}, {\"name\": \"volume\", \"expression\": \"base_area * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area = side_length * side_length]]\n[[var volume = base_area * height]]\n[[question volume = ['side_length', 'height']]]",
+    "repair_note": "answer variable set to 'volume' (source format: directive)"
   },
   {
     "statement": "A storage container has a square base with side length 4 feet and a height of 6 feet. The sides are right angles to the base. Calculate the total surface area of this rectangular prism, including the top, bottom, and four vertical sides.",
@@ -711,11 +770,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 6 inches, a width of 4 inches, and a height of 3 inches. Calculate the total surface area of this prism.",
-    "new_symbolic_struct": "[[var l = 6]][[var w = 4]][[var h = 3]][[var s1 = 2 * (l * w)]][[var s2 = 2 * (w * h)]][[var s3 = 2 * (l * h)]][[var total_area = s1 + s2 + s3]]",
+    "new_symbolic_struct": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 3]]\n[[var s1 = 2 * (l * w)]]\n[[var s2 = 2 * (w * h)]]\n[[var s3 = 2 * (l * h)]]\n[[var total_area = s1 + s2 + s3]]\n[[question result = ['total_area']]]",
     "answer": "108",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -736,18 +797,58 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 6]][[var w = 4]][[var h = 3]][[var s1 = 2 * (l * w)]][[var s2 = 2 * (w * h)]][[var s3 = 2 * (l * h)]][[var total_area = s1 + s2 + s3]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 6]]\n[[var w = 4]]\n[[var h = 3]]\n[[var s1 = 2 * (l * w)]]\n[[var s2 = 2 * (w * h)]]\n[[var s3 = 2 * (l * h)]]\n[[var total_area = s1 + s2 + s3]]\n[[question result = ['total_area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "6"
+        },
+        {
+          "name": "w",
+          "expression": "4"
+        },
+        {
+          "name": "h",
+          "expression": "3"
+        },
+        {
+          "name": "s1",
+          "expression": "2 * (l * w)"
+        },
+        {
+          "name": "s2",
+          "expression": "2 * (w * h)"
+        },
+        {
+          "name": "s3",
+          "expression": "2 * (l * h)"
+        },
+        {
+          "name": "total_area",
+          "expression": "s1 + s2 + s3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"6\"}, {\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"3\"}, {\"name\": \"s1\", \"expression\": \"2 * (l * w)\"}, {\"name\": \"s2\", \"expression\": \"2 * (w * h)\"}, {\"name\": \"s3\", \"expression\": \"2 * (l * h)\"}, {\"name\": \"total_area\", \"expression\": \"s1 + s2 + s3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "108",
+    "computed_answer": "108",
+    "computed_answer_fraction": "108",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 6]][[var w = 4]][[var h = 3]][[var s1 = 2 * (l * w)]][[var s2 = 2 * (w * h)]][[var s3 = 2 * (l * h)]][[var total_area = s1 + s2 + s3]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)"
   }
 ]

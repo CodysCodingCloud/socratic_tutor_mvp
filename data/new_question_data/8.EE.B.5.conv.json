@@ -73,7 +73,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two different proportional relationships are graphed on a coordinate plane. \nRelationship A passes through the origin (0,0) and the point (4, 8).\nRelationship B passes through the origin (0,0) and the point (5, 12).\nIf x represents the horizontal input and y represents the vertical output, which relationship has the steeper slope? Show your work by calculating the unit rate (slope) for both relationships.",
@@ -109,7 +111,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A store sells small notebooks for $2.50 each and large notebooks for $3.75 each. The total cost, in dollars, of buying $n$ small notebooks is represented by the equation $y = 2.5n$. The total cost, in dollars, of buying $m$ large notebooks is represented by the equation $z = 3.75m$. \n\n1. Graph both relationships on a coordinate plane where the x-axis represents the number of notebooks and the y-axis represents the total cost.\n2. Identify which relationship has the steeper slope.\n3. Explain what the difference in slopes means in the context of buying these notebooks.",
@@ -145,7 +149,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A toy store sells action figures at a constant rate. The table below shows the cost of buying different numbers of action figures.\n\nNumber of Figures (x) | Total Cost (y)\n-----------------------|------------------\n1                      | 8\n2                      | 16\n3                      | 24\n4                      | 32\n\nGraph this relationship on a coordinate plane where the x-axis represents the number of figures and the y-axis represents the total cost. Identify the point on your graph that represents buying exactly one action figure. What are the coordinates of this point?",
@@ -205,11 +211,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A store sells notebooks at a constant rate. The table shows the number of notebooks sold ($n$) based on the number of hours the store has been open ($h$).\n\n| Hours Open ($h$) | Notebooks Sold ($n$) |\n| :--- | :--- |\n| 1 | 45 |\n| 2 | 90 |\n| 3 | 135 |\n\nIf the store continues to sell notebooks at this same constant rate, how many hours will it take for them to sell exactly 270 notebooks? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question hours_needed = ['h_target', 'rate']]]",
+    "new_symbolic_struct": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question result = ['hours_needed']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -231,7 +239,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question hours_needed = ['h_target', 'rate']]]",
+    "symbolic_struct_source": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question result = ['hours_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -257,24 +265,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "hours_needed",
+        "target": "result",
         "depends_on": [
-          "h_target",
-          "rate"
+          "hours_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"1\"}, {\"name\": \"n1\", \"expression\": \"45\"}, {\"name\": \"h_target\", \"expression\": \"270\"}, {\"name\": \"rate\", \"expression\": \"n1 / h1\"}, {\"name\": \"hours_needed\", \"expression\": \"h_target / rate\"}], \"equations\": [], \"question\": {\"target\": \"hours_needed\", \"depends_on\": [\"h_target\", \"rate\"]}}",
-    "computed_answer_sympy": "{'h_target': 270, 'rate': 45}",
-    "computed_answer": "{'h_target': '270', 'rate': '45'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"1\"}, {\"name\": \"n1\", \"expression\": \"45\"}, {\"name\": \"h_target\", \"expression\": \"270\"}, {\"name\": \"rate\", \"expression\": \"n1 / h1\"}, {\"name\": \"hours_needed\", \"expression\": \"h_target / rate\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"hours_needed\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question hours_needed = ['h_target', 'rate']]]",
+    "repair_note": "answer variable set to 'hours_needed' (source format: directive)"
   },
   {
     "statement": "Two friends are saving money for a gift. Friend A starts with $12 in their jar and saves an additional $3 every week. Friend B starts with $50 in their jar and saves an additional $2 every week.\nLet x represent the number of weeks saved.\n\na) Write two equations to model the amount of money each friend has after x weeks.\nb) Graph both lines on a coordinate plane where the x-axis represents 'weeks' (from 0 to 15) and the y-axis represents 'dollars'.\nc) Interpret the slope of Friend A's line. What does this value represent in the context of the problem?\nd) At what week will both friends have the exact same amount of money? Show your work.",
@@ -311,7 +320,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two students are walking at constant speeds. In 4 hours, Student A has walked 28 miles, and in 6 hours, Student B has walked 30 miles. If both students continue walking at these same constant rates, who will walk a greater distance after 12 hours?",
@@ -375,7 +386,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two delivery companies offer different pricing plans for shipping packages. Company A charges a base fee of $5 plus $2 for every mile traveled, resulting in a total cost modeled by the equation y = 2x + 5, where x is the number of miles and y is the total cost. Company B charges no base fee but $3 for every mile traveled, resulting in the equation y = 3x. If a package travels exactly 10 miles, what is the difference in cost between Company A and Company B? Round to the nearest hundredth if necessary.",
@@ -458,7 +471,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A gym charges a membership fee of $50 to join, plus a monthly fee of $15. A second gym charges no joining fee but charges $20 per month. If 'm' represents the number of months and 'c' represents the total cost, write two equations for c in terms of m for each gym. Then, determine the number of months after which both gyms will cost the same amount.",
@@ -495,7 +510,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two delivery companies offer different pricing plans for moving boxes.\n\nCompany A charges a flat fee of $10 plus $2 per box.\nCompany B charges a flat fee of $4 plus $3 per box.\n\nGraph the linear equation representing Company A's cost ($y = 2x + 10$) and Company B's cost ($y = 3x + 4$) on a coordinate plane where the x-axis represents the number of boxes and the y-axis represents the total cost in dollars. Identify the slope of each line and explain what the slopes represent in this specific context.",
@@ -531,7 +548,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A car rental company charges a base fee of $50 plus $20 for each day the car is rented. A second company charges a base fee of $30 plus $25 for each day. Let x represent the number of days rented and y represent the total cost.\n\n1. Write an equation for the first company: y = 20x + 50.\n2. Write an equation for the second company: y = 25x + 30.\n3. Determine the slope of the graph for each equation. Explain what the slope represents in this context.",
@@ -567,6 +586,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

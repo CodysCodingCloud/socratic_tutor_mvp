@@ -1,7 +1,7 @@
 [
   {
     "statement": "There are 12 red apples on the table and 5 green apples on the table. How many apples are there in total?",
-    "new_symbolic_struct": "[[var red_apples = 12]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "new_symbolic_struct": "[[var red_apples = 12]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-300-0",
+    "original_new_symbolic_struct": "[[var red_apples = 12]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_apples = 12]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "symbolic_struct_source": "[[var red_apples = 12]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "red_apples",
-          "green_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"12\"}, {\"name\": \"green_apples\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
-    "computed_answer_sympy": "{'red_apples': 12, 'green_apples': 5}",
-    "computed_answer": "{'red_apples': '12', 'green_apples': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"12\"}, {\"name\": \"green_apples\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "There are 7 apples on a table. A friend takes away 3 apples. How many apples are left? Write the number of apples remaining.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"initial_apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"taken_apples\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"remaining_apples\",\n      \"expression\": \"initial_apples - taken_apples\"\n    }\n  ],\n  \"question_target\": \"remaining_apples\"\n}",
+    "new_symbolic_struct": "[[var initial_apples = 7]]\n[[var taken_apples = 3]]\n[[var remaining_apples = initial_apples - taken_apples]]\n[[var question_target = remaining_apples]]\n[[question result = ['question_target']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -73,6 +74,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-301-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"initial_apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"taken_apples\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"remaining_apples\",\n      \"expression\": \"initial_apples - taken_apples\"\n    }\n  ],\n  \"question_target\": \"remaining_apples\"\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -80,15 +83,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"initial_apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"taken_apples\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"remaining_apples\",\n      \"expression\": \"initial_apples - taken_apples\"\n    }\n  ],\n  \"question_target\": \"remaining_apples\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"initial_apples\",\\n      \"expression\": \"7\"\\n    },\\n    {\\n      \"name\": \"taken_apples\",\\n      \"expression\": \"3\"\\n    },\\n    {\\n      \"name\": \"remaining_apples\",\\n      \"expression\": \"initial_apples - taken_apples\"\\n    }\\n  ],\\n  \"question_target\": \"remaining_apples\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial_apples = 7]]\n[[var taken_apples = 3]]\n[[var remaining_apples = initial_apples - taken_apples]]\n[[var question_target = remaining_apples]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_apples",
+          "expression": "7"
+        },
+        {
+          "name": "taken_apples",
+          "expression": "3"
+        },
+        {
+          "name": "remaining_apples",
+          "expression": "initial_apples - taken_apples"
+        },
+        {
+          "name": "question_target",
+          "expression": "remaining_apples"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"7\"}, {\"name\": \"taken_apples\", \"expression\": \"3\"}, {\"name\": \"remaining_apples\", \"expression\": \"initial_apples - taken_apples\"}, {\"name\": \"question_target\", \"expression\": \"remaining_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -109,6 +138,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -146,6 +177,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -183,7 +216,7 @@
   },
   {
     "statement": "Count the group of apples shown in the picture: there are 1 red apple, 2 green apples, and 3 yellow apples. How many apples are there in total? Write the number.",
-    "new_symbolic_struct": "[[var count_red = 1]]\n[[var count_green = 2]]\n[[var count_yellow = 3]]\n[[var total_apples = count_red + count_green + count_yellow]]\n[[question total_apples = ['count_red', 'count_green', 'count_yellow']]]",
+    "new_symbolic_struct": "[[var count_red = 1]]\n[[var count_green = 2]]\n[[var count_yellow = 3]]\n[[var total_apples = count_red + count_green + count_yellow]]\n[[question result = ['total_apples']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -197,6 +230,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-304-0",
+    "original_new_symbolic_struct": "[[var count_red = 1]]\n[[var count_green = 2]]\n[[var count_yellow = 3]]\n[[var total_apples = count_red + count_green + count_yellow]]\n[[question total_apples = ['count_red', 'count_green', 'count_yellow']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -204,7 +239,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var count_red = 1]]\n[[var count_green = 2]]\n[[var count_yellow = 3]]\n[[var total_apples = count_red + count_green + count_yellow]]\n[[question total_apples = ['count_red', 'count_green', 'count_yellow']]]",
+    "symbolic_struct_source": "[[var count_red = 1]]\n[[var count_green = 2]]\n[[var count_yellow = 3]]\n[[var total_apples = count_red + count_green + count_yellow]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -226,21 +261,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "count_red",
-          "count_green",
-          "count_yellow"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"count_red\", \"expression\": \"1\"}, {\"name\": \"count_green\", \"expression\": \"2\"}, {\"name\": \"count_yellow\", \"expression\": \"3\"}, {\"name\": \"total_apples\", \"expression\": \"count_red + count_green + count_yellow\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"count_red\", \"count_green\", \"count_yellow\"]}}",
-    "computed_answer_sympy": "{'count_red': 1, 'count_green': 2, 'count_yellow': 3}",
-    "computed_answer": "{'count_red': '1', 'count_green': '2', 'count_yellow': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"count_red\", \"expression\": \"1\"}, {\"name\": \"count_green\", \"expression\": \"2\"}, {\"name\": \"count_yellow\", \"expression\": \"3\"}, {\"name\": \"total_apples\", \"expression\": \"count_red + count_green + count_yellow\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -248,7 +281,7 @@
   },
   {
     "statement": "Count the number of apples shown: one red apple, two green apples, and three yellow apples. Write the numeral that represents the total count of all the apples.",
-    "new_symbolic_struct": "[[var red_apples = 1]][[var green_apples = 2]][[var yellow_apples = 3]][[var total_apples = red_apples + green_apples + yellow_apples]][[question total_apples = ['red_apples', 'green_apples', 'yellow_apples']]]",
+    "new_symbolic_struct": "[[var red_apples = 1]]\n[[var green_apples = 2]]\n[[var yellow_apples = 3]]\n[[var total_apples = red_apples + green_apples + yellow_apples]]\n[[question result = ['total_apples']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -261,6 +294,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-305-0",
+    "original_new_symbolic_struct": "[[var red_apples = 1]][[var green_apples = 2]][[var yellow_apples = 3]][[var total_apples = red_apples + green_apples + yellow_apples]][[question total_apples = ['red_apples', 'green_apples', 'yellow_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -268,7 +303,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_apples = 1]][[var green_apples = 2]][[var yellow_apples = 3]][[var total_apples = red_apples + green_apples + yellow_apples]][[question total_apples = ['red_apples', 'green_apples', 'yellow_apples']]]",
+    "symbolic_struct_source": "[[var red_apples = 1]]\n[[var green_apples = 2]]\n[[var yellow_apples = 3]]\n[[var total_apples = red_apples + green_apples + yellow_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -290,21 +325,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "red_apples",
-          "green_apples",
-          "yellow_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"1\"}, {\"name\": \"green_apples\", \"expression\": \"2\"}, {\"name\": \"yellow_apples\", \"expression\": \"3\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples + yellow_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"red_apples\", \"green_apples\", \"yellow_apples\"]}}",
-    "computed_answer_sympy": "{'red_apples': 1, 'green_apples': 2, 'yellow_apples': 3}",
-    "computed_answer": "{'red_apples': '1', 'green_apples': '2', 'yellow_apples': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"1\"}, {\"name\": \"green_apples\", \"expression\": \"2\"}, {\"name\": \"yellow_apples\", \"expression\": \"3\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples + yellow_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -312,7 +345,7 @@
   },
   {
     "statement": "Count the apples in the picture: there are 5 red apples and 4 green apples. Write the number that represents the total count of all apples.",
-    "new_symbolic_struct": "[[var red_apples = 5]]\n[[var green_apples = 4]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "new_symbolic_struct": "[[var red_apples = 5]]\n[[var green_apples = 4]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -325,6 +358,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-306-0",
+    "original_new_symbolic_struct": "[[var red_apples = 5]]\n[[var green_apples = 4]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -332,7 +367,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_apples = 5]]\n[[var green_apples = 4]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "symbolic_struct_source": "[[var red_apples = 5]]\n[[var green_apples = 4]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -350,20 +385,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "red_apples",
-          "green_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"5\"}, {\"name\": \"green_apples\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
-    "computed_answer_sympy": "{'red_apples': 5, 'green_apples': 4}",
-    "computed_answer": "{'red_apples': '5', 'green_apples': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"5\"}, {\"name\": \"green_apples\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -384,6 +418,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -420,6 +456,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -456,6 +494,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -492,6 +532,8 @@
     "standard": "K.CC.A.3",
     "tag": "socratic original problem",
     "id": "K.CC.A.3-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,

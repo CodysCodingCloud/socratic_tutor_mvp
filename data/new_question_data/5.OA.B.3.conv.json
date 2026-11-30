@@ -34,7 +34,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with two patterns: Pattern A starts at 1 and adds 4 each time (1, 5, 9, ...). Pattern B starts at 2 and adds 3 each time (2, 5, 8, ...). Form ordered pairs using the first five terms of each pattern. Graph these points on a coordinate plane.",
@@ -72,7 +74,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with two separate number patterns. For Pattern A, start at 2 and add 3 to each term. For Pattern B, start at 5 and add 4 to each term. Write down the first four terms for both patterns. Find the relationship between the position number (1st, 2nd, 3rd, etc.) and the values in the two patterns. If you form ordered pairs where the x-value is the term from Pattern A and the y-value is the corresponding term from Pattern B, what are the first four ordered pairs?",
@@ -109,11 +113,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the numbers 1 and 5. Create Pattern A by starting at 1 and adding 4 to each previous term. Create Pattern B by starting at 5 and adding 3 to each previous term.\n\nThe first few terms of Pattern A are: 1, 5, 9, 13, 17...\nThe first few terms of Pattern B are: 5, 8, 11, 14, 17...\n\nForm ordered pairs using the corresponding terms (the 1st term with the 1st, the 2nd with the 2nd, etc.). If the first five terms of each pattern form the ordered pairs (1,5), (5,8), (9,11), (13,14), and (17,17), what is the sum of the x-coordinates and y-coordinates of the fifth ordered pair?",
-    "new_symbolic_struct": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question sum_coords = ['x_coord_5', 'y_coord_5']]]",
+    "new_symbolic_struct": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question result = ['sum_coords']]]",
     "answer": "34",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -133,7 +139,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question sum_coords = ['x_coord_5', 'y_coord_5']]]",
+    "symbolic_struct_source": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question result = ['sum_coords']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -211,24 +217,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "sum_coords",
+        "target": "result",
         "depends_on": [
-          "x_coord_5",
-          "y_coord_5"
+          "sum_coords"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pA_start\", \"expression\": \"1\"}, {\"name\": \"pA_step\", \"expression\": \"4\"}, {\"name\": \"pB_start\", \"expression\": \"5\"}, {\"name\": \"pB_step\", \"expression\": \"3\"}, {\"name\": \"n\", \"expression\": \"5\"}, {\"name\": \"termA_1\", \"expression\": \"pA_start\"}, {\"name\": \"termA_2\", \"expression\": \"termA_1 + pA_step\"}, {\"name\": \"termA_3\", \"expression\": \"termA_2 + pA_step\"}, {\"name\": \"termA_4\", \"expression\": \"termA_3 + pA_step\"}, {\"name\": \"termA_5\", \"expression\": \"termA_4 + pA_step\"}, {\"name\": \"termB_1\", \"expression\": \"pB_start\"}, {\"name\": \"termB_2\", \"expression\": \"termB_1 + pB_step\"}, {\"name\": \"termB_3\", \"expression\": \"termB_2 + pB_step\"}, {\"name\": \"termB_4\", \"expression\": \"termB_3 + pB_step\"}, {\"name\": \"termB_5\", \"expression\": \"termB_4 + pB_step\"}, {\"name\": \"x_coord_5\", \"expression\": \"termA_5\"}, {\"name\": \"y_coord_5\", \"expression\": \"termB_5\"}, {\"name\": \"sum_coords\", \"expression\": \"x_coord_5 + y_coord_5\"}], \"equations\": [], \"question\": {\"target\": \"sum_coords\", \"depends_on\": [\"x_coord_5\", \"y_coord_5\"]}}",
-    "computed_answer_sympy": "{'x_coord_5': 17, 'y_coord_5': 17}",
-    "computed_answer": "{'x_coord_5': '17', 'y_coord_5': '17'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pA_start\", \"expression\": \"1\"}, {\"name\": \"pA_step\", \"expression\": \"4\"}, {\"name\": \"pB_start\", \"expression\": \"5\"}, {\"name\": \"pB_step\", \"expression\": \"3\"}, {\"name\": \"n\", \"expression\": \"5\"}, {\"name\": \"termA_1\", \"expression\": \"pA_start\"}, {\"name\": \"termA_2\", \"expression\": \"termA_1 + pA_step\"}, {\"name\": \"termA_3\", \"expression\": \"termA_2 + pA_step\"}, {\"name\": \"termA_4\", \"expression\": \"termA_3 + pA_step\"}, {\"name\": \"termA_5\", \"expression\": \"termA_4 + pA_step\"}, {\"name\": \"termB_1\", \"expression\": \"pB_start\"}, {\"name\": \"termB_2\", \"expression\": \"termB_1 + pB_step\"}, {\"name\": \"termB_3\", \"expression\": \"termB_2 + pB_step\"}, {\"name\": \"termB_4\", \"expression\": \"termB_3 + pB_step\"}, {\"name\": \"termB_5\", \"expression\": \"termB_4 + pB_step\"}, {\"name\": \"x_coord_5\", \"expression\": \"termA_5\"}, {\"name\": \"y_coord_5\", \"expression\": \"termB_5\"}, {\"name\": \"sum_coords\", \"expression\": \"x_coord_5 + y_coord_5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum_coords\"]}}",
+    "computed_answer_sympy": "34",
+    "computed_answer": "34",
+    "computed_answer_fraction": "34",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var pA_start = 1]]\n[[var pA_step = 4]]\n[[var pB_start = 5]]\n[[var pB_step = 3]]\n[[var n = 5]]\n[[var termA_1 = pA_start]]\n[[var termA_2 = termA_1 + pA_step]]\n[[var termA_3 = termA_2 + pA_step]]\n[[var termA_4 = termA_3 + pA_step]]\n[[var termA_5 = termA_4 + pA_step]]\n[[var termB_1 = pB_start]]\n[[var termB_2 = termB_1 + pB_step]]\n[[var termB_3 = termB_2 + pB_step]]\n[[var termB_4 = termB_3 + pB_step]]\n[[var termB_5 = termB_4 + pB_step]]\n[[var x_coord_5 = termA_5]]\n[[var y_coord_5 = termB_5]]\n[[var sum_coords = x_coord_5 + y_coord_5]]\n[[question sum_coords = ['x_coord_5', 'y_coord_5']]]",
+    "repair_note": "answer variable set to 'sum_coords' (source format: directive)"
   },
   {
     "statement": "Rule A starts with 2 and adds 3 each time. Rule B starts with 5 and adds 4 each time.\n\n1. Generate the first two terms for Rule A: (Start with 2, then add 3).\n2. Generate the first two terms for Rule B: (Start with 5, then add 4).\n3. Form an ordered pair using the corresponding first terms from Rule A and Rule B.\n4. Form an ordered pair using the corresponding second terms from Rule A and Rule B.\n\nWhat are the two ordered pairs?",
@@ -264,7 +271,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the number 2. Rule A: multiply by 3 and add 1. Rule B: multiply by 2 and subtract 1. Generate two numerical patterns, one for each rule, using the starting number 2. Create at least three terms for each pattern. Identify the relationship between the corresponding terms of the two patterns and express it as an equation in the form y = mx + b.",
@@ -337,7 +346,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with the number 2. For each step in Pattern A, add 3 to the previous term. Start with the number 5. For each step in Pattern B, add 4 to the previous term.\n\nCreate a table listing the first 5 terms for both patterns:\nPattern A: 2, 5, ...\nPattern B: 5, 9, ...\n\nIdentify the relationship between the terms at the same position (e.g., compare the 1st term of A with the 1st term of B). Then, form an ordered pair for the 3rd term of Pattern A and the 3rd term of Pattern B. What is this ordered pair?",
@@ -449,7 +460,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with two numerical patterns:\n\nPattern A starts at 1, and each term increases by 2 (Rule: +2).\nPattern B starts at 2, and each term increases by 3 (Rule: +3).\n\nThe first few terms are:\nPattern A: 1, 3, 5, ...\nPattern B: 2, 5, 8, ...\n\nCalculate the 5th term for both patterns. Write these two values as an ordered pair (A_5, B_5) and determine the sum of the two terms in this pair.",
@@ -528,7 +541,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Two numerical patterns are generated using the following rules: Pattern A starts with 3, and each subsequent term increases by adding 5. Pattern B starts with 2, and each subsequent term increases by adding 4.\n\n1. Find the first five terms of each pattern.\n2. Create a table showing the corresponding terms for both patterns (Term 1 through Term 5).\n3. Form ordered pairs using these corresponding terms (e.g., (Term A_n, Term B_n)).\n4. Graph these ordered pairs on a coordinate plane.",
@@ -566,7 +581,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Start with two patterns:\n\nPattern A: Start at 2 and add 3 each time.\nPattern B: Start at 10 and add 4 each time.\n\nCreate a table of values for the first 5 terms (Terms 1 through 5) for both patterns. Identify the relationship between the corresponding terms of Pattern A and Pattern B. Then, form ordered pairs using these terms (Term number, Pattern B value) and determine the equation that represents the line graphed by these points on a coordinate plane where the x-axis is the Term Number and the y-axis is the Pattern B value.",
@@ -604,7 +621,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Generate two numerical patterns starting with 1 using these rules: Rule A - multiply by 3, then add 2; Rule B - multiply by 5, then subtract 4. Find the first three terms for each pattern. Write the ordered pairs formed by matching the corresponding terms (Rule A term first, Rule B term second) and list them.",
@@ -696,6 +715,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

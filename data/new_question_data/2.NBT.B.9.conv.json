@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah has 42 stickers. She wants to give 15 of them to her friend. She decides to subtract by first taking away 10 from 42, and then taking away 5 more. How many stickers does she have left? Explain how the order of taking away 10 and then 5 is the same as taking away 15 all at once using place value.",
-    "new_symbolic_struct": "[[var initial = 42]]\n[[var part1 = 10]]\n[[var part2 = 5]]\n[[var total_subtracted = part1 + part2]]\n[[var remaining = initial - total_subtracted]]",
+    "new_symbolic_struct": "[[var initial = 42]]\n[[var part1 = 10]]\n[[var part2 = 5]]\n[[var total_subtracted = part1 + part2]]\n[[var remaining = initial - total_subtracted]]\n[[question result = ['remaining']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-300-0",
+    "original_new_symbolic_struct": "[[var initial = 42]]\n[[var part1 = 10]]\n[[var part2 = 5]]\n[[var total_subtracted = part1 + part2]]\n[[var remaining = initial - total_subtracted]]",
+    "repair_note": "answer variable set to 'remaining' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,15 +23,45 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial = 42]]\n[[var part1 = 10]]\n[[var part2 = 5]]\n[[var total_subtracted = part1 + part2]]\n[[var remaining = initial - total_subtracted]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial = 42]]\n[[var part1 = 10]]\n[[var part2 = 5]]\n[[var total_subtracted = part1 + part2]]\n[[var remaining = initial - total_subtracted]]\n[[question result = ['remaining']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial",
+          "expression": "42"
+        },
+        {
+          "name": "part1",
+          "expression": "10"
+        },
+        {
+          "name": "part2",
+          "expression": "5"
+        },
+        {
+          "name": "total_subtracted",
+          "expression": "part1 + part2"
+        },
+        {
+          "name": "remaining",
+          "expression": "initial - total_subtracted"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "remaining"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"42\"}, {\"name\": \"part1\", \"expression\": \"10\"}, {\"name\": \"part2\", \"expression\": \"5\"}, {\"name\": \"total_subtracted\", \"expression\": \"part1 + part2\"}, {\"name\": \"remaining\", \"expression\": \"initial - total_subtracted\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -37,7 +69,7 @@
   },
   {
     "statement": "Sarah has 45 blocks in a pile. She takes away 20 blocks from the pile. How many blocks are left? Explain how you know your answer is correct by using place value.",
-    "new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var removed_blocks = 20]]\n[[var remaining_blocks = initial_blocks - removed_blocks]]\n[[question remaining_blocks = ['initial_blocks', 'removed_blocks']]]",
+    "new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var removed_blocks = 20]]\n[[var remaining_blocks = initial_blocks - removed_blocks]]\n[[question result = ['remaining_blocks']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -51,6 +83,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-301-0",
+    "original_new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var removed_blocks = 20]]\n[[var remaining_blocks = initial_blocks - removed_blocks]]\n[[question remaining_blocks = ['initial_blocks', 'removed_blocks']]]",
+    "repair_note": "answer variable set to 'remaining_blocks' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -58,7 +92,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_blocks = 45]]\n[[var removed_blocks = 20]]\n[[var remaining_blocks = initial_blocks - removed_blocks]]\n[[question remaining_blocks = ['initial_blocks', 'removed_blocks']]]",
+    "symbolic_struct_source": "[[var initial_blocks = 45]]\n[[var removed_blocks = 20]]\n[[var remaining_blocks = initial_blocks - removed_blocks]]\n[[question result = ['remaining_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -76,20 +110,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_blocks",
+        "target": "result",
         "depends_on": [
-          "initial_blocks",
-          "removed_blocks"
+          "remaining_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_blocks\", \"expression\": \"45\"}, {\"name\": \"removed_blocks\", \"expression\": \"20\"}, {\"name\": \"remaining_blocks\", \"expression\": \"initial_blocks - removed_blocks\"}], \"equations\": [], \"question\": {\"target\": \"remaining_blocks\", \"depends_on\": [\"initial_blocks\", \"removed_blocks\"]}}",
-    "computed_answer_sympy": "{'initial_blocks': 45, 'removed_blocks': 20}",
-    "computed_answer": "{'initial_blocks': '45', 'removed_blocks': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_blocks\", \"expression\": \"45\"}, {\"name\": \"removed_blocks\", \"expression\": \"20\"}, {\"name\": \"remaining_blocks\", \"expression\": \"initial_blocks - removed_blocks\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_blocks\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -110,6 +143,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -133,7 +168,7 @@
   },
   {
     "statement": "Sarah has 45 blocks in her tower. She adds 12 more blocks to the top of the tower. Explain why adding 10 and then adding 2 is a good way to solve this problem using place value. Write the equation to show the total number of blocks.",
-    "new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var added_tens = 10]]\n[[var added_ones = 2]]\n[[var total_added = added_tens + added_ones]]\n[[var final_total = initial_blocks + total_added]]\n[[question final_total = ['initial_blocks', 'added_tens', 'added_ones']]]",
+    "new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var added_tens = 10]]\n[[var added_ones = 2]]\n[[var total_added = added_tens + added_ones]]\n[[var final_total = initial_blocks + total_added]]\n[[question result = ['final_total']]]",
     "answer": "57",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -147,6 +182,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-303-0",
+    "original_new_symbolic_struct": "[[var initial_blocks = 45]]\n[[var added_tens = 10]]\n[[var added_ones = 2]]\n[[var total_added = added_tens + added_ones]]\n[[var final_total = initial_blocks + total_added]]\n[[question final_total = ['initial_blocks', 'added_tens', 'added_ones']]]",
+    "repair_note": "answer variable set to 'final_total' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -154,7 +191,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_blocks = 45]]\n[[var added_tens = 10]]\n[[var added_ones = 2]]\n[[var total_added = added_tens + added_ones]]\n[[var final_total = initial_blocks + total_added]]\n[[question final_total = ['initial_blocks', 'added_tens', 'added_ones']]]",
+    "symbolic_struct_source": "[[var initial_blocks = 45]]\n[[var added_tens = 10]]\n[[var added_ones = 2]]\n[[var total_added = added_tens + added_ones]]\n[[var final_total = initial_blocks + total_added]]\n[[question result = ['final_total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -180,21 +217,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_total",
+        "target": "result",
         "depends_on": [
-          "initial_blocks",
-          "added_tens",
-          "added_ones"
+          "final_total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_blocks\", \"expression\": \"45\"}, {\"name\": \"added_tens\", \"expression\": \"10\"}, {\"name\": \"added_ones\", \"expression\": \"2\"}, {\"name\": \"total_added\", \"expression\": \"added_tens + added_ones\"}, {\"name\": \"final_total\", \"expression\": \"initial_blocks + total_added\"}], \"equations\": [], \"question\": {\"target\": \"final_total\", \"depends_on\": [\"initial_blocks\", \"added_tens\", \"added_ones\"]}}",
-    "computed_answer_sympy": "{'initial_blocks': 45, 'added_tens': 10, 'added_ones': 2}",
-    "computed_answer": "{'initial_blocks': '45', 'added_tens': '10', 'added_ones': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_blocks\", \"expression\": \"45\"}, {\"name\": \"added_tens\", \"expression\": \"10\"}, {\"name\": \"added_ones\", \"expression\": \"2\"}, {\"name\": \"total_added\", \"expression\": \"added_tens + added_ones\"}, {\"name\": \"final_total\", \"expression\": \"initial_blocks + total_added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_total\"]}}",
+    "computed_answer_sympy": "57",
+    "computed_answer": "57",
+    "computed_answer_fraction": "57",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -202,7 +237,7 @@
   },
   {
     "statement": "Maria has 45 apples. She buys 20 more apples. How many apples does Maria have now? Use place value to explain your strategy for adding these numbers.",
-    "new_symbolic_struct": "[[var initial_apples = 45]][[var added_apples = 20]][[var total_apples = initial_apples + added_apples]][[question total_apples = ['initial_apples', 'added_apples']]]",
+    "new_symbolic_struct": "[[var initial_apples = 45]]\n[[var added_apples = 20]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
     "answer": "65",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -216,6 +251,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-304-0",
+    "original_new_symbolic_struct": "[[var initial_apples = 45]][[var added_apples = 20]][[var total_apples = initial_apples + added_apples]][[question total_apples = ['initial_apples', 'added_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -223,7 +260,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_apples = 45]][[var added_apples = 20]][[var total_apples = initial_apples + added_apples]][[question total_apples = ['initial_apples', 'added_apples']]]",
+    "symbolic_struct_source": "[[var initial_apples = 45]]\n[[var added_apples = 20]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -241,20 +278,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "initial_apples",
-          "added_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"45\"}, {\"name\": \"added_apples\", \"expression\": \"20\"}, {\"name\": \"total_apples\", \"expression\": \"initial_apples + added_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"initial_apples\", \"added_apples\"]}}",
-    "computed_answer_sympy": "{'initial_apples': 45, 'added_apples': 20}",
-    "computed_answer": "{'initial_apples': '45', 'added_apples': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"45\"}, {\"name\": \"added_apples\", \"expression\": \"20\"}, {\"name\": \"total_apples\", \"expression\": \"initial_apples + added_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "65",
+    "computed_answer": "65",
+    "computed_answer_fraction": "65",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -262,7 +298,7 @@
   },
   {
     "statement": "Lena has 24 stickers. She buys a pack with 30 more stickers. Then she gives away 15 stickers to her friend. How many stickers does Lena have left? Explain your answer by showing how you grouped the tens and ones when adding and subtracting.",
-    "new_symbolic_struct": "[[var initial_stickers = 24]]\n[[var added_stickers = 30]]\n[[var given_away = 15]]\n[[var total_before_giving = initial_stickers + added_stickers]]\n[[var final_stickers = total_before_giving - given_away]]\n[[question final_stickers = ['initial_stickers', 'added_stickers', 'given_away']]]",
+    "new_symbolic_struct": "[[var initial_stickers = 24]]\n[[var added_stickers = 30]]\n[[var given_away = 15]]\n[[var total_before_giving = initial_stickers + added_stickers]]\n[[var final_stickers = total_before_giving - given_away]]\n[[question result = ['final_stickers']]]",
     "answer": "39",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -275,6 +311,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-305-0",
+    "original_new_symbolic_struct": "[[var initial_stickers = 24]]\n[[var added_stickers = 30]]\n[[var given_away = 15]]\n[[var total_before_giving = initial_stickers + added_stickers]]\n[[var final_stickers = total_before_giving - given_away]]\n[[question final_stickers = ['initial_stickers', 'added_stickers', 'given_away']]]",
+    "repair_note": "answer variable set to 'final_stickers' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -282,7 +320,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_stickers = 24]]\n[[var added_stickers = 30]]\n[[var given_away = 15]]\n[[var total_before_giving = initial_stickers + added_stickers]]\n[[var final_stickers = total_before_giving - given_away]]\n[[question final_stickers = ['initial_stickers', 'added_stickers', 'given_away']]]",
+    "symbolic_struct_source": "[[var initial_stickers = 24]]\n[[var added_stickers = 30]]\n[[var given_away = 15]]\n[[var total_before_giving = initial_stickers + added_stickers]]\n[[var final_stickers = total_before_giving - given_away]]\n[[question result = ['final_stickers']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -308,21 +346,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_stickers",
+        "target": "result",
         "depends_on": [
-          "initial_stickers",
-          "added_stickers",
-          "given_away"
+          "final_stickers"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_stickers\", \"expression\": \"24\"}, {\"name\": \"added_stickers\", \"expression\": \"30\"}, {\"name\": \"given_away\", \"expression\": \"15\"}, {\"name\": \"total_before_giving\", \"expression\": \"initial_stickers + added_stickers\"}, {\"name\": \"final_stickers\", \"expression\": \"total_before_giving - given_away\"}], \"equations\": [], \"question\": {\"target\": \"final_stickers\", \"depends_on\": [\"initial_stickers\", \"added_stickers\", \"given_away\"]}}",
-    "computed_answer_sympy": "{'initial_stickers': 24, 'added_stickers': 30, 'given_away': 15}",
-    "computed_answer": "{'initial_stickers': '24', 'added_stickers': '30', 'given_away': '15'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_stickers\", \"expression\": \"24\"}, {\"name\": \"added_stickers\", \"expression\": \"30\"}, {\"name\": \"given_away\", \"expression\": \"15\"}, {\"name\": \"total_before_giving\", \"expression\": \"initial_stickers + added_stickers\"}, {\"name\": \"final_stickers\", \"expression\": \"total_before_giving - given_away\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_stickers\"]}}",
+    "computed_answer_sympy": "39",
+    "computed_answer": "39",
+    "computed_answer_fraction": "39",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -343,6 +379,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -366,7 +404,7 @@
   },
   {
     "statement": "A student has 47 blocks. They add 35 more blocks to their pile. Then, they take away 18 blocks. Using place value understanding (grouping tens and ones), explain why adding 35 and then subtracting 18 results in the same total change as adding a different number of blocks directly. Calculate the final number of blocks the student has.",
-    "new_symbolic_struct": "[[var start = 47]][[var add1 = 35]][[var sub1 = 18]][[var step1 = start + add1]][[var result = step1 - sub1]]",
+    "new_symbolic_struct": "[[var start = 47]]\n[[var add1 = 35]]\n[[var sub1 = 18]]\n[[var step1 = start + add1]]\n[[var result = step1 - sub1]]\n[[question result = ['result']]]",
     "answer": "64",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -379,6 +417,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-307-0",
+    "original_new_symbolic_struct": "[[var start = 47]][[var add1 = 35]][[var sub1 = 18]][[var step1 = start + add1]][[var result = step1 - sub1]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -386,15 +426,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 47]][[var add1 = 35]][[var sub1 = 18]][[var step1 = start + add1]][[var result = step1 - sub1]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 47]]\n[[var add1 = 35]]\n[[var sub1 = 18]]\n[[var step1 = start + add1]]\n[[var result = step1 - sub1]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "47"
+        },
+        {
+          "name": "add1",
+          "expression": "35"
+        },
+        {
+          "name": "sub1",
+          "expression": "18"
+        },
+        {
+          "name": "step1",
+          "expression": "start + add1"
+        },
+        {
+          "name": "result",
+          "expression": "step1 - sub1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"47\"}, {\"name\": \"add1\", \"expression\": \"35\"}, {\"name\": \"sub1\", \"expression\": \"18\"}, {\"name\": \"step1\", \"expression\": \"start + add1\"}, {\"name\": \"result\", \"expression\": \"step1 - sub1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "64",
+    "computed_answer": "64",
+    "computed_answer_fraction": "64",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -415,6 +485,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -451,6 +523,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -474,7 +548,7 @@
   },
   {
     "statement": "Sarah has 45 apples. She eats 12 apples. Which of these number sentences correctly shows how to find the number of apples she has left? Explain your choice using place value (ones and tens).",
-    "new_symbolic_struct": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question target = 'remaining_apples', explanation = 'subtract_ones_then_tens']]",
+    "new_symbolic_struct": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question result = ['remaining_apples']]]",
     "answer": "33",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -487,6 +561,8 @@
     "standard": "2.NBT.B.9",
     "tag": "socratic original problem",
     "id": "2.NBT.B.9-310-0",
+    "original_new_symbolic_struct": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question target = 'remaining_apples', explanation = 'subtract_ones_then_tens']]",
+    "repair_note": "answer variable set to 'remaining_apples' (source format: directive)",
     "standard_full": "2.NBT.B.9",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -494,15 +570,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question target = 'remaining_apples', explanation = 'subtract_ones_then_tens']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = 'remaining_apples', explanation = 'subtract_ones_then_tens'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question result = ['remaining_apples']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_apples",
+          "expression": "45"
+        },
+        {
+          "name": "eaten_apples",
+          "expression": "12"
+        },
+        {
+          "name": "remaining_apples",
+          "expression": "initial_apples - eaten_apples"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "remaining_apples"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"45\"}, {\"name\": \"eaten_apples\", \"expression\": \"12\"}, {\"name\": \"remaining_apples\", \"expression\": \"initial_apples - eaten_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_apples\"]}}",
+    "computed_answer_sympy": "33",
+    "computed_answer": "33",
+    "computed_answer_fraction": "33",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

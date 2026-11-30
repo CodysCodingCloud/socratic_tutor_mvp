@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures the temperature (in degrees Celsius) and the amount of ice remaining (in grams) in a cup at various times. The data points are: (-5, 10), (-3, 8), (-2, 6), (0, 4), (2, 2), (4, 0). Plot these ordered pairs on a coordinate plane where the x-axis represents temperature and the y-axis represents ice remaining. Describe the pattern of association between the two quantities based on your plot.",
@@ -69,11 +71,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student recorded the heights (in inches) and shoe sizes of five classmates. The data pairs are: (60, 7), (62, 8), (64, 9), (58, 6), and (66, 10). Calculate the slope of the line passing through the first point (60, 7) and the last point (66, 10) to determine the rate of change in shoe size per inch of height between these two specific students.",
-    "new_symbolic_struct": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question slope = ['h1', 's1', 'h2', 's2']]]",
+    "new_symbolic_struct": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question result = ['slope']]]",
     "answer": "0.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -95,7 +99,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question slope = ['h1', 's1', 'h2', 's2']]]",
+    "symbolic_struct_source": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question result = ['slope']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -121,26 +125,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "slope",
+        "target": "result",
         "depends_on": [
-          "h1",
-          "s1",
-          "h2",
-          "s2"
+          "slope"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"60\"}, {\"name\": \"s1\", \"expression\": \"7\"}, {\"name\": \"h2\", \"expression\": \"66\"}, {\"name\": \"s2\", \"expression\": \"10\"}, {\"name\": \"slope\", \"expression\": \"(s2 - s1) / (h2 - h1)\"}], \"equations\": [], \"question\": {\"target\": \"slope\", \"depends_on\": [\"h1\", \"s1\", \"h2\", \"s2\"]}}",
-    "computed_answer_sympy": "{'h1': 60, 's1': 7, 'h2': 66, 's2': 10}",
-    "computed_answer": "{'h1': '60', 's1': '7', 'h2': '66', 's2': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"60\"}, {\"name\": \"s1\", \"expression\": \"7\"}, {\"name\": \"h2\", \"expression\": \"66\"}, {\"name\": \"s2\", \"expression\": \"10\"}, {\"name\": \"slope\", \"expression\": \"(s2 - s1) / (h2 - h1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"slope\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "0.5",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question slope = ['h1', 's1', 'h2', 's2']]]",
+    "repair_note": "answer variable set to 'slope' (source format: directive)"
   },
   {
     "statement": "The table below shows the relationship between the number of hours a student studies per week (h) and their test score (s). \n\n| Hours Studied (h) | Test Score (s) |\n|---|---|\n| 2 | 65 |\n| 4 | 72 |\n| 6 | 80 |\n| 8 | 88 |\n| 10 | 95 |\n\nCalculate the slope of the line that passes through the points (4, 72) and (10, 95). Round your answer to two decimal places.",
@@ -176,7 +179,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist recorded the height of two different plant species, Species A and Species B, every week for 8 weeks. The data points (Week, Height in cm) are plotted on a scatter plot.\n\nFor Species A, the heights at Weeks 1 through 8 are: 2.1, 2.3, 2.5, 2.7, 2.9, 3.1, 3.3, and 3.5.\nFor Species B, the heights at Weeks 1 through 8 are: 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.2, and 5.4.\n\nCompare the two scatter plots. Describe the pattern of association for both species and compare their rates of growth (slope) based on the numerical data provided.",
@@ -255,7 +260,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A science teacher recorded the temperature (in degrees Fahrenheit) and the number of hours of sunlight for a specific plant in a garden over 10 days. The data points are: (-2, 5), (0, 6), (1, 7), (3, 8), (5, 9), (7, 10), (8, 10.5), (9, 11), (10, 11.5), and (12, 12). When these points are plotted on a scatter plot, what type of association does the data show, and what is the approximate value of y when x = 6?",
@@ -326,7 +333,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A science teacher measures the height of 10 students in centimeters and records their shoe sizes. The data points are: (160, 7), (165, 8), (170, 9), (172, 9), (175, 10), (178, 10), (180, 11), (182, 11), (185, 12), and (145, 6). If these points are plotted on a scatter plot, identify the student who is an outlier based on height. What is the height of that student in centimeters?",
@@ -362,7 +371,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A scientist measures the height (in cm) of 10 different plants after one week. The data points are: (2, 5), (4, 9), (6, 13), (8, 17), (10, 21), (12, 25), (14, 29), (16, 33), (18, 37), and (20, 41). Plot these points to form a scatter plot. Describe the pattern of association shown in this scatter plot.",
@@ -400,7 +411,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student recorded the height (in inches) and arm span (in inches) of five classmates. The data points are: (60, 62), (65, 66), (70, 70), (72, 69), and (74, 78). Plot these points on a scatter plot where the x-axis represents height and the y-axis represents arm span. Identify one outlier from this set of data and explain how it differs from the general pattern of association shown by the other four points.",
@@ -436,7 +449,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the heights (in inches) of 5 students and their corresponding weights (in pounds). Plot these data points on a scatter plot to investigate the association between height and weight.\n\n| Height (x) | Weight (y) |\n| :--- | :--- |\n| 60 | 90 |\n| 62 | 105 |\n| 64 | 115 |\n| 66 | 130 |\n| 68 | 145 |\n\nBased on the pattern of association in these data points, determine if the relationship between height and weight is positive or negative.",
@@ -473,7 +488,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A science class recorded the temperature (in degrees Celsius) and the number of hours spent outside for six different days. The data points are: (-2, 1), (0, 3), (2, 5), (4, 7), (6, 9), and (8, 11). Based on this data, describe the type of association between the temperature and the number of hours spent outside.",
@@ -509,6 +526,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Use the property of multiplication that allows you to regroup numbers to find the product. If there are 4 boxes, and each box contains 5 bags of apples, with each bag containing 2 apples, how many apples are there in total? Show your work by first multiplying 4 times 5, then multiplying that result by 2.",
-    "new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question total_apples = ['intermediate_product', 'apples_per_bag']]]",
+    "new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question result = ['total_apples']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-300-0",
+    "original_new_symbolic_struct": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question total_apples = ['intermediate_product', 'apples_per_bag']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,7 +25,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question total_apples = ['intermediate_product', 'apples_per_bag']]]",
+    "symbolic_struct_source": "[[var box_count = 4]]\n[[var bags_per_box = 5]]\n[[var apples_per_bag = 2]]\n[[var intermediate_product = box_count * bags_per_box]]\n[[var total_apples = intermediate_product * apples_per_bag]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -49,20 +51,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "intermediate_product",
-          "apples_per_bag"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box_count\", \"expression\": \"4\"}, {\"name\": \"bags_per_box\", \"expression\": \"5\"}, {\"name\": \"apples_per_bag\", \"expression\": \"2\"}, {\"name\": \"intermediate_product\", \"expression\": \"box_count * bags_per_box\"}, {\"name\": \"total_apples\", \"expression\": \"intermediate_product * apples_per_bag\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"intermediate_product\", \"apples_per_bag\"]}}",
-    "computed_answer_sympy": "{'intermediate_product': 20, 'apples_per_bag': 2}",
-    "computed_answer": "{'intermediate_product': '20', 'apples_per_bag': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box_count\", \"expression\": \"4\"}, {\"name\": \"bags_per_box\", \"expression\": \"5\"}, {\"name\": \"apples_per_bag\", \"expression\": \"2\"}, {\"name\": \"intermediate_product\", \"expression\": \"box_count * bags_per_box\"}, {\"name\": \"total_apples\", \"expression\": \"intermediate_product * apples_per_bag\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -70,7 +71,7 @@
   },
   {
     "statement": "Use the property of multiplication that allows you to regroup factors to find the product: (2 \\times 3) \\times 4 = 2 \\times (\\square \\times 4). What number belongs in the square?",
-    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question right_missing = ['a', 'b', 'c']]]",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question result = ['right_missing']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -84,6 +85,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-301-0",
+    "original_new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question right_missing = ['a', 'b', 'c']]]",
+    "repair_note": "answer variable set to 'right_missing' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -91,7 +94,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question right_missing = ['a', 'b', 'c']]]",
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 4]]\n[[var left_group = a * b]]\n[[var right_missing = b]]\n[[question result = ['right_missing']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -117,21 +120,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "right_missing",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b",
-          "c"
+          "right_missing"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"c\", \"expression\": \"4\"}, {\"name\": \"left_group\", \"expression\": \"a * b\"}, {\"name\": \"right_missing\", \"expression\": \"b\"}], \"equations\": [], \"question\": {\"target\": \"right_missing\", \"depends_on\": [\"a\", \"b\", \"c\"]}}",
-    "computed_answer_sympy": "{'a': 2, 'b': 3, 'c': 4}",
-    "computed_answer": "{'a': '2', 'b': '3', 'c': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"c\", \"expression\": \"4\"}, {\"name\": \"left_group\", \"expression\": \"a * b\"}, {\"name\": \"right_missing\", \"expression\": \"b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"right_missing\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -153,6 +154,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -207,7 +210,7 @@
   },
   {
     "statement": "A school library has 4 boxes of books. Each box contains 6 books. If the librarian opens all the boxes, how many books will there be in total? Use multiplication to solve.",
-    "new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question total_books = ['boxes', 'books_per_box']]]",
+    "new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question result = ['total_books']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -221,6 +224,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-303-0",
+    "original_new_symbolic_struct": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question total_books = ['boxes', 'books_per_box']]]",
+    "repair_note": "answer variable set to 'total_books' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -228,7 +233,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question total_books = ['boxes', 'books_per_box']]]",
+    "symbolic_struct_source": "[[var boxes = 4]]\n[[var books_per_box = 6]]\n[[var total_books = boxes * books_per_box]]\n[[question result = ['total_books']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -246,20 +251,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_books",
+        "target": "result",
         "depends_on": [
-          "boxes",
-          "books_per_box"
+          "total_books"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"4\"}, {\"name\": \"books_per_box\", \"expression\": \"6\"}, {\"name\": \"total_books\", \"expression\": \"boxes * books_per_box\"}], \"equations\": [], \"question\": {\"target\": \"total_books\", \"depends_on\": [\"boxes\", \"books_per_box\"]}}",
-    "computed_answer_sympy": "{'boxes': 4, 'books_per_box': 6}",
-    "computed_answer": "{'boxes': '4', 'books_per_box': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"4\"}, {\"name\": \"books_per_box\", \"expression\": \"6\"}, {\"name\": \"total_books\", \"expression\": \"boxes * books_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_books\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -281,6 +285,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -304,7 +310,7 @@
   },
   {
     "statement": "Maria has 4 boxes of crayons. Each box contains 6 crayons. She wants to share them equally among her friends so that each friend gets exactly 24 crayons. How many friends can she give the crayons to? To solve this, first calculate the total number of crayons Maria has by multiplying the number of boxes by the number of crayons in each box. Then, divide the total number of crayons by the number of crayons each friend receives.",
-    "new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question num_friends = ['boxes', 'per_box', 'crayons_per_friend']]]",
+    "new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question result = ['num_friends']]]",
     "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -318,6 +324,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-305-0",
+    "original_new_symbolic_struct": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question num_friends = ['boxes', 'per_box', 'crayons_per_friend']]]",
+    "repair_note": "answer variable set to 'num_friends' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -325,7 +333,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question num_friends = ['boxes', 'per_box', 'crayons_per_friend']]]",
+    "symbolic_struct_source": "[[var boxes = 4]]\n[[var per_box = 6]]\n[[var total_crayons = boxes * per_box]]\n[[var crayons_per_friend = 24]]\n[[var num_friends = total_crayons / crayons_per_friend]]\n[[question result = ['num_friends']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -351,21 +359,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_friends",
+        "target": "result",
         "depends_on": [
-          "boxes",
-          "per_box",
-          "crayons_per_friend"
+          "num_friends"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"4\"}, {\"name\": \"per_box\", \"expression\": \"6\"}, {\"name\": \"total_crayons\", \"expression\": \"boxes * per_box\"}, {\"name\": \"crayons_per_friend\", \"expression\": \"24\"}, {\"name\": \"num_friends\", \"expression\": \"total_crayons / crayons_per_friend\"}], \"equations\": [], \"question\": {\"target\": \"num_friends\", \"depends_on\": [\"boxes\", \"per_box\", \"crayons_per_friend\"]}}",
-    "computed_answer_sympy": "{'boxes': 4, 'per_box': 6, 'crayons_per_friend': 24}",
-    "computed_answer": "{'boxes': '4', 'per_box': '6', 'crayons_per_friend': '24'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"4\"}, {\"name\": \"per_box\", \"expression\": \"6\"}, {\"name\": \"total_crayons\", \"expression\": \"boxes * per_box\"}, {\"name\": \"crayons_per_friend\", \"expression\": \"24\"}, {\"name\": \"num_friends\", \"expression\": \"total_crayons / crayons_per_friend\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_friends\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -386,6 +392,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -428,7 +436,7 @@
   },
   {
     "statement": "The number 24 can be written as a product of two factors. If one factor is 4, what is the other factor? Use multiplication to check your answer.",
-    "new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]",
+    "new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]\n[[question result = ['target_factor']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -441,6 +449,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-307-0",
+    "original_new_symbolic_struct": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]",
+    "repair_note": "answer variable set to 'target_factor' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -448,15 +458,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var total = 24]]\n[[var factor1 = 4]]\n[[var target_factor = total / factor1]]\n[[question result = ['target_factor']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "24"
+        },
+        {
+          "name": "factor1",
+          "expression": "4"
+        },
+        {
+          "name": "target_factor",
+          "expression": "total / factor1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target_factor"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"24\"}, {\"name\": \"factor1\", \"expression\": \"4\"}, {\"name\": \"target_factor\", \"expression\": \"total / factor1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_factor\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -478,6 +510,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -515,6 +549,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -550,7 +586,7 @@
   },
   {
     "statement": "A school has two boxes of pencils. The first box contains 12 pencils, and the second box contains 8 pencils. How many pencils are there in total?",
-    "new_symbolic_struct": "[[var box1 = 12]][[var box2 = 8]][[var total = box1 + box2]][[question total = ['box1', 'box2']]]",
+    "new_symbolic_struct": "[[var box1 = 12]]\n[[var box2 = 8]]\n[[var total = box1 + box2]]\n[[question result = ['total']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -563,6 +599,8 @@
     "standard": "3.OA.B.5",
     "tag": "socratic original problem",
     "id": "3.OA.B.5-310-0",
+    "original_new_symbolic_struct": "[[var box1 = 12]][[var box2 = 8]][[var total = box1 + box2]][[question total = ['box1', 'box2']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "3.OA.B.5",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -570,7 +608,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var box1 = 12]][[var box2 = 8]][[var total = box1 + box2]][[question total = ['box1', 'box2']]]",
+    "symbolic_struct_source": "[[var box1 = 12]]\n[[var box2 = 8]]\n[[var total = box1 + box2]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -588,20 +626,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "box1",
-          "box2"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box1\", \"expression\": \"12\"}, {\"name\": \"box2\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"box1 + box2\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"box1\", \"box2\"]}}",
-    "computed_answer_sympy": "{'box1': 12, 'box2': 8}",
-    "computed_answer": "{'box1': '12', 'box2': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"box1\", \"expression\": \"12\"}, {\"name\": \"box2\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"box1 + box2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

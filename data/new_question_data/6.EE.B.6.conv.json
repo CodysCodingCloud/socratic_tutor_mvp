@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah wants to buy a video game that costs $50. She has saved $12 so far. If she saves $x$ dollars per week, write an expression for the total amount of money she will have after saving for 3 weeks and adding it to her current savings. Then, determine the value of this total amount if she saves $5$ dollars per week.",
-    "new_symbolic_struct": "[[var initial_savings = 12]]\n[[var weekly_savings = 5]]\n[[var weeks = 3]]\n[[var expression = initial_savings + (weekly_savings * weeks)]]\n[[question total_amount = ['initial_savings', 'weekly_savings', 'weeks']]]",
+    "new_symbolic_struct": "[[var initial_savings = 12]]\n[[var weekly_savings = 5]]\n[[var weeks = 3]]\n[[var expression = initial_savings + (weekly_savings * weeks)]]\n[[question result = ['expression']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-300-0",
+    "original_new_symbolic_struct": "[[var initial_savings = 12]]\n[[var weekly_savings = 5]]\n[[var weeks = 3]]\n[[var expression = initial_savings + (weekly_savings * weeks)]]\n[[question total_amount = ['initial_savings', 'weekly_savings', 'weeks']]]",
+    "repair_note": "answer variable set to 'expression' (source format: directive)",
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_savings = 12]]\n[[var weekly_savings = 5]]\n[[var weeks = 3]]\n[[var expression = initial_savings + (weekly_savings * weeks)]]\n[[question total_amount = ['initial_savings', 'weekly_savings', 'weeks']]]",
+    "symbolic_struct_source": "[[var initial_savings = 12]]\n[[var weekly_savings = 5]]\n[[var weeks = 3]]\n[[var expression = initial_savings + (weekly_savings * weeks)]]\n[[question result = ['expression']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -44,21 +46,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_amount",
+        "target": "result",
         "depends_on": [
-          "initial_savings",
-          "weekly_savings",
-          "weeks"
+          "expression"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_savings\", \"expression\": \"12\"}, {\"name\": \"weekly_savings\", \"expression\": \"5\"}, {\"name\": \"weeks\", \"expression\": \"3\"}, {\"name\": \"expression\", \"expression\": \"initial_savings + (weekly_savings * weeks)\"}], \"equations\": [], \"question\": {\"target\": \"total_amount\", \"depends_on\": [\"initial_savings\", \"weekly_savings\", \"weeks\"]}}",
-    "computed_answer_sympy": "{'initial_savings': 12, 'weekly_savings': 5, 'weeks': 3}",
-    "computed_answer": "{'initial_savings': '12', 'weekly_savings': '5', 'weeks': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_savings\", \"expression\": \"12\"}, {\"name\": \"weekly_savings\", \"expression\": \"5\"}, {\"name\": \"weeks\", \"expression\": \"3\"}, {\"name\": \"expression\", \"expression\": \"initial_savings + (weekly_savings * weeks)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expression\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -81,6 +81,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -132,7 +134,7 @@
   },
   {
     "statement": "Sarah has a collection of red marbles and blue marbles. She knows that she has 14 red marbles and that she needs to have twice as many blue marbles as red marbles. Let b represent the number of blue marbles Sarah has. Write an equation using the variable b to describe the relationship between the number of blue marbles and the number of red marbles, then solve for b to find how many blue marbles she has.",
-    "new_symbolic_struct": "[[var red_marbles = 14]]\n[[var multiplier = 2]]\n[[var equation_rhs = red_marbles * multiplier]]\n[[question target_var = 'equation_rhs']]",
+    "new_symbolic_struct": "[[var red_marbles = 14]]\n[[var multiplier = 2]]\n[[var equation_rhs = red_marbles * multiplier]]\n[[question result = ['equation_rhs']]]",
     "answer": "28",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -146,6 +148,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-302-0",
+    "original_new_symbolic_struct": "[[var red_marbles = 14]]\n[[var multiplier = 2]]\n[[var equation_rhs = red_marbles * multiplier]]\n[[question target_var = 'equation_rhs']]",
+    "repair_note": "answer variable set to 'equation_rhs' (source format: directive)",
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -153,15 +157,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_marbles = 14]]\n[[var multiplier = 2]]\n[[var equation_rhs = red_marbles * multiplier]]\n[[question target_var = 'equation_rhs']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target_var = 'equation_rhs'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var red_marbles = 14]]\n[[var multiplier = 2]]\n[[var equation_rhs = red_marbles * multiplier]]\n[[question result = ['equation_rhs']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_marbles",
+          "expression": "14"
+        },
+        {
+          "name": "multiplier",
+          "expression": "2"
+        },
+        {
+          "name": "equation_rhs",
+          "expression": "red_marbles * multiplier"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "equation_rhs"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_marbles\", \"expression\": \"14\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"equation_rhs\", \"expression\": \"red_marbles * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"equation_rhs\"]}}",
+    "computed_answer_sympy": "28",
+    "computed_answer": "28",
+    "computed_answer_fraction": "28",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -169,7 +195,7 @@
   },
   {
     "statement": "Let x represent the number of apples in a basket. If you add 5 more apples to the basket, the total number of apples is represented by the expression x + 5. If there are originally 12 apples in the basket, how many apples are there after adding 5 more? Use the variable x to show your reasoning before substituting the value.",
-    "new_symbolic_struct": "[[var apples_original = 12]]\n[[var apples_added = 5]]\n[[var total_apples = apples_original + apples_added]]\n[[question total_apples = ['apples_original', 'apples_added']]]",
+    "new_symbolic_struct": "[[var apples_original = 12]]\n[[var apples_added = 5]]\n[[var total_apples = apples_original + apples_added]]\n[[question result = ['total_apples']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -183,6 +209,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-303-0",
+    "original_new_symbolic_struct": "[[var apples_original = 12]]\n[[var apples_added = 5]]\n[[var total_apples = apples_original + apples_added]]\n[[question total_apples = ['apples_original', 'apples_added']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -190,7 +218,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var apples_original = 12]]\n[[var apples_added = 5]]\n[[var total_apples = apples_original + apples_added]]\n[[question total_apples = ['apples_original', 'apples_added']]]",
+    "symbolic_struct_source": "[[var apples_original = 12]]\n[[var apples_added = 5]]\n[[var total_apples = apples_original + apples_added]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -208,20 +236,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "apples_original",
-          "apples_added"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples_original\", \"expression\": \"12\"}, {\"name\": \"apples_added\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"apples_original + apples_added\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"apples_original\", \"apples_added\"]}}",
-    "computed_answer_sympy": "{'apples_original': 12, 'apples_added': 5}",
-    "computed_answer": "{'apples_original': '12', 'apples_added': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples_original\", \"expression\": \"12\"}, {\"name\": \"apples_added\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"apples_original + apples_added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -243,6 +270,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -305,6 +334,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -354,7 +385,7 @@
   },
   {
     "statement": "A baker has 12 cups of flour. He uses some amount of flour, represented by the variable f, to make bread. After making the bread, he has 3 cups of flour left. Write an equation that represents this situation and solve for f to find how much flour was used.",
-    "new_symbolic_struct": "[[var initial_amount = 12]]\n[[var remaining_amount = 3]]\n[[var f = initial_amount - remaining_amount]]\n[[question f = ['initial_amount', 'remaining_amount']]]",
+    "new_symbolic_struct": "[[var initial_amount = 12]]\n[[var remaining_amount = 3]]\n[[var f = initial_amount - remaining_amount]]\n[[question result = ['f']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -367,6 +398,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-306-0",
+    "original_new_symbolic_struct": "[[var initial_amount = 12]]\n[[var remaining_amount = 3]]\n[[var f = initial_amount - remaining_amount]]\n[[question f = ['initial_amount', 'remaining_amount']]]",
+    "repair_note": "answer variable set to 'f' (source format: directive)",
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -374,7 +407,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 12]]\n[[var remaining_amount = 3]]\n[[var f = initial_amount - remaining_amount]]\n[[question f = ['initial_amount', 'remaining_amount']]]",
+    "symbolic_struct_source": "[[var initial_amount = 12]]\n[[var remaining_amount = 3]]\n[[var f = initial_amount - remaining_amount]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -392,20 +425,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "f",
+        "target": "result",
         "depends_on": [
-          "initial_amount",
-          "remaining_amount"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"12\"}, {\"name\": \"remaining_amount\", \"expression\": \"3\"}, {\"name\": \"f\", \"expression\": \"initial_amount - remaining_amount\"}], \"equations\": [], \"question\": {\"target\": \"f\", \"depends_on\": [\"initial_amount\", \"remaining_amount\"]}}",
-    "computed_answer_sympy": "{'initial_amount': 12, 'remaining_amount': 3}",
-    "computed_answer": "{'initial_amount': '12', 'remaining_amount': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"12\"}, {\"name\": \"remaining_amount\", \"expression\": \"3\"}, {\"name\": \"f\", \"expression\": \"initial_amount - remaining_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -413,7 +445,7 @@
   },
   {
     "statement": "Sarah has a certain number of stickers. If she adds 15 more stickers to her collection, she will have a total of 42 stickers. Let $s$ represent the number of stickers Sarah originally had. Write an equation that represents this situation and solve for $s$. What is the value of $s$?",
-    "new_symbolic_struct": "[[var original_stickers = s]]\n[[var added_stickers = 15]]\n[[var total_stickers = 42]]\n[[var equation_expression = original_stickers + added_stickers]]\n[[var answer = total_stickers - added_stickers]]\n[[question answer = ['original_stickers', 'added_stickers', 'total_stickers']]]",
+    "new_symbolic_struct": "[[var added_stickers = 15]]\n[[var total_stickers = 42]]\n[[var answer = total_stickers - added_stickers]]\n[[question result = ['answer']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -427,6 +459,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-307-0",
+    "original_new_symbolic_struct": "[[var original_stickers = s]]\n[[var added_stickers = 15]]\n[[var total_stickers = 42]]\n[[var equation_expression = original_stickers + added_stickers]]\n[[var answer = total_stickers - added_stickers]]\n[[question answer = ['original_stickers', 'added_stickers', 'total_stickers']]]",
+    "repair_note": "answer variable set to 'answer' (question target; source format: directive)",
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -434,13 +468,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_stickers = s]]\n[[var added_stickers = 15]]\n[[var total_stickers = 42]]\n[[var equation_expression = original_stickers + added_stickers]]\n[[var answer = total_stickers - added_stickers]]\n[[question answer = ['original_stickers', 'added_stickers', 'total_stickers']]]",
+    "symbolic_struct_source": "[[var added_stickers = 15]]\n[[var total_stickers = 42]]\n[[var answer = total_stickers - added_stickers]]\n[[question result = ['answer']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "original_stickers",
-          "expression": "s"
-        },
         {
           "name": "added_stickers",
           "expression": "15"
@@ -450,31 +480,25 @@
           "expression": "42"
         },
         {
-          "name": "equation_expression",
-          "expression": "original_stickers + added_stickers"
-        },
-        {
           "name": "answer",
           "expression": "total_stickers - added_stickers"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "original_stickers",
-          "added_stickers",
-          "total_stickers"
+          "answer"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_stickers\", \"expression\": \"s\"}, {\"name\": \"added_stickers\", \"expression\": \"15\"}, {\"name\": \"total_stickers\", \"expression\": \"42\"}, {\"name\": \"equation_expression\", \"expression\": \"original_stickers + added_stickers\"}, {\"name\": \"answer\", \"expression\": \"total_stickers - added_stickers\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"original_stickers\", \"added_stickers\", \"total_stickers\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: No solution to equation(s)",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"added_stickers\", \"expression\": \"15\"}, {\"name\": \"total_stickers\", \"expression\": \"42\"}, {\"name\": \"answer\", \"expression\": \"total_stickers - added_stickers\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -497,6 +521,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -534,6 +560,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -570,6 +598,8 @@
     "standard": "6.EE.B.6",
     "tag": "socratic original problem",
     "id": "6.EE.B.6-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,

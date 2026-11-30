@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle has four right angles and opposite sides that are equal in length. A square is a special type of rectangle where all four sides are equal in length. If a shape is defined as a square, it must also be a rectangle because it possesses the properties of a rectangle (four right angles and opposite sides equal). True or False: All squares are rectangles.",
@@ -69,7 +71,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Classify triangle PQR as a right triangle or an acute triangle. If triangle PQR is an acute triangle, then all of its angles are less than 90 degrees. The measure of angle P is 75 degrees, the measure of angle Q is 40 degrees, and the measure of angle R is 65 degrees. Based on these measures, is triangle PQR a right triangle or an acute triangle?",
@@ -134,7 +138,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle has four right angles and opposite sides that are equal in length. A square is a special type of rectangle where all four sides are equal in length. Which statement correctly describes the relationship between the angle measures of a square and a non-square rectangle? A) Only the square has right angles. B) Only the non-square rectangle has right angles. C) Both the square and the non-square rectangle have right angles.",
@@ -194,7 +200,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square is a type of rectangle. If you know that a specific shape has four right angles and opposite sides that are equal in length, it could be a square or a non-square rectangle. If you know that a specific shape has four right angles, four equal sides, and is a rectangle, does this mean it must also be a square? Explain your reasoning using the properties of squares and rectangles.",
@@ -230,7 +238,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A regular hexagon has 6 sides of equal length and 6 interior angles of equal measure. A square has 4 sides of equal length and 4 right angles. Which statement is true about the relationship between a square and a rectangle?\n\n1) Every rectangle is a square.\n2) Every square is a rectangle.\n3) No squares are rectangles.",
@@ -266,11 +276,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square is a type of rectangle because it has four right angles and opposite sides that are equal in length. If you have a square with a side length of 4 units, what is its area? Furthermore, since a square is a specific kind of rectangle, does the property 'has four right angles' apply to all rectangles?",
-    "new_symbolic_struct": "[[var rect_angle_prop = true]]\n[[var sq_side = 4]]\n[[var sq_area = sq_side * sq_side]]\n[[question sq_area = ['sq_side']]]",
+    "new_symbolic_struct": "[[var rect_angle_prop = true]]\n[[var sq_side = 4]]\n[[var sq_area = sq_side * sq_side]]\n[[question result = ['sq_area']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -290,7 +302,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rect_angle_prop = true]]\n[[var sq_side = 4]]\n[[var sq_area = sq_side * sq_side]]\n[[question sq_area = ['sq_side']]]",
+    "symbolic_struct_source": "[[var rect_angle_prop = true]]\n[[var sq_side = 4]]\n[[var sq_area = sq_side * sq_side]]\n[[question result = ['sq_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -308,23 +320,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "sq_area",
+        "target": "result",
         "depends_on": [
-          "sq_side"
+          "sq_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rect_angle_prop\", \"expression\": \"true\"}, {\"name\": \"sq_side\", \"expression\": \"4\"}, {\"name\": \"sq_area\", \"expression\": \"sq_side * sq_side\"}], \"equations\": [], \"question\": {\"target\": \"sq_area\", \"depends_on\": [\"sq_side\"]}}",
-    "computed_answer_sympy": "4",
-    "computed_answer": "4",
-    "computed_answer_fraction": "4",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 16, computed 4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rect_angle_prop\", \"expression\": \"true\"}, {\"name\": \"sq_side\", \"expression\": \"4\"}, {\"name\": \"sq_area\", \"expression\": \"sq_side * sq_side\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sq_area\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var rect_angle_prop = true]]\n[[var sq_side = 4]]\n[[var sq_area = sq_side * sq_side]]\n[[question sq_area = ['sq_side']]]",
+    "repair_note": "answer variable set to 'sq_area' (source format: directive)"
   },
   {
     "statement": "A square has 4 equal sides and 4 right angles. A rectangle has 2 pairs of equal sides and 4 right angles. Which statement is true about a square?",
@@ -396,7 +410,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A square is a rectangle. A rhombus is a parallelogram. Which of the following statements must be true for every rhombus?\nI. It has four right angles.\nII. It has two pairs of parallel sides.\nIII. It has four congruent sides.\nSelect the correct option:\nA. I only\nB. II and III only\nC. I, II, and III",
@@ -472,7 +488,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle has a length of 8 units and a width of 5 units. A square has a side length of 6 units. Which statement is true about these two shapes?\n\n(A) The rectangle has more sides than the square.\n(B) The square has more angles than the rectangle.\n(C) Both shapes have four right angles, so both are quadrilaterals.\n(D) Only the rectangle is a parallelogram.",
@@ -546,7 +564,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A regular pentagon has 5 congruent sides and 5 congruent interior angles. A square is a specific type of quadrilateral with 4 congruent sides and 4 right angles. Which of the following statements is true regarding the relationship between these shapes? (1) All rectangles are squares, but not all squares are rectangles. (2) All rhombuses are parallelograms, but not all parallelograms are rhombuses. (3) A square is a type of rectangle because it has 4 right angles and 4 congruent sides, satisfying the definition of a rectangle. Explain why a square fits into the category of rectangles based on its properties.",
@@ -582,6 +602,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

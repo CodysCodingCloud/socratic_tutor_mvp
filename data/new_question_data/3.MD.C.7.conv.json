@@ -74,11 +74,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular garden has a length of 5 meters and a width of 4 meters. What is the total area of the garden in square meters?",
-    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -99,7 +101,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -117,28 +119,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 5, 'width': 4}",
-    "computed_answer": "{'length': '5', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangle has a length of 4 meters and a width of 3 meters. Find the area of the rectangle by multiplying the length by the width.",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -158,7 +161,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -176,24 +179,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3}",
-    "computed_answer": "{'length': '4', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 5 meters and a width of 4 meters. Another rectangular patch next to it has a length of 3 meters and a width of 4 meters. Both patches share the same width. What is the total area, in square meters, of both rectangular patches combined?",
@@ -270,7 +274,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle is made up of two smaller rectangles joined together. The first part has a length of 4 units and a width of 3 units. The second part has a length of 5 units and a width of 2 units. What is the total area of the large rectangle in square units?",
@@ -306,11 +312,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangle has a length of 5 units and a width of 4 units. Another rectangle has a length of 3 units and a width of 2 units. What is the total area of both rectangles combined?",
-    "new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+    "new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question result = ['total_area']]]",
     "answer": "26",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -331,7 +339,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+    "symbolic_struct_source": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -365,28 +373,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "area1",
-          "area2"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rect1_len\", \"expression\": \"5\"}, {\"name\": \"rect1_width\", \"expression\": \"4\"}, {\"name\": \"rect2_len\", \"expression\": \"3\"}, {\"name\": \"rect2_width\", \"expression\": \"2\"}, {\"name\": \"area1\", \"expression\": \"rect1_len * rect1_width\"}, {\"name\": \"area2\", \"expression\": \"rect2_len * rect2_width\"}, {\"name\": \"total_area\", \"expression\": \"area1 + area2\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"area1\", \"area2\"]}}",
-    "computed_answer_sympy": "{'area1': 20, 'area2': 6}",
-    "computed_answer": "{'area1': '20', 'area2': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rect1_len\", \"expression\": \"5\"}, {\"name\": \"rect1_width\", \"expression\": \"4\"}, {\"name\": \"rect2_len\", \"expression\": \"3\"}, {\"name\": \"rect2_width\", \"expression\": \"2\"}, {\"name\": \"area1\", \"expression\": \"rect1_len * rect1_width\"}, {\"name\": \"area2\", \"expression\": \"rect2_len * rect2_width\"}, {\"name\": \"total_area\", \"expression\": \"area1 + area2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "26",
+    "computed_answer": "26",
+    "computed_answer_fraction": "26",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var rect1_len = 5]]\n[[var rect1_width = 4]]\n[[var rect2_len = 3]]\n[[var rect2_width = 2]]\n[[var area1 = rect1_len * rect1_width]]\n[[var area2 = rect2_len * rect2_width]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)"
   },
   {
     "statement": "A rectangle is made by putting together two identical squares. Each square has a side length of 5 units. What is the total area of the rectangle in square units?",
-    "new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question total_area = ['side', 'count']]]",
+    "new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question result = ['total_area']]]",
     "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -406,7 +415,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question total_area = ['side', 'count']]]",
+    "symbolic_struct_source": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question result = ['total_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -428,28 +437,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_area",
+        "target": "result",
         "depends_on": [
-          "side",
-          "count"
+          "total_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"2\"}, {\"name\": \"area_per_square\", \"expression\": \"side * side\"}, {\"name\": \"total_area\", \"expression\": \"area_per_square * count\"}], \"equations\": [], \"question\": {\"target\": \"total_area\", \"depends_on\": [\"side\", \"count\"]}}",
-    "computed_answer_sympy": "{'side': 5, 'count': 2}",
-    "computed_answer": "{'side': '5', 'count': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side\", \"expression\": \"5\"}, {\"name\": \"count\", \"expression\": \"2\"}, {\"name\": \"area_per_square\", \"expression\": \"side * side\"}, {\"name\": \"total_area\", \"expression\": \"area_per_square * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_area\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var side = 5]]\n[[var count = 2]]\n[[var area_per_square = side * side]]\n[[var total_area = area_per_square * count]]\n[[question total_area = ['side', 'count']]]",
+    "repair_note": "answer variable set to 'total_area' (source format: directive)"
   },
   {
     "statement": "A rectangle has a length of 5 units and a width of 3 units. If you add a 2-unit wide strip to the side of this rectangle, what is the total area of the new larger shape? Assume the original rectangle and the added strip form one combined rectangle.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var strip_width = 2]]\n[[var total_length = length + strip_width]]\n[[var area = total_length * width]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
     "answer": "21",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -470,23 +480,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"length\",\\n      \"value\": 5\\n    },\\n    {\\n      \"name\": \"width\",\\n      \"value\": 3\\n    },\\n    {\\n      \"name\": \"strip_width\",\\n      \"value\": 2\\n    },\\n    {\\n      \"name\": \"total_length\",\\n      \"expression\": \"length + strip_width\"\\n    },\\n    {\\n      \"name\": \"area\",\\n      \"expression\": \"total_length * width\"\\n    }\\n  ],\\n  \"question_target\": \"area\",\\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var strip_width = 2]]\n[[var total_length = length + strip_width]]\n[[var area = total_length * width]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "5"
+        },
+        {
+          "name": "width",
+          "expression": "3"
+        },
+        {
+          "name": "strip_width",
+          "expression": "2"
+        },
+        {
+          "name": "total_length",
+          "expression": "length + strip_width"
+        },
+        {
+          "name": "area",
+          "expression": "total_length * width"
+        },
+        {
+          "name": "question_target",
+          "expression": "area"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"strip_width\", \"expression\": \"2\"}, {\"name\": \"total_length\", \"expression\": \"length + strip_width\"}, {\"name\": \"area\", \"expression\": \"total_length * width\"}, {\"name\": \"question_target\", \"expression\": \"area\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "21",
+    "computed_answer": "21",
+    "computed_answer_fraction": "21",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)"
   },
   {
     "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. A square flower bed inside the garden has a side length of 2 meters. What is the area of the part of the garden that is not covered by the flower bed? Explain how you used multiplication to find the areas.",
-    "new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question area_remaining = ['length_garden', 'width_garden', 'side_square']]]",
+    "new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question result = ['area_remaining']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -507,7 +553,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question area_remaining = ['length_garden', 'width_garden', 'side_square']]]",
+    "symbolic_struct_source": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question result = ['area_remaining']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -537,29 +583,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area_remaining",
+        "target": "result",
         "depends_on": [
-          "length_garden",
-          "width_garden",
-          "side_square"
+          "area_remaining"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length_garden\", \"expression\": \"6\"}, {\"name\": \"width_garden\", \"expression\": \"4\"}, {\"name\": \"area_garden\", \"expression\": \"length_garden * width_garden\"}, {\"name\": \"side_square\", \"expression\": \"2\"}, {\"name\": \"area_square\", \"expression\": \"side_square * side_square\"}, {\"name\": \"area_remaining\", \"expression\": \"area_garden - area_square\"}], \"equations\": [], \"question\": {\"target\": \"area_remaining\", \"depends_on\": [\"length_garden\", \"width_garden\", \"side_square\"]}}",
-    "computed_answer_sympy": "{'length_garden': 6, 'width_garden': 4, 'side_square': 2}",
-    "computed_answer": "{'length_garden': '6', 'width_garden': '4', 'side_square': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length_garden\", \"expression\": \"6\"}, {\"name\": \"width_garden\", \"expression\": \"4\"}, {\"name\": \"area_garden\", \"expression\": \"length_garden * width_garden\"}, {\"name\": \"side_square\", \"expression\": \"2\"}, {\"name\": \"area_square\", \"expression\": \"side_square * side_square\"}, {\"name\": \"area_remaining\", \"expression\": \"area_garden - area_square\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area_remaining\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length_garden = 6]]\n[[var width_garden = 4]]\n[[var area_garden = length_garden * width_garden]]\n[[var side_square = 2]]\n[[var area_square = side_square * side_square]]\n[[var area_remaining = area_garden - area_square]]\n[[question area_remaining = ['length_garden', 'width_garden', 'side_square']]]",
+    "repair_note": "answer variable set to 'area_remaining' (source format: directive)"
   },
   {
     "statement": "A rectangle has a length of 5 meters and a width of 4 meters. If you add a 2-meter wide section to the side of the rectangle, creating a larger combined rectangle with the same total length of 5 meters, what is the new total area? Explain your answer by showing how you used addition.",
-    "new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question area = ['length', 'width1', 'added_width']]]",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question result = ['area']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -581,7 +627,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question area = ['length', 'width1', 'added_width']]]",
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -607,25 +653,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width1",
-          "added_width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width1\", \"expression\": \"4\"}, {\"name\": \"added_width\", \"expression\": \"2\"}, {\"name\": \"width_total\", \"expression\": \"width1 + added_width\"}, {\"name\": \"area\", \"expression\": \"length * width_total\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width1\", \"added_width\"]}}",
-    "computed_answer_sympy": "{'length': 5, 'width1': 4, 'added_width': 2}",
-    "computed_answer": "{'length': '5', 'width1': '4', 'added_width': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width1\", \"expression\": \"4\"}, {\"name\": \"added_width\", \"expression\": \"2\"}, {\"name\": \"width_total\", \"expression\": \"width1 + added_width\"}, {\"name\": \"area\", \"expression\": \"length * width_total\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 5]]\n[[var width1 = 4]]\n[[var added_width = 2]]\n[[var width_total = width1 + added_width]]\n[[var area = length * width_total]]\n[[question area = ['length', 'width1', 'added_width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangle has a length of 6 units and a width of 4 units. A square has a side length of 5 units. If you combine these two shapes to find their total area, first calculate the area of each shape separately by multiplying its dimensions, then add the results together. What is the total area of both shapes?",
@@ -697,6 +743,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

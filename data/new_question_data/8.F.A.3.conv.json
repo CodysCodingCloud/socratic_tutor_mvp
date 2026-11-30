@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A delivery truck has a fuel tank with a capacity of 60 gallons. The truck consumes fuel at a constant rate of 4 gallons for every mile driven. If x represents the number of miles driven and y represents the remaining amount of fuel in the tank (in gallons), write an equation that models this situation in the form y = mx + b. Identify the values of m and b from your equation and explain what each value represents in the context of the truck's journey.",
@@ -70,7 +72,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A delivery service charges a flat fee of $15 plus $2 for every mile driven. The total cost $y$ (in dollars) is related to the number of miles driven $x$ by the equation $y = 2x + 15$. If the total cost for a trip is $47, how many miles were driven?",
@@ -106,7 +110,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A taxi company charges a flat fee of $3.00 plus $2.50 for every mile traveled. The total cost, y (in dollars), can be modeled by the equation y = 2.5x + 3, where x is the number of miles.\n1. Identify the slope and y-intercept in the equation y = 2.5x + 3.\n2. Explain what the slope represents in this specific context.\n3. Determine if the function defined by this equation is linear or non-linear.",
@@ -142,7 +148,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the linear function defined by the equation y = 3x - 4. Determine the value of y when x is equal to 2.",
@@ -178,11 +186,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The equation y = 3x - 5 defines a linear function. If x = 4, what is the value of y? Additionally, explain why this specific relationship between x and y represents a linear function.",
-    "new_symbolic_struct": "[[var m = 3]]\n[[var b = -5]]\n[[var x_val = 4]]\n[[var y_calc = m * x_val + b]]\n[[question y_calc = ['x_val', 'm', 'b']]]",
+    "new_symbolic_struct": "[[var m = 3]]\n[[var b = -5]]\n[[var x_val = 4]]\n[[var y_calc = m * x_val + b]]\n[[question result = ['y_calc']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -203,7 +213,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m = 3]]\n[[var b = -5]]\n[[var x_val = 4]]\n[[var y_calc = m * x_val + b]]\n[[question y_calc = ['x_val', 'm', 'b']]]",
+    "symbolic_struct_source": "[[var m = 3]]\n[[var b = -5]]\n[[var x_val = 4]]\n[[var y_calc = m * x_val + b]]\n[[question result = ['y_calc']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -225,29 +235,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "y_calc",
+        "target": "result",
         "depends_on": [
-          "x_val",
-          "m",
-          "b"
+          "y_calc"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"-5\"}, {\"name\": \"x_val\", \"expression\": \"4\"}, {\"name\": \"y_calc\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"y_calc\", \"depends_on\": [\"x_val\", \"m\", \"b\"]}}",
-    "computed_answer_sympy": "{'x_val': 4, 'm': 3, 'b': -5}",
-    "computed_answer": "{'x_val': '4', 'm': '3', 'b': '-5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"-5\"}, {\"name\": \"x_val\", \"expression\": \"4\"}, {\"name\": \"y_calc\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y_calc\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m = 3]]\n[[var b = -5]]\n[[var x_val = 4]]\n[[var y_calc = m * x_val + b]]\n[[question y_calc = ['x_val', 'm', 'b']]]",
+    "repair_note": "answer variable set to 'y_calc' (source format: directive)"
   },
   {
     "statement": "The equation y = 3x - 4 defines a linear function. Calculate the value of y when x is equal to 5.",
-    "new_symbolic_struct": "[[var m = 3]]\n[[var b = -4]]\n[[var x_val = 5]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['x_val', 'm', 'b']]]",
+    "new_symbolic_struct": "[[var m = 3]]\n[[var b = -4]]\n[[var x_val = 5]]\n[[var y_val = m * x_val + b]]\n[[question result = ['y_val']]]",
     "answer": "11",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -267,7 +277,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m = 3]]\n[[var b = -4]]\n[[var x_val = 5]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['x_val', 'm', 'b']]]",
+    "symbolic_struct_source": "[[var m = 3]]\n[[var b = -4]]\n[[var x_val = 5]]\n[[var y_val = m * x_val + b]]\n[[question result = ['y_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -289,25 +299,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "y_val",
+        "target": "result",
         "depends_on": [
-          "x_val",
-          "m",
-          "b"
+          "y_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"-4\"}, {\"name\": \"x_val\", \"expression\": \"5\"}, {\"name\": \"y_val\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"y_val\", \"depends_on\": [\"x_val\", \"m\", \"b\"]}}",
-    "computed_answer_sympy": "{'x_val': 5, 'm': 3, 'b': -4}",
-    "computed_answer": "{'x_val': '5', 'm': '3', 'b': '-4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"-4\"}, {\"name\": \"x_val\", \"expression\": \"5\"}, {\"name\": \"y_val\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y_val\"]}}",
+    "computed_answer_sympy": "11",
+    "computed_answer": "11",
+    "computed_answer_fraction": "11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m = 3]]\n[[var b = -4]]\n[[var x_val = 5]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['x_val', 'm', 'b']]]",
+    "repair_note": "answer variable set to 'y_val' (source format: directive)"
   },
   {
     "statement": "The equation y = 2x - 5 defines a linear function. Calculate the value of y when x is equal to 4. Then, determine if the point (3, 1) lies on the graph of this function by evaluating the equation at x = 3.",
@@ -387,7 +397,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the linear function defined by the equation y = 2x - 5. If x is increased by 3 units to become x + 3, what is the exact value of the new y-value in terms of the original y? Specifically, calculate the difference between the new y-value and the original y-value.",
@@ -426,7 +438,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the linear equation y = -2x + 5. This equation defines a function where the input is x and the output is y. \n\n1. Create a table of values for this function using the inputs x = 0, x = 1, and x = 2.\n2. Plot these three points on a coordinate plane.\n3. Draw a straight line through these points to represent the function's graph.\n4. Explain why this specific equation represents a linear function based on the graph you drew.",
@@ -462,11 +476,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the equation y = -2x + 5. This equation defines a linear function with a slope of -2 and a y-intercept of 5. Calculate the value of y when x is equal to 4.",
-    "new_symbolic_struct": "[[var m = -2]]\n[[var b = 5]]\n[[var x_val = 4]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['m', 'b', 'x_val']]]",
+    "new_symbolic_struct": "[[var m = -2]]\n[[var b = 5]]\n[[var x_val = 4]]\n[[var y_val = m * x_val + b]]\n[[question result = ['y_val']]]",
     "answer": "-3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -488,7 +504,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m = -2]]\n[[var b = 5]]\n[[var x_val = 4]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['m', 'b', 'x_val']]]",
+    "symbolic_struct_source": "[[var m = -2]]\n[[var b = 5]]\n[[var x_val = 4]]\n[[var y_val = m * x_val + b]]\n[[question result = ['y_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -510,24 +526,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "y_val",
+        "target": "result",
         "depends_on": [
-          "m",
-          "b",
-          "x_val"
+          "y_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"-2\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"x_val\", \"expression\": \"4\"}, {\"name\": \"y_val\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"y_val\", \"depends_on\": [\"m\", \"b\", \"x_val\"]}}",
-    "computed_answer_sympy": "{'m': -2, 'b': 5, 'x_val': 4}",
-    "computed_answer": "{'m': '-2', 'b': '5', 'x_val': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"-2\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"x_val\", \"expression\": \"4\"}, {\"name\": \"y_val\", \"expression\": \"m * x_val + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y_val\"]}}",
+    "computed_answer_sympy": "-3",
+    "computed_answer": "-3",
+    "computed_answer_fraction": "-3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m = -2]]\n[[var b = 5]]\n[[var x_val = 4]]\n[[var y_val = m * x_val + b]]\n[[question y_val = ['m', 'b', 'x_val']]]",
+    "repair_note": "answer variable set to 'y_val' (source format: directive)"
   }
 ]

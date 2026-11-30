@@ -34,11 +34,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 5 cm, a width of 4 cm, and a height of 3 cm. The prism is made of 6 identical faces: two rectangles measuring 5 cm by 4 cm, two rectangles measuring 5 cm by 3 cm, and two rectangles measuring 4 cm by 3 cm. Calculate the total surface area of this rectangular prism by summing the areas of all six faces.",
-    "new_symbolic_struct": "[[var l = 5]]\n[[var w = 4]]\n[[var h = 3]]\n[[var face1_area = l * w]]\n[[var face2_area = l * h]]\n[[var face3_area = w * h]]\n[[var surface_area = 2 * (face1_area + face2_area + face3_area)]]",
+    "new_symbolic_struct": "[[var l = 5]]\n[[var w = 4]]\n[[var h = 3]]\n[[var face1_area = l * w]]\n[[var face2_area = l * h]]\n[[var face3_area = w * h]]\n[[var surface_area = 2 * (face1_area + face2_area + face3_area)]]\n[[question result = ['surface_area']]]",
     "answer": "94",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -59,19 +61,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 5]]\n[[var w = 4]]\n[[var h = 3]]\n[[var face1_area = l * w]]\n[[var face2_area = l * h]]\n[[var face3_area = w * h]]\n[[var surface_area = 2 * (face1_area + face2_area + face3_area)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 5]]\n[[var w = 4]]\n[[var h = 3]]\n[[var face1_area = l * w]]\n[[var face2_area = l * h]]\n[[var face3_area = w * h]]\n[[var surface_area = 2 * (face1_area + face2_area + face3_area)]]\n[[question result = ['surface_area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "5"
+        },
+        {
+          "name": "w",
+          "expression": "4"
+        },
+        {
+          "name": "h",
+          "expression": "3"
+        },
+        {
+          "name": "face1_area",
+          "expression": "l * w"
+        },
+        {
+          "name": "face2_area",
+          "expression": "l * h"
+        },
+        {
+          "name": "face3_area",
+          "expression": "w * h"
+        },
+        {
+          "name": "surface_area",
+          "expression": "2 * (face1_area + face2_area + face3_area)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "surface_area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"5\"}, {\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"3\"}, {\"name\": \"face1_area\", \"expression\": \"l * w\"}, {\"name\": \"face2_area\", \"expression\": \"l * h\"}, {\"name\": \"face3_area\", \"expression\": \"w * h\"}, {\"name\": \"surface_area\", \"expression\": \"2 * (face1_area + face2_area + face3_area)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"surface_area\"]}}",
+    "computed_answer_sympy": "94",
+    "computed_answer": "94",
+    "computed_answer_fraction": "94",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 5]]\n[[var w = 4]]\n[[var h = 3]]\n[[var face1_area = l * w]]\n[[var face2_area = l * h]]\n[[var face3_area = w * h]]\n[[var surface_area = 2 * (face1_area + face2_area + face3_area)]]",
+    "repair_note": "answer variable set to 'surface_area' (source format: directive)"
   },
   {
     "statement": "A model of a rectangular prism is constructed from cardstock to hold small toys. The net for this prism consists of two identical rectangles measuring 10 cm by 6 cm, four identical rectangles measuring 10 cm by 4 cm, and no triangles (since all faces are rectangles). If the net is folded into a closed box, what is the total surface area of the model in square centimeters?",
@@ -107,7 +149,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A box for storing art supplies is shaped like a rectangular prism. The net of this box consists of two identical rectangles measuring 12 cm by 8 cm (the top and bottom faces), four identical rectangles measuring 12 cm by 5 cm (the front, back, left, and right side faces). No triangles are present in the net because all faces are rectangles. Calculate the total surface area of this box by summing the areas of all six rectangles shown in its net.",
@@ -143,7 +187,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A storage box is constructed from a net made of five rectangles. The dimensions of the rectangles in the net are: two rectangles measuring 4 inches by 6 inches, two rectangles measuring 4 inches by 3 inches, and one rectangle measuring 6 inches by 3 inches. If this net is folded to form a rectangular prism, what is the total surface area of the box in square inches?",
@@ -181,7 +227,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A storage container is shaped like a right prism with a rectangular base. The net of this container consists of two rectangles measuring 12 cm by 8 cm and four rectangles representing the sides with dimensions 12 cm by 5 cm, 12 cm by 5 cm, 8 cm by 5 cm, and 8 cm by 5 cm. If the height of the prism is 5 cm, what is the total surface area of this container in square centimeters?",
@@ -270,11 +318,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. If you were to create a net for this prism using rectangles, what is the total surface area of the prism in square units?",
-    "new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var base_area_1 = l * w]][[var base_area_2 = l * h]][[var base_area_3 = w * h]][[var total_surface_area = 2 * (base_area_1 + base_area_2 + base_area_3)]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var total_surface_area = 2 * (base_area_1 + base_area_2 + base_area_3)]]\n[[question result = ['total_surface_area']]]",
     "answer": "52",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -295,19 +345,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]][[var w = 3]][[var h = 2]][[var base_area_1 = l * w]][[var base_area_2 = l * h]][[var base_area_3 = w * h]][[var total_surface_area = 2 * (base_area_1 + base_area_2 + base_area_3)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var base_area_1 = l * w]]\n[[var base_area_2 = l * h]]\n[[var base_area_3 = w * h]]\n[[var total_surface_area = 2 * (base_area_1 + base_area_2 + base_area_3)]]\n[[question result = ['total_surface_area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "4"
+        },
+        {
+          "name": "w",
+          "expression": "3"
+        },
+        {
+          "name": "h",
+          "expression": "2"
+        },
+        {
+          "name": "base_area_1",
+          "expression": "l * w"
+        },
+        {
+          "name": "base_area_2",
+          "expression": "l * h"
+        },
+        {
+          "name": "base_area_3",
+          "expression": "w * h"
+        },
+        {
+          "name": "total_surface_area",
+          "expression": "2 * (base_area_1 + base_area_2 + base_area_3)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_surface_area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"base_area_1\", \"expression\": \"l * w\"}, {\"name\": \"base_area_2\", \"expression\": \"l * h\"}, {\"name\": \"base_area_3\", \"expression\": \"w * h\"}, {\"name\": \"total_surface_area\", \"expression\": \"2 * (base_area_1 + base_area_2 + base_area_3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_surface_area\"]}}",
+    "computed_answer_sympy": "52",
+    "computed_answer": "52",
+    "computed_answer_fraction": "52",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var base_area_1 = l * w]][[var base_area_2 = l * h]][[var base_area_3 = w * h]][[var total_surface_area = 2 * (base_area_1 + base_area_2 + base_area_3)]]",
+    "repair_note": "answer variable set to 'total_surface_area' (source format: directive)"
   },
   {
     "statement": "A rectangular prism-shaped shipping box has a length of 10 inches, a width of 6 inches, and a height of 4 inches. If you were to unfold this box into a net made of rectangles, what is the total surface area of the box in square inches?",
@@ -343,7 +433,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism is used to design a cardboard box for shipping. The net of this prism consists of two rectangles that are $5$ inches by $8$ inches, and four rectangles with dimensions $5$ inches by $x$ inches. If the total surface area of the net is $134$ square inches, what is the value of $x$?",
@@ -436,7 +528,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A toy company creates rectangular prism boxes for a game. One box has a length of 5 cm, a width of 4 cm, and a height of 3 cm. The company wants to cover the entire outside surface of this box with wrapping paper. Using a net of rectangles to find the total area, calculate how many square centimeters of wrapping paper are needed for one box.",
@@ -513,11 +607,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 cm, a width of 3 cm, and a height of 2 cm. The prism is made of cardboard where all faces are rectangles. If you were to unfold the prism into a net, the total area of this net represents the surface area of the prism. Calculate the total surface area of the rectangular prism by finding the area of each of its six rectangular faces and summing them up.",
-    "new_symbolic_struct": "[[var length = 4]][[var width = 3]][[var height = 2]][[var face1_area = length * width]][[var face2_area = length * height]][[var face3_area = width * height]][[var top_bottom_sum = face1_area * 2]][[var front_back_sum = face2_area * 2]][[var side_sum = face3_area * 2]][[var total_surface_area = top_bottom_sum + front_back_sum + side_sum]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var face1_area = length * width]]\n[[var face2_area = length * height]]\n[[var face3_area = width * height]]\n[[var top_bottom_sum = face1_area * 2]]\n[[var front_back_sum = face2_area * 2]]\n[[var side_sum = face3_area * 2]]\n[[var total_surface_area = top_bottom_sum + front_back_sum + side_sum]]\n[[question result = ['total_surface_area']]]",
     "answer": "52",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -538,18 +634,70 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]][[var width = 3]][[var height = 2]][[var face1_area = length * width]][[var face2_area = length * height]][[var face3_area = width * height]][[var top_bottom_sum = face1_area * 2]][[var front_back_sum = face2_area * 2]][[var side_sum = face3_area * 2]][[var total_surface_area = top_bottom_sum + front_back_sum + side_sum]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var face1_area = length * width]]\n[[var face2_area = length * height]]\n[[var face3_area = width * height]]\n[[var top_bottom_sum = face1_area * 2]]\n[[var front_back_sum = face2_area * 2]]\n[[var side_sum = face3_area * 2]]\n[[var total_surface_area = top_bottom_sum + front_back_sum + side_sum]]\n[[question result = ['total_surface_area']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "length",
+          "expression": "4"
+        },
+        {
+          "name": "width",
+          "expression": "3"
+        },
+        {
+          "name": "height",
+          "expression": "2"
+        },
+        {
+          "name": "face1_area",
+          "expression": "length * width"
+        },
+        {
+          "name": "face2_area",
+          "expression": "length * height"
+        },
+        {
+          "name": "face3_area",
+          "expression": "width * height"
+        },
+        {
+          "name": "top_bottom_sum",
+          "expression": "face1_area * 2"
+        },
+        {
+          "name": "front_back_sum",
+          "expression": "face2_area * 2"
+        },
+        {
+          "name": "side_sum",
+          "expression": "face3_area * 2"
+        },
+        {
+          "name": "total_surface_area",
+          "expression": "top_bottom_sum + front_back_sum + side_sum"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_surface_area"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"face1_area\", \"expression\": \"length * width\"}, {\"name\": \"face2_area\", \"expression\": \"length * height\"}, {\"name\": \"face3_area\", \"expression\": \"width * height\"}, {\"name\": \"top_bottom_sum\", \"expression\": \"face1_area * 2\"}, {\"name\": \"front_back_sum\", \"expression\": \"face2_area * 2\"}, {\"name\": \"side_sum\", \"expression\": \"face3_area * 2\"}, {\"name\": \"total_surface_area\", \"expression\": \"top_bottom_sum + front_back_sum + side_sum\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_surface_area\"]}}",
+    "computed_answer_sympy": "52",
+    "computed_answer": "52",
+    "computed_answer_fraction": "52",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]][[var width = 3]][[var height = 2]][[var face1_area = length * width]][[var face2_area = length * height]][[var face3_area = width * height]][[var top_bottom_sum = face1_area * 2]][[var front_back_sum = face2_area * 2]][[var side_sum = face3_area * 2]][[var total_surface_area = top_bottom_sum + front_back_sum + side_sum]]",
+    "repair_note": "answer variable set to 'total_surface_area' (source format: directive)"
   }
 ]

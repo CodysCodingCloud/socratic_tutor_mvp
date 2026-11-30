@@ -70,7 +70,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Expand the expression $3(x + 4) - 5$ to write it as a sum or difference of terms with rational coefficients.",
@@ -107,7 +109,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Simplify the expression $-3.2x + 5.8 + 4.7x - 1.9$ by combining like terms.",
@@ -143,7 +147,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression by adding the terms: $-\\frac{3}{4}x + \\frac{5}{6}x$. Write your answer as a single term with a rational coefficient.",
@@ -204,7 +210,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Use the distributive property to write an equivalent expression for $3(4x + 5)$. Express your answer in the form $ax + b$.",
@@ -272,7 +280,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression by combining like terms: $-3x + 5 + 2x - 8$. What is the simplified expression?",
@@ -311,7 +321,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Simplify the expression -3(x + 2) - 4x by applying the Distributive Property and combining like terms.",
@@ -381,7 +393,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Simplify the expression by combining like terms: \n\n(3x + 2.5) + (4x - 1.8)\n\nWhat is the equivalent simplified expression?",
@@ -417,11 +431,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The temperature in a freezer was -3.5 degrees Fahrenheit. After adding some ice cubes, the temperature dropped by an additional 2.75 degrees. Then, the freezer door was opened and warm air entered, causing the temperature to rise by 4.25 degrees. What is the final temperature of the freezer? Write your answer as a decimal.",
-    "new_symbolic_struct": "[[var start_temp = -3.5]]\n[[var drop = -2.75]]\n[[var rise = 4.25]]\n[[var final_temp = start_temp + drop + rise]]\n[[question final_temp = ['start_temp', 'drop', 'rise']]]",
+    "new_symbolic_struct": "[[var start_temp = -3.5]]\n[[var drop = -2.75]]\n[[var rise = 4.25]]\n[[var final_temp = start_temp + drop + rise]]\n[[question result = ['final_temp']]]",
     "answer": "-2.0",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -443,7 +459,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_temp = -3.5]]\n[[var drop = -2.75]]\n[[var rise = 4.25]]\n[[var final_temp = start_temp + drop + rise]]\n[[question final_temp = ['start_temp', 'drop', 'rise']]]",
+    "symbolic_struct_source": "[[var start_temp = -3.5]]\n[[var drop = -2.75]]\n[[var rise = 4.25]]\n[[var final_temp = start_temp + drop + rise]]\n[[question result = ['final_temp']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -465,25 +481,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_temp",
+        "target": "result",
         "depends_on": [
-          "start_temp",
-          "drop",
-          "rise"
+          "final_temp"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_temp\", \"expression\": \"-3.5\"}, {\"name\": \"drop\", \"expression\": \"-2.75\"}, {\"name\": \"rise\", \"expression\": \"4.25\"}, {\"name\": \"final_temp\", \"expression\": \"start_temp + drop + rise\"}], \"equations\": [], \"question\": {\"target\": \"final_temp\", \"depends_on\": [\"start_temp\", \"drop\", \"rise\"]}}",
-    "computed_answer_sympy": "{'start_temp': -7/2, 'drop': -11/4, 'rise': 17/4}",
-    "computed_answer": "{'start_temp': '-7/2', 'drop': '-11/4', 'rise': '17/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_temp\", \"expression\": \"-3.5\"}, {\"name\": \"drop\", \"expression\": \"-2.75\"}, {\"name\": \"rise\", \"expression\": \"4.25\"}, {\"name\": \"final_temp\", \"expression\": \"start_temp + drop + rise\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_temp\"]}}",
+    "computed_answer_sympy": "-2",
+    "computed_answer": "-2",
+    "computed_answer_fraction": "-2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start_temp = -3.5]]\n[[var drop = -2.75]]\n[[var rise = 4.25]]\n[[var final_temp = start_temp + drop + rise]]\n[[question final_temp = ['start_temp', 'drop', 'rise']]]",
+    "repair_note": "answer variable set to 'final_temp' (source format: directive)"
   },
   {
     "statement": "Simplify the expression by combining like terms: 3x + 5 - 2x + 9.",
@@ -520,7 +536,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Simplify the expression $-3(2x - 4) + 5(x + 1)$ by applying the distributive property and combining like terms. Write your final answer in the form $ax + b$.",
@@ -558,6 +576,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

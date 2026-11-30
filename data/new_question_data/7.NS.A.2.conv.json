@@ -1,7 +1,7 @@
 [
   {
     "statement": "What is the result of dividing -3/5 by -1/10?",
-    "new_symbolic_struct": "[[var a = -3/5]]\n[[var b = -1/10]]\n[[var c = a / b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = -3/5]]\n[[var b = -1/10]]\n[[var c = a / b]]\n[[question result = ['c']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-300-0",
+    "original_new_symbolic_struct": "[[var a = -3/5]]\n[[var b = -1/10]]\n[[var c = a / b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3/5]]\n[[var b = -1/10]]\n[[var c = a / b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = -3/5]]\n[[var b = -1/10]]\n[[var c = a / b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3/5\"}, {\"name\": \"b\", \"expression\": \"-1/10\"}, {\"name\": \"c\", \"expression\": \"a / b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': -3/5, 'b': -1/10}",
-    "computed_answer": "{'a': '-3/5', 'b': '-1/10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3/5\"}, {\"name\": \"b\", \"expression\": \"-1/10\"}, {\"name\": \"c\", \"expression\": \"a / b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "A factory produces 12.5 widgets per hour. How many widgets are produced in 3.2 hours?",
-    "new_symbolic_struct": "[[var rate = 12.5]]\n[[var time = 3.2]]\n[[var total = rate * time]]\n[[question total = ['rate', 'time']]]",
+    "new_symbolic_struct": "[[var rate = 12.5]]\n[[var time = 3.2]]\n[[var total = rate * time]]\n[[question result = ['total']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -76,6 +77,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-301-0",
+    "original_new_symbolic_struct": "[[var rate = 12.5]]\n[[var time = 3.2]]\n[[var total = rate * time]]\n[[question total = ['rate', 'time']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -83,7 +86,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rate = 12.5]]\n[[var time = 3.2]]\n[[var total = rate * time]]\n[[question total = ['rate', 'time']]]",
+    "symbolic_struct_source": "[[var rate = 12.5]]\n[[var time = 3.2]]\n[[var total = rate * time]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -101,20 +104,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rate",
-          "time"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rate\", \"expression\": \"12.5\"}, {\"name\": \"time\", \"expression\": \"3.2\"}, {\"name\": \"total\", \"expression\": \"rate * time\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rate\", \"time\"]}}",
-    "computed_answer_sympy": "{'rate': 25/2, 'time': 16/5}",
-    "computed_answer": "{'rate': '25/2', 'time': '16/5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rate\", \"expression\": \"12.5\"}, {\"name\": \"time\", \"expression\": \"3.2\"}, {\"name\": \"total\", \"expression\": \"rate * time\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -137,6 +139,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -174,6 +178,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -197,7 +203,7 @@
   },
   {
     "statement": "A baker has a bag containing -4.5 kilograms of flour. He accidentally adds 7.25 kilograms of sugar to the mix. What is the total weight of the ingredients in the bag?",
-    "new_symbolic_struct": "[[var flour = -4.5]][[var sugar = 7.25]][[var total = flour + sugar]][[question total = ['flour', 'sugar']]]",
+    "new_symbolic_struct": "[[var flour = -4.5]]\n[[var sugar = 7.25]]\n[[var total = flour + sugar]]\n[[question result = ['total']]]",
     "answer": "2.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -212,6 +218,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-304-0",
+    "original_new_symbolic_struct": "[[var flour = -4.5]][[var sugar = 7.25]][[var total = flour + sugar]][[question total = ['flour', 'sugar']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -219,7 +227,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour = -4.5]][[var sugar = 7.25]][[var total = flour + sugar]][[question total = ['flour', 'sugar']]]",
+    "symbolic_struct_source": "[[var flour = -4.5]]\n[[var sugar = 7.25]]\n[[var total = flour + sugar]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -237,21 +245,20 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "flour",
-          "sugar"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour\", \"expression\": \"-4.5\"}, {\"name\": \"sugar\", \"expression\": \"7.25\"}, {\"name\": \"total\", \"expression\": \"flour + sugar\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"flour\", \"sugar\"]}}",
-    "computed_answer_sympy": "{'flour': -9/2, 'sugar': 29/4}",
-    "computed_answer": "{'flour': '-9/2', 'sugar': '29/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour\", \"expression\": \"-4.5\"}, {\"name\": \"sugar\", \"expression\": \"7.25\"}, {\"name\": \"total\", \"expression\": \"flour + sugar\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "11/4",
+    "computed_answer": "2.75",
+    "computed_answer_fraction": "11/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -273,6 +280,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -342,6 +351,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -388,7 +399,7 @@
   },
   {
     "statement": "Evaluate the product of $-\\frac{3}{4}$ and $\\frac{2}{5}$. Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['num1', 'den1', 'num2', 'den2']]]",
+    "new_symbolic_struct": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['result']]]",
     "answer": "-3/10",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -404,6 +415,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-307-0",
+    "original_new_symbolic_struct": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['num1', 'den1', 'num2', 'den2']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -411,7 +424,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['num1', 'den1', 'num2', 'den2']]]",
+    "symbolic_struct_source": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -447,20 +460,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "num1",
-          "den1",
-          "num2",
-          "den2"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"-3\"}, {\"name\": \"den1\", \"expression\": \"4\"}, {\"name\": \"num2\", \"expression\": \"2\"}, {\"name\": \"den2\", \"expression\": \"5\"}, {\"name\": \"product_num\", \"expression\": \"num1 * num2\"}, {\"name\": \"product_den\", \"expression\": \"den1 * den2\"}, {\"name\": \"result\", \"expression\": \"product_num / product_den\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num1\", \"den1\", \"num2\", \"den2\"]}}",
-    "computed_answer_sympy": "{'num1': -3, 'den1': 4, 'num2': 2, 'den2': 5}",
-    "computed_answer": "{'num1': '-3', 'den1': '4', 'num2': '2', 'den2': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"-3\"}, {\"name\": \"den1\", \"expression\": \"4\"}, {\"name\": \"num2\", \"expression\": \"2\"}, {\"name\": \"den2\", \"expression\": \"5\"}, {\"name\": \"product_num\", \"expression\": \"num1 * num2\"}, {\"name\": \"product_den\", \"expression\": \"den1 * den2\"}, {\"name\": \"result\", \"expression\": \"product_num / product_den\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "-3/10",
+    "computed_answer": "-3/10",
+    "computed_answer_fraction": "-3/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -468,7 +478,7 @@
   },
   {
     "statement": "Calculate the product of $-\\frac{3}{4}$ and $1.2$. Express your final answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question mixed_dec = ['frac', 'dec']]]",
+    "new_symbolic_struct": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question result = ['mixed_dec']]]",
     "answer": "-0.9",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -483,6 +493,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-308-0",
+    "original_new_symbolic_struct": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question mixed_dec = ['frac', 'dec']]]",
+    "repair_note": "answer variable set to 'mixed_dec' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -490,7 +502,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question mixed_dec = ['frac', 'dec']]]",
+    "symbolic_struct_source": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question result = ['mixed_dec']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -508,20 +520,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "mixed_dec",
+        "target": "result",
         "depends_on": [
-          "frac",
-          "dec"
+          "mixed_dec"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"frac\", \"expression\": \"-3/4\"}, {\"name\": \"dec\", \"expression\": \"1.2\"}, {\"name\": \"mixed_dec\", \"expression\": \"dec * frac\"}], \"equations\": [], \"question\": {\"target\": \"mixed_dec\", \"depends_on\": [\"frac\", \"dec\"]}}",
-    "computed_answer_sympy": "{'frac': -3/4, 'dec': 6/5}",
-    "computed_answer": "{'frac': '-3/4', 'dec': '6/5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"frac\", \"expression\": \"-3/4\"}, {\"name\": \"dec\", \"expression\": \"1.2\"}, {\"name\": \"mixed_dec\", \"expression\": \"dec * frac\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mixed_dec\"]}}",
+    "computed_answer_sympy": "-9/10",
+    "computed_answer": "-9/10",
+    "computed_answer_fraction": "-9/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -543,6 +554,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -598,7 +611,7 @@
   },
   {
     "statement": "Evaluate the product of -3.5 and 4.",
-    "new_symbolic_struct": "[[var a = -3.5]][[var b = 4]][[var c = a * b]][[question c]]",
+    "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 4]]\n[[var c = a * b]]\n[[question result = ['c']]]",
     "answer": "-14",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -613,6 +626,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-310-0",
+    "original_new_symbolic_struct": "[[var a = -3.5]][[var b = 4]][[var c = a * b]][[question c]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -620,15 +635,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3.5]][[var b = 4]][[var c = a * b]][[question c]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: c",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = -3.5]]\n[[var b = 4]]\n[[var c = a * b]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "-3.5"
+        },
+        {
+          "name": "b",
+          "expression": "4"
+        },
+        {
+          "name": "c",
+          "expression": "a * b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3.5\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"c\", \"expression\": \"a * b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "-14",
+    "computed_answer": "-14",
+    "computed_answer_fraction": "-14",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -652,6 +689,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-311-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 311,
     "question_order": 0,
@@ -713,6 +752,8 @@
     "standard": "7.NS.A.2",
     "tag": "socratic original problem",
     "id": "7.NS.A.2-312-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.NS.A.2",
     "question_sub_num_id": 312,
     "question_order": 0,

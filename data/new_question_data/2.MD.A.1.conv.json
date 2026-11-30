@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah uses a ruler to measure three different pencils. The first pencil is 4 centimeters long, the second pencil is 5 centimeters long, and the third pencil is 6 centimeters long. What is the total length of the three pencils combined?",
-    "new_symbolic_struct": "[[var p1 = 4]]\n[[var p2 = 5]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "new_symbolic_struct": "[[var p1 = 4]]\n[[var p2 = 5]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-300-0",
+    "original_new_symbolic_struct": "[[var p1 = 4]]\n[[var p2 = 5]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = 4]]\n[[var p2 = 5]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
+    "symbolic_struct_source": "[[var p1 = 4]]\n[[var p2 = 5]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -44,21 +46,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "p1",
-          "p2",
-          "p3"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"4\"}, {\"name\": \"p2\", \"expression\": \"5\"}, {\"name\": \"p3\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"p1\", \"p2\", \"p3\"]}}",
-    "computed_answer_sympy": "{'p1': 4, 'p2': 5, 'p3': 6}",
-    "computed_answer": "{'p1': '4', 'p2': '5', 'p3': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"4\"}, {\"name\": \"p2\", \"expression\": \"5\"}, {\"name\": \"p3\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"p1 + p2 + p3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -66,7 +66,7 @@
   },
   {
     "statement": "A ribbon is 12 centimeters long. A second ribbon is 5 centimeters long. What is the total length of both ribbons combined?",
-    "new_symbolic_struct": "[[var ribbon1 = 12]][[var ribbon2 = 5]][[var total_length = ribbon1 + ribbon2]][[question total_length = ['ribbon1', 'ribbon2']]]",
+    "new_symbolic_struct": "[[var ribbon1 = 12]]\n[[var ribbon2 = 5]]\n[[var total_length = ribbon1 + ribbon2]]\n[[question result = ['total_length']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -79,6 +79,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-301-0",
+    "original_new_symbolic_struct": "[[var ribbon1 = 12]][[var ribbon2 = 5]][[var total_length = ribbon1 + ribbon2]][[question total_length = ['ribbon1', 'ribbon2']]]",
+    "repair_note": "answer variable set to 'total_length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -86,7 +88,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ribbon1 = 12]][[var ribbon2 = 5]][[var total_length = ribbon1 + ribbon2]][[question total_length = ['ribbon1', 'ribbon2']]]",
+    "symbolic_struct_source": "[[var ribbon1 = 12]]\n[[var ribbon2 = 5]]\n[[var total_length = ribbon1 + ribbon2]]\n[[question result = ['total_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -104,20 +106,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "ribbon1",
-          "ribbon2"
+          "total_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"12\"}, {\"name\": \"ribbon2\", \"expression\": \"5\"}, {\"name\": \"total_length\", \"expression\": \"ribbon1 + ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"ribbon1\", \"ribbon2\"]}}",
-    "computed_answer_sympy": "{'ribbon1': 12, 'ribbon2': 5}",
-    "computed_answer": "{'ribbon1': '12', 'ribbon2': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ribbon1\", \"expression\": \"12\"}, {\"name\": \"ribbon2\", \"expression\": \"5\"}, {\"name\": \"total_length\", \"expression\": \"ribbon1 + ribbon2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_length\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -125,7 +126,7 @@
   },
   {
     "statement": "A crayon is 3 inches long. A pencil is 5 inches long. How much longer is the pencil than the crayon?",
-    "new_symbolic_struct": "[[var length_crayon = 3]]\n[[var length_pencil = 5]]\n[[var difference = length_pencil - length_crayon]]\n[[question difference = ['length_crayon', 'length_pencil']]]",
+    "new_symbolic_struct": "[[var length_crayon = 3]]\n[[var length_pencil = 5]]\n[[var difference = length_pencil - length_crayon]]\n[[question result = ['difference']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -138,6 +139,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-302-0",
+    "original_new_symbolic_struct": "[[var length_crayon = 3]]\n[[var length_pencil = 5]]\n[[var difference = length_pencil - length_crayon]]\n[[question difference = ['length_crayon', 'length_pencil']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -145,7 +148,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length_crayon = 3]]\n[[var length_pencil = 5]]\n[[var difference = length_pencil - length_crayon]]\n[[question difference = ['length_crayon', 'length_pencil']]]",
+    "symbolic_struct_source": "[[var length_crayon = 3]]\n[[var length_pencil = 5]]\n[[var difference = length_pencil - length_crayon]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -163,20 +166,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "length_crayon",
-          "length_pencil"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length_crayon\", \"expression\": \"3\"}, {\"name\": \"length_pencil\", \"expression\": \"5\"}, {\"name\": \"difference\", \"expression\": \"length_pencil - length_crayon\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"length_crayon\", \"length_pencil\"]}}",
-    "computed_answer_sympy": "{'length_crayon': 3, 'length_pencil': 5}",
-    "computed_answer": "{'length_crayon': '3', 'length_pencil': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length_crayon\", \"expression\": \"3\"}, {\"name\": \"length_pencil\", \"expression\": \"5\"}, {\"name\": \"difference\", \"expression\": \"length_pencil - length_crayon\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -184,7 +186,7 @@
   },
   {
     "statement": "A worm is 5 centimeters long. A caterpillar is 3 centimeters longer than the worm. What is the length of the caterpillar in centimeters?",
-    "new_symbolic_struct": "[[var worm = 5]][[var diff = 3]][[var caterpillar = worm + diff]][[question caterpillar]]",
+    "new_symbolic_struct": "[[var worm = 5]]\n[[var diff = 3]]\n[[var caterpillar = worm + diff]]\n[[question result = ['caterpillar']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -197,6 +199,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-303-0",
+    "original_new_symbolic_struct": "[[var worm = 5]][[var diff = 3]][[var caterpillar = worm + diff]][[question caterpillar]]",
+    "repair_note": "answer variable set to 'caterpillar' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -204,15 +208,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var worm = 5]][[var diff = 3]][[var caterpillar = worm + diff]][[question caterpillar]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: caterpillar",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var worm = 5]]\n[[var diff = 3]]\n[[var caterpillar = worm + diff]]\n[[question result = ['caterpillar']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "worm",
+          "expression": "5"
+        },
+        {
+          "name": "diff",
+          "expression": "3"
+        },
+        {
+          "name": "caterpillar",
+          "expression": "worm + diff"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "caterpillar"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"worm\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"3\"}, {\"name\": \"caterpillar\", \"expression\": \"worm + diff\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"caterpillar\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -220,7 +246,7 @@
   },
   {
     "statement": "A snake is 12 inches long. A worm is 5 inches longer than the snake. How long is the worm?",
-    "new_symbolic_struct": "[[var snake_length = 12]]\n[[var difference = 5]]\n[[var worm_length = snake_length + difference]]\n[[question worm_length = ['snake_length', 'difference']]]",
+    "new_symbolic_struct": "[[var snake_length = 12]]\n[[var difference = 5]]\n[[var worm_length = snake_length + difference]]\n[[question result = ['worm_length']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -234,6 +260,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-304-0",
+    "original_new_symbolic_struct": "[[var snake_length = 12]]\n[[var difference = 5]]\n[[var worm_length = snake_length + difference]]\n[[question worm_length = ['snake_length', 'difference']]]",
+    "repair_note": "answer variable set to 'worm_length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -241,7 +269,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var snake_length = 12]]\n[[var difference = 5]]\n[[var worm_length = snake_length + difference]]\n[[question worm_length = ['snake_length', 'difference']]]",
+    "symbolic_struct_source": "[[var snake_length = 12]]\n[[var difference = 5]]\n[[var worm_length = snake_length + difference]]\n[[question result = ['worm_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -259,20 +287,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "worm_length",
+        "target": "result",
         "depends_on": [
-          "snake_length",
-          "difference"
+          "worm_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"snake_length\", \"expression\": \"12\"}, {\"name\": \"difference\", \"expression\": \"5\"}, {\"name\": \"worm_length\", \"expression\": \"snake_length + difference\"}], \"equations\": [], \"question\": {\"target\": \"worm_length\", \"depends_on\": [\"snake_length\", \"difference\"]}}",
-    "computed_answer_sympy": "{'snake_length': 12, 'difference': 5}",
-    "computed_answer": "{'snake_length': '12', 'difference': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"snake_length\", \"expression\": \"12\"}, {\"name\": \"difference\", \"expression\": \"5\"}, {\"name\": \"worm_length\", \"expression\": \"snake_length + difference\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"worm_length\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -280,7 +307,7 @@
   },
   {
     "statement": "Maria uses a ruler to measure the length of her pencil. The ruler shows that the pencil is exactly 8 inches long. She then measures a bookmark and finds it is 3 inches long. If she places the bookmark end-to-end with the pencil, what is the total length in inches?",
-    "new_symbolic_struct": "[[var pencil_length = 8]][[var bookmark_length = 3]][[var total_length = pencil_length + bookmark_length]][[question total_length = ['pencil_length', 'bookmark_length']]]",
+    "new_symbolic_struct": "[[var pencil_length = 8]]\n[[var bookmark_length = 3]]\n[[var total_length = pencil_length + bookmark_length]]\n[[question result = ['total_length']]]",
     "answer": "11",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -293,6 +320,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-305-0",
+    "original_new_symbolic_struct": "[[var pencil_length = 8]][[var bookmark_length = 3]][[var total_length = pencil_length + bookmark_length]][[question total_length = ['pencil_length', 'bookmark_length']]]",
+    "repair_note": "answer variable set to 'total_length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -300,7 +329,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pencil_length = 8]][[var bookmark_length = 3]][[var total_length = pencil_length + bookmark_length]][[question total_length = ['pencil_length', 'bookmark_length']]]",
+    "symbolic_struct_source": "[[var pencil_length = 8]]\n[[var bookmark_length = 3]]\n[[var total_length = pencil_length + bookmark_length]]\n[[question result = ['total_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -318,20 +347,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "pencil_length",
-          "bookmark_length"
+          "total_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencil_length\", \"expression\": \"8\"}, {\"name\": \"bookmark_length\", \"expression\": \"3\"}, {\"name\": \"total_length\", \"expression\": \"pencil_length + bookmark_length\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"pencil_length\", \"bookmark_length\"]}}",
-    "computed_answer_sympy": "{'pencil_length': 8, 'bookmark_length': 3}",
-    "computed_answer": "{'pencil_length': '8', 'bookmark_length': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencil_length\", \"expression\": \"8\"}, {\"name\": \"bookmark_length\", \"expression\": \"3\"}, {\"name\": \"total_length\", \"expression\": \"pencil_length + bookmark_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_length\"]}}",
+    "computed_answer_sympy": "11",
+    "computed_answer": "11",
+    "computed_answer_fraction": "11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -339,7 +367,7 @@
   },
   {
     "statement": "Sarah wants to measure the length of her pencil. She places a ruler next to the pencil and sees that it is exactly 8 centimeters long. If she adds another segment of length 4 centimeters to the end of the pencil, what is the total length of the new combined object?",
-    "new_symbolic_struct": "[[var pencil_length = 8]]\n[[var added_length = 4]]\n[[var total_length = pencil_length + added_length]]\n[[question total_length = ['pencil_length', 'added_length']]]",
+    "new_symbolic_struct": "[[var pencil_length = 8]]\n[[var added_length = 4]]\n[[var total_length = pencil_length + added_length]]\n[[question result = ['total_length']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -352,6 +380,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-306-0",
+    "original_new_symbolic_struct": "[[var pencil_length = 8]]\n[[var added_length = 4]]\n[[var total_length = pencil_length + added_length]]\n[[question total_length = ['pencil_length', 'added_length']]]",
+    "repair_note": "answer variable set to 'total_length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -359,7 +389,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pencil_length = 8]]\n[[var added_length = 4]]\n[[var total_length = pencil_length + added_length]]\n[[question total_length = ['pencil_length', 'added_length']]]",
+    "symbolic_struct_source": "[[var pencil_length = 8]]\n[[var added_length = 4]]\n[[var total_length = pencil_length + added_length]]\n[[question result = ['total_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -377,20 +407,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "pencil_length",
-          "added_length"
+          "total_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencil_length\", \"expression\": \"8\"}, {\"name\": \"added_length\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"pencil_length + added_length\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"pencil_length\", \"added_length\"]}}",
-    "computed_answer_sympy": "{'pencil_length': 8, 'added_length': 4}",
-    "computed_answer": "{'pencil_length': '8', 'added_length': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencil_length\", \"expression\": \"8\"}, {\"name\": \"added_length\", \"expression\": \"4\"}, {\"name\": \"total_length\", \"expression\": \"pencil_length + added_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_length\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -398,7 +427,7 @@
   },
   {
     "statement": "Sarah uses a ruler to measure the length of her pencil. The end of the ruler is at 2 centimeters on the pencil, and the tip of the pencil is at 9 centimeters. How long is the pencil?",
-    "new_symbolic_struct": "[[var start = 2]]\n[[var end = 9]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 2]]\n[[var end = 9]]\n[[var length = end - start]]\n[[question result = ['length']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -412,6 +441,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-307-0",
+    "original_new_symbolic_struct": "[[var start = 2]]\n[[var end = 9]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -419,7 +450,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 2]]\n[[var end = 9]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 2]]\n[[var end = 9]]\n[[var length = end - start]]\n[[question result = ['length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -437,20 +468,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "length",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"2\"}, {\"name\": \"end\", \"expression\": \"9\"}, {\"name\": \"length\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"length\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 2, 'end': 9}",
-    "computed_answer": "{'start': '2', 'end': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"2\"}, {\"name\": \"end\", \"expression\": \"9\"}, {\"name\": \"length\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -458,7 +488,7 @@
   },
   {
     "statement": "Sarah measures a pencil using a ruler that has marks every centimeter. The tip of the pencil is at the 3 cm mark, and the eraser end is at the 7 cm mark. How long is the pencil in centimeters?",
-    "new_symbolic_struct": "[[var start = 3]][[var end = 7]][[var length = end - start]][[question length]]",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var end = 7]]\n[[var length = end - start]]\n[[question result = ['length']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -471,6 +501,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-308-0",
+    "original_new_symbolic_struct": "[[var start = 3]][[var end = 7]][[var length = end - start]][[question length]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -478,15 +510,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 3]][[var end = 7]][[var length = end - start]][[question length]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: length",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 3]]\n[[var end = 7]]\n[[var length = end - start]]\n[[question result = ['length']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "3"
+        },
+        {
+          "name": "end",
+          "expression": "7"
+        },
+        {
+          "name": "length",
+          "expression": "end - start"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "length"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"end\", \"expression\": \"7\"}, {\"name\": \"length\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -494,7 +548,7 @@
   },
   {
     "statement": "You want to measure the length of a pencil. You use a ruler that shows inches. The tip of the pencil is at the 0-inch mark, and the end of the pencil is at the 7-inch mark. What is the length of the pencil in inches?",
-    "new_symbolic_struct": "\n[[var start_mark = 0]]\n[[var end_mark = 7]]\n[[var length = end_mark - start_mark]]\n[[question length = ['start_mark', 'end_mark']]]",
+    "new_symbolic_struct": "[[var start_mark = 0]]\n[[var end_mark = 7]]\n[[var length = end_mark - start_mark]]\n[[question result = ['length']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -508,6 +562,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-309-0",
+    "original_new_symbolic_struct": "\n[[var start_mark = 0]]\n[[var end_mark = 7]]\n[[var length = end_mark - start_mark]]\n[[question length = ['start_mark', 'end_mark']]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -515,7 +571,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var start_mark = 0]]\n[[var end_mark = 7]]\n[[var length = end_mark - start_mark]]\n[[question length = ['start_mark', 'end_mark']]]",
+    "symbolic_struct_source": "[[var start_mark = 0]]\n[[var end_mark = 7]]\n[[var length = end_mark - start_mark]]\n[[question result = ['length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -533,20 +589,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "length",
+        "target": "result",
         "depends_on": [
-          "start_mark",
-          "end_mark"
+          "length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_mark\", \"expression\": \"0\"}, {\"name\": \"end_mark\", \"expression\": \"7\"}, {\"name\": \"length\", \"expression\": \"end_mark - start_mark\"}], \"equations\": [], \"question\": {\"target\": \"length\", \"depends_on\": [\"start_mark\", \"end_mark\"]}}",
-    "computed_answer_sympy": "{'start_mark': 0, 'end_mark': 7}",
-    "computed_answer": "{'start_mark': '0', 'end_mark': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_mark\", \"expression\": \"0\"}, {\"name\": \"end_mark\", \"expression\": \"7\"}, {\"name\": \"length\", \"expression\": \"end_mark - start_mark\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -554,7 +609,7 @@
   },
   {
     "statement": "Sarah has a ribbon that is 10 inches long. She cuts off a piece that is 3 inches long. How many inches of ribbon are left?",
-    "new_symbolic_struct": "[[var initial_length = 10]]\n[[var cut_length = 3]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "new_symbolic_struct": "[[var initial_length = 10]]\n[[var cut_length = 3]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -567,6 +622,8 @@
     "standard": "2.MD.A.1",
     "tag": "socratic original problem",
     "id": "2.MD.A.1-310-0",
+    "original_new_symbolic_struct": "[[var initial_length = 10]]\n[[var cut_length = 3]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "repair_note": "answer variable set to 'remaining_length' (source format: directive)",
     "standard_full": "2.MD.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -574,7 +631,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_length = 10]]\n[[var cut_length = 3]]\n[[var remaining_length = initial_length - cut_length]]\n[[question remaining_length = ['initial_length', 'cut_length']]]",
+    "symbolic_struct_source": "[[var initial_length = 10]]\n[[var cut_length = 3]]\n[[var remaining_length = initial_length - cut_length]]\n[[question result = ['remaining_length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -592,20 +649,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_length",
+        "target": "result",
         "depends_on": [
-          "initial_length",
-          "cut_length"
+          "remaining_length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"10\"}, {\"name\": \"cut_length\", \"expression\": \"3\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"remaining_length\", \"depends_on\": [\"initial_length\", \"cut_length\"]}}",
-    "computed_answer_sympy": "{'initial_length': 10, 'cut_length': 3}",
-    "computed_answer": "{'initial_length': '10', 'cut_length': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_length\", \"expression\": \"10\"}, {\"name\": \"cut_length\", \"expression\": \"3\"}, {\"name\": \"remaining_length\", \"expression\": \"initial_length - cut_length\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_length\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

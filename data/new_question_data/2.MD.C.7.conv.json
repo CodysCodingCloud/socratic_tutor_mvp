@@ -74,7 +74,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the clock below. The hour hand is pointing just past 3, and the minute hand is pointing at the number 6. This time is in the afternoon (p.m.). What time does the clock show to the nearest five minutes?",
@@ -111,7 +113,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the clock. The short hand is pointing exactly at the number 4, and the long hand is pointing directly at the number 9. Write the time using a.m. or p.m.",
@@ -147,11 +151,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at a digital clock that shows 3:05 p.m. If you wait until the next time the minute hand points to a '5' mark (for example, 3:10), how many minutes will have passed? Write your answer as a whole number.",
-    "new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]",
+    "new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]\n[[question result = ['minutes_passed']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -172,19 +178,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]\n[[question result = ['minutes_passed']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start_time",
+          "expression": "3 * 60 + 5"
+        },
+        {
+          "name": "next_mark",
+          "expression": "3 * 60 + 10"
+        },
+        {
+          "name": "minutes_passed",
+          "expression": "next_mark - start_time"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "minutes_passed"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_time\", \"expression\": \"3 * 60 + 5\"}, {\"name\": \"next_mark\", \"expression\": \"3 * 60 + 10\"}, {\"name\": \"minutes_passed\", \"expression\": \"next_mark - start_time\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"minutes_passed\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start_time = 3 * 60 + 5]]\n[[var next_mark = 3 * 60 + 10]]\n[[var minutes_passed = next_mark - start_time]]",
+    "repair_note": "answer variable set to 'minutes_passed' (source format: directive)"
   },
   {
     "statement": "Look at an analog clock. The minute hand points to the 6, and the hour hand is halfway between the 3 and the 4. Write the time shown on the clock using a.m. or p.m.",
@@ -220,7 +250,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A clock shows the time as 3:40 p.m. If you add 15 minutes to this time, what is the new time shown on the clock?",
@@ -258,7 +290,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the clock. The hour hand is pointing just past 2, and the minute hand is pointing exactly at the number 10. What time is it? Write the time using a.m. or p.m.",
@@ -317,7 +351,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the analog clock. The short hand is pointing halfway between 2 and 3, and the long hand is pointing exactly at the number 4. What time does this clock show? Write your answer using a.m. or p.m.",
@@ -393,7 +429,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A digital clock shows 3:05. Another event happens at 3:10. Which of these times is closer to the first time shown on the clock, and by how many minutes? The choices are:\n\n- 3:00 (0 minutes away)\n- 3:05 (0 minutes away)\n- 3:10 (5 minutes away)",
@@ -432,7 +470,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the clock below. It shows 3:10. What time is it if we add 20 minutes? Write your answer in digital format using a.m. or p.m.",
@@ -471,7 +511,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the clock below. It shows a time where the hour hand is past 9 and the minute hand is on the 6. If this time is in the afternoon, write it on digital clocks using a.m. or p.m.",
@@ -507,6 +549,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

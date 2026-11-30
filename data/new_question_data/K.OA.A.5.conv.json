@@ -1,7 +1,7 @@
 [
   {
     "statement": "Find the sum of 3 and 2.",
-    "new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c]]",
+    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-300-0",
+    "original_new_symbolic_struct": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,15 +24,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]][[var b = 2]][[var c = a + b]][[question c]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: c",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "3"
+        },
+        {
+          "name": "b",
+          "expression": "2"
+        },
+        {
+          "name": "c",
+          "expression": "a + b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"2\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -38,7 +62,7 @@
   },
   {
     "statement": "A child has 2 red blocks and adds 3 blue blocks to them. Then, the child removes 1 block from the total pile. How many blocks does the child have now?",
-    "new_symbolic_struct": "[[var r = 2]][[var b = 3]][[var t = r + b]][[var f = t - 1]][[question f = ['r', 'b']]]",
+    "new_symbolic_struct": "[[var r = 2]]\n[[var b = 3]]\n[[var t = r + b]]\n[[var f = t - 1]]\n[[question result = ['f']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -52,6 +76,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-301-0",
+    "original_new_symbolic_struct": "[[var r = 2]][[var b = 3]][[var t = r + b]][[var f = t - 1]][[question f = ['r', 'b']]]",
+    "repair_note": "answer variable set to 'f' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -59,7 +85,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 2]][[var b = 3]][[var t = r + b]][[var f = t - 1]][[question f = ['r', 'b']]]",
+    "symbolic_struct_source": "[[var r = 2]]\n[[var b = 3]]\n[[var t = r + b]]\n[[var f = t - 1]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -81,20 +107,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "f",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"r + b\"}, {\"name\": \"f\", \"expression\": \"t - 1\"}], \"equations\": [], \"question\": {\"target\": \"f\", \"depends_on\": [\"r\", \"b\"]}}",
-    "computed_answer_sympy": "{'r': 2, 'b': 3}",
-    "computed_answer": "{'r': '2', 'b': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"r + b\"}, {\"name\": \"f\", \"expression\": \"t - 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -102,7 +127,7 @@
   },
   {
     "statement": "You have 2 red blocks and 3 blue blocks. If you put them together, how many blocks do you have in total?",
-    "new_symbolic_struct": "[[var r = 2]]\n[[var b = 3]]\n[[var total = r + b]]\n[[question total = ['r', 'b']]]",
+    "new_symbolic_struct": "[[var r = 2]]\n[[var b = 3]]\n[[var total = r + b]]\n[[question result = ['total']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -115,6 +140,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-302-0",
+    "original_new_symbolic_struct": "[[var r = 2]]\n[[var b = 3]]\n[[var total = r + b]]\n[[question total = ['r', 'b']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -122,7 +149,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 2]]\n[[var b = 3]]\n[[var total = r + b]]\n[[question total = ['r', 'b']]]",
+    "symbolic_struct_source": "[[var r = 2]]\n[[var b = 3]]\n[[var total = r + b]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -140,20 +167,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"r\", \"b\"]}}",
-    "computed_answer_sympy": "{'r': 2, 'b': 3}",
-    "computed_answer": "{'r': '2', 'b': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -161,7 +187,7 @@
   },
   {
     "statement": "What is the sum of 2 and 3? Write the addition equation to solve it.",
-    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -175,6 +201,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-303-0",
+    "original_new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -182,7 +210,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -200,20 +228,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 2, 'b': 3}",
-    "computed_answer": "{'a': '2', 'b': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -221,7 +248,7 @@
   },
   {
     "statement": "You have 3 red blocks. You add 2 blue blocks to your pile. How many blocks do you have in total?",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -235,6 +262,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-304-0",
+    "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -242,7 +271,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -260,20 +289,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"2\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 3, 'b': 2}",
-    "computed_answer": "{'a': '3', 'b': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"2\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -281,7 +309,7 @@
   },
   {
     "statement": "Solve the following addition problem: Start with 3 apples, then add 2 more apples. How many apples do you have in total? Write the number sentence using an equal sign.",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -295,6 +323,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-305-0",
+    "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -302,7 +332,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 2]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -320,20 +350,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"2\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 3, 'b': 2}",
-    "computed_answer": "{'a': '3', 'b': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"2\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -341,7 +370,7 @@
   },
   {
     "statement": "Solve the following: Start with the number 2. Add 3 to it. What is the sum?",
-    "new_symbolic_struct": "[[var start_num = 2]]\n[[var add_num = 3]]\n[[var total = start_num + add_num]]\n[[question total = ['start_num', 'add_num']]]",
+    "new_symbolic_struct": "[[var start_num = 2]]\n[[var add_num = 3]]\n[[var total = start_num + add_num]]\n[[question result = ['total']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -354,6 +383,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-306-0",
+    "original_new_symbolic_struct": "[[var start_num = 2]]\n[[var add_num = 3]]\n[[var total = start_num + add_num]]\n[[question total = ['start_num', 'add_num']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -361,7 +392,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_num = 2]]\n[[var add_num = 3]]\n[[var total = start_num + add_num]]\n[[question total = ['start_num', 'add_num']]]",
+    "symbolic_struct_source": "[[var start_num = 2]]\n[[var add_num = 3]]\n[[var total = start_num + add_num]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -379,20 +410,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "start_num",
-          "add_num"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_num\", \"expression\": \"2\"}, {\"name\": \"add_num\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"start_num + add_num\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"start_num\", \"add_num\"]}}",
-    "computed_answer_sympy": "{'start_num': 2, 'add_num': 3}",
-    "computed_answer": "{'start_num': '2', 'add_num': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_num\", \"expression\": \"2\"}, {\"name\": \"add_num\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"start_num + add_num\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -400,7 +430,7 @@
   },
   {
     "statement": "Flora has 2 red blocks and 3 blue blocks. How many blocks does Flora have in total?",
-    "new_symbolic_struct": "[[var r = 2]][[var b = 3]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "new_symbolic_struct": "[[var r = 2]]\n[[var b = 3]]\n[[var t = r + b]]\n[[question result = ['t']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -414,6 +444,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-307-0",
+    "original_new_symbolic_struct": "[[var r = 2]][[var b = 3]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "repair_note": "answer variable set to 't' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -421,7 +453,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 2]][[var b = 3]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "symbolic_struct_source": "[[var r = 2]]\n[[var b = 3]]\n[[var t = r + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -439,20 +471,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "t",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"t\", \"depends_on\": [\"r\", \"b\"]}}",
-    "computed_answer_sympy": "{'r': 2, 'b': 3}",
-    "computed_answer": "{'r': '2', 'b': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -460,7 +491,7 @@
   },
   {
     "statement": "Solve the following addition problem: Add 2 and 3 together. What is the sum?",
-    "new_symbolic_struct": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result]]",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var result = a + b]]\n[[question result = ['result']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -475,6 +506,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-308-0",
+    "original_new_symbolic_struct": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -482,44 +515,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: result",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
-    "normalized_decimal_literals": [],
-    "equation_count": 0
-  },
-  {
-    "statement": "What is the total when you add 2 and 3? Write the answer as a whole number.",
-    "new_symbolic_struct": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result = ['a', 'b']]]",
-    "answer": "5",
-    "answer_type": "integer",
-    "accepted_answer_types": [
-      "integer",
-      "whole number"
-    ],
-    "grade": "K",
-    "domain": "OA",
-    "cluster": "A",
-    "standard_num": "5",
-    "standard": "K.OA.A.5",
-    "tag": "socratic original problem",
-    "id": "K.OA.A.5-309-0",
-    "standard_full": "K.OA.A.5",
-    "question_sub_num_id": 309,
-    "question_order": 0,
-    "answer_type_hint": null,
-    "answer_type_source": "explicit",
-    "is_followup": false,
-    "parent_id": null,
-    "symbolic_struct_source": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var result = a + b]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -539,18 +535,78 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 2, 'b': 3}",
-    "computed_answer": "{'a': '2', 'b': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "What is the total when you add 2 and 3? Write the answer as a whole number.",
+    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var result = a + b]]\n[[question result = ['result']]]",
+    "answer": "5",
+    "answer_type": "integer",
+    "accepted_answer_types": [
+      "integer",
+      "whole number"
+    ],
+    "grade": "K",
+    "domain": "OA",
+    "cluster": "A",
+    "standard_num": "5",
+    "standard": "K.OA.A.5",
+    "tag": "socratic original problem",
+    "id": "K.OA.A.5-309-0",
+    "original_new_symbolic_struct": "[[var a = 2]][[var b = 3]][[var result = a + b]][[question result = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "standard_full": "K.OA.A.5",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var result = a + b]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "2"
+        },
+        {
+          "name": "b",
+          "expression": "3"
+        },
+        {
+          "name": "result",
+          "expression": "a + b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -572,6 +628,8 @@
     "standard": "K.OA.A.5",
     "tag": "socratic original problem",
     "id": "K.OA.A.5-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.OA.A.5",
     "question_sub_num_id": 310,
     "question_order": 0,

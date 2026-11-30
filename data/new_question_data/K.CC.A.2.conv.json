@@ -1,7 +1,7 @@
 [
   {
     "statement": "You are counting toys in a box. You have counted up to 7. What number will you say when you count the next toy?",
-    "new_symbolic_struct": "[[var starting_number = 7]]\n[[var next_number = starting_number + 1]]\n[[question next_number = ['starting_number']]]",
+    "new_symbolic_struct": "[[var starting_number = 7]]\n[[var next_number = starting_number + 1]]\n[[question result = ['next_number']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-300-0",
+    "original_new_symbolic_struct": "[[var starting_number = 7]]\n[[var next_number = starting_number + 1]]\n[[question next_number = ['starting_number']]]",
+    "repair_note": "answer variable set to 'next_number' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var starting_number = 7]]\n[[var next_number = starting_number + 1]]\n[[question next_number = ['starting_number']]]",
+    "symbolic_struct_source": "[[var starting_number = 7]]\n[[var next_number = starting_number + 1]]\n[[question result = ['next_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -36,18 +38,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "next_number",
+        "target": "result",
         "depends_on": [
-          "starting_number"
+          "next_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"starting_number\", \"expression\": \"7\"}, {\"name\": \"next_number\", \"expression\": \"starting_number + 1\"}], \"equations\": [], \"question\": {\"target\": \"next_number\", \"depends_on\": [\"starting_number\"]}}",
-    "computed_answer_sympy": "7",
-    "computed_answer": "7",
-    "computed_answer_fraction": "7",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 8, computed 7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"starting_number\", \"expression\": \"7\"}, {\"name\": \"next_number\", \"expression\": \"starting_number + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next_number\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -69,6 +71,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -92,7 +96,7 @@
   },
   {
     "statement": "Start counting at the number 7. If you count forward two more numbers (8, then what is the next one?), what is the final number you say?",
-    "new_symbolic_struct": "[[var start = 7]][[var step = 2]][[var end = start + step]][[question end = ['start', 'step']]]",
+    "new_symbolic_struct": "[[var start = 7]]\n[[var step = 2]]\n[[var end = start + step]]\n[[question result = ['end']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -105,6 +109,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-302-0",
+    "original_new_symbolic_struct": "[[var start = 7]][[var step = 2]][[var end = start + step]][[question end = ['start', 'step']]]",
+    "repair_note": "answer variable set to 'end' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -112,7 +118,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 7]][[var step = 2]][[var end = start + step]][[question end = ['start', 'step']]]",
+    "symbolic_struct_source": "[[var start = 7]]\n[[var step = 2]]\n[[var end = start + step]]\n[[question result = ['end']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -130,20 +136,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "end",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step"
+          "end"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"7\"}, {\"name\": \"step\", \"expression\": \"2\"}, {\"name\": \"end\", \"expression\": \"start + step\"}], \"equations\": [], \"question\": {\"target\": \"end\", \"depends_on\": [\"start\", \"step\"]}}",
-    "computed_answer_sympy": "{'start': 7, 'step': 2}",
-    "computed_answer": "{'start': '7', 'step': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"7\"}, {\"name\": \"step\", \"expression\": \"2\"}, {\"name\": \"end\", \"expression\": \"start + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -151,7 +156,7 @@
   },
   {
     "statement": "Count forward by 3 starting from the number 5. What number do you say next?",
-    "new_symbolic_struct": "[[var start_num = 5]][[var step = 3]][[var next_number = start_num + step]][[question next_number = ['start_num', 'step']]]",
+    "new_symbolic_struct": "[[var start_num = 5]]\n[[var step = 3]]\n[[var next_number = start_num + step]]\n[[question result = ['next_number']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -164,6 +169,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-303-0",
+    "original_new_symbolic_struct": "[[var start_num = 5]][[var step = 3]][[var next_number = start_num + step]][[question next_number = ['start_num', 'step']]]",
+    "repair_note": "answer variable set to 'next_number' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -171,7 +178,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_num = 5]][[var step = 3]][[var next_number = start_num + step]][[question next_number = ['start_num', 'step']]]",
+    "symbolic_struct_source": "[[var start_num = 5]]\n[[var step = 3]]\n[[var next_number = start_num + step]]\n[[question result = ['next_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -189,20 +196,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "next_number",
+        "target": "result",
         "depends_on": [
-          "start_num",
-          "step"
+          "next_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_num\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"3\"}, {\"name\": \"next_number\", \"expression\": \"start_num + step\"}], \"equations\": [], \"question\": {\"target\": \"next_number\", \"depends_on\": [\"start_num\", \"step\"]}}",
-    "computed_answer_sympy": "{'start_num': 5, 'step': 3}",
-    "computed_answer": "{'start_num': '5', 'step': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_num\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"3\"}, {\"name\": \"next_number\", \"expression\": \"start_num + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next_number\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -210,7 +216,7 @@
   },
   {
     "statement": "Count forward starting from 6. What number comes after 6?",
-    "new_symbolic_struct": "[[var start = 6]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "new_symbolic_struct": "[[var start = 6]]\n[[var next = start + 1]]\n[[question result = ['next']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -223,6 +229,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-304-0",
+    "original_new_symbolic_struct": "[[var start = 6]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "repair_note": "answer variable set to 'next' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -230,7 +238,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 6]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "symbolic_struct_source": "[[var start = 6]]\n[[var next = start + 1]]\n[[question result = ['next']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -244,18 +252,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "next",
+        "target": "result",
         "depends_on": [
-          "start"
+          "next"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"6\"}, {\"name\": \"next\", \"expression\": \"start + 1\"}], \"equations\": [], \"question\": {\"target\": \"next\", \"depends_on\": [\"start\"]}}",
-    "computed_answer_sympy": "6",
-    "computed_answer": "6",
-    "computed_answer_fraction": "6",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 7, computed 6",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"6\"}, {\"name\": \"next\", \"expression\": \"start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -264,7 +272,7 @@
   },
   {
     "statement": "You are counting objects starting from the number 5. If you count forward two more objects, what number do you say last?",
-    "new_symbolic_struct": "[[var start = 5]]\n[[var steps = 2]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var steps = 2]]\n[[var result = start + steps]]\n[[question result = ['result']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -277,6 +285,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-305-0",
+    "original_new_symbolic_struct": "[[var start = 5]]\n[[var steps = 2]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -284,7 +294,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 5]]\n[[var steps = 2]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "symbolic_struct_source": "[[var start = 5]]\n[[var steps = 2]]\n[[var result = start + steps]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -304,18 +314,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "steps"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"2\"}, {\"name\": \"result\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"steps\"]}}",
-    "computed_answer_sympy": "{'start': 5, 'steps': 2}",
-    "computed_answer": "{'start': '5', 'steps': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"2\"}, {\"name\": \"result\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -323,7 +332,7 @@
   },
   {
     "statement": "Count forward starting at the number 3. What is the next number in the sequence?",
-    "new_symbolic_struct": "[[var start = 3]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "new_symbolic_struct": "[[var start = 3]]\n[[var next = start + 1]]\n[[question result = ['next']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -337,6 +346,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-306-0",
+    "original_new_symbolic_struct": "[[var start = 3]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "repair_note": "answer variable set to 'next' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -344,7 +355,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 3]]\n[[var next = start + 1]]\n[[question next = ['start']]]",
+    "symbolic_struct_source": "[[var start = 3]]\n[[var next = start + 1]]\n[[question result = ['next']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -358,18 +369,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "next",
+        "target": "result",
         "depends_on": [
-          "start"
+          "next"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"next\", \"expression\": \"start + 1\"}], \"equations\": [], \"question\": {\"target\": \"next\", \"depends_on\": [\"start\"]}}",
-    "computed_answer_sympy": "3",
-    "computed_answer": "3",
-    "computed_answer_fraction": "3",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 4, computed 3",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"3\"}, {\"name\": \"next\", \"expression\": \"start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -378,7 +389,7 @@
   },
   {
     "statement": "You are counting stars in the sky. You have already counted 4 stars. If you continue counting forward by one star at a time, which number will you say next?",
-    "new_symbolic_struct": "[[var start_number = 4]]\n[[var next_number = start_number + 1]]\n[[question target = 'next_number', dependencies = ['start_number']]]",
+    "new_symbolic_struct": "[[var start_number = 4]]\n[[var next_number = start_number + 1]]\n[[question result = ['next_number']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -392,6 +403,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-307-0",
+    "original_new_symbolic_struct": "[[var start_number = 4]]\n[[var next_number = start_number + 1]]\n[[question target = 'next_number', dependencies = ['start_number']]]",
+    "repair_note": "answer variable set to 'next_number' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -399,7 +412,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 4]]\n[[var next_number = start_number + 1]]\n[[question target = 'next_number', dependencies = ['start_number']]]",
+    "symbolic_struct_source": "[[var start_number = 4]]\n[[var next_number = start_number + 1]]\n[[question result = ['next_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -411,26 +424,21 @@
           "expression": "start_number + 1"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'next_number', dependencies"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "start_number"
+          "next_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"4\"}, {\"name\": \"next_number\", \"expression\": \"start_number + 1\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'next_number', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"start_number\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"4\"}, {\"name\": \"next_number\", \"expression\": \"start_number + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next_number\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -438,7 +446,7 @@
   },
   {
     "statement": "Start counting from the number 5. What is the 4th number in the sequence when you count forward?",
-    "new_symbolic_struct": "[[var start = 5]]\n[[var step_count = 4]]\n[[var end_number = start + step_count - 1]]\n[[question end_number = ['start', 'step_count']]]",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var step_count = 4]]\n[[var end_number = start + step_count - 1]]\n[[question result = ['end_number']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -452,6 +460,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-308-0",
+    "original_new_symbolic_struct": "[[var start = 5]]\n[[var step_count = 4]]\n[[var end_number = start + step_count - 1]]\n[[question end_number = ['start', 'step_count']]]",
+    "repair_note": "answer variable set to 'end_number' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -459,7 +469,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 5]]\n[[var step_count = 4]]\n[[var end_number = start + step_count - 1]]\n[[question end_number = ['start', 'step_count']]]",
+    "symbolic_struct_source": "[[var start = 5]]\n[[var step_count = 4]]\n[[var end_number = start + step_count - 1]]\n[[question result = ['end_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -477,20 +487,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "end_number",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step_count"
+          "end_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step_count\", \"expression\": \"4\"}, {\"name\": \"end_number\", \"expression\": \"start + step_count - 1\"}], \"equations\": [], \"question\": {\"target\": \"end_number\", \"depends_on\": [\"start\", \"step_count\"]}}",
-    "computed_answer_sympy": "{'start': 5, 'step_count': 4}",
-    "computed_answer": "{'start': '5', 'step_count': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step_count\", \"expression\": \"4\"}, {\"name\": \"end_number\", \"expression\": \"start + step_count - 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end_number\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -498,7 +507,7 @@
   },
   {
     "statement": "Count forward starting at 5. What number comes after 8?",
-    "new_symbolic_struct": "[[var start_number = 5]]\n[[var current_number = 8]]\n[[var answer_number = current_number + 1]]\n[[question answer_number = ['current_number']]]",
+    "new_symbolic_struct": "[[var start_number = 5]]\n[[var current_number = 8]]\n[[var answer_number = current_number + 1]]\n[[question result = ['answer_number']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -511,6 +520,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-309-0",
+    "original_new_symbolic_struct": "[[var start_number = 5]]\n[[var current_number = 8]]\n[[var answer_number = current_number + 1]]\n[[question answer_number = ['current_number']]]",
+    "repair_note": "answer variable set to 'answer_number' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -518,7 +529,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 5]]\n[[var current_number = 8]]\n[[var answer_number = current_number + 1]]\n[[question answer_number = ['current_number']]]",
+    "symbolic_struct_source": "[[var start_number = 5]]\n[[var current_number = 8]]\n[[var answer_number = current_number + 1]]\n[[question result = ['answer_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -536,18 +547,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer_number",
+        "target": "result",
         "depends_on": [
-          "current_number"
+          "answer_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"5\"}, {\"name\": \"current_number\", \"expression\": \"8\"}, {\"name\": \"answer_number\", \"expression\": \"current_number + 1\"}], \"equations\": [], \"question\": {\"target\": \"answer_number\", \"depends_on\": [\"current_number\"]}}",
-    "computed_answer_sympy": "8",
-    "computed_answer": "8",
-    "computed_answer_fraction": "8",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 9, computed 8",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"5\"}, {\"name\": \"current_number\", \"expression\": \"8\"}, {\"name\": \"answer_number\", \"expression\": \"current_number + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer_number\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -569,6 +580,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -592,7 +605,7 @@
   },
   {
     "statement": "Start at the number 5. Count forward two numbers. What number do you land on?",
-    "new_symbolic_struct": "[[var start = 5]]\n[[var step = 2]]\n[[var target = start + step]]\n[[question target = ['start', 'step']]]",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var step = 2]]\n[[var target = start + step]]\n[[question result = ['target']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -605,6 +618,8 @@
     "standard": "K.CC.A.2",
     "tag": "socratic original problem",
     "id": "K.CC.A.2-311-0",
+    "original_new_symbolic_struct": "[[var start = 5]]\n[[var step = 2]]\n[[var target = start + step]]\n[[question target = ['start', 'step']]]",
+    "repair_note": "answer variable set to 'target' (source format: directive)",
     "standard_full": "K.CC.A.2",
     "question_sub_num_id": 311,
     "question_order": 0,
@@ -612,7 +627,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 5]]\n[[var step = 2]]\n[[var target = start + step]]\n[[question target = ['start', 'step']]]",
+    "symbolic_struct_source": "[[var start = 5]]\n[[var step = 2]]\n[[var target = start + step]]\n[[question result = ['target']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -630,20 +645,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "start",
-          "step"
+          "target"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"2\"}, {\"name\": \"target\", \"expression\": \"start + step\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"start\", \"step\"]}}",
-    "computed_answer_sympy": "{'start': 5, 'step': 2}",
-    "computed_answer": "{'start': '5', 'step': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"2\"}, {\"name\": \"target\", \"expression\": \"start + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

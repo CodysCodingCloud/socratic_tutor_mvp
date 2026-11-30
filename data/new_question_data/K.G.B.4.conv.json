@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the two shapes below.\nShape A is a square with 4 sides of equal length.\nShape B is a rectangle with 2 long sides and 2 short sides.\nWhich statement correctly describes the difference between Shape A and Shape B?",
@@ -69,7 +71,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two squares drawn on a page. Square A has sides that are 2 inches long. Square B has sides that are 3 inches long. Both shapes have 4 sides and 4 corners. Even though Square B is larger than Square A, they share the same number of sides and corners. How many sides does each square have?",
@@ -105,7 +109,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two triangles drawn below.\n\nTriangle A has sides of length 2 cm, 3 cm, and 4 cm.\nTriangle B has sides of length 6 cm, 9 cm, and 12 cm.\n\nCompare the side lengths. Are the corresponding sides in Triangle B exactly 3 times longer than the sides in Triangle A? Show your work.",
@@ -190,7 +196,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two shapes: a square and a rectangle. Which of these statements correctly describes the difference between them? A) Both have 4 sides of equal length. B) The square has 4 sides of equal length, but the rectangle does not.",
@@ -226,7 +234,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two triangles. Triangle A has 3 sides of equal length. Triangle B has 2 short sides and 1 long side. How many vertices does each triangle have, and are the number of vertices the same for both shapes?",
@@ -262,7 +272,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two triangles. Triangle A has 3 sides of equal length. Triangle B has 3 sides, but they are all different lengths. Which attribute is different for these two shapes? (Hint: Think about whether the sides have the same length.)",
@@ -298,11 +310,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two cubes shown in the diagram. Cube A has 6 faces, and Cube B also has 6 faces. How many more faces does a rectangular prism with 8 faces have compared to a cube?",
-    "new_symbolic_struct": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question difference = ['cube_faces', 'prism_faces']]]",
+    "new_symbolic_struct": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question result = ['difference']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -322,7 +336,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question difference = ['cube_faces', 'prism_faces']]]",
+    "symbolic_struct_source": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -340,24 +354,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "cube_faces",
-          "prism_faces"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cube_faces\", \"expression\": \"6\"}, {\"name\": \"prism_faces\", \"expression\": \"8\"}, {\"name\": \"difference\", \"expression\": \"prism_faces - cube_faces\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"cube_faces\", \"prism_faces\"]}}",
-    "computed_answer_sympy": "{'cube_faces': 6, 'prism_faces': 8}",
-    "computed_answer": "{'cube_faces': '6', 'prism_faces': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cube_faces\", \"expression\": \"6\"}, {\"name\": \"prism_faces\", \"expression\": \"8\"}, {\"name\": \"difference\", \"expression\": \"prism_faces - cube_faces\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question difference = ['cube_faces', 'prism_faces']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)"
   },
   {
     "statement": "Look at two rectangles. Rectangle A has sides of length 3 cm and 4 cm. Rectangle B has sides of length 5 cm and 6 cm. Which attribute is different for both rectangles: the number of sides or the length of their sides?",
@@ -438,11 +453,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at two shapes: a square with side length 2 units and a rectangle with side lengths 1 unit and 3 units. Count the number of sides for each shape. How many more sides does the square have than the rectangle?",
-    "new_symbolic_struct": "[[var sq_sides = 4]][[var rec_sides = 4]][[var diff = sq_sides - rec_sides]][[question diff = ['sq_sides', 'rec_sides']]]",
+    "new_symbolic_struct": "[[var sq_sides = 4]]\n[[var rec_sides = 4]]\n[[var diff = sq_sides - rec_sides]]\n[[question result = ['diff']]]",
     "answer": "0",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -462,7 +479,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sq_sides = 4]][[var rec_sides = 4]][[var diff = sq_sides - rec_sides]][[question diff = ['sq_sides', 'rec_sides']]]",
+    "symbolic_struct_source": "[[var sq_sides = 4]]\n[[var rec_sides = 4]]\n[[var diff = sq_sides - rec_sides]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -480,28 +497,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "sq_sides",
-          "rec_sides"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sq_sides\", \"expression\": \"4\"}, {\"name\": \"rec_sides\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"sq_sides - rec_sides\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"sq_sides\", \"rec_sides\"]}}",
-    "computed_answer_sympy": "{'sq_sides': 4, 'rec_sides': 4}",
-    "computed_answer": "{'sq_sides': '4', 'rec_sides': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sq_sides\", \"expression\": \"4\"}, {\"name\": \"rec_sides\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"sq_sides - rec_sides\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "0",
+    "computed_answer": "0",
+    "computed_answer_fraction": "0",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var sq_sides = 4]][[var rec_sides = 4]][[var diff = sq_sides - rec_sides]][[question diff = ['sq_sides', 'rec_sides']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Look at two shapes: a square with side length 2 units and a rectangle with side lengths 1 unit and 3 units. Count the number of sides for each shape. How many more sides does the rectangle have compared to the square?",
-    "new_symbolic_struct": "[[var sides_square = 4]]\n[[var sides_rectangle = 4]]\n[[var difference = sides_rectangle - sides_square]]\n[[question difference = ['sides_square', 'sides_rectangle']]]",
+    "new_symbolic_struct": "[[var sides_square = 4]]\n[[var sides_rectangle = 4]]\n[[var difference = sides_rectangle - sides_square]]\n[[question result = ['difference']]]",
     "answer": "0",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -522,7 +540,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sides_square = 4]]\n[[var sides_rectangle = 4]]\n[[var difference = sides_rectangle - sides_square]]\n[[question difference = ['sides_square', 'sides_rectangle']]]",
+    "symbolic_struct_source": "[[var sides_square = 4]]\n[[var sides_rectangle = 4]]\n[[var difference = sides_rectangle - sides_square]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -540,23 +558,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "sides_square",
-          "sides_rectangle"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sides_square\", \"expression\": \"4\"}, {\"name\": \"sides_rectangle\", \"expression\": \"4\"}, {\"name\": \"difference\", \"expression\": \"sides_rectangle - sides_square\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"sides_square\", \"sides_rectangle\"]}}",
-    "computed_answer_sympy": "{'sides_square': 4, 'sides_rectangle': 4}",
-    "computed_answer": "{'sides_square': '4', 'sides_rectangle': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sides_square\", \"expression\": \"4\"}, {\"name\": \"sides_rectangle\", \"expression\": \"4\"}, {\"name\": \"difference\", \"expression\": \"sides_rectangle - sides_square\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "0",
+    "computed_answer": "0",
+    "computed_answer_fraction": "0",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var sides_square = 4]]\n[[var sides_rectangle = 4]]\n[[var difference = sides_rectangle - sides_square]]\n[[question difference = ['sides_square', 'sides_rectangle']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)"
   }
 ]

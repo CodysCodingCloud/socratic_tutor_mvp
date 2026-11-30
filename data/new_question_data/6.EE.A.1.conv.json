@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression $3^4 + 2 \\cdot 5$. Write your answer as a whole number.",
@@ -69,11 +71,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the numerical expression: $3^2 + 4^2$. First, calculate the value of each exponent separately, then add the results together to find the final sum.",
-    "new_symbolic_struct": "[[var term1 = 3**2]][[var term2 = 4**2]][[var result = term1 + term2]][[question result = ['term1', 'term2']]]",
+    "new_symbolic_struct": "[[var term1 = 3**2]]\n[[var term2 = 4**2]]\n[[var result = term1 + term2]]\n[[question result = ['result']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -94,7 +98,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var term1 = 3**2]][[var term2 = 4**2]][[var result = term1 + term2]][[question result = ['term1', 'term2']]]",
+    "symbolic_struct_source": "[[var term1 = 3**2]]\n[[var term2 = 4**2]]\n[[var result = term1 + term2]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -114,22 +118,23 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "term1",
-          "term2"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"term1\", \"expression\": \"3**2\"}, {\"name\": \"term2\", \"expression\": \"4**2\"}, {\"name\": \"result\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"term1\", \"term2\"]}}",
-    "computed_answer_sympy": "{'term1': 9, 'term2': 16}",
-    "computed_answer": "{'term1': '9', 'term2': '16'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"term1\", \"expression\": \"3**2\"}, {\"name\": \"term2\", \"expression\": \"4**2\"}, {\"name\": \"result\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var term1 = 3**2]][[var term2 = 4**2]][[var result = term1 + term2]][[question result = ['term1', 'term2']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Evaluate the expression $5^3 + 2 \\times (4 - 1)$. First, calculate the value of $5^3$, then subtract 1 from 4, multiply that result by 2, and finally add it to the first part.",
@@ -200,11 +205,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the numerical expression: $3^2 + 4 \\times 5$. Show your work by first evaluating the exponent, then performing the multiplication, and finally adding the results.",
-    "new_symbolic_struct": "[[var term1 = 3^2]]\n[[var term2 = 4 * 5]]\n[[var result = term1 + term2]]\n[[question result = ['term1', 'term2']]]",
+    "new_symbolic_struct": "[[var term1 = 3^2]]\n[[var term2 = 4 * 5]]\n[[var result = term1 + term2]]\n[[question result = ['result']]]",
     "answer": "29",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -225,7 +232,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var term1 = 3^2]]\n[[var term2 = 4 * 5]]\n[[var result = term1 + term2]]\n[[question result = ['term1', 'term2']]]",
+    "symbolic_struct_source": "[[var term1 = 3^2]]\n[[var term2 = 4 * 5]]\n[[var result = term1 + term2]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -245,22 +252,23 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "term1",
-          "term2"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"term1\", \"expression\": \"3^2\"}, {\"name\": \"term2\", \"expression\": \"4 * 5\"}, {\"name\": \"result\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"term1\", \"term2\"]}}",
-    "computed_answer_sympy": "{'term1': 9, 'term2': 20}",
-    "computed_answer": "{'term1': '9', 'term2': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"term1\", \"expression\": \"3^2\"}, {\"name\": \"term2\", \"expression\": \"4 * 5\"}, {\"name\": \"result\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "29",
+    "computed_answer": "29",
+    "computed_answer_fraction": "29",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var term1 = 3^2]]\n[[var term2 = 4 * 5]]\n[[var result = term1 + term2]]\n[[question result = ['term1', 'term2']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Evaluate the expression: $5^2 + 3 \\times 4$. What is the result?",
@@ -336,11 +344,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression $3^2 + 4^2$. First, calculate the value of each squared term, then add the results together to find the final answer.",
-    "new_symbolic_struct": "[[var base1 = 3]]\n[[var exponent1 = 2]]\n[[var term1 = base1 ^ exponent1]]\n[[var base2 = 4]]\n[[var exponent2 = 2]]\n[[var term2 = base2 ^ exponent2]]\n[[var final_answer = term1 + term2]]",
+    "new_symbolic_struct": "[[var base1 = 3]]\n[[var exponent1 = 2]]\n[[var term1 = base1 ^ exponent1]]\n[[var base2 = 4]]\n[[var exponent2 = 2]]\n[[var term2 = base2 ^ exponent2]]\n[[var final_answer = term1 + term2]]\n[[question result = ['final_answer']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -362,19 +372,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base1 = 3]]\n[[var exponent1 = 2]]\n[[var term1 = base1 ^ exponent1]]\n[[var base2 = 4]]\n[[var exponent2 = 2]]\n[[var term2 = base2 ^ exponent2]]\n[[var final_answer = term1 + term2]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var base1 = 3]]\n[[var exponent1 = 2]]\n[[var term1 = base1 ^ exponent1]]\n[[var base2 = 4]]\n[[var exponent2 = 2]]\n[[var term2 = base2 ^ exponent2]]\n[[var final_answer = term1 + term2]]\n[[question result = ['final_answer']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base1",
+          "expression": "3"
+        },
+        {
+          "name": "exponent1",
+          "expression": "2"
+        },
+        {
+          "name": "term1",
+          "expression": "base1 ^ exponent1"
+        },
+        {
+          "name": "base2",
+          "expression": "4"
+        },
+        {
+          "name": "exponent2",
+          "expression": "2"
+        },
+        {
+          "name": "term2",
+          "expression": "base2 ^ exponent2"
+        },
+        {
+          "name": "final_answer",
+          "expression": "term1 + term2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "final_answer"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base1\", \"expression\": \"3\"}, {\"name\": \"exponent1\", \"expression\": \"2\"}, {\"name\": \"term1\", \"expression\": \"base1 ^ exponent1\"}, {\"name\": \"base2\", \"expression\": \"4\"}, {\"name\": \"exponent2\", \"expression\": \"2\"}, {\"name\": \"term2\", \"expression\": \"base2 ^ exponent2\"}, {\"name\": \"final_answer\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_answer\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base1 = 3]]\n[[var exponent1 = 2]]\n[[var term1 = base1 ^ exponent1]]\n[[var base2 = 4]]\n[[var exponent2 = 2]]\n[[var term2 = base2 ^ exponent2]]\n[[var final_answer = term1 + term2]]",
+    "repair_note": "answer variable set to 'final_answer' (source format: directive)"
   },
   {
     "statement": "Evaluate the numerical expression: $4^2 + 3 \\times 5$.",
@@ -450,7 +500,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the numerical expression $2^3 + 4 \times 5$.",
@@ -486,7 +538,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression $2^3 \\times (4 + 1)$. Show your steps.",
@@ -523,7 +577,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression $2^3 + 4^2$. First calculate the value of each term using exponents, then add the two results together to find the final sum.",
@@ -560,6 +616,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

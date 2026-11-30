@@ -1,7 +1,7 @@
 [
   {
     "statement": "A baker has a recipe that calls for 3/4 cup of sugar. If she wants to make 2 batches of this recipe, how many cups of sugar will she need in total? Solve the problem by multiplying the fraction 3/4 by the whole number 2.",
-    "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question result = ['total_sugar']]]",
     "answer": "6/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-300-0",
+    "original_new_symbolic_struct": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "symbolic_struct_source": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "fraction",
-          "multiplier"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_sugar\", \"expression\": \"fraction * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"fraction\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'fraction': 3/4, 'multiplier': 2}",
-    "computed_answer": "{'fraction': '3/4', 'multiplier': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_sugar\", \"expression\": \"fraction * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "3/2",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "A baker makes a batch of cookies that weighs 3/4 of a pound. If the baker wants to make 5 batches of this size, how many pounds of dough does she need in total?",
-    "new_symbolic_struct": "[[var batch_weight = 3/4]][[var num_batches = 5]][[var total_weight = batch_weight * num_batches]][[question total_weight = ['batch_weight', 'num_batches']]]",
+    "new_symbolic_struct": "[[var batch_weight = 3/4]]\n[[var num_batches = 5]]\n[[var total_weight = batch_weight * num_batches]]\n[[question result = ['total_weight']]]",
     "answer": "15/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -77,6 +78,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-301-0",
+    "original_new_symbolic_struct": "[[var batch_weight = 3/4]][[var num_batches = 5]][[var total_weight = batch_weight * num_batches]][[question total_weight = ['batch_weight', 'num_batches']]]",
+    "repair_note": "answer variable set to 'total_weight' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -84,7 +87,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var batch_weight = 3/4]][[var num_batches = 5]][[var total_weight = batch_weight * num_batches]][[question total_weight = ['batch_weight', 'num_batches']]]",
+    "symbolic_struct_source": "[[var batch_weight = 3/4]]\n[[var num_batches = 5]]\n[[var total_weight = batch_weight * num_batches]]\n[[question result = ['total_weight']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -102,20 +105,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_weight",
+        "target": "result",
         "depends_on": [
-          "batch_weight",
-          "num_batches"
+          "total_weight"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_weight\", \"expression\": \"3/4\"}, {\"name\": \"num_batches\", \"expression\": \"5\"}, {\"name\": \"total_weight\", \"expression\": \"batch_weight * num_batches\"}], \"equations\": [], \"question\": {\"target\": \"total_weight\", \"depends_on\": [\"batch_weight\", \"num_batches\"]}}",
-    "computed_answer_sympy": "{'batch_weight': 3/4, 'num_batches': 5}",
-    "computed_answer": "{'batch_weight': '3/4', 'num_batches': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_weight\", \"expression\": \"3/4\"}, {\"name\": \"num_batches\", \"expression\": \"5\"}, {\"name\": \"total_weight\", \"expression\": \"batch_weight * num_batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_weight\"]}}",
+    "computed_answer_sympy": "15/4",
+    "computed_answer": "15/4",
+    "computed_answer_fraction": "15/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -137,6 +139,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -174,6 +178,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -220,7 +226,7 @@
   },
   {
     "statement": "Sarah wants to make cookies. The recipe calls for 2/3 of a cup of sugar. She wants to double the recipe. How many cups of sugar does she need? Solve this by multiplying 2/3 by 2.",
-    "new_symbolic_struct": "[[var fraction = 2/3]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "new_symbolic_struct": "[[var fraction = 2/3]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question result = ['total_sugar']]]",
     "answer": "4/3",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -234,6 +240,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-304-0",
+    "original_new_symbolic_struct": "[[var fraction = 2/3]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -241,7 +249,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fraction = 2/3]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
+    "symbolic_struct_source": "[[var fraction = 2/3]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question result = ['total_sugar']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -259,20 +267,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_sugar",
+        "target": "result",
         "depends_on": [
-          "fraction",
-          "multiplier"
+          "total_sugar"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"2/3\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_sugar\", \"expression\": \"fraction * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"total_sugar\", \"depends_on\": [\"fraction\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'fraction': 2/3, 'multiplier': 2}",
-    "computed_answer": "{'fraction': '2/3', 'multiplier': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"2/3\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_sugar\", \"expression\": \"fraction * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_sugar\"]}}",
+    "computed_answer_sympy": "4/3",
+    "computed_answer": "4/3",
+    "computed_answer_fraction": "4/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -280,7 +287,7 @@
   },
   {
     "statement": "A baker made a large batch of cookies. She used 3/4 cup of chocolate chips for the first batch and 1/2 cup of chocolate chips for the second batch. How many cups of chocolate chips did she use in total? Show your work using an equation.",
-    "new_symbolic_struct": "[[var chips_batch1 = 3/4]]\n[[var chips_batch2 = 1/2]]\n[[var total_chips = chips_batch1 + chips_batch2]]\n[[question total_chips = ['chips_batch1', 'chips_batch2']]]",
+    "new_symbolic_struct": "[[var chips_batch1 = 3/4]]\n[[var chips_batch2 = 1/2]]\n[[var total_chips = chips_batch1 + chips_batch2]]\n[[question result = ['total_chips']]]",
     "answer": "5/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -295,6 +302,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-305-0",
+    "original_new_symbolic_struct": "[[var chips_batch1 = 3/4]]\n[[var chips_batch2 = 1/2]]\n[[var total_chips = chips_batch1 + chips_batch2]]\n[[question total_chips = ['chips_batch1', 'chips_batch2']]]",
+    "repair_note": "answer variable set to 'total_chips' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -302,7 +311,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var chips_batch1 = 3/4]]\n[[var chips_batch2 = 1/2]]\n[[var total_chips = chips_batch1 + chips_batch2]]\n[[question total_chips = ['chips_batch1', 'chips_batch2']]]",
+    "symbolic_struct_source": "[[var chips_batch1 = 3/4]]\n[[var chips_batch2 = 1/2]]\n[[var total_chips = chips_batch1 + chips_batch2]]\n[[question result = ['total_chips']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -320,20 +329,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_chips",
+        "target": "result",
         "depends_on": [
-          "chips_batch1",
-          "chips_batch2"
+          "total_chips"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"chips_batch1\", \"expression\": \"3/4\"}, {\"name\": \"chips_batch2\", \"expression\": \"1/2\"}, {\"name\": \"total_chips\", \"expression\": \"chips_batch1 + chips_batch2\"}], \"equations\": [], \"question\": {\"target\": \"total_chips\", \"depends_on\": [\"chips_batch1\", \"chips_batch2\"]}}",
-    "computed_answer_sympy": "{'chips_batch1': 3/4, 'chips_batch2': 1/2}",
-    "computed_answer": "{'chips_batch1': '3/4', 'chips_batch2': '1/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"chips_batch1\", \"expression\": \"3/4\"}, {\"name\": \"chips_batch2\", \"expression\": \"1/2\"}, {\"name\": \"total_chips\", \"expression\": \"chips_batch1 + chips_batch2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_chips\"]}}",
+    "computed_answer_sympy": "5/4",
+    "computed_answer": "5/4",
+    "computed_answer_fraction": "5/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -355,6 +363,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -413,7 +423,7 @@
   },
   {
     "statement": "A recipe for chocolate chip cookies calls for 3/4 cup of flour to make one batch. If you want to make 2 1/2 batches, how many cups of flour do you need? Use a visual model or an equation to solve the problem.",
-    "new_symbolic_struct": "[[var batch_fLOUR = 3/4]]\n[[var target_batches = 5/2]]\n[[var total_flOUR = batch_fLOUR * target_batches]]\n[[question total_flOUR = ['batch_fLOUR', 'target_batches']]]",
+    "new_symbolic_struct": "[[var batch_fLOUR = 3/4]]\n[[var target_batches = 5/2]]\n[[var total_flOUR = batch_fLOUR * target_batches]]\n[[question result = ['total_flOUR']]]",
     "answer": "15/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -427,6 +437,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-307-0",
+    "original_new_symbolic_struct": "[[var batch_fLOUR = 3/4]]\n[[var target_batches = 5/2]]\n[[var total_flOUR = batch_fLOUR * target_batches]]\n[[question total_flOUR = ['batch_fLOUR', 'target_batches']]]",
+    "repair_note": "answer variable set to 'total_flOUR' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -434,7 +446,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var batch_fLOUR = 3/4]]\n[[var target_batches = 5/2]]\n[[var total_flOUR = batch_fLOUR * target_batches]]\n[[question total_flOUR = ['batch_fLOUR', 'target_batches']]]",
+    "symbolic_struct_source": "[[var batch_fLOUR = 3/4]]\n[[var target_batches = 5/2]]\n[[var total_flOUR = batch_fLOUR * target_batches]]\n[[question result = ['total_flOUR']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -452,20 +464,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_flOUR",
+        "target": "result",
         "depends_on": [
-          "batch_fLOUR",
-          "target_batches"
+          "total_flOUR"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_fLOUR\", \"expression\": \"3/4\"}, {\"name\": \"target_batches\", \"expression\": \"5/2\"}, {\"name\": \"total_flOUR\", \"expression\": \"batch_fLOUR * target_batches\"}], \"equations\": [], \"question\": {\"target\": \"total_flOUR\", \"depends_on\": [\"batch_fLOUR\", \"target_batches\"]}}",
-    "computed_answer_sympy": "{'batch_fLOUR': 3/4, 'target_batches': 5/2}",
-    "computed_answer": "{'batch_fLOUR': '3/4', 'target_batches': '5/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"batch_fLOUR\", \"expression\": \"3/4\"}, {\"name\": \"target_batches\", \"expression\": \"5/2\"}, {\"name\": \"total_flOUR\", \"expression\": \"batch_fLOUR * target_batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_flOUR\"]}}",
+    "computed_answer_sympy": "15/8",
+    "computed_answer": "15/8",
+    "computed_answer_fraction": "15/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -473,7 +484,7 @@
   },
   {
     "statement": "A recipe for fruit salad calls for 3/4 cup of grapes. How many cups of grapes are needed to make 5 batches of this recipe?",
-    "new_symbolic_struct": "[[var fraction = \"3/4\"]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question total_cups = ['fraction', 'batches']]]",
+    "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question result = ['total_cups']]]",
     "answer": "15/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -488,6 +499,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-308-0",
+    "original_new_symbolic_struct": "[[var fraction = \"3/4\"]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question total_cups = ['fraction', 'batches']]]",
+    "repair_note": "answer variable set to 'total_cups' (question target; source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -495,12 +508,12 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fraction = \"3/4\"]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question total_cups = ['fraction', 'batches']]]",
+    "symbolic_struct_source": "[[var fraction = 3/4]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question result = ['total_cups']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "fraction",
-          "expression": "\"3/4\""
+          "expression": "3/4"
         },
         {
           "name": "batches",
@@ -513,20 +526,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_cups",
+        "target": "result",
         "depends_on": [
-          "fraction",
-          "batches"
+          "total_cups"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"\\\"3/4\\\"\"}, {\"name\": \"batches\", \"expression\": \"5\"}, {\"name\": \"total_cups\", \"expression\": \"fraction * batches\"}], \"equations\": [], \"question\": {\"target\": \"total_cups\", \"depends_on\": [\"fraction\", \"batches\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction\", \"expression\": \"3/4\"}, {\"name\": \"batches\", \"expression\": \"5\"}, {\"name\": \"total_cups\", \"expression\": \"fraction * batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cups\"]}}",
+    "computed_answer_sympy": "15/4",
+    "computed_answer": "15/4",
+    "computed_answer_fraction": "15/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -534,7 +546,7 @@
   },
   {
     "statement": "Liam has a recipe for a small batch of cookies that calls for 3/4 cup of chocolate chips. He wants to make 2 1/2 batches of the same recipe. How many cups of chocolate chips does he need in total? Show your work using an equation.",
-    "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question total_needed = ['base_amount', 'multiplier']]]",
+    "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question result = ['total_needed']]]",
     "answer": "15/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -548,6 +560,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-309-0",
+    "original_new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question total_needed = ['base_amount', 'multiplier']]]",
+    "repair_note": "answer variable set to 'total_needed' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -555,7 +569,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question total_needed = ['base_amount', 'multiplier']]]",
+    "symbolic_struct_source": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question result = ['total_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -573,20 +587,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_needed",
+        "target": "result",
         "depends_on": [
-          "base_amount",
-          "multiplier"
+          "total_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"5/2\"}, {\"name\": \"total_needed\", \"expression\": \"base_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"total_needed\", \"depends_on\": [\"base_amount\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'base_amount': 3/4, 'multiplier': 5/2}",
-    "computed_answer": "{'base_amount': '3/4', 'multiplier': '5/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"5/2\"}, {\"name\": \"total_needed\", \"expression\": \"base_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_needed\"]}}",
+    "computed_answer_sympy": "15/8",
+    "computed_answer": "15/8",
+    "computed_answer_fraction": "15/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -594,7 +607,7 @@
   },
   {
     "statement": "Liam has 2 1/4 cups of flour. He wants to make cookies, but the recipe calls for 3/4 cup of flour per batch. How many batches can he make?",
-    "new_symbolic_struct": "[[var whole = 9/4]][[var fraction = 3/4]][[var result = (whole * fraction) / (fraction * fraction)]]",
+    "new_symbolic_struct": "[[var whole = 9/4]]\n[[var fraction = 3/4]]\n[[var result = (whole * fraction) / (fraction * fraction)]]\n[[question result = ['result']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -609,6 +622,8 @@
     "standard": "5.NF.B.6",
     "tag": "socratic original problem",
     "id": "5.NF.B.6-310-0",
+    "original_new_symbolic_struct": "[[var whole = 9/4]][[var fraction = 3/4]][[var result = (whole * fraction) / (fraction * fraction)]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -616,15 +631,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole = 9/4]][[var fraction = 3/4]][[var result = (whole * fraction) / (fraction * fraction)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var whole = 9/4]]\n[[var fraction = 3/4]]\n[[var result = (whole * fraction) / (fraction * fraction)]]\n[[question result = ['result']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole",
+          "expression": "9/4"
+        },
+        {
+          "name": "fraction",
+          "expression": "3/4"
+        },
+        {
+          "name": "result",
+          "expression": "(whole * fraction) / (fraction * fraction)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "result"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"9/4\"}, {\"name\": \"fraction\", \"expression\": \"3/4\"}, {\"name\": \"result\", \"expression\": \"(whole * fraction) / (fraction * fraction)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

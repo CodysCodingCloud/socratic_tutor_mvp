@@ -66,11 +66,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Liam has $12.50 in his savings jar. He spends $4.75 on a comic book. How much money does Liam have left?",
-    "new_symbolic_struct": "[[var initial_amount = 12.50]]\n[[var spent_amount = 4.75]]\n[[var remaining_amount = initial_amount - spent_amount]]\n[[question remaining_amount = ['initial_amount', 'spent_amount']]]",
+    "new_symbolic_struct": "[[var initial_amount = 12.50]]\n[[var spent_amount = 4.75]]\n[[var remaining_amount = initial_amount - spent_amount]]\n[[question result = ['remaining_amount']]]",
     "answer": "7.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -90,7 +92,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 12.50]]\n[[var spent_amount = 4.75]]\n[[var remaining_amount = initial_amount - spent_amount]]\n[[question remaining_amount = ['initial_amount', 'spent_amount']]]",
+    "symbolic_struct_source": "[[var initial_amount = 12.50]]\n[[var spent_amount = 4.75]]\n[[var remaining_amount = initial_amount - spent_amount]]\n[[question result = ['remaining_amount']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -108,28 +110,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_amount",
+        "target": "result",
         "depends_on": [
-          "initial_amount",
-          "spent_amount"
+          "remaining_amount"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"12.50\"}, {\"name\": \"spent_amount\", \"expression\": \"4.75\"}, {\"name\": \"remaining_amount\", \"expression\": \"initial_amount - spent_amount\"}], \"equations\": [], \"question\": {\"target\": \"remaining_amount\", \"depends_on\": [\"initial_amount\", \"spent_amount\"]}}",
-    "computed_answer_sympy": "{'initial_amount': 25/2, 'spent_amount': 19/4}",
-    "computed_answer": "{'initial_amount': '25/2', 'spent_amount': '19/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"12.50\"}, {\"name\": \"spent_amount\", \"expression\": \"4.75\"}, {\"name\": \"remaining_amount\", \"expression\": \"initial_amount - spent_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_amount\"]}}",
+    "computed_answer_sympy": "31/4",
+    "computed_answer": "7.75",
+    "computed_answer_fraction": "31/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var initial_amount = 12.50]]\n[[var spent_amount = 4.75]]\n[[var remaining_amount = initial_amount - spent_amount]]\n[[question remaining_amount = ['initial_amount', 'spent_amount']]]",
+    "repair_note": "answer variable set to 'remaining_amount' (source format: directive)"
   },
   {
     "statement": "Sarah has $12.50 in her piggy bank. She spends $4.75 on a toy and then spends $3.25 on a book. How much money does Sarah have left? Round your answer to the nearest hundredth if necessary.",
-    "new_symbolic_struct": "[[var initial_money = 12.50]]\n[[var toy_cost = 4.75]]\n[[var book_cost = 3.25]]\n[[var total_spent = toy_cost + book_cost]]\n[[var remaining_money = initial_money - total_spent]]\n[[question remaining_money = ['initial_money', 'toy_cost', 'book_cost']]]",
+    "new_symbolic_struct": "[[var initial_money = 12.50]]\n[[var toy_cost = 4.75]]\n[[var book_cost = 3.25]]\n[[var total_spent = toy_cost + book_cost]]\n[[var remaining_money = initial_money - total_spent]]\n[[question result = ['remaining_money']]]",
     "answer": "4.50",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -150,7 +153,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_money = 12.50]]\n[[var toy_cost = 4.75]]\n[[var book_cost = 3.25]]\n[[var total_spent = toy_cost + book_cost]]\n[[var remaining_money = initial_money - total_spent]]\n[[question remaining_money = ['initial_money', 'toy_cost', 'book_cost']]]",
+    "symbolic_struct_source": "[[var initial_money = 12.50]]\n[[var toy_cost = 4.75]]\n[[var book_cost = 3.25]]\n[[var total_spent = toy_cost + book_cost]]\n[[var remaining_money = initial_money - total_spent]]\n[[question result = ['remaining_money']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -176,29 +179,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_money",
+        "target": "result",
         "depends_on": [
-          "initial_money",
-          "toy_cost",
-          "book_cost"
+          "remaining_money"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_money\", \"expression\": \"12.50\"}, {\"name\": \"toy_cost\", \"expression\": \"4.75\"}, {\"name\": \"book_cost\", \"expression\": \"3.25\"}, {\"name\": \"total_spent\", \"expression\": \"toy_cost + book_cost\"}, {\"name\": \"remaining_money\", \"expression\": \"initial_money - total_spent\"}], \"equations\": [], \"question\": {\"target\": \"remaining_money\", \"depends_on\": [\"initial_money\", \"toy_cost\", \"book_cost\"]}}",
-    "computed_answer_sympy": "{'initial_money': 25/2, 'toy_cost': 19/4, 'book_cost': 13/4}",
-    "computed_answer": "{'initial_money': '25/2', 'toy_cost': '19/4', 'book_cost': '13/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_money\", \"expression\": \"12.50\"}, {\"name\": \"toy_cost\", \"expression\": \"4.75\"}, {\"name\": \"book_cost\", \"expression\": \"3.25\"}, {\"name\": \"total_spent\", \"expression\": \"toy_cost + book_cost\"}, {\"name\": \"remaining_money\", \"expression\": \"initial_money - total_spent\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_money\"]}}",
+    "computed_answer_sympy": "9/2",
+    "computed_answer": "4.5",
+    "computed_answer_fraction": "9/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var initial_money = 12.50]]\n[[var toy_cost = 4.75]]\n[[var book_cost = 3.25]]\n[[var total_spent = toy_cost + book_cost]]\n[[var remaining_money = initial_money - total_spent]]\n[[question remaining_money = ['initial_money', 'toy_cost', 'book_cost']]]",
+    "repair_note": "answer variable set to 'remaining_money' (source format: directive)"
   },
   {
     "statement": "Sara bought a notebook for $2.45 and a pen for $0.87. How much money did she spend in total? Express your answer as a decimal.",
-    "new_symbolic_struct": "[[var cost_notebook = 2.45]][[var cost_pen = 0.87]][[var total_cost = cost_notebook + cost_pen]][[question total_cost = ['cost_notebook', 'cost_pen']]]",
+    "new_symbolic_struct": "[[var cost_notebook = 2.45]]\n[[var cost_pen = 0.87]]\n[[var total_cost = cost_notebook + cost_pen]]\n[[question result = ['total_cost']]]",
     "answer": "3.32",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -219,7 +222,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_notebook = 2.45]][[var cost_pen = 0.87]][[var total_cost = cost_notebook + cost_pen]][[question total_cost = ['cost_notebook', 'cost_pen']]]",
+    "symbolic_struct_source": "[[var cost_notebook = 2.45]]\n[[var cost_pen = 0.87]]\n[[var total_cost = cost_notebook + cost_pen]]\n[[question result = ['total_cost']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -237,28 +240,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_cost",
+        "target": "result",
         "depends_on": [
-          "cost_notebook",
-          "cost_pen"
+          "total_cost"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_notebook\", \"expression\": \"2.45\"}, {\"name\": \"cost_pen\", \"expression\": \"0.87\"}, {\"name\": \"total_cost\", \"expression\": \"cost_notebook + cost_pen\"}], \"equations\": [], \"question\": {\"target\": \"total_cost\", \"depends_on\": [\"cost_notebook\", \"cost_pen\"]}}",
-    "computed_answer_sympy": "{'cost_notebook': 49/20, 'cost_pen': 87/100}",
-    "computed_answer": "{'cost_notebook': '49/20', 'cost_pen': '87/100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_notebook\", \"expression\": \"2.45\"}, {\"name\": \"cost_pen\", \"expression\": \"0.87\"}, {\"name\": \"total_cost\", \"expression\": \"cost_notebook + cost_pen\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cost\"]}}",
+    "computed_answer_sympy": "83/25",
+    "computed_answer": "3.32",
+    "computed_answer_fraction": "83/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var cost_notebook = 2.45]][[var cost_pen = 0.87]][[var total_cost = cost_notebook + cost_pen]][[question total_cost = ['cost_notebook', 'cost_pen']]]",
+    "repair_note": "answer variable set to 'total_cost' (source format: directive)"
   },
   {
     "statement": "Calculate the sum of 45.82 and 12.56 by adding them vertically. What is the total amount?",
-    "new_symbolic_struct": "[[var a = 45.82]][[var b = 12.56]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 45.82]]\n[[var b = 12.56]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "58.38",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -279,7 +283,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 45.82]][[var b = 12.56]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 45.82]]\n[[var b = 12.56]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -297,28 +301,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"45.82\"}, {\"name\": \"b\", \"expression\": \"12.56\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 2291/50, 'b': 314/25}",
-    "computed_answer": "{'a': '2291/50', 'b': '314/25'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"45.82\"}, {\"name\": \"b\", \"expression\": \"12.56\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "2919/50",
+    "computed_answer": "58.38",
+    "computed_answer_fraction": "2919/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = 45.82]][[var b = 12.56]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)"
   },
   {
     "statement": "Sarah has $4.75 in her piggy bank. Her grandmother gives her an additional $3.20. How much money does Sarah have now?",
-    "new_symbolic_struct": "[[var initial_amount = 4.75]]\n[[var gift_amount = 3.20]]\n[[var total_amount = initial_amount + gift_amount]]\n[[question total_amount = ['initial_amount', 'gift_amount']]]",
+    "new_symbolic_struct": "[[var initial_amount = 4.75]]\n[[var gift_amount = 3.20]]\n[[var total_amount = initial_amount + gift_amount]]\n[[question result = ['total_amount']]]",
     "answer": "7.95",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -339,7 +344,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 4.75]]\n[[var gift_amount = 3.20]]\n[[var total_amount = initial_amount + gift_amount]]\n[[question total_amount = ['initial_amount', 'gift_amount']]]",
+    "symbolic_struct_source": "[[var initial_amount = 4.75]]\n[[var gift_amount = 3.20]]\n[[var total_amount = initial_amount + gift_amount]]\n[[question result = ['total_amount']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -357,28 +362,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_amount",
+        "target": "result",
         "depends_on": [
-          "initial_amount",
-          "gift_amount"
+          "total_amount"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"4.75\"}, {\"name\": \"gift_amount\", \"expression\": \"3.20\"}, {\"name\": \"total_amount\", \"expression\": \"initial_amount + gift_amount\"}], \"equations\": [], \"question\": {\"target\": \"total_amount\", \"depends_on\": [\"initial_amount\", \"gift_amount\"]}}",
-    "computed_answer_sympy": "{'initial_amount': 19/4, 'gift_amount': 16/5}",
-    "computed_answer": "{'initial_amount': '19/4', 'gift_amount': '16/5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"4.75\"}, {\"name\": \"gift_amount\", \"expression\": \"3.20\"}, {\"name\": \"total_amount\", \"expression\": \"initial_amount + gift_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_amount\"]}}",
+    "computed_answer_sympy": "159/20",
+    "computed_answer": "7.95",
+    "computed_answer_fraction": "159/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var initial_amount = 4.75]]\n[[var gift_amount = 3.20]]\n[[var total_amount = initial_amount + gift_amount]]\n[[question total_amount = ['initial_amount', 'gift_amount']]]",
+    "repair_note": "answer variable set to 'total_amount' (source format: directive)"
   },
   {
     "statement": "A runner completed a 5.25-mile run on Monday and a 4.75-mile run on Tuesday. How many miles did the runner cover in total over the two days?",
-    "new_symbolic_struct": "[[var monday = 5.25]][[var tuesday = 4.75]][[var total = monday + tuesday]][[question total = ['monday', 'tuesday']]]",
+    "new_symbolic_struct": "[[var monday = 5.25]]\n[[var tuesday = 4.75]]\n[[var total = monday + tuesday]]\n[[question result = ['total']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -399,7 +405,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var monday = 5.25]][[var tuesday = 4.75]][[var total = monday + tuesday]][[question total = ['monday', 'tuesday']]]",
+    "symbolic_struct_source": "[[var monday = 5.25]]\n[[var tuesday = 4.75]]\n[[var total = monday + tuesday]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -417,28 +423,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "monday",
-          "tuesday"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday\", \"expression\": \"5.25\"}, {\"name\": \"tuesday\", \"expression\": \"4.75\"}, {\"name\": \"total\", \"expression\": \"monday + tuesday\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"monday\", \"tuesday\"]}}",
-    "computed_answer_sympy": "{'monday': 21/4, 'tuesday': 19/4}",
-    "computed_answer": "{'monday': '21/4', 'tuesday': '19/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday\", \"expression\": \"5.25\"}, {\"name\": \"tuesday\", \"expression\": \"4.75\"}, {\"name\": \"total\", \"expression\": \"monday + tuesday\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var monday = 5.25]][[var tuesday = 4.75]][[var total = monday + tuesday]][[question total = ['monday', 'tuesday']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "A baker uses 0.25 kilograms of flour for a small cake and 0.15 kilograms of flour for a small muffin. If the baker has exactly 1.0 kilogram of flour available, how much more flour does the baker need to buy to make both cakes?",
-    "new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question more_needed = ['flour_small_cake', 'flour_small_muffin', 'available_flour']]]",
+    "new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question result = ['more_needed']]]",
     "answer": "0.6",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -459,7 +466,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question more_needed = ['flour_small_cake', 'flour_small_muffin', 'available_flour']]]",
+    "symbolic_struct_source": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question result = ['more_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -485,25 +492,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "more_needed",
+        "target": "result",
         "depends_on": [
-          "flour_small_cake",
-          "flour_small_muffin",
-          "available_flour"
+          "more_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_small_cake\", \"expression\": \"0.25\"}, {\"name\": \"flour_small_muffin\", \"expression\": \"0.15\"}, {\"name\": \"total_needed\", \"expression\": \"flour_small_cake + flour_small_muffin\"}, {\"name\": \"available_flour\", \"expression\": \"1.0\"}, {\"name\": \"more_needed\", \"expression\": \"available_flour - total_needed\"}], \"equations\": [], \"question\": {\"target\": \"more_needed\", \"depends_on\": [\"flour_small_cake\", \"flour_small_muffin\", \"available_flour\"]}}",
-    "computed_answer_sympy": "{'flour_small_cake': 1/4, 'flour_small_muffin': 3/20, 'available_flour': 1}",
-    "computed_answer": "{'flour_small_cake': '1/4', 'flour_small_muffin': '3/20', 'available_flour': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour_small_cake\", \"expression\": \"0.25\"}, {\"name\": \"flour_small_muffin\", \"expression\": \"0.15\"}, {\"name\": \"total_needed\", \"expression\": \"flour_small_cake + flour_small_muffin\"}, {\"name\": \"available_flour\", \"expression\": \"1.0\"}, {\"name\": \"more_needed\", \"expression\": \"available_flour - total_needed\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"more_needed\"]}}",
+    "computed_answer_sympy": "3/5",
+    "computed_answer": "0.6",
+    "computed_answer_fraction": "3/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question more_needed = ['flour_small_cake', 'flour_small_muffin', 'available_flour']]]",
+    "repair_note": "answer variable set to 'more_needed' (source format: directive)"
   },
   {
     "statement": "Sarah bought a notebook for $1.25 and a pen for $0.75. She paid with a $5.00 bill. How much change should she receive? Round your answer to the nearest hundredth if necessary.",
@@ -540,11 +547,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A runner ran 4.25 miles on Monday and 3.75 miles on Tuesday. How many total miles did the runner cover over these two days?",
-    "new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question total_miles = ['monday_miles', 'tuesday_miles']]]",
+    "new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question result = ['total_miles']]]",
     "answer": "8.0",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -564,7 +573,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question total_miles = ['monday_miles', 'tuesday_miles']]]",
+    "symbolic_struct_source": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question result = ['total_miles']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -582,28 +591,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_miles",
+        "target": "result",
         "depends_on": [
-          "monday_miles",
-          "tuesday_miles"
+          "total_miles"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday_miles\", \"expression\": \"4.25\"}, {\"name\": \"tuesday_miles\", \"expression\": \"3.75\"}, {\"name\": \"total_miles\", \"expression\": \"monday_miles + tuesday_miles\"}], \"equations\": [], \"question\": {\"target\": \"total_miles\", \"depends_on\": [\"monday_miles\", \"tuesday_miles\"]}}",
-    "computed_answer_sympy": "{'monday_miles': 17/4, 'tuesday_miles': 15/4}",
-    "computed_answer": "{'monday_miles': '17/4', 'tuesday_miles': '15/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"monday_miles\", \"expression\": \"4.25\"}, {\"name\": \"tuesday_miles\", \"expression\": \"3.75\"}, {\"name\": \"total_miles\", \"expression\": \"monday_miles + tuesday_miles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_miles\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question total_miles = ['monday_miles', 'tuesday_miles']]]",
+    "repair_note": "answer variable set to 'total_miles' (source format: directive)"
   },
   {
     "statement": "A runner runs 4.5 miles in the morning and 3.25 miles in the afternoon. How many total miles did the runner cover?",
-    "new_symbolic_struct": "[[var morning_miles = 4.5]]\n[[var afternoon_miles = 3.25]]\n[[var total_miles = morning_miles + afternoon_miles]]\n[[question total_miles = ['morning_miles', 'afternoon_miles']]]",
+    "new_symbolic_struct": "[[var morning_miles = 4.5]]\n[[var afternoon_miles = 3.25]]\n[[var total_miles = morning_miles + afternoon_miles]]\n[[question result = ['total_miles']]]",
     "answer": "7.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -623,7 +633,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var morning_miles = 4.5]]\n[[var afternoon_miles = 3.25]]\n[[var total_miles = morning_miles + afternoon_miles]]\n[[question total_miles = ['morning_miles', 'afternoon_miles']]]",
+    "symbolic_struct_source": "[[var morning_miles = 4.5]]\n[[var afternoon_miles = 3.25]]\n[[var total_miles = morning_miles + afternoon_miles]]\n[[question result = ['total_miles']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -641,23 +651,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_miles",
+        "target": "result",
         "depends_on": [
-          "morning_miles",
-          "afternoon_miles"
+          "total_miles"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"morning_miles\", \"expression\": \"4.5\"}, {\"name\": \"afternoon_miles\", \"expression\": \"3.25\"}, {\"name\": \"total_miles\", \"expression\": \"morning_miles + afternoon_miles\"}], \"equations\": [], \"question\": {\"target\": \"total_miles\", \"depends_on\": [\"morning_miles\", \"afternoon_miles\"]}}",
-    "computed_answer_sympy": "{'morning_miles': 9/2, 'afternoon_miles': 13/4}",
-    "computed_answer": "{'morning_miles': '9/2', 'afternoon_miles': '13/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"morning_miles\", \"expression\": \"4.5\"}, {\"name\": \"afternoon_miles\", \"expression\": \"3.25\"}, {\"name\": \"total_miles\", \"expression\": \"morning_miles + afternoon_miles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_miles\"]}}",
+    "computed_answer_sympy": "31/4",
+    "computed_answer": "7.75",
+    "computed_answer_fraction": "31/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var morning_miles = 4.5]]\n[[var afternoon_miles = 3.25]]\n[[var total_miles = morning_miles + afternoon_miles]]\n[[question total_miles = ['morning_miles', 'afternoon_miles']]]",
+    "repair_note": "answer variable set to 'total_miles' (source format: directive)"
   }
 ]

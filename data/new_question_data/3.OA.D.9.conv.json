@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at this addition pattern:\n\n2 + 3 = 5\n4 + 3 = 7\n6 + 3 = 9\n8 + 3 = 11\n\nNotice how the first number increases by 2 each time. What happens to the sum? Explain your reasoning using a property of addition.",
@@ -140,7 +142,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the addition table below. Notice that when you add any number to itself, you always get a double of that number (e.g., 3 + 3 = 6). Which property of operations explains why this pattern holds true for all numbers?\n\nAddition Table:\n5 + 5 = ?\n8 + 8 = ?\n10 + 10 = ?",
@@ -176,7 +180,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the addition pattern below: \n4 + 0 = 4\n5 + 0 = 5\n6 + 0 = 6\n7 + 0 = ?\nWhat number should replace the question mark? Explain your answer using a property of operations.",
@@ -231,11 +237,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the pattern in the addition table below:\n1 + 0 = 1\n2 + 0 = 2\n3 + 0 = 3\n4 + 0 = 4\n5 + 0 = 5\n\nWhat number will be in the box?\n6 + 0 = [?]",
-    "new_symbolic_struct": "[[var n1 = 1]]\n[[var r1 = 1]]\n[[var n2 = 2]]\n[[var r2 = 2]]\n[[var n3 = 3]]\n[[var r3 = 3]]\n[[var n4 = 4]]\n[[var r4 = 4]]\n[[var n5 = 5]]\n[[var r5 = 5]]\n[[var n6 = 6]]\n[[var target = n6 + 0]]\n[[question target = ['n1', 'r1', 'n2', 'r2', 'n3', 'r3', 'n4', 'r4', 'n5', 'r5', 'n6']]]",
+    "new_symbolic_struct": "[[var n1 = 1]]\n[[var r1 = 1]]\n[[var n2 = 2]]\n[[var r2 = 2]]\n[[var n3 = 3]]\n[[var r3 = 3]]\n[[var n4 = 4]]\n[[var r4 = 4]]\n[[var n5 = 5]]\n[[var r5 = 5]]\n[[var n6 = 6]]\n[[var target = n6 + 0]]\n[[question result = ['target']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -255,7 +263,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n1 = 1]]\n[[var r1 = 1]]\n[[var n2 = 2]]\n[[var r2 = 2]]\n[[var n3 = 3]]\n[[var r3 = 3]]\n[[var n4 = 4]]\n[[var r4 = 4]]\n[[var n5 = 5]]\n[[var r5 = 5]]\n[[var n6 = 6]]\n[[var target = n6 + 0]]\n[[question target = ['n1', 'r1', 'n2', 'r2', 'n3', 'r3', 'n4', 'r4', 'n5', 'r5', 'n6']]]",
+    "symbolic_struct_source": "[[var n1 = 1]]\n[[var r1 = 1]]\n[[var n2 = 2]]\n[[var r2 = 2]]\n[[var n3 = 3]]\n[[var r3 = 3]]\n[[var n4 = 4]]\n[[var r4 = 4]]\n[[var n5 = 5]]\n[[var r5 = 5]]\n[[var n6 = 6]]\n[[var target = n6 + 0]]\n[[question result = ['target']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -309,33 +317,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "n1",
-          "r1",
-          "n2",
-          "r2",
-          "n3",
-          "r3",
-          "n4",
-          "r4",
-          "n5",
-          "r5",
-          "n6"
+          "target"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"1\"}, {\"name\": \"r1\", \"expression\": \"1\"}, {\"name\": \"n2\", \"expression\": \"2\"}, {\"name\": \"r2\", \"expression\": \"2\"}, {\"name\": \"n3\", \"expression\": \"3\"}, {\"name\": \"r3\", \"expression\": \"3\"}, {\"name\": \"n4\", \"expression\": \"4\"}, {\"name\": \"r4\", \"expression\": \"4\"}, {\"name\": \"n5\", \"expression\": \"5\"}, {\"name\": \"r5\", \"expression\": \"5\"}, {\"name\": \"n6\", \"expression\": \"6\"}, {\"name\": \"target\", \"expression\": \"n6 + 0\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"n1\", \"r1\", \"n2\", \"r2\", \"n3\", \"r3\", \"n4\", \"r4\", \"n5\", \"r5\", \"n6\"]}}",
-    "computed_answer_sympy": "{'n1': 1, 'r1': 1, 'n2': 2, 'r2': 2, 'n3': 3, 'r3': 3, 'n4': 4, 'r4': 4, 'n5': 5, 'r5': 5, 'n6': 6}",
-    "computed_answer": "{'n1': '1', 'r1': '1', 'n2': '2', 'r2': '2', 'n3': '3', 'r3': '3', 'n4': '4', 'r4': '4', 'n5': '5', 'r5': '5', 'n6': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"1\"}, {\"name\": \"r1\", \"expression\": \"1\"}, {\"name\": \"n2\", \"expression\": \"2\"}, {\"name\": \"r2\", \"expression\": \"2\"}, {\"name\": \"n3\", \"expression\": \"3\"}, {\"name\": \"r3\", \"expression\": \"3\"}, {\"name\": \"n4\", \"expression\": \"4\"}, {\"name\": \"r4\", \"expression\": \"4\"}, {\"name\": \"n5\", \"expression\": \"5\"}, {\"name\": \"r5\", \"expression\": \"5\"}, {\"name\": \"n6\", \"expression\": \"6\"}, {\"name\": \"target\", \"expression\": \"n6 + 0\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var n1 = 1]]\n[[var r1 = 1]]\n[[var n2 = 2]]\n[[var r2 = 2]]\n[[var n3 = 3]]\n[[var r3 = 3]]\n[[var n4 = 4]]\n[[var r4 = 4]]\n[[var n5 = 5]]\n[[var r5 = 5]]\n[[var n6 = 6]]\n[[var target = n6 + 0]]\n[[question target = ['n1', 'r1', 'n2', 'r2', 'n3', 'r3', 'n4', 'r4', 'n5', 'r5', 'n6']]]",
+    "repair_note": "answer variable set to 'target' (source format: directive)"
   },
   {
     "statement": "Look at the addition table where you add a number to itself: 0+0=0, 1+1=2, 2+2=4, 3+3=6, 4+4=8.\n\nNotice that every result is an even number. What is the next sum in this pattern if you add 5+5? Explain why this pattern happens using the property of operations for doubling a whole number.",
@@ -371,7 +371,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the pattern in the addition table where you add 0, 1, 2, 3, ... to the number 5. The sums are 5, 6, 7, 8, ... . Identify the pattern: each time the second number increases by 1, the sum increases by 1. Use this pattern to find the sum of 5 and 9 without adding directly.",
@@ -408,7 +410,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the pattern in the addition table below: \n\n3 + 1 = 4\n3 + 2 = 5\n3 + 3 = 6\n3 + 4 = 7\n\nWhen you add 3 to a number, the sum increases by 3 each time. Now look at this multiplication pattern:\n\n1 x 3 = 3\n2 x 3 = 6\n3 x 3 = 9\n4 x 3 = 12\n\nNotice that when the first factor increases by 1, the product increases by 3. This is because multiplying by 3 is the same as adding 3 repeatedly. If you continue this pattern to find 5 x 3, what is the result? Explain your answer using the property that relates multiplication to repeated addition.",
@@ -445,11 +449,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the pattern in the addition table: 5 + 0 = 5, 5 + 1 = 6, 5 + 2 = 7, 5 + 3 = 8, ... What will 5 + 4 equal? Explain your answer by describing how adding a number affects the sum.",
-    "new_symbolic_struct": "[[var base = 5]]\n[[var n1 = 0]]\n[[var res1 = base + n1]]\n[[var n2 = 1]]\n[[var res2 = base + n2]]\n[[var n3 = 2]]\n[[var res3 = base + n3]]\n[[var n4 = 3]]\n[[var res4 = base + n4]]\n[[var target_n = 4]]\n[[var target_res = base + target_n]]",
+    "new_symbolic_struct": "[[var base = 5]]\n[[var n1 = 0]]\n[[var res1 = base + n1]]\n[[var n2 = 1]]\n[[var res2 = base + n2]]\n[[var n3 = 2]]\n[[var res3 = base + n3]]\n[[var n4 = 3]]\n[[var res4 = base + n4]]\n[[var target_n = 4]]\n[[var target_res = base + target_n]]\n[[question result = ['target_res']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -469,19 +475,75 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 5]]\n[[var n1 = 0]]\n[[var res1 = base + n1]]\n[[var n2 = 1]]\n[[var res2 = base + n2]]\n[[var n3 = 2]]\n[[var res3 = base + n3]]\n[[var n4 = 3]]\n[[var res4 = base + n4]]\n[[var target_n = 4]]\n[[var target_res = base + target_n]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var base = 5]]\n[[var n1 = 0]]\n[[var res1 = base + n1]]\n[[var n2 = 1]]\n[[var res2 = base + n2]]\n[[var n3 = 2]]\n[[var res3 = base + n3]]\n[[var n4 = 3]]\n[[var res4 = base + n4]]\n[[var target_n = 4]]\n[[var target_res = base + target_n]]\n[[question result = ['target_res']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "base",
+          "expression": "5"
+        },
+        {
+          "name": "n1",
+          "expression": "0"
+        },
+        {
+          "name": "res1",
+          "expression": "base + n1"
+        },
+        {
+          "name": "n2",
+          "expression": "1"
+        },
+        {
+          "name": "res2",
+          "expression": "base + n2"
+        },
+        {
+          "name": "n3",
+          "expression": "2"
+        },
+        {
+          "name": "res3",
+          "expression": "base + n3"
+        },
+        {
+          "name": "n4",
+          "expression": "3"
+        },
+        {
+          "name": "res4",
+          "expression": "base + n4"
+        },
+        {
+          "name": "target_n",
+          "expression": "4"
+        },
+        {
+          "name": "target_res",
+          "expression": "base + target_n"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target_res"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"5\"}, {\"name\": \"n1\", \"expression\": \"0\"}, {\"name\": \"res1\", \"expression\": \"base + n1\"}, {\"name\": \"n2\", \"expression\": \"1\"}, {\"name\": \"res2\", \"expression\": \"base + n2\"}, {\"name\": \"n3\", \"expression\": \"2\"}, {\"name\": \"res3\", \"expression\": \"base + n3\"}, {\"name\": \"n4\", \"expression\": \"3\"}, {\"name\": \"res4\", \"expression\": \"base + n4\"}, {\"name\": \"target_n\", \"expression\": \"4\"}, {\"name\": \"target_res\", \"expression\": \"base + target_n\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_res\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 5]]\n[[var n1 = 0]]\n[[var res1 = base + n1]]\n[[var n2 = 1]]\n[[var res2 = base + n2]]\n[[var n3 = 2]]\n[[var res3 = base + n3]]\n[[var n4 = 3]]\n[[var res4 = base + n4]]\n[[var target_n = 4]]\n[[var target_res = base + target_n]]",
+    "repair_note": "answer variable set to 'target_res' (source format: directive)"
   },
   {
     "statement": "Look at the addition patterns in the table below. The first row shows adding zero: 5+0=5, 8+0=8. The second row shows adding one: 5+1=6, 8+1=9.\n\nIf you continue this pattern for any whole number $x$, what is always true about the result of $x + 1$? Choose the correct description from the options below.\n\nOptions:\nA) The result is always equal to $x$.\nB) The result is always one less than $x$.\nC) The result is always exactly one more than $x$.\nD) The result is always twice the value of $x$.",
@@ -543,7 +605,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the addition table below. Notice that when you add 0 to any number, the result is always that same number (e.g., 5 + 0 = 5 and 12 + 0 = 12). This pattern shows that adding zero does not change the value of the other number. Now, look at the multiplication table. If you multiply any number by 1, the result is always that same number (e.g., 6 x 1 = 6 and 9 x 1 = 9). Explain why multiplying any number by 1 results in the original number using the concept of 'groups'.\n\nProblem: If you have 4 groups of 1 apple each, how many apples do you have in total? \nOptions:\nA) 0\nB) 1\nC) 4\nD) 5",
@@ -579,6 +643,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

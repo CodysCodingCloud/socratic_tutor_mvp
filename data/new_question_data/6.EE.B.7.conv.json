@@ -1,7 +1,7 @@
 [
   {
     "statement": "A bakery has a total of 144 cupcakes to sell. They have already sold 58 cupcakes. If they sell the same number of additional cupcakes, denoted by x, so that the total sales reach exactly 144, solve the equation x + 58 = 144 to find how many more cupcakes they need to sell.",
-    "new_symbolic_struct": "[[var p = 58]]\n[[var q = 144]]\n[[var x = q - p]]\n[[question x = ['p', 'q']]]",
+    "new_symbolic_struct": "[[var p = 58]]\n[[var q = 144]]\n[[var x = q - p]]\n[[question result = ['x']]]",
     "answer": "86",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-300-0",
+    "original_new_symbolic_struct": "[[var p = 58]]\n[[var q = 144]]\n[[var x = q - p]]\n[[question x = ['p', 'q']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p = 58]]\n[[var q = 144]]\n[[var x = q - p]]\n[[question x = ['p', 'q']]]",
+    "symbolic_struct_source": "[[var p = 58]]\n[[var q = 144]]\n[[var x = q - p]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "p",
-          "q"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"58\"}, {\"name\": \"q\", \"expression\": \"144\"}, {\"name\": \"x\", \"expression\": \"q - p\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"p\", \"q\"]}}",
-    "computed_answer_sympy": "{'p': 58, 'q': 144}",
-    "computed_answer": "{'p': '58', 'q': '144'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"58\"}, {\"name\": \"q\", \"expression\": \"144\"}, {\"name\": \"x\", \"expression\": \"q - p\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "86",
+    "computed_answer": "86",
+    "computed_answer_fraction": "86",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "A baker has a total of 45 cups of flour to use for baking bread. She has already used 12 cups of flour. If x represents the number of cups of flour she will use in the future, write an equation to represent the situation and solve it to find how many more cups of flour she has left to use.",
-    "new_symbolic_struct": "[[var total_flour = 45]]\n[[var used_flour = 12]]\n[[var x = total_flour - used_flour]]\n[[question x = ['total_flour', 'used_flour']]]",
+    "new_symbolic_struct": "[[var total_flour = 45]]\n[[var used_flour = 12]]\n[[var x = total_flour - used_flour]]\n[[question result = ['x']]]",
     "answer": "33",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -75,6 +76,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-301-0",
+    "original_new_symbolic_struct": "[[var total_flour = 45]]\n[[var used_flour = 12]]\n[[var x = total_flour - used_flour]]\n[[question x = ['total_flour', 'used_flour']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -82,7 +85,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_flour = 45]]\n[[var used_flour = 12]]\n[[var x = total_flour - used_flour]]\n[[question x = ['total_flour', 'used_flour']]]",
+    "symbolic_struct_source": "[[var total_flour = 45]]\n[[var used_flour = 12]]\n[[var x = total_flour - used_flour]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -100,20 +103,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "total_flour",
-          "used_flour"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"45\"}, {\"name\": \"used_flour\", \"expression\": \"12\"}, {\"name\": \"x\", \"expression\": \"total_flour - used_flour\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"total_flour\", \"used_flour\"]}}",
-    "computed_answer_sympy": "{'total_flour': 45, 'used_flour': 12}",
-    "computed_answer": "{'total_flour': '45', 'used_flour': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"45\"}, {\"name\": \"used_flour\", \"expression\": \"12\"}, {\"name\": \"x\", \"expression\": \"total_flour - used_flour\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "33",
+    "computed_answer": "33",
+    "computed_answer_fraction": "33",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -121,7 +123,7 @@
   },
   {
     "statement": "The price of a notebook plus $2.50 is equal to $6.75. If x represents the price of the notebook, write an equation for this situation and solve it to find the value of x.",
-    "new_symbolic_struct": "[[var added_amount = 2.5]]\n[[var total_cost = 6.75]]\n[[var x = total_cost - added_amount]]\n[[question x = ['added_amount', 'total_cost']]]",
+    "new_symbolic_struct": "[[var added_amount = 2.5]]\n[[var total_cost = 6.75]]\n[[var x = total_cost - added_amount]]\n[[question result = ['x']]]",
     "answer": "4.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -136,6 +138,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-302-0",
+    "original_new_symbolic_struct": "[[var added_amount = 2.5]]\n[[var total_cost = 6.75]]\n[[var x = total_cost - added_amount]]\n[[question x = ['added_amount', 'total_cost']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -143,7 +147,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var added_amount = 2.5]]\n[[var total_cost = 6.75]]\n[[var x = total_cost - added_amount]]\n[[question x = ['added_amount', 'total_cost']]]",
+    "symbolic_struct_source": "[[var added_amount = 2.5]]\n[[var total_cost = 6.75]]\n[[var x = total_cost - added_amount]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -161,28 +165,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "added_amount",
-          "total_cost"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"added_amount\", \"expression\": \"2.5\"}, {\"name\": \"total_cost\", \"expression\": \"6.75\"}, {\"name\": \"x\", \"expression\": \"total_cost - added_amount\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"added_amount\", \"total_cost\"]}}",
-    "computed_answer_sympy": "{'added_amount': 5/2, 'total_cost': 27/4}",
-    "computed_answer": "{'added_amount': '5/2', 'total_cost': '27/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"added_amount\", \"expression\": \"2.5\"}, {\"name\": \"total_cost\", \"expression\": \"6.75\"}, {\"name\": \"x\", \"expression\": \"total_cost - added_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "17/4",
+    "computed_answer": "4.25",
+    "computed_answer_fraction": "17/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A school bought several packs of pencils for a fundraiser. Each pack contains p pencils. The total number of pencils in all packs is q, and there are x packs. If each pack contains 12 pencils (p = 12) and the total number of pencils is 84 (q = 84), write an equation to find the number of packs (x) and solve it.",
-    "new_symbolic_struct": "[[var p = 12]]\n[[var q = 84]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "new_symbolic_struct": "[[var p = 12]]\n[[var q = 84]]\n[[var x = q / p]]\n[[question result = ['x']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -196,6 +199,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-303-0",
+    "original_new_symbolic_struct": "[[var p = 12]]\n[[var q = 84]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -203,7 +208,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p = 12]]\n[[var q = 84]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "symbolic_struct_source": "[[var p = 12]]\n[[var q = 84]]\n[[var x = q / p]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -221,20 +226,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "p",
-          "q"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"12\"}, {\"name\": \"q\", \"expression\": \"84\"}, {\"name\": \"x\", \"expression\": \"q / p\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"p\", \"q\"]}}",
-    "computed_answer_sympy": "{'p': 12, 'q': 84}",
-    "computed_answer": "{'p': '12', 'q': '84'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"12\"}, {\"name\": \"q\", \"expression\": \"84\"}, {\"name\": \"x\", \"expression\": \"q / p\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -242,7 +246,7 @@
   },
   {
     "statement": "A school bake sale raised a total of $45. Each cookie was sold for $3, and there were no other costs involved. Write and solve an equation of the form px = q to find x, the number of cookies sold.",
-    "new_symbolic_struct": "[[var p = 3]]\n[[var q = 45]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "new_symbolic_struct": "[[var p = 3]]\n[[var q = 45]]\n[[var x = q / p]]\n[[question result = ['x']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -257,6 +261,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-304-0",
+    "original_new_symbolic_struct": "[[var p = 3]]\n[[var q = 45]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -264,7 +270,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p = 3]]\n[[var q = 45]]\n[[var x = q / p]]\n[[question x = ['p', 'q']]]",
+    "symbolic_struct_source": "[[var p = 3]]\n[[var q = 45]]\n[[var x = q / p]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -282,20 +288,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "p",
-          "q"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"3\"}, {\"name\": \"q\", \"expression\": \"45\"}, {\"name\": \"x\", \"expression\": \"q / p\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"p\", \"q\"]}}",
-    "computed_answer_sympy": "{'p': 3, 'q': 45}",
-    "computed_answer": "{'p': '3', 'q': '45'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"3\"}, {\"name\": \"q\", \"expression\": \"45\"}, {\"name\": \"x\", \"expression\": \"q / p\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -318,6 +323,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -368,7 +375,7 @@
   },
   {
     "statement": "A school library bought a new bookshelf. The cost of the bookshelf, $x$, plus a shipping fee of $18$ dollars is equal to the total payment of $95$ dollars. Write an equation to represent this situation and solve for $x$. What was the cost of the bookshelf?",
-    "new_symbolic_struct": "[[var shipping_fee = 18]]\n[[var total_payment = 95]]\n[[var x = total_payment - shipping_fee]]\n[[question x = ['shipping_fee', 'total_payment']]]",
+    "new_symbolic_struct": "[[var shipping_fee = 18]]\n[[var total_payment = 95]]\n[[var x = total_payment - shipping_fee]]\n[[question result = ['x']]]",
     "answer": "77",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -382,6 +389,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-306-0",
+    "original_new_symbolic_struct": "[[var shipping_fee = 18]]\n[[var total_payment = 95]]\n[[var x = total_payment - shipping_fee]]\n[[question x = ['shipping_fee', 'total_payment']]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -389,7 +398,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var shipping_fee = 18]]\n[[var total_payment = 95]]\n[[var x = total_payment - shipping_fee]]\n[[question x = ['shipping_fee', 'total_payment']]]",
+    "symbolic_struct_source": "[[var shipping_fee = 18]]\n[[var total_payment = 95]]\n[[var x = total_payment - shipping_fee]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -407,20 +416,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "shipping_fee",
-          "total_payment"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shipping_fee\", \"expression\": \"18\"}, {\"name\": \"total_payment\", \"expression\": \"95\"}, {\"name\": \"x\", \"expression\": \"total_payment - shipping_fee\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"shipping_fee\", \"total_payment\"]}}",
-    "computed_answer_sympy": "{'shipping_fee': 18, 'total_payment': 95}",
-    "computed_answer": "{'shipping_fee': '18', 'total_payment': '95'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shipping_fee\", \"expression\": \"18\"}, {\"name\": \"total_payment\", \"expression\": \"95\"}, {\"name\": \"x\", \"expression\": \"total_payment - shipping_fee\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "77",
+    "computed_answer": "77",
+    "computed_answer_fraction": "77",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -428,7 +436,7 @@
   },
   {
     "statement": "The price of a new video game is $45. If you have saved some money in your allowance jar and need to save an additional amount of $20 to afford the game, how much money did you already have saved? Write an equation where x represents the amount you had saved, solve for x, and state the final amount.",
-    "new_symbolic_struct": "[[var price = 45]]\n[[var needed = 20]]\n[[var total_savings_needed = price]]\n[[var x = total_savings_needed - needed]]",
+    "new_symbolic_struct": "[[var price = 45]]\n[[var needed = 20]]\n[[var total_savings_needed = price]]\n[[var x = total_savings_needed - needed]]\n[[question result = ['x']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -442,6 +450,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-307-0",
+    "original_new_symbolic_struct": "[[var price = 45]]\n[[var needed = 20]]\n[[var total_savings_needed = price]]\n[[var x = total_savings_needed - needed]]",
+    "repair_note": "answer variable set to 'x' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -449,15 +459,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var price = 45]]\n[[var needed = 20]]\n[[var total_savings_needed = price]]\n[[var x = total_savings_needed - needed]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var price = 45]]\n[[var needed = 20]]\n[[var total_savings_needed = price]]\n[[var x = total_savings_needed - needed]]\n[[question result = ['x']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "price",
+          "expression": "45"
+        },
+        {
+          "name": "needed",
+          "expression": "20"
+        },
+        {
+          "name": "total_savings_needed",
+          "expression": "price"
+        },
+        {
+          "name": "x",
+          "expression": "total_savings_needed - needed"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "x"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"price\", \"expression\": \"45\"}, {\"name\": \"needed\", \"expression\": \"20\"}, {\"name\": \"total_savings_needed\", \"expression\": \"price\"}, {\"name\": \"x\", \"expression\": \"total_savings_needed - needed\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -465,7 +501,7 @@
   },
   {
     "statement": "A baker has a total of 24 cups of flour to use for baking bread. She uses 6 cups of flour for the first batch. Let x represent the number of cups of flour she has left. Write an equation that represents this situation and solve it to find the value of x.",
-    "new_symbolic_struct": "[[var total_flour = 24]]\n[[var used_flour = 6]]\n[[var remaining_flour = total_flour - used_flour]]\n[[question remaining_flour = ['total_flour', 'used_flour']]]",
+    "new_symbolic_struct": "[[var total_flour = 24]]\n[[var used_flour = 6]]\n[[var remaining_flour = total_flour - used_flour]]\n[[question result = ['remaining_flour']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -479,6 +515,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-308-0",
+    "original_new_symbolic_struct": "[[var total_flour = 24]]\n[[var used_flour = 6]]\n[[var remaining_flour = total_flour - used_flour]]\n[[question remaining_flour = ['total_flour', 'used_flour']]]",
+    "repair_note": "answer variable set to 'remaining_flour' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -486,7 +524,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_flour = 24]]\n[[var used_flour = 6]]\n[[var remaining_flour = total_flour - used_flour]]\n[[question remaining_flour = ['total_flour', 'used_flour']]]",
+    "symbolic_struct_source": "[[var total_flour = 24]]\n[[var used_flour = 6]]\n[[var remaining_flour = total_flour - used_flour]]\n[[question result = ['remaining_flour']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -504,20 +542,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_flour",
+        "target": "result",
         "depends_on": [
-          "total_flour",
-          "used_flour"
+          "remaining_flour"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"24\"}, {\"name\": \"used_flour\", \"expression\": \"6\"}, {\"name\": \"remaining_flour\", \"expression\": \"total_flour - used_flour\"}], \"equations\": [], \"question\": {\"target\": \"remaining_flour\", \"depends_on\": [\"total_flour\", \"used_flour\"]}}",
-    "computed_answer_sympy": "{'total_flour': 24, 'used_flour': 6}",
-    "computed_answer": "{'total_flour': '24', 'used_flour': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"24\"}, {\"name\": \"used_flour\", \"expression\": \"6\"}, {\"name\": \"remaining_flour\", \"expression\": \"total_flour - used_flour\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_flour\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -525,7 +562,7 @@
   },
   {
     "statement": "A library has a collection of books that it wants to donate. They have packed 45 boxes of books so far. After packing these boxes, they still need to pack 12 more boxes to reach their total goal. Write an equation to represent the total number of boxes they plan to pack, and then solve it to find the total number of boxes.",
-    "new_symbolic_struct": "[[var packed = 45]]\n[[var remaining = 12]]\n[[var total_boxes = packed + remaining]]\n[[question total_boxes = ['packed', 'remaining']]]",
+    "new_symbolic_struct": "[[var packed = 45]]\n[[var remaining = 12]]\n[[var total_boxes = packed + remaining]]\n[[question result = ['total_boxes']]]",
     "answer": "57",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -539,6 +576,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-309-0",
+    "original_new_symbolic_struct": "[[var packed = 45]]\n[[var remaining = 12]]\n[[var total_boxes = packed + remaining]]\n[[question total_boxes = ['packed', 'remaining']]]",
+    "repair_note": "answer variable set to 'total_boxes' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -546,7 +585,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var packed = 45]]\n[[var remaining = 12]]\n[[var total_boxes = packed + remaining]]\n[[question total_boxes = ['packed', 'remaining']]]",
+    "symbolic_struct_source": "[[var packed = 45]]\n[[var remaining = 12]]\n[[var total_boxes = packed + remaining]]\n[[question result = ['total_boxes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -564,20 +603,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_boxes",
+        "target": "result",
         "depends_on": [
-          "packed",
-          "remaining"
+          "total_boxes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"packed\", \"expression\": \"45\"}, {\"name\": \"remaining\", \"expression\": \"12\"}, {\"name\": \"total_boxes\", \"expression\": \"packed + remaining\"}], \"equations\": [], \"question\": {\"target\": \"total_boxes\", \"depends_on\": [\"packed\", \"remaining\"]}}",
-    "computed_answer_sympy": "{'packed': 45, 'remaining': 12}",
-    "computed_answer": "{'packed': '45', 'remaining': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"packed\", \"expression\": \"45\"}, {\"name\": \"remaining\", \"expression\": \"12\"}, {\"name\": \"total_boxes\", \"expression\": \"packed + remaining\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_boxes\"]}}",
+    "computed_answer_sympy": "57",
+    "computed_answer": "57",
+    "computed_answer_fraction": "57",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -585,7 +623,7 @@
   },
   {
     "statement": "A school collected $45$ dollars in donations. They already had $18$ dollars in their donation jar. How much more money, represented by x, did they need to collect to reach a total of $45$ dollars? Write and solve the equation x + 18 = 45 to find the value of x.",
-    "new_symbolic_struct": "[[var initial_amount = 18]]\n[[var target_total = 45]]\n[[var x_needed = target_total - initial_amount]]\n[[question x_needed = ['target_total', 'initial_amount']]]",
+    "new_symbolic_struct": "[[var initial_amount = 18]]\n[[var target_total = 45]]\n[[var x_needed = target_total - initial_amount]]\n[[question result = ['x_needed']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -599,6 +637,8 @@
     "standard": "6.EE.B.7",
     "tag": "socratic original problem",
     "id": "6.EE.B.7-310-0",
+    "original_new_symbolic_struct": "[[var initial_amount = 18]]\n[[var target_total = 45]]\n[[var x_needed = target_total - initial_amount]]\n[[question x_needed = ['target_total', 'initial_amount']]]",
+    "repair_note": "answer variable set to 'x_needed' (source format: directive)",
     "standard_full": "6.EE.B.7",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -606,7 +646,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 18]]\n[[var target_total = 45]]\n[[var x_needed = target_total - initial_amount]]\n[[question x_needed = ['target_total', 'initial_amount']]]",
+    "symbolic_struct_source": "[[var initial_amount = 18]]\n[[var target_total = 45]]\n[[var x_needed = target_total - initial_amount]]\n[[question result = ['x_needed']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -624,20 +664,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "x_needed",
+        "target": "result",
         "depends_on": [
-          "target_total",
-          "initial_amount"
+          "x_needed"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"18\"}, {\"name\": \"target_total\", \"expression\": \"45\"}, {\"name\": \"x_needed\", \"expression\": \"target_total - initial_amount\"}], \"equations\": [], \"question\": {\"target\": \"x_needed\", \"depends_on\": [\"target_total\", \"initial_amount\"]}}",
-    "computed_answer_sympy": "{'target_total': 45, 'initial_amount': 18}",
-    "computed_answer": "{'target_total': '45', 'initial_amount': '18'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"18\"}, {\"name\": \"target_total\", \"expression\": \"45\"}, {\"name\": \"x_needed\", \"expression\": \"target_total - initial_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x_needed\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

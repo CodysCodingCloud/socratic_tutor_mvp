@@ -47,11 +47,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Count the apples in the rectangular array shown below: There are 3 rows of apples, and each row has 4 apples. How many apples are there in total?\n\nApples:\nRow 1: [O][O][O][O]\nRow 2: [O][O][O][O]\nRow 3: [O][O][O][O]",
-    "new_symbolic_struct": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var total_apples = row_count * col_count]]\n[[question total_apples = ['row_count', 'col_count']]]",
+    "new_symbolic_struct": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var total_apples = row_count * col_count]]\n[[question result = ['total_apples']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -71,7 +73,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var total_apples = row_count * col_count]]\n[[question total_apples = ['row_count', 'col_count']]]",
+    "symbolic_struct_source": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var total_apples = row_count * col_count]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -89,28 +91,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "row_count",
-          "col_count"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"row_count\", \"expression\": \"3\"}, {\"name\": \"col_count\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"row_count * col_count\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"row_count\", \"col_count\"]}}",
-    "computed_answer_sympy": "{'row_count': 3, 'col_count': 4}",
-    "computed_answer": "{'row_count': '3', 'col_count': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"row_count\", \"expression\": \"3\"}, {\"name\": \"col_count\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"row_count * col_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var total_apples = row_count * col_count]]\n[[question total_apples = ['row_count', 'col_count']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   },
   {
     "statement": "There are 8 red apples and 7 green apples in a basket. How many apples are there in total?",
-    "new_symbolic_struct": "[[var red_apples = 8]]\n[[var green_apples = 7]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "new_symbolic_struct": "[[var red_apples = 8]]\n[[var green_apples = 7]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -130,7 +133,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_apples = 8]]\n[[var green_apples = 7]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "symbolic_struct_source": "[[var red_apples = 8]]\n[[var green_apples = 7]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -148,24 +151,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "red_apples",
-          "green_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"8\"}, {\"name\": \"green_apples\", \"expression\": \"7\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
-    "computed_answer_sympy": "{'red_apples': 8, 'green_apples': 7}",
-    "computed_answer": "{'red_apples': '8', 'green_apples': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"8\"}, {\"name\": \"green_apples\", \"expression\": \"7\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var red_apples = 8]]\n[[var green_apples = 7]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   },
   {
     "statement": "Count the apples in the basket shown below. There are 3 rows of apples with 4 apples in each row. How many apples are there in total?\n[[var rows = 3]]\n[[var cols = 4]]\n[[var total_apples = rows * cols]]\n[[question total_apples = ['rows', 'cols']]]",
@@ -202,11 +206,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "There are 7 apples in a line on the table. There are also 6 oranges in a line next to the apples. How many fruits are there in total?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"oranges\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"total_fruits\",\n      \"expression\": \"apples + oranges\"\n    }\n  ],\n  \"question_target\": \"total_fruits\",\n  \"dependencies\": [\"apples\", \"oranges\"]\n}",
+    "new_symbolic_struct": "[[var apples = 7]]\n[[var oranges = 6]]\n[[var total_fruits = apples + oranges]]\n[[var question_target = total_fruits]]\n[[question result = ['question_target']]]",
     "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -226,23 +232,51 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"oranges\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"total_fruits\",\n      \"expression\": \"apples + oranges\"\n    }\n  ],\n  \"question_target\": \"total_fruits\",\n  \"dependencies\": [\"apples\", \"oranges\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"apples\",\\n      \"expression\": \"7\"\\n    },\\n    {\\n      \"name\": \"oranges\",\\n      \"expression\": \"6\"\\n    },\\n    {\\n      \"name\": \"total_fruits\",\\n      \"expression\": \"apples + oranges\"\\n    }\\n  ],\\n  \"question_target\": \"total_fruits\",\\n  \"dependencies\": [\"apples\", \"oranges\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var apples = 7]]\n[[var oranges = 6]]\n[[var total_fruits = apples + oranges]]\n[[var question_target = total_fruits]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "apples",
+          "expression": "7"
+        },
+        {
+          "name": "oranges",
+          "expression": "6"
+        },
+        {
+          "name": "total_fruits",
+          "expression": "apples + oranges"
+        },
+        {
+          "name": "question_target",
+          "expression": "total_fruits"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"apples\", \"expression\": \"7\"}, {\"name\": \"oranges\", \"expression\": \"6\"}, {\"name\": \"total_fruits\", \"expression\": \"apples + oranges\"}, {\"name\": \"question_target\", \"expression\": \"total_fruits\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"apples\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"oranges\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"total_fruits\",\n      \"expression\": \"apples + oranges\"\n    }\n  ],\n  \"question_target\": \"total_fruits\",\n  \"dependencies\": [\"apples\", \"oranges\"]\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)"
   },
   {
     "statement": "Sarah has a collection of red buttons arranged in a rectangular array with 3 rows and 4 columns. Count all the buttons to find out how many there are in total.",
-    "new_symbolic_struct": "[[var rows = 3]][[var cols = 4]][[var total_buttons = rows * cols]][[question total_buttons = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_buttons = rows * cols]]\n[[question result = ['total_buttons']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -262,7 +296,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]][[var cols = 4]][[var total_buttons = rows * cols]][[question total_buttons = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total_buttons = rows * cols]]\n[[question result = ['total_buttons']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -280,24 +314,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_buttons",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total_buttons"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_buttons\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total_buttons\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total_buttons\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_buttons\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var rows = 3]][[var cols = 4]][[var total_buttons = rows * cols]][[question total_buttons = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total_buttons' (source format: directive)"
   },
   {
     "statement": "Count the number of stars in the circle below: \n* * * * * * * *\nHow many stars are there? Count them carefully.",
@@ -333,11 +368,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Count the apples in the picture. There are three rows of apples, with four apples in each row. How many apples are there in total?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"row_count\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"col_count\",\n      \"value\": 4\n    }\n  ],\n  \"question_expr\": \"row_count * col_count\"\n}",
+    "new_symbolic_struct": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var question_expr = row_count * col_count]]\n[[question result = ['question_expr']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -359,23 +396,47 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"row_count\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"col_count\",\n      \"value\": 4\n    }\n  ],\n  \"question_expr\": \"row_count * col_count\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"row_count\",\\n      \"value\": 3\\n    },\\n    {\\n      \"name\": \"col_count\",\\n      \"value\": 4\\n    }\\n  ],\\n  \"question_expr\": \"row_count * col_count\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var row_count = 3]]\n[[var col_count = 4]]\n[[var question_expr = row_count * col_count]]\n[[question result = ['question_expr']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "row_count",
+          "expression": "3"
+        },
+        {
+          "name": "col_count",
+          "expression": "4"
+        },
+        {
+          "name": "question_expr",
+          "expression": "row_count * col_count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_expr"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"row_count\", \"expression\": \"3\"}, {\"name\": \"col_count\", \"expression\": \"4\"}, {\"name\": \"question_expr\", \"expression\": \"row_count * col_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_expr\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"row_count\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"col_count\",\n      \"value\": 4\n    }\n  ],\n  \"question_expr\": \"row_count * col_count\"\n}",
+    "repair_note": "answer variable set to 'question_expr' (source format: json)"
   },
   {
     "statement": "Count the apples in the picture. There are 3 rows of apples, with 4 apples in each row. How many apples are there in total?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"row_count\", \"value\": 3},\n    {\"name\": \"apples_per_row\", \"value\": 4}\n  ],\n  \"question\": {\n    \"target\": [\"row_count\", \"apples_per_row\"],\n    \"expression\": \"row_count * apples_per_row\"\n  }\n}",
+    "new_symbolic_struct": "[[var row_count = 3]]\n[[var apples_per_row = 4]]\n[[var answer_value = row_count * apples_per_row]]\n[[question result = ['answer_value']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -395,23 +456,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"row_count\", \"value\": 3},\n    {\"name\": \"apples_per_row\", \"value\": 4}\n  ],\n  \"question\": {\n    \"target\": [\"row_count\", \"apples_per_row\"],\n    \"expression\": \"row_count * apples_per_row\"\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"row_count\", \"value\": 3},\\n    {\"name\": \"apples_per_row\", \"value\": 4}\\n  ],\\n  \"question\": {\\n    \"target\": [\"row_count\", \"apples_per_row\"],\\n    \"expression\": \"row_count * apples_per_row\"\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var row_count = 3]]\n[[var apples_per_row = 4]]\n[[var answer_value = row_count * apples_per_row]]\n[[question result = ['answer_value']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "row_count",
+          "expression": "3"
+        },
+        {
+          "name": "apples_per_row",
+          "expression": "4"
+        },
+        {
+          "name": "answer_value",
+          "expression": "row_count * apples_per_row"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "answer_value"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"row_count\", \"expression\": \"3\"}, {\"name\": \"apples_per_row\", \"expression\": \"4\"}, {\"name\": \"answer_value\", \"expression\": \"row_count * apples_per_row\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer_value\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"row_count\", \"value\": 3},\n    {\"name\": \"apples_per_row\", \"value\": 4}\n  ],\n  \"question\": {\n    \"target\": [\"row_count\", \"apples_per_row\"],\n    \"expression\": \"row_count * apples_per_row\"\n  }\n}",
+    "repair_note": "answer variable set to 'answer_value' (question target; source format: json)"
   },
   {
     "statement": "There are 7 red apples and 5 green apples in a basket. Count all the apples to find out how many there are in total.",
-    "new_symbolic_struct": "[[var red_apples = 7]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "new_symbolic_struct": "[[var red_apples = 7]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -432,7 +517,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_apples = 7]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "symbolic_struct_source": "[[var red_apples = 7]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -450,24 +535,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "red_apples",
-          "green_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"7\"}, {\"name\": \"green_apples\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"red_apples\", \"green_apples\"]}}",
-    "computed_answer_sympy": "{'red_apples': 7, 'green_apples': 5}",
-    "computed_answer": "{'red_apples': '7', 'green_apples': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_apples\", \"expression\": \"7\"}, {\"name\": \"green_apples\", \"expression\": \"5\"}, {\"name\": \"total_apples\", \"expression\": \"red_apples + green_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var red_apples = 7]]\n[[var green_apples = 5]]\n[[var total_apples = red_apples + green_apples]]\n[[question total_apples = ['red_apples', 'green_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   },
   {
     "statement": "There are 12 apples in a row on the table. Count the apples to find out how many there are.",
@@ -517,6 +603,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

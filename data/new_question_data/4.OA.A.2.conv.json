@@ -1,7 +1,7 @@
 [
   {
     "statement": "Mia has 5 bags of marbles. Each bag contains 8 marbles. How many marbles does Mia have in total? Represent your problem with an equation using a symbol (n) for the unknown number.",
-    "new_symbolic_struct": "[[var bags = 5]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "new_symbolic_struct": "[[var bags = 5]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question result = ['total']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-300-0",
+    "original_new_symbolic_struct": "[[var bags = 5]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bags = 5]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "symbolic_struct_source": "[[var bags = 5]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "bags",
-          "per_bag"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"5\"}, {\"name\": \"per_bag\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"bags * per_bag\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"bags\", \"per_bag\"]}}",
-    "computed_answer_sympy": "{'bags': 5, 'per_bag': 8}",
-    "computed_answer": "{'bags': '5', 'per_bag': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"5\"}, {\"name\": \"per_bag\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"bags * per_bag\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "Sarah has 3 boxes of pencils. Each box contains 8 pencils. She wants to share these pencils equally among her friends so that each friend gets a whole number of pencils, and she wants to give as many friends as possible without having any pencils left over. If Sarah gives one box's worth of pencils to each friend (meaning the number of pencils per friend must be a multiple of 8), how many friends can she share with?\n\nWait, let's re-read the standard. It involves multiplicative comparison. Let's create a problem about comparing quantities using multiplication.\n\nSarah has 4 times as many stickers as her brother. Her brother has 5 stickers. How many more stickers does Sarah have than her brother?",
-    "new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question difference = ['brother_stickers', 'multiplier']]]",
+    "new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question result = ['difference']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -75,6 +76,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-301-0",
+    "original_new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question difference = ['brother_stickers', 'multiplier']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -82,7 +85,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question difference = ['brother_stickers', 'multiplier']]]",
+    "symbolic_struct_source": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -104,20 +107,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "brother_stickers",
-          "multiplier"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"brother_stickers\", \"expression\": \"5\"}, {\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"sarah_stickers\", \"expression\": \"brother_stickers * multiplier\"}, {\"name\": \"difference\", \"expression\": \"sarah_stickers - brother_stickers\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"brother_stickers\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'brother_stickers': 5, 'multiplier': 4}",
-    "computed_answer": "{'brother_stickers': '5', 'multiplier': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"brother_stickers\", \"expression\": \"5\"}, {\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"sarah_stickers\", \"expression\": \"brother_stickers * multiplier\"}, {\"name\": \"difference\", \"expression\": \"sarah_stickers - brother_stickers\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -125,7 +127,7 @@
   },
   {
     "statement": "A school library has 4 shelves of fiction books. Each shelf holds 12 books. How many fiction books are there in total?",
-    "new_symbolic_struct": "[[var shelf_count = 4]]\n[[var books_per_shelf = 12]]\n[[var total_books = shelf_count * books_per_shelf]]\n[[question total_books = ['shelf_count', 'books_per_shelf']]]",
+    "new_symbolic_struct": "[[var shelf_count = 4]]\n[[var books_per_shelf = 12]]\n[[var total_books = shelf_count * books_per_shelf]]\n[[question result = ['total_books']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -142,6 +144,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-302-0",
+    "original_new_symbolic_struct": "[[var shelf_count = 4]]\n[[var books_per_shelf = 12]]\n[[var total_books = shelf_count * books_per_shelf]]\n[[question total_books = ['shelf_count', 'books_per_shelf']]]",
+    "repair_note": "answer variable set to 'total_books' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -149,7 +153,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var shelf_count = 4]]\n[[var books_per_shelf = 12]]\n[[var total_books = shelf_count * books_per_shelf]]\n[[question total_books = ['shelf_count', 'books_per_shelf']]]",
+    "symbolic_struct_source": "[[var shelf_count = 4]]\n[[var books_per_shelf = 12]]\n[[var total_books = shelf_count * books_per_shelf]]\n[[question result = ['total_books']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -167,20 +171,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_books",
+        "target": "result",
         "depends_on": [
-          "shelf_count",
-          "books_per_shelf"
+          "total_books"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shelf_count\", \"expression\": \"4\"}, {\"name\": \"books_per_shelf\", \"expression\": \"12\"}, {\"name\": \"total_books\", \"expression\": \"shelf_count * books_per_shelf\"}], \"equations\": [], \"question\": {\"target\": \"total_books\", \"depends_on\": [\"shelf_count\", \"books_per_shelf\"]}}",
-    "computed_answer_sympy": "{'shelf_count': 4, 'books_per_shelf': 12}",
-    "computed_answer": "{'shelf_count': '4', 'books_per_shelf': '12'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shelf_count\", \"expression\": \"4\"}, {\"name\": \"books_per_shelf\", \"expression\": \"12\"}, {\"name\": \"total_books\", \"expression\": \"shelf_count * books_per_shelf\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_books\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -188,7 +191,7 @@
   },
   {
     "statement": "Sarah has 3 bags of marbles. Each bag contains 8 marbles. How many marbles does Sarah have in total?",
-    "new_symbolic_struct": "[[var bags = 3]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "new_symbolic_struct": "[[var bags = 3]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question result = ['total']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -201,6 +204,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-303-0",
+    "original_new_symbolic_struct": "[[var bags = 3]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -208,7 +213,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bags = 3]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question total = ['bags', 'per_bag']]]",
+    "symbolic_struct_source": "[[var bags = 3]]\n[[var per_bag = 8]]\n[[var total = bags * per_bag]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -226,20 +231,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "bags",
-          "per_bag"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"3\"}, {\"name\": \"per_bag\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"bags * per_bag\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"bags\", \"per_bag\"]}}",
-    "computed_answer_sympy": "{'bags': 3, 'per_bag': 8}",
-    "computed_answer": "{'bags': '3', 'per_bag': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"3\"}, {\"name\": \"per_bag\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"bags * per_bag\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -260,6 +264,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-304-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -283,7 +289,7 @@
   },
   {
     "statement": "Sarah has 6 boxes of crayons. Each box contains 8 crayons. How many total crayons does Sarah have? Represent the problem using an equation with a symbol for the unknown number.",
-    "new_symbolic_struct": "[[var boxes = 6]]\n[[var per_box = 8]]\n[[var total = boxes * per_box]]\n[[question total = ['boxes', 'per_box']]]",
+    "new_symbolic_struct": "[[var boxes = 6]]\n[[var per_box = 8]]\n[[var total = boxes * per_box]]\n[[question result = ['total']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -297,6 +303,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-305-0",
+    "original_new_symbolic_struct": "[[var boxes = 6]]\n[[var per_box = 8]]\n[[var total = boxes * per_box]]\n[[question total = ['boxes', 'per_box']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -304,7 +312,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var boxes = 6]]\n[[var per_box = 8]]\n[[var total = boxes * per_box]]\n[[question total = ['boxes', 'per_box']]]",
+    "symbolic_struct_source": "[[var boxes = 6]]\n[[var per_box = 8]]\n[[var total = boxes * per_box]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -322,20 +330,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "boxes",
-          "per_box"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"6\"}, {\"name\": \"per_box\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"boxes * per_box\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"boxes\", \"per_box\"]}}",
-    "computed_answer_sympy": "{'boxes': 6, 'per_box': 8}",
-    "computed_answer": "{'boxes': '6', 'per_box': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"6\"}, {\"name\": \"per_box\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"boxes * per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -343,7 +350,7 @@
   },
   {
     "statement": "Sarah has 3 boxes of crayons. Each box contains 8 crayons. How many crayons does Sarah have in total? Let c represent the total number of crayons.",
-    "new_symbolic_struct": "{\n    \"vars\": [\n      {\"name\": \"boxes\", \"value\": 3},\n      {\"name\": \"per_box\", \"value\": 8},\n      {\"name\": \"c\", \"value\": \"boxes * per_box\"}\n    ],\n    \"question\": \"c = ['boxes', 'per_box']\"\n}",
+    "new_symbolic_struct": "[[var boxes = 3]]\n[[var per_box = 8]]\n[[var c = boxes * per_box]]\n[[question result = ['c']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -357,6 +364,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-306-0",
+    "original_new_symbolic_struct": "{\n    \"vars\": [\n      {\"name\": \"boxes\", \"value\": 3},\n      {\"name\": \"per_box\", \"value\": 8},\n      {\"name\": \"c\", \"value\": \"boxes * per_box\"}\n    ],\n    \"question\": \"c = ['boxes', 'per_box']\"\n}",
+    "repair_note": "answer variable set to 'c' (source format: json)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -364,15 +373,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n    \"vars\": [\n      {\"name\": \"boxes\", \"value\": 3},\n      {\"name\": \"per_box\", \"value\": 8},\n      {\"name\": \"c\", \"value\": \"boxes * per_box\"}\n    ],\n    \"question\": \"c = ['boxes', 'per_box']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n    \"vars\": [\\n      {\"name\": \"boxes\", \"value\": 3},\\n      {\"name\": \"per_box\", \"value\": 8},\\n      {\"name\": \"c\", \"value\": \"boxes * per_box\"}\\n    ],\\n    \"question\": \"c = [\\'boxes\\', \\'per_box\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var boxes = 3]]\n[[var per_box = 8]]\n[[var c = boxes * per_box]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "boxes",
+          "expression": "3"
+        },
+        {
+          "name": "per_box",
+          "expression": "8"
+        },
+        {
+          "name": "c",
+          "expression": "boxes * per_box"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"3\"}, {\"name\": \"per_box\", \"expression\": \"8\"}, {\"name\": \"c\", \"expression\": \"boxes * per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -393,6 +424,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -460,6 +493,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -532,6 +567,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -555,7 +592,7 @@
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. If she wants to divide these marbles into smaller groups where each group has exactly 4 marbles, how many total groups can she make?",
-    "new_symbolic_struct": "[[var bags = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags * marbles_per_bag]]\n[[var marbles_per_group = 4]]\n[[var groups = total_marbles / marbles_per_group]]\n[[question groups = ['total_marbles', 'marbles_per_group']]]",
+    "new_symbolic_struct": "[[var bags = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags * marbles_per_bag]]\n[[var marbles_per_group = 4]]\n[[var groups = total_marbles / marbles_per_group]]\n[[question result = ['groups']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -568,6 +605,8 @@
     "standard": "4.OA.A.2",
     "tag": "socratic original problem",
     "id": "4.OA.A.2-310-0",
+    "original_new_symbolic_struct": "[[var bags = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags * marbles_per_bag]]\n[[var marbles_per_group = 4]]\n[[var groups = total_marbles / marbles_per_group]]\n[[question groups = ['total_marbles', 'marbles_per_group']]]",
+    "repair_note": "answer variable set to 'groups' (source format: directive)",
     "standard_full": "4.OA.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -575,7 +614,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bags = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags * marbles_per_bag]]\n[[var marbles_per_group = 4]]\n[[var groups = total_marbles / marbles_per_group]]\n[[question groups = ['total_marbles', 'marbles_per_group']]]",
+    "symbolic_struct_source": "[[var bags = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags * marbles_per_bag]]\n[[var marbles_per_group = 4]]\n[[var groups = total_marbles / marbles_per_group]]\n[[question result = ['groups']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -601,20 +640,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "groups",
+        "target": "result",
         "depends_on": [
-          "total_marbles",
-          "marbles_per_group"
+          "groups"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"5\"}, {\"name\": \"marbles_per_bag\", \"expression\": \"12\"}, {\"name\": \"total_marbles\", \"expression\": \"bags * marbles_per_bag\"}, {\"name\": \"marbles_per_group\", \"expression\": \"4\"}, {\"name\": \"groups\", \"expression\": \"total_marbles / marbles_per_group\"}], \"equations\": [], \"question\": {\"target\": \"groups\", \"depends_on\": [\"total_marbles\", \"marbles_per_group\"]}}",
-    "computed_answer_sympy": "{'total_marbles': 60, 'marbles_per_group': 4}",
-    "computed_answer": "{'total_marbles': '60', 'marbles_per_group': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"5\"}, {\"name\": \"marbles_per_bag\", \"expression\": \"12\"}, {\"name\": \"total_marbles\", \"expression\": \"bags * marbles_per_bag\"}, {\"name\": \"marbles_per_group\", \"expression\": \"4\"}, {\"name\": \"groups\", \"expression\": \"total_marbles / marbles_per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"groups\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

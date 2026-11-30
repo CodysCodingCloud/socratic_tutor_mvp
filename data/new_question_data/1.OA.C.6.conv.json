@@ -1,7 +1,7 @@
 [
   {
     "statement": "Solve for x: If you have 15 marbles and give away 7, then add 4 more, how many do you have left? Represent this as an equation where x is the final amount.",
-    "new_symbolic_struct": "[[var start = 15]]\n[[var give_away = 7]]\n[[var add_back = 4]]\n[[var step1 = start - give_away]]\n[[var answer = step1 + add_back]]\n[[question answer = ['start', 'give_away', 'add_back']]]",
+    "new_symbolic_struct": "[[var start = 15]]\n[[var give_away = 7]]\n[[var add_back = 4]]\n[[var step1 = start - give_away]]\n[[var answer = step1 + add_back]]\n[[question result = ['answer']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-300-0",
+    "original_new_symbolic_struct": "[[var start = 15]]\n[[var give_away = 7]]\n[[var add_back = 4]]\n[[var step1 = start - give_away]]\n[[var answer = step1 + add_back]]\n[[question answer = ['start', 'give_away', 'add_back']]]",
+    "repair_note": "answer variable set to 'answer' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 15]]\n[[var give_away = 7]]\n[[var add_back = 4]]\n[[var step1 = start - give_away]]\n[[var answer = step1 + add_back]]\n[[question answer = ['start', 'give_away', 'add_back']]]",
+    "symbolic_struct_source": "[[var start = 15]]\n[[var give_away = 7]]\n[[var add_back = 4]]\n[[var step1 = start - give_away]]\n[[var answer = step1 + add_back]]\n[[question result = ['answer']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -48,21 +50,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "start",
-          "give_away",
-          "add_back"
+          "answer"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"15\"}, {\"name\": \"give_away\", \"expression\": \"7\"}, {\"name\": \"add_back\", \"expression\": \"4\"}, {\"name\": \"step1\", \"expression\": \"start - give_away\"}, {\"name\": \"answer\", \"expression\": \"step1 + add_back\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"start\", \"give_away\", \"add_back\"]}}",
-    "computed_answer_sympy": "{'start': 15, 'give_away': 7, 'add_back': 4}",
-    "computed_answer": "{'start': '15', 'give_away': '7', 'add_back': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"15\"}, {\"name\": \"give_away\", \"expression\": \"7\"}, {\"name\": \"add_back\", \"expression\": \"4\"}, {\"name\": \"step1\", \"expression\": \"start - give_away\"}, {\"name\": \"answer\", \"expression\": \"step1 + add_back\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"answer\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -70,7 +70,7 @@
   },
   {
     "statement": "Sara has 12 red buttons and 5 blue buttons. She puts all of them together in a pile. How many buttons are there in total?",
-    "new_symbolic_struct": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "new_symbolic_struct": "[[var red = 12]]\n[[var blue = 5]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -83,6 +83,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-301-0",
+    "original_new_symbolic_struct": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -90,7 +92,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "symbolic_struct_source": "[[var red = 12]]\n[[var blue = 5]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -108,20 +110,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"12\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"red\", \"blue\"]}}",
-    "computed_answer_sympy": "{'red': 12, 'blue': 5}",
-    "computed_answer": "{'red': '12', 'blue': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"12\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -129,7 +130,7 @@
   },
   {
     "statement": "Sara has 12 apples in a basket. She eats 5 of them. How many apples are left in the basket?",
-    "new_symbolic_struct": "[[var initial_apples = 12]]\n[[var eaten_apples = 5]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question remaining_apples = ['initial_apples', 'eaten_apples']]]",
+    "new_symbolic_struct": "[[var initial_apples = 12]]\n[[var eaten_apples = 5]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question result = ['remaining_apples']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -143,6 +144,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-302-0",
+    "original_new_symbolic_struct": "[[var initial_apples = 12]]\n[[var eaten_apples = 5]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question remaining_apples = ['initial_apples', 'eaten_apples']]]",
+    "repair_note": "answer variable set to 'remaining_apples' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -150,7 +153,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_apples = 12]]\n[[var eaten_apples = 5]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question remaining_apples = ['initial_apples', 'eaten_apples']]]",
+    "symbolic_struct_source": "[[var initial_apples = 12]]\n[[var eaten_apples = 5]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question result = ['remaining_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -168,20 +171,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "remaining_apples",
+        "target": "result",
         "depends_on": [
-          "initial_apples",
-          "eaten_apples"
+          "remaining_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"12\"}, {\"name\": \"eaten_apples\", \"expression\": \"5\"}, {\"name\": \"remaining_apples\", \"expression\": \"initial_apples - eaten_apples\"}], \"equations\": [], \"question\": {\"target\": \"remaining_apples\", \"depends_on\": [\"initial_apples\", \"eaten_apples\"]}}",
-    "computed_answer_sympy": "{'initial_apples': 12, 'eaten_apples': 5}",
-    "computed_answer": "{'initial_apples': '12', 'eaten_apples': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"12\"}, {\"name\": \"eaten_apples\", \"expression\": \"5\"}, {\"name\": \"remaining_apples\", \"expression\": \"initial_apples - eaten_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_apples\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -189,7 +191,7 @@
   },
   {
     "statement": "Sara has 12 red stickers and she gives 5 of them to her friend. How many red stickers does Sara have left?",
-    "new_symbolic_struct": "[[var red_stickers_initial = 12]]\n[[var red_stickers_given = 5]]\n[[var red_stickers_left = red_stickers_initial - red_stickers_given]]\n[[question red_stickers_left = ['red_stickers_initial', 'red_stickers_given']]]",
+    "new_symbolic_struct": "[[var red_stickers_initial = 12]]\n[[var red_stickers_given = 5]]\n[[var red_stickers_left = red_stickers_initial - red_stickers_given]]\n[[question result = ['red_stickers_left']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -203,6 +205,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-303-0",
+    "original_new_symbolic_struct": "[[var red_stickers_initial = 12]]\n[[var red_stickers_given = 5]]\n[[var red_stickers_left = red_stickers_initial - red_stickers_given]]\n[[question red_stickers_left = ['red_stickers_initial', 'red_stickers_given']]]",
+    "repair_note": "answer variable set to 'red_stickers_left' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -210,7 +214,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_stickers_initial = 12]]\n[[var red_stickers_given = 5]]\n[[var red_stickers_left = red_stickers_initial - red_stickers_given]]\n[[question red_stickers_left = ['red_stickers_initial', 'red_stickers_given']]]",
+    "symbolic_struct_source": "[[var red_stickers_initial = 12]]\n[[var red_stickers_given = 5]]\n[[var red_stickers_left = red_stickers_initial - red_stickers_given]]\n[[question result = ['red_stickers_left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -228,20 +232,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "red_stickers_left",
+        "target": "result",
         "depends_on": [
-          "red_stickers_initial",
-          "red_stickers_given"
+          "red_stickers_left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_stickers_initial\", \"expression\": \"12\"}, {\"name\": \"red_stickers_given\", \"expression\": \"5\"}, {\"name\": \"red_stickers_left\", \"expression\": \"red_stickers_initial - red_stickers_given\"}], \"equations\": [], \"question\": {\"target\": \"red_stickers_left\", \"depends_on\": [\"red_stickers_initial\", \"red_stickers_given\"]}}",
-    "computed_answer_sympy": "{'red_stickers_initial': 12, 'red_stickers_given': 5}",
-    "computed_answer": "{'red_stickers_initial': '12', 'red_stickers_given': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_stickers_initial\", \"expression\": \"12\"}, {\"name\": \"red_stickers_given\", \"expression\": \"5\"}, {\"name\": \"red_stickers_left\", \"expression\": \"red_stickers_initial - red_stickers_given\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"red_stickers_left\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -249,7 +252,7 @@
   },
   {
     "statement": "Solve for x: If you have 9 apples and your friend gives you 4 more, how many apples do you have in total? Let x represent the total number of apples.",
-    "new_symbolic_struct": "[[var initial_apples = 9]]\n[[var added_apples = 4]]\n[[var total_apples = initial_apples + added_apples]]\n[[question total_apples = ['initial_apples', 'added_apples']]]",
+    "new_symbolic_struct": "[[var initial_apples = 9]]\n[[var added_apples = 4]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
     "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -262,6 +265,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-304-0",
+    "original_new_symbolic_struct": "[[var initial_apples = 9]]\n[[var added_apples = 4]]\n[[var total_apples = initial_apples + added_apples]]\n[[question total_apples = ['initial_apples', 'added_apples']]]",
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -269,7 +274,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_apples = 9]]\n[[var added_apples = 4]]\n[[var total_apples = initial_apples + added_apples]]\n[[question total_apples = ['initial_apples', 'added_apples']]]",
+    "symbolic_struct_source": "[[var initial_apples = 9]]\n[[var added_apples = 4]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -287,20 +292,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_apples",
+        "target": "result",
         "depends_on": [
-          "initial_apples",
-          "added_apples"
+          "total_apples"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"9\"}, {\"name\": \"added_apples\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"initial_apples + added_apples\"}], \"equations\": [], \"question\": {\"target\": \"total_apples\", \"depends_on\": [\"initial_apples\", \"added_apples\"]}}",
-    "computed_answer_sympy": "{'initial_apples': 9, 'added_apples': 4}",
-    "computed_answer": "{'initial_apples': '9', 'added_apples': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"9\"}, {\"name\": \"added_apples\", \"expression\": \"4\"}, {\"name\": \"total_apples\", \"expression\": \"initial_apples + added_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -308,7 +312,7 @@
   },
   {
     "statement": "Sara has 8 red marbles and 7 blue marbles. If she puts all her marbles into one big bag, how many marbles are in the bag in total?",
-    "new_symbolic_struct": "[[var red = 8]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[question total = ['red', 'blue']]]",
+    "new_symbolic_struct": "[[var red = 8]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -321,6 +325,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-305-0",
+    "original_new_symbolic_struct": "[[var red = 8]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[question total = ['red', 'blue']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -328,7 +334,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 8]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[question total = ['red', 'blue']]]",
+    "symbolic_struct_source": "[[var red = 8]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -346,20 +352,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"8\"}, {\"name\": \"blue\", \"expression\": \"7\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"red\", \"blue\"]}}",
-    "computed_answer_sympy": "{'red': 8, 'blue': 7}",
-    "computed_answer": "{'red': '8', 'blue': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"8\"}, {\"name\": \"blue\", \"expression\": \"7\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -367,7 +372,7 @@
   },
   {
     "statement": "Sasha has 12 red marbles and 5 blue marbles. How many marbles does she have in total?",
-    "new_symbolic_struct": "[[var r = 12]][[var b = 5]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "new_symbolic_struct": "[[var r = 12]]\n[[var b = 5]]\n[[var t = r + b]]\n[[question result = ['t']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -381,6 +386,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-306-0",
+    "original_new_symbolic_struct": "[[var r = 12]][[var b = 5]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "repair_note": "answer variable set to 't' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -388,7 +395,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 12]][[var b = 5]][[var t = r + b]][[question t = ['r', 'b']]]",
+    "symbolic_struct_source": "[[var r = 12]]\n[[var b = 5]]\n[[var t = r + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -406,20 +413,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "t",
+        "target": "result",
         "depends_on": [
-          "r",
-          "b"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"12\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"t\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"t\", \"depends_on\": [\"r\", \"b\"]}}",
-    "computed_answer_sympy": "{'r': 12, 'b': 5}",
-    "computed_answer": "{'r': '12', 'b': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"12\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"t\", \"expression\": \"r + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -427,7 +433,7 @@
   },
   {
     "statement": "You have 12 red blocks and 5 blue blocks. If you put all the blocks together, how many blocks do you have in total? Write your answer as a number.",
-    "new_symbolic_struct": "[[var red_blocks = 12]][[var blue_blocks = 5]][[var total_blocks = red_blocks + blue_blocks]][[question total_blocks = ['red_blocks', 'blue_blocks']]]",
+    "new_symbolic_struct": "[[var red_blocks = 12]]\n[[var blue_blocks = 5]]\n[[var total_blocks = red_blocks + blue_blocks]]\n[[question result = ['total_blocks']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -440,6 +446,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-307-0",
+    "original_new_symbolic_struct": "[[var red_blocks = 12]][[var blue_blocks = 5]][[var total_blocks = red_blocks + blue_blocks]][[question total_blocks = ['red_blocks', 'blue_blocks']]]",
+    "repair_note": "answer variable set to 'total_blocks' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -447,7 +455,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_blocks = 12]][[var blue_blocks = 5]][[var total_blocks = red_blocks + blue_blocks]][[question total_blocks = ['red_blocks', 'blue_blocks']]]",
+    "symbolic_struct_source": "[[var red_blocks = 12]]\n[[var blue_blocks = 5]]\n[[var total_blocks = red_blocks + blue_blocks]]\n[[question result = ['total_blocks']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -465,20 +473,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_blocks",
+        "target": "result",
         "depends_on": [
-          "red_blocks",
-          "blue_blocks"
+          "total_blocks"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_blocks\", \"expression\": \"12\"}, {\"name\": \"blue_blocks\", \"expression\": \"5\"}, {\"name\": \"total_blocks\", \"expression\": \"red_blocks + blue_blocks\"}], \"equations\": [], \"question\": {\"target\": \"total_blocks\", \"depends_on\": [\"red_blocks\", \"blue_blocks\"]}}",
-    "computed_answer_sympy": "{'red_blocks': 12, 'blue_blocks': 5}",
-    "computed_answer": "{'red_blocks': '12', 'blue_blocks': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_blocks\", \"expression\": \"12\"}, {\"name\": \"blue_blocks\", \"expression\": \"5\"}, {\"name\": \"total_blocks\", \"expression\": \"red_blocks + blue_blocks\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_blocks\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -486,7 +493,7 @@
   },
   {
     "statement": "Find the sum of 8 and 9.",
-    "new_symbolic_struct": "[[var a = 8]][[var b = 9]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 8]]\n[[var b = 9]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -499,6 +506,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-308-0",
+    "original_new_symbolic_struct": "[[var a = 8]][[var b = 9]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -506,7 +515,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 8]][[var b = 9]][[var c = a + b]][[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 8]]\n[[var b = 9]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -524,20 +533,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"8\"}, {\"name\": \"b\", \"expression\": \"9\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 8, 'b': 9}",
-    "computed_answer": "{'a': '8', 'b': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"8\"}, {\"name\": \"b\", \"expression\": \"9\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -558,6 +566,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -581,7 +591,7 @@
   },
   {
     "statement": "Sara has 12 red blocks and 5 blue blocks. How many blocks does Sara have in total?",
-    "new_symbolic_struct": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "new_symbolic_struct": "[[var red = 12]]\n[[var blue = 5]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -594,6 +604,8 @@
     "standard": "1.OA.C.6",
     "tag": "socratic original problem",
     "id": "1.OA.C.6-310-0",
+    "original_new_symbolic_struct": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "1.OA.C.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -601,7 +613,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 12]][[var blue = 5]][[var total = red + blue]][[question total = ['red', 'blue']]]",
+    "symbolic_struct_source": "[[var red = 12]]\n[[var blue = 5]]\n[[var total = red + blue]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -619,20 +631,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"12\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"red\", \"blue\"]}}",
-    "computed_answer_sympy": "{'red': 12, 'blue': 5}",
-    "computed_answer": "{'red': '12', 'blue': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"12\"}, {\"name\": \"blue\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

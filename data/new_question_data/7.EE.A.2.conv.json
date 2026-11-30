@@ -65,11 +65,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school fundraiser sells two types of cookies: chocolate chip and oatmeal raisin. The total number of cookies sold is represented by the expression $5x + 30$, where $x$ represents the number of dozen packs of chocolate chip cookies sold, and $30$ represents the fixed number of individual oatmeal raisin cookies sold.\n\nIf the school sells 12 dozen packs of chocolate chip cookies ($x = 12$), how many total cookies were sold?\n\nCalculate the value of the expression when $x = 12$. Show your work by first substituting the value into the expression, then simplifying.",
-    "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+    "new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question result = ['expression_total']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -90,7 +92,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+    "symbolic_struct_source": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question result = ['expression_total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -112,25 +114,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "expression_total",
+        "target": "result",
         "depends_on": [
-          "x_value",
-          "chocolate_chip_dozen",
-          "oatmeal_fixed"
+          "expression_total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_value\", \"expression\": \"12\"}, {\"name\": \"chocolate_chip_dozen\", \"expression\": \"5\"}, {\"name\": \"oatmeal_fixed\", \"expression\": \"30\"}, {\"name\": \"expression_total\", \"expression\": \"chocolate_chip_dozen * x_value + oatmeal_fixed\"}], \"equations\": [], \"question\": {\"target\": \"expression_total\", \"depends_on\": [\"x_value\", \"chocolate_chip_dozen\", \"oatmeal_fixed\"]}}",
-    "computed_answer_sympy": "{'x_value': 12, 'chocolate_chip_dozen': 5, 'oatmeal_fixed': 30}",
-    "computed_answer": "{'x_value': '12', 'chocolate_chip_dozen': '5', 'oatmeal_fixed': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_value\", \"expression\": \"12\"}, {\"name\": \"chocolate_chip_dozen\", \"expression\": \"5\"}, {\"name\": \"oatmeal_fixed\", \"expression\": \"30\"}, {\"name\": \"expression_total\", \"expression\": \"chocolate_chip_dozen * x_value + oatmeal_fixed\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expression_total\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x_value = 12]]\n[[var chocolate_chip_dozen = 5]]\n[[var oatmeal_fixed = 30]]\n[[var expression_total = chocolate_chip_dozen * x_value + oatmeal_fixed]]\n[[question expression_total = ['x_value', 'chocolate_chip_dozen', 'oatmeal_fixed']]]",
+    "repair_note": "answer variable set to 'expression_total' (source format: directive)"
   },
   {
     "statement": "The total cost to rent a kayak is calculated by the expression $15 + 4h$, where $h$ represents the number of hours rented. Another rental shop charges a flat fee of $20$ plus $3$ dollars per hour, represented by the expression $20 + 3h$. If you rent for exactly 5 hours, calculate the total cost at both shops and determine which one is cheaper.",
@@ -203,7 +205,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has a collection of stickers. She bought 12 packs of blue stickers, where each pack contains x stickers. Then, she found an old box containing 45 red stickers. The total number of stickers she has now is represented by the expression 12x + 45.\n\nRewrite this expression as a single equivalent expression in terms of (x + 4) to see how the blue packs and red stickers relate to groups of (one pack plus 4 extra stickers).\n\nWhat is the new expression?",
@@ -241,7 +245,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school fundraiser raised money by selling cookies for $2 each and lemonade for $1.50 each. The total money raised can be represented by the expression $2c + 1.5l$, where $c$ is the number of cookie boxes sold and $l$ is the number of lemonades sold. If the school sells 40 boxes of cookies and 30 glasses of lemonade, rewrite the expression to show the total earnings as a single value.",
@@ -319,7 +325,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The price of a video game is $50. The store offers a discount represented by the expression (3/4)(p) - 10, where p is the original price in dollars. Another student suggests the expression (3/4)p - 20 + 10 as an equivalent way to calculate the final price. If you substitute the value of p = 50 into both expressions, what is the resulting numerical value for each? How does comparing these two results help you understand if the students' methods yield the same discount amount?",
@@ -356,7 +364,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The total cost of a school trip is given by the expression $150 + 8n$, where $n$ is the number of students attending. Another student writes the same cost as $2(75 + 4n)$. Explain how rewriting the expression from the first form to the second form helps you understand the relationship between the fixed cost and the cost per student more clearly.",
@@ -392,7 +402,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school library currently has 140 books in its fiction section. The librarian plans to add a new batch of books, represented by the variable b. After adding the new batch, the total number of fiction books will be expressed as (140 + b). If the librarian decides to rearrange the shelves and express the total number of books as (b + 140), explain how the two expressions relate to each other in terms of the value of the total number of books. Then, calculate the specific numerical value of the total number of books if the new batch contains 85 books.",
@@ -428,7 +440,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school library has a budget of $120 to buy books. They spent $45 on fiction books and $35 on non-fiction books. How much more money did they spend on fiction books than on non-fiction books? After finding the difference, calculate how much money remains in the budget.",
@@ -465,11 +479,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A car rental company charges a flat fee of $50 plus $25 for every mile driven. A second company charges a flat fee of $30 plus $30 for every mile driven.\n\na) Write an expression for the total cost (in dollars) to drive x miles with the first company.\nb) Write an expression for the total cost (in dollars) to drive x miles with the second company.\nc) Rewrite the difference between the two costs as a single simplified expression in terms of x. Explain what this simplified expression tells you about how the cost difference changes as the number of miles driven increases.",
-    "new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+    "new_symbolic_struct": "[[var rate1 = 25]]\n[[var rate2 = 30]]\n[[var simplified_diff = rate1 - rate2]]\n[[question result = ['simplified_diff']]]",
     "answer": "-5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -490,40 +506,16 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+    "symbolic_struct_source": "[[var rate1 = 25]]\n[[var rate2 = 30]]\n[[var simplified_diff = rate1 - rate2]]\n[[question result = ['simplified_diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "flat1",
-          "expression": "50"
-        },
         {
           "name": "rate1",
           "expression": "25"
         },
         {
-          "name": "flat2",
-          "expression": "30"
-        },
-        {
           "name": "rate2",
           "expression": "30"
-        },
-        {
-          "name": "x",
-          "expression": "\"number_of_miles\""
-        },
-        {
-          "name": "cost1",
-          "expression": "flat1 + rate1 * x"
-        },
-        {
-          "name": "cost2",
-          "expression": "flat2 + rate2 * x"
-        },
-        {
-          "name": "diff_expr",
-          "expression": "cost1 - cost2"
         },
         {
           "name": "simplified_diff",
@@ -532,27 +524,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
           "simplified_diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flat1\", \"expression\": \"50\"}, {\"name\": \"rate1\", \"expression\": \"25\"}, {\"name\": \"flat2\", \"expression\": \"30\"}, {\"name\": \"rate2\", \"expression\": \"30\"}, {\"name\": \"x\", \"expression\": \"\\\"number_of_miles\\\"\"}, {\"name\": \"cost1\", \"expression\": \"flat1 + rate1 * x\"}, {\"name\": \"cost2\", \"expression\": \"flat2 + rate2 * x\"}, {\"name\": \"diff_expr\", \"expression\": \"cost1 - cost2\"}, {\"name\": \"simplified_diff\", \"expression\": \"rate1 - rate2\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"simplified_diff\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rate1\", \"expression\": \"25\"}, {\"name\": \"rate2\", \"expression\": \"30\"}, {\"name\": \"simplified_diff\", \"expression\": \"rate1 - rate2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"simplified_diff\"]}}",
+    "computed_answer_sympy": "-5",
+    "computed_answer": "-5",
+    "computed_answer_fraction": "-5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var flat1 = 50]]\n[[var rate1 = 25]]\n[[var flat2 = 30]]\n[[var rate2 = 30]]\n[[var x = \"number_of_miles\"]]\n[[var cost1 = flat1 + rate1 * x]]\n[[var cost2 = flat2 + rate2 * x]]\n[[var diff_expr = cost1 - cost2]]\n[[var simplified_diff = rate1 - rate2]]\n[[question target = simplified_diff]]",
+    "repair_note": "answer variable set to 'simplified_diff' (last calculated variable; source format: directive)"
   },
   {
     "statement": "A school is planning a fundraiser. They have raised $150 so far. They need to raise a total of $480. The expression (480 - 150) / 24 represents the amount each of the 24 remaining students needs to contribute equally. What is the value of this expression, and what does it represent in the context of the fundraiser?",
-    "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+    "new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question result = ['contribution_per_student']]]",
     "answer": "13.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -573,7 +567,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+    "symbolic_struct_source": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question result = ['contribution_per_student']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -599,24 +593,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "contribution_per_student",
+        "target": "result",
         "depends_on": [
-          "raised",
-          "goal",
-          "students"
+          "contribution_per_student"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"raised\", \"expression\": \"150\"}, {\"name\": \"goal\", \"expression\": \"480\"}, {\"name\": \"students\", \"expression\": \"24\"}, {\"name\": \"remaining_amount\", \"expression\": \"goal - raised\"}, {\"name\": \"contribution_per_student\", \"expression\": \"remaining_amount / students\"}], \"equations\": [], \"question\": {\"target\": \"contribution_per_student\", \"depends_on\": [\"raised\", \"goal\", \"students\"]}}",
-    "computed_answer_sympy": "{'raised': 150, 'goal': 480, 'students': 24}",
-    "computed_answer": "{'raised': '150', 'goal': '480', 'students': '24'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"raised\", \"expression\": \"150\"}, {\"name\": \"goal\", \"expression\": \"480\"}, {\"name\": \"students\", \"expression\": \"24\"}, {\"name\": \"remaining_amount\", \"expression\": \"goal - raised\"}, {\"name\": \"contribution_per_student\", \"expression\": \"remaining_amount / students\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"contribution_per_student\"]}}",
+    "computed_answer_sympy": "55/4",
+    "computed_answer": "13.75",
+    "computed_answer_fraction": "55/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var raised = 150]]\n[[var goal = 480]]\n[[var students = 24]]\n[[var remaining_amount = goal - raised]]\n[[var contribution_per_student = remaining_amount / students]]\n[[question contribution_per_student = ['raised', 'goal', 'students']]]",
+    "repair_note": "answer variable set to 'contribution_per_student' (source format: directive)"
   }
 ]

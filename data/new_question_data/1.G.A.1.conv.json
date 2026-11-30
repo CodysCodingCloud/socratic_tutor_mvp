@@ -55,7 +55,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the shapes below: a circle, a square, and a triangle. Which of these shapes has NO straight sides? Remember that defining attributes are properties like 'has 3 sides' or 'is curved', while non-defining attributes are things like 'is red' or 'is big'. Identify the shape where the ONLY defining attribute is that it is curved.",
@@ -92,7 +94,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the shapes below: a blue circle and a yellow circle.\n\nWhich attribute is NOT a defining attribute of a circle? In other words, which property can change without changing the shape from being a circle?\nA) It has one curved side.\nB) It is closed.\nC) Its color is blue.",
@@ -129,11 +133,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the list of shapes below:\n- A red square\n- A blue circle\n- A green triangle\n\nWhich shape has exactly three straight sides? Remember, a defining attribute is something that makes a shape what it is (like the number of sides), while non-defining attributes are things like color or size.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"red_square_sides\", \"value\": 4},\n    {\"name\": \"blue_circle_sides\", \"value\": 0},\n    {\"name\": \"green_triangle_sides\", \"value\": 3}\n  ],\n  \"target\": \"green_triangle_sides\",\n  \"dependencies\": [\"red_square_sides\", \"blue_circle_sides\"]\n}",
+    "new_symbolic_struct": "[[var red_square_sides = 4]]\n[[var blue_circle_sides = 0]]\n[[var green_triangle_sides = 3]]\n[[var target = green_triangle_sides]]\n[[question result = ['target']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -153,19 +159,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"red_square_sides\", \"value\": 4},\n    {\"name\": \"blue_circle_sides\", \"value\": 0},\n    {\"name\": \"green_triangle_sides\", \"value\": 3}\n  ],\n  \"target\": \"green_triangle_sides\",\n  \"dependencies\": [\"red_square_sides\", \"blue_circle_sides\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"red_square_sides\", \"value\": 4},\\n    {\"name\": \"blue_circle_sides\", \"value\": 0},\\n    {\"name\": \"green_triangle_sides\", \"value\": 3}\\n  ],\\n  \"target\": \"green_triangle_sides\",\\n  \"dependencies\": [\"red_square_sides\", \"blue_circle_sides\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var red_square_sides = 4]]\n[[var blue_circle_sides = 0]]\n[[var green_triangle_sides = 3]]\n[[var target = green_triangle_sides]]\n[[question result = ['target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_square_sides",
+          "expression": "4"
+        },
+        {
+          "name": "blue_circle_sides",
+          "expression": "0"
+        },
+        {
+          "name": "green_triangle_sides",
+          "expression": "3"
+        },
+        {
+          "name": "target",
+          "expression": "green_triangle_sides"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_square_sides\", \"expression\": \"4\"}, {\"name\": \"blue_circle_sides\", \"expression\": \"0\"}, {\"name\": \"green_triangle_sides\", \"expression\": \"3\"}, {\"name\": \"target\", \"expression\": \"green_triangle_sides\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"red_square_sides\", \"value\": 4},\n    {\"name\": \"blue_circle_sides\", \"value\": 0},\n    {\"name\": \"green_triangle_sides\", \"value\": 3}\n  ],\n  \"target\": \"green_triangle_sides\",\n  \"dependencies\": [\"red_square_sides\", \"blue_circle_sides\"]\n}",
+    "repair_note": "answer variable set to 'target' (source format: json)"
   },
   {
     "statement": "Look at two shapes described below. Shape A is a red circle with a star drawn inside it. Shape B is a blue triangle with no inside drawing.\n\nWhich of these shapes has the attribute 'has three straight sides' as a defining attribute?\n(A) Shape A (the red circle)\n(B) Shape B (the blue triangle)",
@@ -201,7 +235,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student draws a triangle with three sides of equal length and angles that look like corners. Another student asks, 'Is this shape a circle?' Explain why the answer is no by identifying which attribute (having three straight sides) makes it a triangle and which attribute (the shape looking like a corner or having color) does not change what the shape is.",
@@ -237,7 +273,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at a square. A square has four straight sides and four corners. Imagine you color some squares blue and leave others white. Which attribute of a square is a non-defining attribute? (A) The number of corners, (B) The length of the sides, or (C) The color.",
@@ -273,7 +311,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at a circle and a square. A circle has no corners and one curved side. A square has four corners and four straight sides. Which of these shapes has exactly four corners?",
@@ -309,7 +349,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the shape below. Some of its attributes are shown with arrows.\n- The arrow pointing to the number of sides says '4'.\n- The arrow pointing to the color says 'Red'.\n- The arrow pointing to the size says 'Small'.\n\nWhich of these attributes is a defining attribute of a square? (A defining attribute must be true for ALL squares, while a non-defining attribute might change without changing the shape type.)\nOptions: A) Red, B) Small, C) 4 sides",
@@ -377,7 +419,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at the shape below: a red circle.\nWhich of the following is a defining attribute of a circle? (A defining attribute is something that must be true for every circle, like having one curved side.)\n1. It has 0 corners.\n2. It is red.\n3. It is round.",
@@ -413,7 +457,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Look at a drawing of a star. The star is red, has 5 points, and looks shiny.\nWhich attribute is a defining attribute of a star? Explain your choice by describing why the other attributes (color and shininess) are not defining attributes.",
@@ -449,6 +495,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

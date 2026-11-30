@@ -64,7 +64,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 4,500, what is the value of the digit in the hundreds place? Explain how this value compares to the value of the same digit in the number 4,500 if that digit were moved one place to the right.",
@@ -123,7 +125,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 3,450, what is the value of the digit 4? Explain your answer by comparing the place value of the 4 to the digit in the place immediately to its right.",
@@ -159,7 +163,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Consider the number 5,400. The digit 5 is in the thousands place. If you were to move this digit one place to the right (to the hundreds place), the new number would be 540.\n\nNotice that the value represented by the digit 5 in 5,400 is 10 times the value it represents in 540.\n\nNow, take the number 3,280. The digit 3 is in the thousands place.\nIf you move this digit one place to the right to the hundreds place, the new number becomes 328.\n\nCompare the value of the digit 3 in the number 3,280 to the value of the digit 3 in the number 328. How many times greater is the value of the 3 in 3,280 compared to the value of the 3 in 328?",
@@ -196,11 +202,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 45,000, what is the value of the digit 5? If the digit 5 were moved one place to the right to make the number 4,500, what would be its new value? How many times larger is the original value of the 5 compared to its new value?",
-    "new_symbolic_struct": "[[var original_value = 5000]][[var new_value = 500]][[var ratio = original_value / new_value]][[question ratio = ['original_value', 'new_value']]]",
+    "new_symbolic_struct": "[[var original_value = 5000]]\n[[var new_value = 500]]\n[[var ratio = original_value / new_value]]\n[[question result = ['ratio']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -221,7 +229,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_value = 5000]][[var new_value = 500]][[var ratio = original_value / new_value]][[question ratio = ['original_value', 'new_value']]]",
+    "symbolic_struct_source": "[[var original_value = 5000]]\n[[var new_value = 500]]\n[[var ratio = original_value / new_value]]\n[[question result = ['ratio']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -239,24 +247,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "ratio",
+        "target": "result",
         "depends_on": [
-          "original_value",
-          "new_value"
+          "ratio"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_value\", \"expression\": \"5000\"}, {\"name\": \"new_value\", \"expression\": \"500\"}, {\"name\": \"ratio\", \"expression\": \"original_value / new_value\"}], \"equations\": [], \"question\": {\"target\": \"ratio\", \"depends_on\": [\"original_value\", \"new_value\"]}}",
-    "computed_answer_sympy": "{'original_value': 5000, 'new_value': 500}",
-    "computed_answer": "{'original_value': '5000', 'new_value': '500'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_value\", \"expression\": \"5000\"}, {\"name\": \"new_value\", \"expression\": \"500\"}, {\"name\": \"ratio\", \"expression\": \"original_value / new_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ratio\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var original_value = 5000]][[var new_value = 500]][[var ratio = original_value / new_value]][[question ratio = ['original_value', 'new_value']]]",
+    "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
   {
     "statement": "In the number 4,520, the digit 5 is in the hundreds place. In which place value is the digit 5 ten times greater than its value in the number 452? A) Tens place B) Ones place C) Thousands place",
@@ -320,7 +329,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 4,500, what is the value of the digit 5? A student claims that the digit 5 represents 50 because it is in the 'tens' place if you ignore the zero. Explain why this is incorrect by comparing the value of the digit 5 in 4,500 to the value of a digit 5 written in the tens place of a number like 405.",
@@ -356,7 +367,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 540, the digit 5 is in the hundreds place and the digit 4 is in the tens place. The value of the 5 is 10 times the value of which digit? A) 5 B) 4 C) 0",
@@ -393,7 +406,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 5,400, the digit 5 represents 5 thousands. Which number shows what the digit 5 would represent if it were moved to the place immediately to its right (the hundreds place)?",
@@ -456,7 +471,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 345, the digit in the hundreds place is 3. In the number 34.5, the digit in the tenths place is also 5. How many times greater is the value of the 3 in 345 than the value of the 3 in 34.5? Round your answer to the nearest whole number.",
@@ -493,7 +510,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "In the number 4,500, the digit 4 is in the thousands place and the digit 5 is in the hundreds place. The value of the digit 4 represents how many times the value of the digit 5?",
@@ -530,6 +549,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

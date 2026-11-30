@@ -1,7 +1,7 @@
 [
   {
     "statement": "A bag contains 15 red marbles and 45 blue marbles. A student will randomly select one marble, record its color, and then return it to the bag. The student repeats this process many times. Based on the ratio of marbles in the bag, what is the approximate probability that the selected marble will be red? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var red_marbles = 15]][[var blue_marbles = 45]][[var total_marbles = red_marbles + blue_marbles]][[var prob_red = red_marbles / total_marbles]]",
+    "new_symbolic_struct": "[[var red_marbles = 15]]\n[[var blue_marbles = 45]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var prob_red = red_marbles / total_marbles]]\n[[question result = ['prob_red']]]",
     "answer": "1/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-300-0",
+    "original_new_symbolic_struct": "[[var red_marbles = 15]][[var blue_marbles = 45]][[var total_marbles = red_marbles + blue_marbles]][[var prob_red = red_marbles / total_marbles]]",
+    "repair_note": "answer variable set to 'prob_red' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,15 +25,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_marbles = 15]][[var blue_marbles = 45]][[var total_marbles = red_marbles + blue_marbles]][[var prob_red = red_marbles / total_marbles]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var red_marbles = 15]]\n[[var blue_marbles = 45]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var prob_red = red_marbles / total_marbles]]\n[[question result = ['prob_red']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_marbles",
+          "expression": "15"
+        },
+        {
+          "name": "blue_marbles",
+          "expression": "45"
+        },
+        {
+          "name": "total_marbles",
+          "expression": "red_marbles + blue_marbles"
+        },
+        {
+          "name": "prob_red",
+          "expression": "red_marbles / total_marbles"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "prob_red"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_marbles\", \"expression\": \"15\"}, {\"name\": \"blue_marbles\", \"expression\": \"45\"}, {\"name\": \"total_marbles\", \"expression\": \"red_marbles + blue_marbles\"}, {\"name\": \"prob_red\", \"expression\": \"red_marbles / total_marbles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob_red\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -39,7 +67,7 @@
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 20 times, about how many times would you expect it to land on section A? (Use a probability of 1/4 for landing on any single section.)",
-    "new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = \"1/4\"]]\n[[var expected_count = total_spins * p_section_A]]\n[[question expected_count = ['total_spins', 'p_section_A']]]",
+    "new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = 1/4]]\n[[var expected_count = total_spins * p_section_A]]\n[[question result = ['expected_count']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -53,6 +81,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-301-0",
+    "original_new_symbolic_struct": "[[var total_spins = 20]]\n[[var p_section_A = \"1/4\"]]\n[[var expected_count = total_spins * p_section_A]]\n[[question expected_count = ['total_spins', 'p_section_A']]]",
+    "repair_note": "answer variable set to 'expected_count' (question target; source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -60,7 +90,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_spins = 20]]\n[[var p_section_A = \"1/4\"]]\n[[var expected_count = total_spins * p_section_A]]\n[[question expected_count = ['total_spins', 'p_section_A']]]",
+    "symbolic_struct_source": "[[var total_spins = 20]]\n[[var p_section_A = 1/4]]\n[[var expected_count = total_spins * p_section_A]]\n[[question result = ['expected_count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -69,7 +99,7 @@
         },
         {
           "name": "p_section_A",
-          "expression": "\"1/4\""
+          "expression": "1/4"
         },
         {
           "name": "expected_count",
@@ -78,20 +108,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "expected_count",
+        "target": "result",
         "depends_on": [
-          "total_spins",
-          "p_section_A"
+          "expected_count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"20\"}, {\"name\": \"p_section_A\", \"expression\": \"\\\"1/4\\\"\"}, {\"name\": \"expected_count\", \"expression\": \"total_spins * p_section_A\"}], \"equations\": [], \"question\": {\"target\": \"expected_count\", \"depends_on\": [\"total_spins\", \"p_section_A\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"20\"}, {\"name\": \"p_section_A\", \"expression\": \"1/4\"}, {\"name\": \"expected_count\", \"expression\": \"total_spins * p_section_A\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expected_count\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -113,6 +142,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -158,7 +189,7 @@
   },
   {
     "statement": "A spinner is divided into 10 equal sections labeled 1 through 10. If the spinner is spun once, what is the approximate probability that it will land on a number less than 5? Express your answer as a decimal.",
-    "new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question prob = ['total_outcomes', 'favorable_outcomes']]]",
+    "new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question result = ['prob']]]",
     "answer": "0.4",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -172,6 +203,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-303-0",
+    "original_new_symbolic_struct": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question prob = ['total_outcomes', 'favorable_outcomes']]]",
+    "repair_note": "answer variable set to 'prob' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -179,7 +212,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question prob = ['total_outcomes', 'favorable_outcomes']]]",
+    "symbolic_struct_source": "[[var total_outcomes = 10]]\n[[var favorable_outcomes = 4]]\n[[var prob = favorable_outcomes / total_outcomes]]\n[[question result = ['prob']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -197,28 +230,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "prob",
+        "target": "result",
         "depends_on": [
-          "total_outcomes",
-          "favorable_outcomes"
+          "prob"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_outcomes\", \"expression\": \"10\"}, {\"name\": \"favorable_outcomes\", \"expression\": \"4\"}, {\"name\": \"prob\", \"expression\": \"favorable_outcomes / total_outcomes\"}], \"equations\": [], \"question\": {\"target\": \"prob\", \"depends_on\": [\"total_outcomes\", \"favorable_outcomes\"]}}",
-    "computed_answer_sympy": "{'total_outcomes': 10, 'favorable_outcomes': 4}",
-    "computed_answer": "{'total_outcomes': '10', 'favorable_outcomes': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_outcomes\", \"expression\": \"10\"}, {\"name\": \"favorable_outcomes\", \"expression\": \"4\"}, {\"name\": \"prob\", \"expression\": \"favorable_outcomes / total_outcomes\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob\"]}}",
+    "computed_answer_sympy": "2/5",
+    "computed_answer": "0.4",
+    "computed_answer_fraction": "2/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A spinner has four sections of equal size: Red, Blue, Green, and Yellow. If you spin the spinner once, what is the approximate probability that it will land on Red? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question prob_fraction = ['total_sections', 'target_section']]]",
+    "new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question result = ['prob_fraction']]]",
     "answer": "1/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -234,6 +266,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-304-0",
+    "original_new_symbolic_struct": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question prob_fraction = ['total_sections', 'target_section']]]",
+    "repair_note": "answer variable set to 'prob_fraction' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -241,7 +275,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question prob_fraction = ['total_sections', 'target_section']]]",
+    "symbolic_struct_source": "[[var total_sections = 4]]\n[[var target_section = 1]]\n[[var prob_fraction = target_section / total_sections]]\n[[question result = ['prob_fraction']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -259,20 +293,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "prob_fraction",
+        "target": "result",
         "depends_on": [
-          "total_sections",
-          "target_section"
+          "prob_fraction"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_sections\", \"expression\": \"4\"}, {\"name\": \"target_section\", \"expression\": \"1\"}, {\"name\": \"prob_fraction\", \"expression\": \"target_section / total_sections\"}], \"equations\": [], \"question\": {\"target\": \"prob_fraction\", \"depends_on\": [\"total_sections\", \"target_section\"]}}",
-    "computed_answer_sympy": "{'total_sections': 4, 'target_section': 1}",
-    "computed_answer": "{'total_sections': '4', 'target_section': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_sections\", \"expression\": \"4\"}, {\"name\": \"target_section\", \"expression\": \"1\"}, {\"name\": \"prob_fraction\", \"expression\": \"target_section / total_sections\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prob_fraction\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -280,7 +313,7 @@
   },
   {
     "statement": "A bag contains 5 red marbles and 10 blue marbles. A marble is drawn at random, its color is recorded, and then it is replaced in the bag. This process is repeated 20 times. If you want to predict the approximate number of times a red marble will be drawn based on the theoretical probability, how many times would you expect a red marble to be drawn?",
-    "new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question expected_red = ['prob_red', 'trials']]]",
+    "new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question result = ['expected_red']]]",
     "answer": "6.67",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -295,6 +328,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-305-0",
+    "original_new_symbolic_struct": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question expected_red = ['prob_red', 'trials']]]",
+    "repair_note": "answer variable set to 'expected_red' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -302,7 +337,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question expected_red = ['prob_red', 'trials']]]",
+    "symbolic_struct_source": "[[var total_marbles = 15]]\n[[var red_marbles = 5]]\n[[var blue_marbles = 10]]\n[[var trials = 20]]\n[[var prob_red = red_marbles / total_marbles]]\n[[var expected_red = prob_red * trials]]\n[[question result = ['expected_red']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -332,28 +367,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "expected_red",
+        "target": "result",
         "depends_on": [
-          "prob_red",
-          "trials"
+          "expected_red"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_marbles\", \"expression\": \"15\"}, {\"name\": \"red_marbles\", \"expression\": \"5\"}, {\"name\": \"blue_marbles\", \"expression\": \"10\"}, {\"name\": \"trials\", \"expression\": \"20\"}, {\"name\": \"prob_red\", \"expression\": \"red_marbles / total_marbles\"}, {\"name\": \"expected_red\", \"expression\": \"prob_red * trials\"}], \"equations\": [], \"question\": {\"target\": \"expected_red\", \"depends_on\": [\"prob_red\", \"trials\"]}}",
-    "computed_answer_sympy": "{'prob_red': 1/3, 'trials': 20}",
-    "computed_answer": "{'prob_red': '1/3', 'trials': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_marbles\", \"expression\": \"15\"}, {\"name\": \"red_marbles\", \"expression\": \"5\"}, {\"name\": \"blue_marbles\", \"expression\": \"10\"}, {\"name\": \"trials\", \"expression\": \"20\"}, {\"name\": \"prob_red\", \"expression\": \"red_marbles / total_marbles\"}, {\"name\": \"expected_red\", \"expression\": \"prob_red * trials\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expected_red\"]}}",
+    "computed_answer_sympy": "20/3",
+    "computed_answer": "6.66667",
+    "computed_answer_fraction": "20/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 12 times. Based on this data, what is the approximate probability of landing on section B?",
-    "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
+    "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
     "answer": "0.24",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -367,6 +401,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-306-0",
+    "original_new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
+    "repair_note": "answer variable set to 'approx_prob' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -374,7 +410,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
+    "symbolic_struct_source": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -392,28 +428,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "approx_prob",
+        "target": "result",
         "depends_on": [
-          "favorable_outcomes",
-          "total_spins"
+          "approx_prob"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"50\"}, {\"name\": \"favorable_outcomes\", \"expression\": \"12\"}, {\"name\": \"approx_prob\", \"expression\": \"favorable_outcomes / total_spins\"}], \"equations\": [], \"question\": {\"target\": \"approx_prob\", \"depends_on\": [\"favorable_outcomes\", \"total_spins\"]}}",
-    "computed_answer_sympy": "{'favorable_outcomes': 12, 'total_spins': 50}",
-    "computed_answer": "{'favorable_outcomes': '12', 'total_spins': '50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"50\"}, {\"name\": \"favorable_outcomes\", \"expression\": \"12\"}, {\"name\": \"approx_prob\", \"expression\": \"favorable_outcomes / total_spins\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"approx_prob\"]}}",
+    "computed_answer_sympy": "6/25",
+    "computed_answer": "0.24",
+    "computed_answer_fraction": "6/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A spinner has four equal sections colored Red, Blue, Green, and Yellow. A student spins the spinner 200 times and records the results: Red 48, Blue 52, Green 51, and Yellow 49. Approximate the theoretical probability of landing on Green based on these results, and predict how many times the spinner would land on Green if it were spun 100 times.",
-    "new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question prediction_100 = ['prob_green', 'total_spins']]]",
+    "new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question result = ['prediction_100']]]",
     "answer": "25.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -427,6 +462,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-307-0",
+    "original_new_symbolic_struct": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question prediction_100 = ['prob_green', 'total_spins']]]",
+    "repair_note": "answer variable set to 'prediction_100' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -434,7 +471,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question prediction_100 = ['prob_green', 'total_spins']]]",
+    "symbolic_struct_source": "[[var total_spins = 200]]\n[[var count_green = 51]]\n[[var prob_green = count_green / total_spins]]\n[[var prediction_100 = prob_green * 100]]\n[[question result = ['prediction_100']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -456,28 +493,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "prediction_100",
+        "target": "result",
         "depends_on": [
-          "prob_green",
-          "total_spins"
+          "prediction_100"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"200\"}, {\"name\": \"count_green\", \"expression\": \"51\"}, {\"name\": \"prob_green\", \"expression\": \"count_green / total_spins\"}, {\"name\": \"prediction_100\", \"expression\": \"prob_green * 100\"}], \"equations\": [], \"question\": {\"target\": \"prediction_100\", \"depends_on\": [\"prob_green\", \"total_spins\"]}}",
-    "computed_answer_sympy": "{'prob_green': 51/200, 'total_spins': 200}",
-    "computed_answer": "{'prob_green': '51/200', 'total_spins': '200'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"200\"}, {\"name\": \"count_green\", \"expression\": \"51\"}, {\"name\": \"prob_green\", \"expression\": \"count_green / total_spins\"}, {\"name\": \"prediction_100\", \"expression\": \"prob_green * 100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"prediction_100\"]}}",
+    "computed_answer_sympy": "51/2",
+    "computed_answer": "25.5",
+    "computed_answer_fraction": "51/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 200 times, about how many times would you expect it to land on section B? Round your answer to the nearest whole number.",
-    "new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question expected_count]]",
+    "new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question result = ['expected_count']]]",
     "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -490,6 +526,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-308-0",
+    "original_new_symbolic_struct": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question expected_count]]",
+    "repair_note": "answer variable set to 'expected_count' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -497,15 +535,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question expected_count]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: expected_count",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var total_spins = 200]]\n[[var sections = 4]]\n[[var prob_B = 1 / sections]]\n[[var expected_count = total_spins * prob_B]]\n[[question result = ['expected_count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total_spins",
+          "expression": "200"
+        },
+        {
+          "name": "sections",
+          "expression": "4"
+        },
+        {
+          "name": "prob_B",
+          "expression": "1 / sections"
+        },
+        {
+          "name": "expected_count",
+          "expression": "total_spins * prob_B"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "expected_count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"200\"}, {\"name\": \"sections\", \"expression\": \"4\"}, {\"name\": \"prob_B\", \"expression\": \"1 / sections\"}, {\"name\": \"expected_count\", \"expression\": \"total_spins * prob_B\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expected_count\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -527,6 +591,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -586,7 +652,7 @@
   },
   {
     "statement": "A bag contains 12 red marbles and 18 blue marbles. You draw one marble at random, record its color, and then return it to the bag. If you repeat this process many times, what is the approximate probability that a red marble will be drawn? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]",
+    "new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]\n[[question result = ['probability_red']]]",
     "answer": "2/5",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -602,6 +668,8 @@
     "standard": "7.SP.C.6",
     "tag": "socratic original problem",
     "id": "7.SP.C.6-310-0",
+    "original_new_symbolic_struct": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]",
+    "repair_note": "answer variable set to 'probability_red' (source format: directive)",
     "standard_full": "7.SP.C.6",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -609,15 +677,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var red_marbles = 12]]\n[[var blue_marbles = 18]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var probability_red = red_marbles / total_marbles]]\n[[question result = ['probability_red']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "red_marbles",
+          "expression": "12"
+        },
+        {
+          "name": "blue_marbles",
+          "expression": "18"
+        },
+        {
+          "name": "total_marbles",
+          "expression": "red_marbles + blue_marbles"
+        },
+        {
+          "name": "probability_red",
+          "expression": "red_marbles / total_marbles"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "probability_red"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_marbles\", \"expression\": \"12\"}, {\"name\": \"blue_marbles\", \"expression\": \"18\"}, {\"name\": \"total_marbles\", \"expression\": \"red_marbles + blue_marbles\"}, {\"name\": \"probability_red\", \"expression\": \"red_marbles / total_marbles\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"probability_red\"]}}",
+    "computed_answer_sympy": "2/5",
+    "computed_answer": "2/5",
+    "computed_answer_fraction": "2/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

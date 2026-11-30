@@ -69,11 +69,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A garden plot is shaped like a parallelogram with a base of 12 meters and a height of 8 meters. A student wants to divide this plot into two equal right triangles by drawing a diagonal line from one corner to the opposite corner. What is the area of one of these right triangles in square meters?",
-    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var total_area = base * height]]\n[[var triangle_area = total_area / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var total_area = base * height]]\n[[var triangle_area = total_area / 2]]\n[[question result = ['triangle_area']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -93,7 +95,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var total_area = base * height]]\n[[var triangle_area = total_area / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var total_area = base * height]]\n[[var triangle_area = total_area / 2]]\n[[question result = ['triangle_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -115,28 +117,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "triangle_area",
+        "target": "result",
         "depends_on": [
-          "base",
-          "height"
+          "triangle_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"total_area\", \"expression\": \"base * height\"}, {\"name\": \"triangle_area\", \"expression\": \"total_area / 2\"}], \"equations\": [], \"question\": {\"target\": \"triangle_area\", \"depends_on\": [\"base\", \"height\"]}}",
-    "computed_answer_sympy": "{'base': 12, 'height': 8}",
-    "computed_answer": "{'base': '12', 'height': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"total_area\", \"expression\": \"base * height\"}, {\"name\": \"triangle_area\", \"expression\": \"total_area / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"triangle_area\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var total_area = base * height]]\n[[var triangle_area = total_area / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "repair_note": "answer variable set to 'triangle_area' (source format: directive)"
   },
   {
     "statement": "A triangular garden plot has a base of 12 meters and a height of 8 meters. Find the area of this garden plot in square meters.",
-    "new_symbolic_struct": "[[var b = 12]][[var h = 8]][[var A = (b * h) / 2]][[question A = ['b', 'h']]]",
+    "new_symbolic_struct": "[[var b = 12]]\n[[var h = 8]]\n[[var A = (b * h) / 2]]\n[[question result = ['A']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -157,7 +160,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var b = 12]][[var h = 8]][[var A = (b * h) / 2]][[question A = ['b', 'h']]]",
+    "symbolic_struct_source": "[[var b = 12]]\n[[var h = 8]]\n[[var A = (b * h) / 2]]\n[[question result = ['A']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -175,28 +178,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "A",
+        "target": "result",
         "depends_on": [
-          "b",
-          "h"
+          "A"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"b\", \"expression\": \"12\"}, {\"name\": \"h\", \"expression\": \"8\"}, {\"name\": \"A\", \"expression\": \"(b * h) / 2\"}], \"equations\": [], \"question\": {\"target\": \"A\", \"depends_on\": [\"b\", \"h\"]}}",
-    "computed_answer_sympy": "{'b': 12, 'h': 8}",
-    "computed_answer": "{'b': '12', 'h': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"b\", \"expression\": \"12\"}, {\"name\": \"h\", \"expression\": \"8\"}, {\"name\": \"A\", \"expression\": \"(b * h) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var b = 12]][[var h = 8]][[var A = (b * h) / 2]][[question A = ['b', 'h']]]",
+    "repair_note": "answer variable set to 'A' (source format: directive)"
   },
   {
     "statement": "A rectangular garden plot has a length of 12 meters and a width of 8 meters. A triangular flower bed is placed in one corner of the garden, using two adjacent sides of the garden as its legs. Find the area of this triangular flower bed.",
-    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var base = length]]\n[[var height = width]]\n[[var triangle_area = (base * height) / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var base = length]]\n[[var height = width]]\n[[var triangle_area = (base * height) / 2]]\n[[question result = ['triangle_area']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -218,7 +222,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var base = length]]\n[[var height = width]]\n[[var triangle_area = (base * height) / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var base = length]]\n[[var height = width]]\n[[var triangle_area = (base * height) / 2]]\n[[question result = ['triangle_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -244,28 +248,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "triangle_area",
+        "target": "result",
         "depends_on": [
-          "base",
-          "height"
+          "triangle_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"base\", \"expression\": \"length\"}, {\"name\": \"height\", \"expression\": \"width\"}, {\"name\": \"triangle_area\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"triangle_area\", \"depends_on\": [\"base\", \"height\"]}}",
-    "computed_answer_sympy": "{'base': 12, 'height': 8}",
-    "computed_answer": "{'base': '12', 'height': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"base\", \"expression\": \"length\"}, {\"name\": \"height\", \"expression\": \"width\"}, {\"name\": \"triangle_area\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"triangle_area\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var base = length]]\n[[var height = width]]\n[[var triangle_area = (base * height) / 2]]\n[[question triangle_area = ['base', 'height']]]",
+    "repair_note": "answer variable set to 'triangle_area' (source format: directive)"
   },
   {
     "statement": "A garden plot is in the shape of a right triangle with a base of 12 feet and a height of 8 feet. What is the area of the garden plot?",
-    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var area = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var area = (base * height) / 2]]\n[[question result = ['area']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -286,7 +291,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var area = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var area = (base * height) / 2]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -304,24 +309,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "base",
-          "height"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"area\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"base\", \"height\"]}}",
-    "computed_answer_sympy": "{'base': 12, 'height': 8}",
-    "computed_answer": "{'base': '12', 'height': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"area\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var area = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A triangular garden plot has a base of 12 meters and a height of 8 meters. A rectangular vegetable patch has the same width (12 meters) as the triangle's base and a length equal to the triangle's height (8 meters). Find the difference in area between the rectangular patch and the triangular plot.",
@@ -388,7 +394,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A triangular garden plot has a base of 6 meters and a height of 4 meters. Another section of the garden is a rectangle with the same base of 6 meters and a height of 3 meters. Find the total area of this combined garden by adding the area of the triangle to the area of the rectangle.",
@@ -461,7 +469,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A triangular garden plot has a base of 8 meters and a height of 5 meters. What is the area of this garden in square meters?",
@@ -497,11 +507,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A triangular garden plot has a base of 12 meters and a height of 8 meters. If you divide this triangle into two right triangles by drawing an altitude from the vertex opposite the base to the base, calculate the total area of the original triangle. Express your answer in square meters.",
-    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var formula = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var formula = (base * height) / 2]]\n[[question result = ['formula']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -524,7 +536,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var formula = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var formula = (base * height) / 2]]\n[[question result = ['formula']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -542,28 +554,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "base",
-          "height"
+          "formula"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"formula\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"base\", \"height\"]}}",
-    "computed_answer_sympy": "{'base': 12, 'height': 8}",
-    "computed_answer": "{'base': '12', 'height': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"formula\", \"expression\": \"(base * height) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"formula\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var formula = (base * height) / 2]]\n[[question area = ['base', 'height']]]",
+    "repair_note": "answer variable set to 'formula' (source format: directive)"
   },
   {
     "statement": "A triangular garden has a base of 12 meters and a height of 8 meters. Find the area of the garden.",
-    "new_symbolic_struct": "[[var base = 12]][[var height = 8]][[var area = 0.5 * base * height]][[question area = ['base', 'height']]]",
+    "new_symbolic_struct": "[[var base = 12]]\n[[var height = 8]]\n[[var area = 0.5 * base * height]]\n[[question result = ['area']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -583,7 +596,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 12]][[var height = 8]][[var area = 0.5 * base * height]][[question area = ['base', 'height']]]",
+    "symbolic_struct_source": "[[var base = 12]]\n[[var height = 8]]\n[[var area = 0.5 * base * height]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -601,24 +614,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "base",
-          "height"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"area\", \"expression\": \"0.5 * base * height\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"base\", \"height\"]}}",
-    "computed_answer_sympy": "{'base': 12, 'height': 8}",
-    "computed_answer": "{'base': '12', 'height': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"12\"}, {\"name\": \"height\", \"expression\": \"8\"}, {\"name\": \"area\", \"expression\": \"0.5 * base * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var base = 12]][[var height = 8]][[var area = 0.5 * base * height]][[question area = ['base', 'height']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A triangular garden has a base of 8 meters and a height of 5 meters. Calculate the area of this garden by composing it into a rectangle or decomposing it as needed.",
@@ -656,6 +670,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

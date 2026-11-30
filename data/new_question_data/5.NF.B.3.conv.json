@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah has 12 apples to share equally among her 4 friends. If each friend gets an equal number of whole apples, how many apples does each friend receive? Write your answer as a fraction in simplest form.",
-    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-300-0",
+    "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -40,20 +42,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "num_friends"
+          "apples_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_friend\", \"depends_on\": [\"total_apples\", \"num_friends\"]}}",
-    "computed_answer_sympy": "{'total_apples': 12, 'num_friends': 4}",
-    "computed_answer": "{'total_apples': '12', 'num_friends': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -61,7 +62,7 @@
   },
   {
     "statement": "Sarah has 12 cookies to share equally among her 4 friends. If she divides the whole number of cookies by the number of friends, what fraction represents the amount of cookies each friend receives? Express your answer as a simplified mixed number.",
-    "new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question fraction_per_friend = ['total_cookies', 'num_friends']]]",
+    "new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question result = ['fraction_per_friend']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -76,6 +77,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-301-0",
+    "original_new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question fraction_per_friend = ['total_cookies', 'num_friends']]]",
+    "repair_note": "answer variable set to 'fraction_per_friend' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -83,7 +86,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question fraction_per_friend = ['total_cookies', 'num_friends']]]",
+    "symbolic_struct_source": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question result = ['fraction_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -101,20 +104,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "fraction_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_cookies",
-          "num_friends"
+          "fraction_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"fraction_per_friend\", \"expression\": \"total_cookies / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"fraction_per_friend\", \"depends_on\": [\"total_cookies\", \"num_friends\"]}}",
-    "computed_answer_sympy": "{'total_cookies': 12, 'num_friends': 4}",
-    "computed_answer": "{'total_cookies': '12', 'num_friends': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"fraction_per_friend\", \"expression\": \"total_cookies / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction_per_friend\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -122,7 +124,7 @@
   },
   {
     "statement": "A group of students wants to share a pizza equally among themselves. If they cut the pizza into 8 slices and each student eats 3 slices, how many whole pizzas are needed if there are 24 students in total? Express your answer as a mixed number.",
-    "new_symbolic_struct": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question whole_pizzas = ['slices_needed', 'whole_pizzas']]]",
+    "new_symbolic_struct": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question result = ['whole_pizzas']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -135,6 +137,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-302-0",
+    "original_new_symbolic_struct": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question whole_pizzas = ['slices_needed', 'whole_pizzas']]]",
+    "repair_note": "answer variable set to 'whole_pizzas' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -142,7 +146,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question whole_pizzas = ['slices_needed', 'whole_pizzas']]]",
+    "symbolic_struct_source": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question result = ['whole_pizzas']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -164,20 +168,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "whole_pizzas",
+        "target": "result",
         "depends_on": [
-          "slices_needed",
           "whole_pizzas"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_students\", \"expression\": \"24\"}, {\"name\": \"slices_per_person\", \"expression\": \"3\"}, {\"name\": \"slices_needed\", \"expression\": \"total_students * slices_per_person\"}, {\"name\": \"whole_pizzas\", \"expression\": \"slices_needed / 8\"}], \"equations\": [], \"question\": {\"target\": \"whole_pizzas\", \"depends_on\": [\"slices_needed\", \"whole_pizzas\"]}}",
-    "computed_answer_sympy": "{'slices_needed': 72, 'whole_pizzas': 9}",
-    "computed_answer": "{'slices_needed': '72', 'whole_pizzas': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_students\", \"expression\": \"24\"}, {\"name\": \"slices_per_person\", \"expression\": \"3\"}, {\"name\": \"slices_needed\", \"expression\": \"total_students * slices_per_person\"}, {\"name\": \"whole_pizzas\", \"expression\": \"slices_needed / 8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"whole_pizzas\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -185,7 +188,7 @@
   },
   {
     "statement": "Sarah has 12 apples to share equally among her 3 friends. If she divides the apples into groups based on the number of friends, how many apples does each friend receive? Write your answer as a mixed number.",
-    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -199,6 +202,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-303-0",
+    "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -206,7 +211,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -224,20 +229,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "friends"
+          "apples_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"friends\", \"expression\": \"3\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / friends\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_friend\", \"depends_on\": [\"total_apples\", \"friends\"]}}",
-    "computed_answer_sympy": "{'total_apples': 12, 'friends': 3}",
-    "computed_answer": "{'total_apples': '12', 'friends': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"friends\", \"expression\": \"3\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -245,7 +249,7 @@
   },
   {
     "statement": "Sarah has 12 apples and wants to share them equally among her 4 friends. How many apples does each friend get? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -259,6 +263,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-304-0",
+    "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -266,7 +272,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
+    "symbolic_struct_source": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -284,20 +290,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "num_friends"
+          "apples_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_friend\", \"depends_on\": [\"total_apples\", \"num_friends\"]}}",
-    "computed_answer_sympy": "{'total_apples': 12, 'num_friends': 4}",
-    "computed_answer": "{'total_apples': '12', 'num_friends': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"12\"}, {\"name\": \"num_friends\", \"expression\": \"4\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -305,7 +310,7 @@
   },
   {
     "statement": "A recipe calls for 3/4 cup of flour. If you want to make a batch that uses twice as much flour, how many cups of flour will you need? Express your answer as an improper fraction.",
-    "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = base_amount * multiplier]]\n[[question total_amount = ['base_amount', 'multiplier']]]",
+    "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = base_amount * multiplier]]\n[[question result = ['total_amount']]]",
     "answer": "6/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -319,6 +324,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-305-0",
+    "original_new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = base_amount * multiplier]]\n[[question total_amount = ['base_amount', 'multiplier']]]",
+    "repair_note": "answer variable set to 'total_amount' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -326,7 +333,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = base_amount * multiplier]]\n[[question total_amount = ['base_amount', 'multiplier']]]",
+    "symbolic_struct_source": "[[var base_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = base_amount * multiplier]]\n[[question result = ['total_amount']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -344,20 +351,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_amount",
+        "target": "result",
         "depends_on": [
-          "base_amount",
-          "multiplier"
+          "total_amount"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_amount\", \"expression\": \"base_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"total_amount\", \"depends_on\": [\"base_amount\", \"multiplier\"]}}",
-    "computed_answer_sympy": "{'base_amount': 3/4, 'multiplier': 2}",
-    "computed_answer": "{'base_amount': '3/4', 'multiplier': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_amount\", \"expression\": \"3/4\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"total_amount\", \"expression\": \"base_amount * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_amount\"]}}",
+    "computed_answer_sympy": "3/2",
+    "computed_answer": "3/2",
+    "computed_answer_fraction": "3/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -365,7 +371,7 @@
   },
   {
     "statement": "A school bake sale sells cookies for $\\frac{3}{4}$ of a dollar each. If the total money collected is $9$ dollars, how many cookies were sold? Express your answer as a mixed number.",
-    "new_symbolic_struct": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question num_cookies = ['total_revenue', 'price_per_cookie']]]",
+    "new_symbolic_struct": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question result = ['num_cookies']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -379,6 +385,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-306-0",
+    "original_new_symbolic_struct": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question num_cookies = ['total_revenue', 'price_per_cookie']]]",
+    "repair_note": "answer variable set to 'num_cookies' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -386,7 +394,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question num_cookies = ['total_revenue', 'price_per_cookie']]]",
+    "symbolic_struct_source": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question result = ['num_cookies']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -404,20 +412,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_cookies",
+        "target": "result",
         "depends_on": [
-          "total_revenue",
-          "price_per_cookie"
+          "num_cookies"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"price_per_cookie\", \"expression\": \"0.75\"}, {\"name\": \"total_revenue\", \"expression\": \"9\"}, {\"name\": \"num_cookies\", \"expression\": \"total_revenue / price_per_cookie\"}], \"equations\": [], \"question\": {\"target\": \"num_cookies\", \"depends_on\": [\"total_revenue\", \"price_per_cookie\"]}}",
-    "computed_answer_sympy": "{'total_revenue': 9, 'price_per_cookie': 3/4}",
-    "computed_answer": "{'total_revenue': '9', 'price_per_cookie': '3/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"price_per_cookie\", \"expression\": \"0.75\"}, {\"name\": \"total_revenue\", \"expression\": \"9\"}, {\"name\": \"num_cookies\", \"expression\": \"total_revenue / price_per_cookie\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_cookies\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -439,6 +446,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -484,7 +493,7 @@
   },
   {
     "statement": "A baker has 9 whole pounds of flour. She wants to divide this amount equally into bags that each hold 1/3 pound of flour. How many bags of flour can she fill?",
-    "new_symbolic_struct": "[[var total_flour = 9]]\n[[var bag_capacity = \"1/3\"]]\n[[var num_bags = total_flour / bag_capacity]]\n[[question num_bags = ['total_flour', 'bag_capacity']]]",
+    "new_symbolic_struct": "[[var total_flour = 9]]\n[[var bag_capacity = 1/3]]\n[[var num_bags = total_flour / bag_capacity]]\n[[question result = ['num_bags']]]",
     "answer": "27",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -498,6 +507,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-308-0",
+    "original_new_symbolic_struct": "[[var total_flour = 9]]\n[[var bag_capacity = \"1/3\"]]\n[[var num_bags = total_flour / bag_capacity]]\n[[question num_bags = ['total_flour', 'bag_capacity']]]",
+    "repair_note": "answer variable set to 'num_bags' (question target; source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -505,7 +516,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_flour = 9]]\n[[var bag_capacity = \"1/3\"]]\n[[var num_bags = total_flour / bag_capacity]]\n[[question num_bags = ['total_flour', 'bag_capacity']]]",
+    "symbolic_struct_source": "[[var total_flour = 9]]\n[[var bag_capacity = 1/3]]\n[[var num_bags = total_flour / bag_capacity]]\n[[question result = ['num_bags']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -514,7 +525,7 @@
         },
         {
           "name": "bag_capacity",
-          "expression": "\"1/3\""
+          "expression": "1/3"
         },
         {
           "name": "num_bags",
@@ -523,20 +534,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_bags",
+        "target": "result",
         "depends_on": [
-          "total_flour",
-          "bag_capacity"
+          "num_bags"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"9\"}, {\"name\": \"bag_capacity\", \"expression\": \"\\\"1/3\\\"\"}, {\"name\": \"num_bags\", \"expression\": \"total_flour / bag_capacity\"}], \"equations\": [], \"question\": {\"target\": \"num_bags\", \"depends_on\": [\"total_flour\", \"bag_capacity\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"9\"}, {\"name\": \"bag_capacity\", \"expression\": \"1/3\"}, {\"name\": \"num_bags\", \"expression\": \"total_flour / bag_capacity\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_bags\"]}}",
+    "computed_answer_sympy": "27",
+    "computed_answer": "27",
+    "computed_answer_fraction": "27",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -544,7 +554,7 @@
   },
   {
     "statement": "Sarah has 15 apples to share equally among her 3 friends. How many apples does each friend receive? Express your answer as a whole number or mixed number if necessary.",
-    "new_symbolic_struct": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "new_symbolic_struct": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -558,6 +568,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-309-0",
+    "original_new_symbolic_struct": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -565,7 +577,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
+    "symbolic_struct_source": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -583,20 +595,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "apples_per_friend",
+        "target": "result",
         "depends_on": [
-          "total_apples",
-          "friends"
+          "apples_per_friend"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"15\"}, {\"name\": \"friends\", \"expression\": \"3\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / friends\"}], \"equations\": [], \"question\": {\"target\": \"apples_per_friend\", \"depends_on\": [\"total_apples\", \"friends\"]}}",
-    "computed_answer_sympy": "{'total_apples': 15, 'friends': 3}",
-    "computed_answer": "{'total_apples': '15', 'friends': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"15\"}, {\"name\": \"friends\", \"expression\": \"3\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -604,7 +615,7 @@
   },
   {
     "statement": "A baker has 15 cups of flour and wants to divide it equally among 3 batches of cookies. How many cups of flour will be used for each batch? Express your answer as a fraction or mixed number.",
-    "new_symbolic_struct": "[[var total_flour = 15]][[var batches = 3]][[var flour_per_batch = total_flour / batches]][[question flour_per_batch = ['total_flour', 'batches']]]",
+    "new_symbolic_struct": "[[var total_flour = 15]]\n[[var batches = 3]]\n[[var flour_per_batch = total_flour / batches]]\n[[question result = ['flour_per_batch']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -619,6 +630,8 @@
     "standard": "5.NF.B.3",
     "tag": "socratic original problem",
     "id": "5.NF.B.3-310-0",
+    "original_new_symbolic_struct": "[[var total_flour = 15]][[var batches = 3]][[var flour_per_batch = total_flour / batches]][[question flour_per_batch = ['total_flour', 'batches']]]",
+    "repair_note": "answer variable set to 'flour_per_batch' (source format: directive)",
     "standard_full": "5.NF.B.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -626,7 +639,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_flour = 15]][[var batches = 3]][[var flour_per_batch = total_flour / batches]][[question flour_per_batch = ['total_flour', 'batches']]]",
+    "symbolic_struct_source": "[[var total_flour = 15]]\n[[var batches = 3]]\n[[var flour_per_batch = total_flour / batches]]\n[[question result = ['flour_per_batch']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -644,20 +657,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "flour_per_batch",
+        "target": "result",
         "depends_on": [
-          "total_flour",
-          "batches"
+          "flour_per_batch"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"15\"}, {\"name\": \"batches\", \"expression\": \"3\"}, {\"name\": \"flour_per_batch\", \"expression\": \"total_flour / batches\"}], \"equations\": [], \"question\": {\"target\": \"flour_per_batch\", \"depends_on\": [\"total_flour\", \"batches\"]}}",
-    "computed_answer_sympy": "{'total_flour': 15, 'batches': 3}",
-    "computed_answer": "{'total_flour': '15', 'batches': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"15\"}, {\"name\": \"batches\", \"expression\": \"3\"}, {\"name\": \"flour_per_batch\", \"expression\": \"total_flour / batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"flour_per_batch\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

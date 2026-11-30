@@ -1,7 +1,7 @@
 [
   {
     "statement": "A rectangle has a length of 4 units and a width of 3 units. If you cover the entire rectangle with square tiles that are each 1 unit by 1 unit, how many tiles will you need to cover the whole rectangle?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question total_tiles = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question result = ['total_tiles']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-300-0",
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question total_tiles = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'total_tiles' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question total_tiles = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var total_tiles = length * width]]\n[[question result = ['total_tiles']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_tiles",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "total_tiles"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"total_tiles\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"total_tiles\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3}",
-    "computed_answer": "{'length': '4', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"total_tiles\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_tiles\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "Find the area of a rectangle that is 5 units long and 3 units wide.",
-    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -74,6 +75,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-301-0",
+    "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -81,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -99,20 +102,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 5, 'width': 3}",
-    "computed_answer": "{'length': '5', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -133,6 +135,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -206,6 +210,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -264,7 +270,7 @@
   },
   {
     "statement": "A rectangle has a length of 6 units and a width of 4 units. If you cover the entire rectangle with square tiles that are each 1 unit by 1 unit, how many tiles will fit inside the rectangle?",
-    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -278,6 +284,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-304-0",
+    "original_new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -285,7 +293,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -303,20 +311,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 6, 'width': 4}",
-    "computed_answer": "{'length': '6', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -324,7 +331,7 @@
   },
   {
     "statement": "A square has a side length of 5 units. What is the area of this square?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"side\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"side * side\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"question_dependencies\": [\"side\"]\n}",
+    "new_symbolic_struct": "[[var side = 5]]\n[[var area = side * side]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -337,6 +344,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-305-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"side\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"side * side\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"question_dependencies\": [\"side\"]\n}",
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -344,15 +353,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"side\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"side * side\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"question_dependencies\": [\"side\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"side\",\\n      \"expression\": \"5\"\\n    },\\n    {\\n      \"name\": \"area\",\\n      \"expression\": \"side * side\"\\n    }\\n  ],\\n  \"question_target\": \"area\",\\n  \"question_dependencies\": [\"side\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var side = 5]]\n[[var area = side * side]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "side",
+          "expression": "5"
+        },
+        {
+          "name": "area",
+          "expression": "side * side"
+        },
+        {
+          "name": "question_target",
+          "expression": "area"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "question_target"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"side * side\"}, {\"name\": \"question_target\", \"expression\": \"area\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -360,7 +391,7 @@
   },
   {
     "statement": "A rectangular garden has a length of 5 meters and a width of 3 meters. If you tile the entire garden with square tiles that are each 1 meter by 1 meter, how many tiles will you need to cover the whole area?",
-    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -374,6 +405,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-306-0",
+    "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -381,7 +414,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -399,20 +432,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 5, 'width': 3}",
-    "computed_answer": "{'length': '5', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -420,7 +452,7 @@
   },
   {
     "statement": "A rectangle has a length of 5 units and a width of 3 units. If you tile this rectangle completely with unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
-    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -433,6 +465,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-307-0",
+    "original_new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -440,7 +474,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 5]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -458,20 +492,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 5, 'width': 3}",
-    "computed_answer": "{'length': '5', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"5\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -479,7 +512,7 @@
   },
   {
     "statement": "A square tile has a side length of 3 centimeters. What is the area of this square tile in square centimeters?",
-    "new_symbolic_struct": "[[var s = 3]][[var A = s * s]][[question A = ['s']]]",
+    "new_symbolic_struct": "[[var s = 3]]\n[[var A = s * s]]\n[[question result = ['A']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -492,6 +525,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-308-0",
+    "original_new_symbolic_struct": "[[var s = 3]][[var A = s * s]][[question A = ['s']]]",
+    "repair_note": "answer variable set to 'A' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -499,7 +534,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s = 3]][[var A = s * s]][[question A = ['s']]]",
+    "symbolic_struct_source": "[[var s = 3]]\n[[var A = s * s]]\n[[question result = ['A']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -513,18 +548,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "A",
+        "target": "result",
         "depends_on": [
-          "s"
+          "A"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"3\"}, {\"name\": \"A\", \"expression\": \"s * s\"}], \"equations\": [], \"question\": {\"target\": \"A\", \"depends_on\": [\"s\"]}}",
-    "computed_answer_sympy": "3",
-    "computed_answer": "3",
-    "computed_answer_fraction": "3",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 9, computed 3",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"3\"}, {\"name\": \"A\", \"expression\": \"s * s\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -533,7 +568,7 @@
   },
   {
     "statement": "A rectangle has a length of 4 units and a width of 3 units. If you divide the rectangle into unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -547,6 +582,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-309-0",
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -554,7 +591,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -572,20 +609,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3}",
-    "computed_answer": "{'length': '4', 'width': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -593,7 +629,7 @@
   },
   {
     "statement": "A rectangle has a width of 4 units and a length of 5 units. What is the area of the rectangle?",
-    "new_symbolic_struct": "[[var w = 4]][[var l = 5]][[var a = w * l]][[question a = ['w', 'l']]]",
+    "new_symbolic_struct": "[[var w = 4]]\n[[var l = 5]]\n[[var a = w * l]]\n[[question result = ['a']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -607,6 +643,8 @@
     "standard": "3.MD.C.5",
     "tag": "socratic original problem",
     "id": "3.MD.C.5-310-0",
+    "original_new_symbolic_struct": "[[var w = 4]][[var l = 5]][[var a = w * l]][[question a = ['w', 'l']]]",
+    "repair_note": "answer variable set to 'a' (source format: directive)",
     "standard_full": "3.MD.C.5",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -614,7 +652,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var w = 4]][[var l = 5]][[var a = w * l]][[question a = ['w', 'l']]]",
+    "symbolic_struct_source": "[[var w = 4]]\n[[var l = 5]]\n[[var a = w * l]]\n[[question result = ['a']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -632,20 +670,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "a",
+        "target": "result",
         "depends_on": [
-          "w",
-          "l"
+          "a"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"l\", \"expression\": \"5\"}, {\"name\": \"a\", \"expression\": \"w * l\"}], \"equations\": [], \"question\": {\"target\": \"a\", \"depends_on\": [\"w\", \"l\"]}}",
-    "computed_answer_sympy": "{'w': 4, 'l': 5}",
-    "computed_answer": "{'w': '4', 'l': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"w\", \"expression\": \"4\"}, {\"name\": \"l\", \"expression\": \"5\"}, {\"name\": \"a\", \"expression\": \"w * l\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -67,11 +67,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. Calculate the volume of this prism by multiplying its length, width, and height.",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -91,7 +93,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -113,29 +115,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "volume",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width",
-          "height"
+          "volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"volume\", \"expression\": \"length * width * height\"}], \"equations\": [], \"question\": {\"target\": \"volume\", \"depends_on\": [\"length\", \"width\", \"height\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3, 'height': 2}",
-    "computed_answer": "{'length': '4', 'width': '3', 'height': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"volume\", \"expression\": \"length * width * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question volume = ['length', 'width', 'height']]]",
+    "repair_note": "answer variable set to 'volume' (source format: directive)"
   },
   {
     "statement": "A storage container has a length of 4 meters, a width of 3 meters, and a height of 2 meters. Another identical container is placed next to it. If you stack two such containers on top of each other to form a single tall column, what is the total volume of this tall column in cubic meters?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height_single = 2]]\n[[var num_containers = 2]]\n[[var height_total = height_single * num_containers]]\n[[var volume_one_container = length * width * height_single]]\n[[var total_volume = volume_one_container * num_containers]]\n[[question total_volume = ['length', 'width', 'height_single', 'num_containers']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height_single = 2]]\n[[var num_containers = 2]]\n[[var height_total = height_single * num_containers]]\n[[var volume_one_container = length * width * height_single]]\n[[var total_volume = volume_one_container * num_containers]]\n[[question result = ['total_volume']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -155,7 +157,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height_single = 2]]\n[[var num_containers = 2]]\n[[var height_total = height_single * num_containers]]\n[[var volume_one_container = length * width * height_single]]\n[[var total_volume = volume_one_container * num_containers]]\n[[question total_volume = ['length', 'width', 'height_single', 'num_containers']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height_single = 2]]\n[[var num_containers = 2]]\n[[var height_total = height_single * num_containers]]\n[[var volume_one_container = length * width * height_single]]\n[[var total_volume = volume_one_container * num_containers]]\n[[question result = ['total_volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -189,30 +191,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_volume",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width",
-          "height_single",
-          "num_containers"
+          "total_volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height_single\", \"expression\": \"2\"}, {\"name\": \"num_containers\", \"expression\": \"2\"}, {\"name\": \"height_total\", \"expression\": \"height_single * num_containers\"}, {\"name\": \"volume_one_container\", \"expression\": \"length * width * height_single\"}, {\"name\": \"total_volume\", \"expression\": \"volume_one_container * num_containers\"}], \"equations\": [], \"question\": {\"target\": \"total_volume\", \"depends_on\": [\"length\", \"width\", \"height_single\", \"num_containers\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3, 'height_single': 2, 'num_containers': 2}",
-    "computed_answer": "{'length': '4', 'width': '3', 'height_single': '2', 'num_containers': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height_single\", \"expression\": \"2\"}, {\"name\": \"num_containers\", \"expression\": \"2\"}, {\"name\": \"height_total\", \"expression\": \"height_single * num_containers\"}, {\"name\": \"volume_one_container\", \"expression\": \"length * width * height_single\"}, {\"name\": \"total_volume\", \"expression\": \"volume_one_container * num_containers\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_volume\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height_single = 2]]\n[[var num_containers = 2]]\n[[var height_total = height_single * num_containers]]\n[[var volume_one_container = length * width * height_single]]\n[[var total_volume = volume_one_container * num_containers]]\n[[question total_volume = ['length', 'width', 'height_single', 'num_containers']]]",
+    "repair_note": "answer variable set to 'total_volume' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. What is the volume of this prism?",
-    "new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -232,7 +233,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -254,29 +255,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 2}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 centimeters, a width of 3 centimeters, and a height of 2 centimeters. If you stack four identical copies of this prism directly on top of each other to form a larger tower, what is the total volume of the new tower in cubic centimeters?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var prism_volume = length * width * height]]\n[[var num_prisms = 4]]\n[[var total_volume = prism_volume * num_prisms]]\n[[question total_volume = ['length', 'width', 'height', 'num_prisms']]]",
+    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var prism_volume = length * width * height]]\n[[var num_prisms = 4]]\n[[var total_volume = prism_volume * num_prisms]]\n[[question result = ['total_volume']]]",
     "answer": "96",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -296,7 +297,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var prism_volume = length * width * height]]\n[[var num_prisms = 4]]\n[[var total_volume = prism_volume * num_prisms]]\n[[question total_volume = ['length', 'width', 'height', 'num_prisms']]]",
+    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var prism_volume = length * width * height]]\n[[var num_prisms = 4]]\n[[var total_volume = prism_volume * num_prisms]]\n[[question result = ['total_volume']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -326,30 +327,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_volume",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width",
-          "height",
-          "num_prisms"
+          "total_volume"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"prism_volume\", \"expression\": \"length * width * height\"}, {\"name\": \"num_prisms\", \"expression\": \"4\"}, {\"name\": \"total_volume\", \"expression\": \"prism_volume * num_prisms\"}], \"equations\": [], \"question\": {\"target\": \"total_volume\", \"depends_on\": [\"length\", \"width\", \"height\", \"num_prisms\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3, 'height': 2, 'num_prisms': 4}",
-    "computed_answer": "{'length': '4', 'width': '3', 'height': '2', 'num_prisms': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"prism_volume\", \"expression\": \"length * width * height\"}, {\"name\": \"num_prisms\", \"expression\": \"4\"}, {\"name\": \"total_volume\", \"expression\": \"prism_volume * num_prisms\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_volume\"]}}",
+    "computed_answer_sympy": "96",
+    "computed_answer": "96",
+    "computed_answer_fraction": "96",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var prism_volume = length * width * height]]\n[[var num_prisms = 4]]\n[[var total_volume = prism_volume * num_prisms]]\n[[question total_volume = ['length', 'width', 'height', 'num_prisms']]]",
+    "repair_note": "answer variable set to 'total_volume' (source format: directive)"
   },
   {
     "statement": "A large rectangular prism has a volume of 120 cubic units. The length is 5 units and the width is 4 units. What must be the height of the prism?",
-    "new_symbolic_struct": "[[var V = 120]]\n[[var L = 5]]\n[[var W = 4]]\n[[var H_expr = V / (L * W)]]\n[[question H_expr = ['V', 'L', 'W']]]",
+    "new_symbolic_struct": "[[var V = 120]]\n[[var L = 5]]\n[[var W = 4]]\n[[var H_expr = V / (L * W)]]\n[[question result = ['H_expr']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -370,7 +370,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var V = 120]]\n[[var L = 5]]\n[[var W = 4]]\n[[var H_expr = V / (L * W)]]\n[[question H_expr = ['V', 'L', 'W']]]",
+    "symbolic_struct_source": "[[var V = 120]]\n[[var L = 5]]\n[[var W = 4]]\n[[var H_expr = V / (L * W)]]\n[[question result = ['H_expr']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -392,29 +392,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "H_expr",
+        "target": "result",
         "depends_on": [
-          "V",
-          "L",
-          "W"
+          "H_expr"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"V\", \"expression\": \"120\"}, {\"name\": \"L\", \"expression\": \"5\"}, {\"name\": \"W\", \"expression\": \"4\"}, {\"name\": \"H_expr\", \"expression\": \"V / (L * W)\"}], \"equations\": [], \"question\": {\"target\": \"H_expr\", \"depends_on\": [\"V\", \"L\", \"W\"]}}",
-    "computed_answer_sympy": "{'V': 120, 'L': 5, 'W': 4}",
-    "computed_answer": "{'V': '120', 'L': '5', 'W': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"V\", \"expression\": \"120\"}, {\"name\": \"L\", \"expression\": \"5\"}, {\"name\": \"W\", \"expression\": \"4\"}, {\"name\": \"H_expr\", \"expression\": \"V / (L * W)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"H_expr\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var V = 120]]\n[[var L = 5]]\n[[var W = 4]]\n[[var H_expr = V / (L * W)]]\n[[question H_expr = ['V', 'L', 'W']]]",
+    "repair_note": "answer variable set to 'H_expr' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 cm, a width of 3 cm, and a height of 5 cm. What is the volume of this prism in cubic centimeters?",
-    "new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 5]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -435,7 +435,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]][[var w = 3]][[var h = 5]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 5]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -457,29 +457,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 5}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 5]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 meters, a width of 3 meters, and a height of 2 meters. The volume $V$ is calculated by multiplying these dimensions: $V = l \\times w \\times h$. What is the volume of this rectangular prism in cubic meters?",
-    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question V = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -499,7 +499,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question V = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -521,29 +521,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 2}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question V = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. Find the volume of this prism by multiplying its length, width, and height.",
-    "new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -564,7 +564,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -586,29 +586,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "V"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 2}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V = l * w * h]][[question V = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'V' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. What is the volume of this rectangular prism?",
-    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question v = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -628,7 +628,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question v = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -650,29 +650,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "v",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"v\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": "{'l': 4, 'w': 3, 'h': 2}",
-    "computed_answer": "{'l': '4', 'w': '3', 'h': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question v = ['l', 'w', 'h']]]",
+    "repair_note": "answer variable set to 'v' (source format: directive)"
   },
   {
     "statement": "A rectangular prism has a length of 4 cm, a width of 3 cm, and a height of 2 cm. If you stack two identical prisms on top of each other, what is the total volume of the combined shape in cubic centimeters?",
-    "new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V_one = l * w * h]][[var count = 2]][[var V_total = V_one * count]]",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V_one = l * w * h]]\n[[var count = 2]]\n[[var V_total = V_one * count]]\n[[question result = ['V_total']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -692,18 +692,54 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V_one = l * w * h]][[var count = 2]][[var V_total = V_one * count]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V_one = l * w * h]]\n[[var count = 2]]\n[[var V_total = V_one * count]]\n[[question result = ['V_total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "4"
+        },
+        {
+          "name": "w",
+          "expression": "3"
+        },
+        {
+          "name": "h",
+          "expression": "2"
+        },
+        {
+          "name": "V_one",
+          "expression": "l * w * h"
+        },
+        {
+          "name": "count",
+          "expression": "2"
+        },
+        {
+          "name": "V_total",
+          "expression": "V_one * count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "V_total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V_one\", \"expression\": \"l * w * h\"}, {\"name\": \"count\", \"expression\": \"2\"}, {\"name\": \"V_total\", \"expression\": \"V_one * count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V_total\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 4]][[var w = 3]][[var h = 2]][[var V_one = l * w * h]][[var count = 2]][[var V_total = V_one * count]]",
+    "repair_note": "answer variable set to 'V_total' (source format: directive)"
   }
 ]

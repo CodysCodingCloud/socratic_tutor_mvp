@@ -59,11 +59,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A number line has marks at 0, 1, 2, 3, and 4. What whole number is located exactly 2 units to the right of the mark labeled 1?",
-    "new_symbolic_struct": "[[var start = 1]]\n[[var distance = 2]]\n[[var target = start + distance]]\n[[question target = ['start', 'distance']]]",
+    "new_symbolic_struct": "[[var start = 1]]\n[[var distance = 2]]\n[[var target = start + distance]]\n[[question result = ['target']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -84,7 +86,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 1]]\n[[var distance = 2]]\n[[var target = start + distance]]\n[[question target = ['start', 'distance']]]",
+    "symbolic_struct_source": "[[var start = 1]]\n[[var distance = 2]]\n[[var target = start + distance]]\n[[question result = ['target']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -102,28 +104,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "start",
-          "distance"
+          "target"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"1\"}, {\"name\": \"distance\", \"expression\": \"2\"}, {\"name\": \"target\", \"expression\": \"start + distance\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"start\", \"distance\"]}}",
-    "computed_answer_sympy": "{'start': 1, 'distance': 2}",
-    "computed_answer": "{'start': '1', 'distance': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"1\"}, {\"name\": \"distance\", \"expression\": \"2\"}, {\"name\": \"target\", \"expression\": \"start + distance\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 1]]\n[[var distance = 2]]\n[[var target = start + distance]]\n[[question target = ['start', 'distance']]]",
+    "repair_note": "answer variable set to 'target' (source format: directive)"
   },
   {
     "statement": "A number line has points labeled at 0, 1, 2, and 3. If point A is located at 0 and point B is located at 5, how many units longer is point B than point A?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var end = 5]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var end = 5]]\n[[var length = end - start]]\n[[question result = ['length']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -143,7 +146,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var end = 5]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var end = 5]]\n[[var length = end - start]]\n[[question result = ['length']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -161,28 +164,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "length",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "length"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"end\", \"expression\": \"5\"}, {\"name\": \"length\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"length\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'end': 5}",
-    "computed_answer": "{'start': '0', 'end': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"end\", \"expression\": \"5\"}, {\"name\": \"length\", \"expression\": \"end - start\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"length\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var end = 5]]\n[[var length = end - start]]\n[[question length = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'length' (source format: directive)"
   },
   {
     "statement": "A number line has points marked at 0, 2, 4, and 6. If a point is located exactly 3 units to the right of the point labeled 1 (where the distance between consecutive marks is 2 units), what whole number is at that new location?",
-    "new_symbolic_struct": "[[var start_point = 1]]\n[[var step_size = 2]]\n[[var move_distance = 3]]\n[[var end_point = start_point + move_distance]]\n[[question end_point = ['start_point', 'move_distance']]]",
+    "new_symbolic_struct": "[[var start_point = 1]]\n[[var step_size = 2]]\n[[var move_distance = 3]]\n[[var end_point = start_point + move_distance]]\n[[question result = ['end_point']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -203,7 +207,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_point = 1]]\n[[var step_size = 2]]\n[[var move_distance = 3]]\n[[var end_point = start_point + move_distance]]\n[[question end_point = ['start_point', 'move_distance']]]",
+    "symbolic_struct_source": "[[var start_point = 1]]\n[[var step_size = 2]]\n[[var move_distance = 3]]\n[[var end_point = start_point + move_distance]]\n[[question result = ['end_point']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -225,28 +229,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "end_point",
+        "target": "result",
         "depends_on": [
-          "start_point",
-          "move_distance"
+          "end_point"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_point\", \"expression\": \"1\"}, {\"name\": \"step_size\", \"expression\": \"2\"}, {\"name\": \"move_distance\", \"expression\": \"3\"}, {\"name\": \"end_point\", \"expression\": \"start_point + move_distance\"}], \"equations\": [], \"question\": {\"target\": \"end_point\", \"depends_on\": [\"start_point\", \"move_distance\"]}}",
-    "computed_answer_sympy": "{'start_point': 1, 'move_distance': 3}",
-    "computed_answer": "{'start_point': '1', 'move_distance': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_point\", \"expression\": \"1\"}, {\"name\": \"step_size\", \"expression\": \"2\"}, {\"name\": \"move_distance\", \"expression\": \"3\"}, {\"name\": \"end_point\", \"expression\": \"start_point + move_distance\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end_point\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start_point = 1]]\n[[var step_size = 2]]\n[[var move_distance = 3]]\n[[var end_point = start_point + move_distance]]\n[[question end_point = ['start_point', 'move_distance']]]",
+    "repair_note": "answer variable set to 'end_point' (source format: directive)"
   },
   {
     "statement": "A number line has equally spaced points starting at 0. The point labeled '5' is exactly 5 units away from 0. If you move 3 units to the right from 0, what whole number is at that new location?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var target = 5]]\n[[var steps = 3]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var target = 5]]\n[[var steps = 3]]\n[[var result = start + steps]]\n[[question result = ['result']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -267,7 +272,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var target = 5]]\n[[var steps = 3]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var target = 5]]\n[[var steps = 3]]\n[[var result = start + steps]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -291,26 +296,27 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "steps"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"target\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"steps\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'steps': 3}",
-    "computed_answer": "{'start': '0', 'steps': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"target\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"3\"}, {\"name\": \"result\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var target = 5]]\n[[var steps = 3]]\n[[var result = start + steps]]\n[[question result = ['start', 'steps']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "A number line has equally spaced points starting at 0. The point labeled '2' is 2 units from 0, and the point labeled '5' is 5 units from 0. How many units apart are the points labeled '2' and '5'?",
-    "new_symbolic_struct": "[[var x = 2]]\n[[var y = 5]]\n[[var diff = y - x]]\n[[question diff = ['x', 'y']]]",
+    "new_symbolic_struct": "[[var x = 2]]\n[[var y = 5]]\n[[var diff = y - x]]\n[[question result = ['diff']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -331,7 +337,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 2]]\n[[var y = 5]]\n[[var diff = y - x]]\n[[question diff = ['x', 'y']]]",
+    "symbolic_struct_source": "[[var x = 2]]\n[[var y = 5]]\n[[var diff = y - x]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -349,28 +355,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "x",
-          "y"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"2\"}, {\"name\": \"y\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"y - x\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"x\", \"y\"]}}",
-    "computed_answer_sympy": "{'x': 2, 'y': 5}",
-    "computed_answer": "{'x': '2', 'y': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"2\"}, {\"name\": \"y\", \"expression\": \"5\"}, {\"name\": \"diff\", \"expression\": \"y - x\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var x = 2]]\n[[var y = 5]]\n[[var diff = y - x]]\n[[question diff = ['x', 'y']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "A number line has points marked at equal intervals starting from 0. Point A is at 0, and point B is at 5. If you move forward by an interval of 1 unit three times from point B, which whole number will you reach? Express the result as a single whole number.",
-    "new_symbolic_struct": "[[var start = 5]]\n[[var steps = 3]]\n[[var step_size = 1]]\n[[var final_pos = start + (steps * step_size)]]\n[[question final_pos = ['start', 'steps', 'step_size']]]",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var steps = 3]]\n[[var step_size = 1]]\n[[var final_pos = start + (steps * step_size)]]\n[[question result = ['final_pos']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -391,7 +398,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 5]]\n[[var steps = 3]]\n[[var step_size = 1]]\n[[var final_pos = start + (steps * step_size)]]\n[[question final_pos = ['start', 'steps', 'step_size']]]",
+    "symbolic_struct_source": "[[var start = 5]]\n[[var steps = 3]]\n[[var step_size = 1]]\n[[var final_pos = start + (steps * step_size)]]\n[[question result = ['final_pos']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -413,29 +420,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_pos",
+        "target": "result",
         "depends_on": [
-          "start",
-          "steps",
-          "step_size"
+          "final_pos"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"3\"}, {\"name\": \"step_size\", \"expression\": \"1\"}, {\"name\": \"final_pos\", \"expression\": \"start + (steps * step_size)\"}], \"equations\": [], \"question\": {\"target\": \"final_pos\", \"depends_on\": [\"start\", \"steps\", \"step_size\"]}}",
-    "computed_answer_sympy": "{'start': 5, 'steps': 3, 'step_size': 1}",
-    "computed_answer": "{'start': '5', 'steps': '3', 'step_size': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"steps\", \"expression\": \"3\"}, {\"name\": \"step_size\", \"expression\": \"1\"}, {\"name\": \"final_pos\", \"expression\": \"start + (steps * step_size)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_pos\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 5]]\n[[var steps = 3]]\n[[var step_size = 1]]\n[[var final_pos = start + (steps * step_size)]]\n[[question final_pos = ['start', 'steps', 'step_size']]]",
+    "repair_note": "answer variable set to 'final_pos' (source format: directive)"
   },
   {
     "statement": "A number line starts at 0. Each tick mark represents one unit of length. If you start at 0 and move forward by 3 units to point A, then continue moving forward by 2 more units to point B, where is point B located on the number line?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var jump1 = 3]]\n[[var jump2 = 2]]\n[[var total_jump = jump1 + jump2]]\n[[question pos_B = ['start', 'jump1', 'jump2']]]",
+    "new_symbolic_struct": "[[var start = 0]]\n[[var jump1 = 3]]\n[[var jump2 = 2]]\n[[var total_jump = jump1 + jump2]]\n[[question result = ['total_jump']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -455,7 +462,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var jump1 = 3]]\n[[var jump2 = 2]]\n[[var total_jump = jump1 + jump2]]\n[[question pos_B = ['start', 'jump1', 'jump2']]]",
+    "symbolic_struct_source": "[[var start = 0]]\n[[var jump1 = 3]]\n[[var jump2 = 2]]\n[[var total_jump = jump1 + jump2]]\n[[question result = ['total_jump']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -477,29 +484,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "pos_B",
+        "target": "result",
         "depends_on": [
-          "start",
-          "jump1",
-          "jump2"
+          "total_jump"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"jump1\", \"expression\": \"3\"}, {\"name\": \"jump2\", \"expression\": \"2\"}, {\"name\": \"total_jump\", \"expression\": \"jump1 + jump2\"}], \"equations\": [], \"question\": {\"target\": \"pos_B\", \"depends_on\": [\"start\", \"jump1\", \"jump2\"]}}",
-    "computed_answer_sympy": "{'start': 0, 'jump1': 3, 'jump2': 2}",
-    "computed_answer": "{'start': '0', 'jump1': '3', 'jump2': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"jump1\", \"expression\": \"3\"}, {\"name\": \"jump2\", \"expression\": \"2\"}, {\"name\": \"total_jump\", \"expression\": \"jump1 + jump2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_jump\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 0]]\n[[var jump1 = 3]]\n[[var jump2 = 2]]\n[[var total_jump = jump1 + jump2]]\n[[question pos_B = ['start', 'jump1', 'jump2']]]",
+    "repair_note": "answer variable set to 'total_jump' (source format: directive)"
   },
   {
     "statement": "A number line has points labeled at 0, 2, 4, and 6. The distance between any two consecutive points is 2 units. If you start at 0 and move 5 steps to the right along this number line, where will you land? Express your answer as a whole number.",
-    "new_symbolic_struct": "[[var step_size = 2]]\n[[var num_steps = 5]]\n[[var final_position = step_size * num_steps]]\n[[question final_position = ['step_size', 'num_steps']]]",
+    "new_symbolic_struct": "[[var step_size = 2]]\n[[var num_steps = 5]]\n[[var final_position = step_size * num_steps]]\n[[question result = ['final_position']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -519,7 +526,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var step_size = 2]]\n[[var num_steps = 5]]\n[[var final_position = step_size * num_steps]]\n[[question final_position = ['step_size', 'num_steps']]]",
+    "symbolic_struct_source": "[[var step_size = 2]]\n[[var num_steps = 5]]\n[[var final_position = step_size * num_steps]]\n[[question result = ['final_position']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -537,28 +544,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_position",
+        "target": "result",
         "depends_on": [
-          "step_size",
-          "num_steps"
+          "final_position"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step_size\", \"expression\": \"2\"}, {\"name\": \"num_steps\", \"expression\": \"5\"}, {\"name\": \"final_position\", \"expression\": \"step_size * num_steps\"}], \"equations\": [], \"question\": {\"target\": \"final_position\", \"depends_on\": [\"step_size\", \"num_steps\"]}}",
-    "computed_answer_sympy": "{'step_size': 2, 'num_steps': 5}",
-    "computed_answer": "{'step_size': '2', 'num_steps': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step_size\", \"expression\": \"2\"}, {\"name\": \"num_steps\", \"expression\": \"5\"}, {\"name\": \"final_position\", \"expression\": \"step_size * num_steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_position\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var step_size = 2]]\n[[var num_steps = 5]]\n[[var final_position = step_size * num_steps]]\n[[question final_position = ['step_size', 'num_steps']]]",
+    "repair_note": "answer variable set to 'final_position' (source format: directive)"
   },
   {
     "statement": "Draw a number line that starts at 0. Mark equally spaced points for each whole number from 0 to 5. If you start at the point labeled 2 and move forward 3 spaces, which number do you land on?",
-    "new_symbolic_struct": "[[var start = 2]]\n[[var jump = 3]]\n[[var end = start + jump]]\n[[question end = ['start', 'jump']]]",
+    "new_symbolic_struct": "[[var start = 2]]\n[[var jump = 3]]\n[[var end = start + jump]]\n[[question result = ['end']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -579,7 +587,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 2]]\n[[var jump = 3]]\n[[var end = start + jump]]\n[[question end = ['start', 'jump']]]",
+    "symbolic_struct_source": "[[var start = 2]]\n[[var jump = 3]]\n[[var end = start + jump]]\n[[question result = ['end']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -597,24 +605,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "end",
+        "target": "result",
         "depends_on": [
-          "start",
-          "jump"
+          "end"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"2\"}, {\"name\": \"jump\", \"expression\": \"3\"}, {\"name\": \"end\", \"expression\": \"start + jump\"}], \"equations\": [], \"question\": {\"target\": \"end\", \"depends_on\": [\"start\", \"jump\"]}}",
-    "computed_answer_sympy": "{'start': 2, 'jump': 3}",
-    "computed_answer": "{'start': '2', 'jump': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"2\"}, {\"name\": \"jump\", \"expression\": \"3\"}, {\"name\": \"end\", \"expression\": \"start + jump\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var start = 2]]\n[[var jump = 3]]\n[[var end = start + jump]]\n[[question end = ['start', 'jump']]]",
+    "repair_note": "answer variable set to 'end' (source format: directive)"
   },
   {
     "statement": "A number line has marks at 0, 5, 10, 15, and 20. What is the length of the segment from 0 to 10?",
@@ -650,6 +659,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

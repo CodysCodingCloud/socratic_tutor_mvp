@@ -33,11 +33,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular garden has a length of 12 feet and a width of 8 feet. If you want to fence around the entire perimeter of the garden, how many feet of fencing do you need? Use the formula for the perimeter of a rectangle: P = 2 * (length + width).",
-    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -58,7 +60,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -76,24 +78,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "perimeter",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "perimeter"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 12, 'width': 8}",
-    "computed_answer": "{'length': '12', 'width': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you want to put a fence around the entire perimeter of the garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
@@ -130,11 +133,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. What is the area of the garden in square meters?",
-    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -156,7 +161,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -174,28 +179,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 8, 'width': 5}",
-    "computed_answer": "{'length': '8', 'width': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. Calculate the total area of the garden in square meters.",
-    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -216,7 +222,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -234,28 +240,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 8, 'width': 5}",
-    "computed_answer": "{'length': '8', 'width': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to fence only 3 sides of the garden (leaving one side open), what is the total length of the fence needed? Round your answer to the nearest whole number if necessary, but here the result is exact.",
-    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]",
+    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]\n[[question result = ['fence_length']]]",
     "answer": "32",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -275,23 +282,59 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]\n[[question result = ['fence_length']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "12"
+        },
+        {
+          "name": "w",
+          "expression": "8"
+        },
+        {
+          "name": "side_to_exclude",
+          "expression": "0"
+        },
+        {
+          "name": "sides_option_1",
+          "expression": "l + w + l"
+        },
+        {
+          "name": "sides_option_2",
+          "expression": "l + w + w"
+        },
+        {
+          "name": "fence_length",
+          "expression": "sides_option_1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "fence_length"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"w\", \"expression\": \"8\"}, {\"name\": \"side_to_exclude\", \"expression\": \"0\"}, {\"name\": \"sides_option_1\", \"expression\": \"l + w + l\"}, {\"name\": \"sides_option_2\", \"expression\": \"l + w + w\"}, {\"name\": \"fence_length\", \"expression\": \"sides_option_1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fence_length\"]}}",
+    "computed_answer_sympy": "32",
+    "computed_answer": "32",
+    "computed_answer_fraction": "32",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]",
+    "repair_note": "answer variable set to 'fence_length' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 12 feet and a width of 5 feet. What is the area of this garden in square feet?",
-    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var A = l * w]]\n[[question A = ['l', 'w']]]",
+    "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var A = l * w]]\n[[question result = ['A']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -312,7 +355,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 5]]\n[[var A = l * w]]\n[[question A = ['l', 'w']]]",
+    "symbolic_struct_source": "[[var l = 12]]\n[[var w = 5]]\n[[var A = l * w]]\n[[question result = ['A']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -330,28 +373,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "A",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w"
+          "A"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"w\", \"expression\": \"5\"}, {\"name\": \"A\", \"expression\": \"l * w\"}], \"equations\": [], \"question\": {\"target\": \"A\", \"depends_on\": [\"l\", \"w\"]}}",
-    "computed_answer_sympy": "{'l': 12, 'w': 5}",
-    "computed_answer": "{'l': '12', 'w': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"12\"}, {\"name\": \"w\", \"expression\": \"5\"}, {\"name\": \"A\", \"expression\": \"l * w\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var A = l * w]]\n[[question A = ['l', 'w']]]",
+    "repair_note": "answer variable set to 'A' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 10 meters and a width of 6 meters. If you want to build a fence around the entire perimeter of the garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "[[var length = 10]]\n[[var width = 6]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 10]]\n[[var width = 6]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "answer": "32",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -372,7 +416,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 10]]\n[[var width = 6]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 10]]\n[[var width = 6]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -390,28 +434,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "perimeter",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "perimeter"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"10\"}, {\"name\": \"width\", \"expression\": \"6\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 10, 'width': 6}",
-    "computed_answer": "{'length': '10', 'width': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"10\"}, {\"name\": \"width\", \"expression\": \"6\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "32",
+    "computed_answer": "32",
+    "computed_answer_fraction": "32",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 10]]\n[[var width = 6]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to put a fence around all four sides of the garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -432,7 +477,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -450,28 +495,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "perimeter",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "perimeter"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 12, 'width': 8}",
-    "computed_answer": "{'length': '12', 'width': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. What is the area of the garden in square meters?",
-    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -491,7 +537,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -509,28 +555,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 8, 'width': 5}",
-    "computed_answer": "{'length': '8', 'width': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"8\"}, {\"name\": \"width\", \"expression\": \"5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)"
   },
   {
     "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to put a fence around the entire garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -551,7 +598,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -569,23 +616,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "perimeter",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "perimeter"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"perimeter\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 12, 'width': 8}",
-    "computed_answer": "{'length': '12', 'width': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"12\"}, {\"name\": \"width\", \"expression\": \"8\"}, {\"name\": \"perimeter\", \"expression\": \"2 * (length + width)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
   }
 ]

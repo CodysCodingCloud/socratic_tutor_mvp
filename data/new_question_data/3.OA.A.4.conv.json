@@ -60,7 +60,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Find the missing number in the multiplication equation: ? × 6 = 42.",
@@ -115,11 +117,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Solve for the unknown number represented by the question mark in the equation: 6 x ? = 48.",
-    "new_symbolic_struct": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question result = ['c']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -139,7 +143,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -157,24 +161,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"6\"}, {\"name\": \"b\", \"expression\": \"48\"}, {\"name\": \"c\", \"expression\": \"b / a\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 6, 'b': 48}",
-    "computed_answer": "{'a': '6', 'b': '48'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"6\"}, {\"name\": \"b\", \"expression\": \"48\"}, {\"name\": \"c\", \"expression\": \"b / a\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)"
   },
   {
     "statement": "Find the missing number in the equation: [?] × 6 = 42.",
@@ -211,11 +216,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Solve for the missing number in the equation: ? × 4 = 28",
-    "new_symbolic_struct": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question target = 'factor1', deps = ['factor2', 'product']]]",
+    "new_symbolic_struct": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question result = ['factor1']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -236,7 +243,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question target = 'factor1', deps = ['factor2', 'product']]]",
+    "symbolic_struct_source": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question result = ['factor1']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -256,35 +263,31 @@
           "expression": "28"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'factor1', deps"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "factor2",
-          "product"
+          "factor1"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unknown\", \"expression\": \"7\"}, {\"name\": \"factor1\", \"expression\": \"unknown\"}, {\"name\": \"factor2\", \"expression\": \"4\"}, {\"name\": \"product\", \"expression\": \"28\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'factor1', deps\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"factor2\", \"product\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"unknown\", \"expression\": \"7\"}, {\"name\": \"factor1\", \"expression\": \"unknown\"}, {\"name\": \"factor2\", \"expression\": \"4\"}, {\"name\": \"product\", \"expression\": \"28\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"factor1\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question target = 'factor1', deps = ['factor2', 'product']]]",
+    "repair_note": "answer variable set to 'factor1' (source format: directive)"
   },
   {
     "statement": "Solve for the missing number represented by the box. If 5 multiplied by the unknown number equals 40, what is the value of the unknown number?",
-    "new_symbolic_struct": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question unknown = ['known_factor', 'product']]]",
+    "new_symbolic_struct": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question result = ['unknown']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -305,7 +308,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question unknown = ['known_factor', 'product']]]",
+    "symbolic_struct_source": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question result = ['unknown']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -323,28 +326,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "unknown",
+        "target": "result",
         "depends_on": [
-          "known_factor",
-          "product"
+          "unknown"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"5\"}, {\"name\": \"product\", \"expression\": \"40\"}, {\"name\": \"unknown\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"unknown\", \"depends_on\": [\"known_factor\", \"product\"]}}",
-    "computed_answer_sympy": "{'known_factor': 5, 'product': 40}",
-    "computed_answer": "{'known_factor': '5', 'product': '40'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"5\"}, {\"name\": \"product\", \"expression\": \"40\"}, {\"name\": \"unknown\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unknown\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question unknown = ['known_factor', 'product']]]",
+    "repair_note": "answer variable set to 'unknown' (source format: directive)"
   },
   {
     "statement": "Sarah has 48 stickers. She wants to share them equally among her friends so that each friend gets exactly 6 stickers. How many friends will receive stickers?",
-    "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question num_friends = ['total_stickers', 'stickers_per_friend']]]",
+    "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question result = ['num_friends']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -364,7 +368,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question num_friends = ['total_stickers', 'stickers_per_friend']]]",
+    "symbolic_struct_source": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question result = ['num_friends']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -382,24 +386,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "num_friends",
+        "target": "result",
         "depends_on": [
-          "total_stickers",
-          "stickers_per_friend"
+          "num_friends"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_stickers\", \"expression\": \"48\"}, {\"name\": \"stickers_per_friend\", \"expression\": \"6\"}, {\"name\": \"num_friends\", \"expression\": \"total_stickers / stickers_per_friend\"}], \"equations\": [], \"question\": {\"target\": \"num_friends\", \"depends_on\": [\"total_stickers\", \"stickers_per_friend\"]}}",
-    "computed_answer_sympy": "{'total_stickers': 48, 'stickers_per_friend': 6}",
-    "computed_answer": "{'total_stickers': '48', 'stickers_per_friend': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_stickers\", \"expression\": \"48\"}, {\"name\": \"stickers_per_friend\", \"expression\": \"6\"}, {\"name\": \"num_friends\", \"expression\": \"total_stickers / stickers_per_friend\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_friends\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question num_friends = ['total_stickers', 'stickers_per_friend']]]",
+    "repair_note": "answer variable set to 'num_friends' (source format: directive)"
   },
   {
     "statement": "A baker uses 3 eggs to make each batch of cookies. If she needs a total of 12 eggs to make several batches, how many batches can she make? Write an equation that represents this situation using x as the number of batches.",
@@ -459,11 +464,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Solve for the missing number in the equation: 8 x ? = 72.",
-    "new_symbolic_struct": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question unknown_factor = ['known_factor', 'product']]]",
+    "new_symbolic_struct": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question result = ['unknown_factor']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -483,7 +490,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question unknown_factor = ['known_factor', 'product']]]",
+    "symbolic_struct_source": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question result = ['unknown_factor']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -501,24 +508,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "unknown_factor",
+        "target": "result",
         "depends_on": [
-          "known_factor",
-          "product"
+          "unknown_factor"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"72\"}, {\"name\": \"unknown_factor\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"unknown_factor\", \"depends_on\": [\"known_factor\", \"product\"]}}",
-    "computed_answer_sympy": "{'known_factor': 8, 'product': 72}",
-    "computed_answer": "{'known_factor': '8', 'product': '72'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"known_factor\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"72\"}, {\"name\": \"unknown_factor\", \"expression\": \"product / known_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unknown_factor\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question unknown_factor = ['known_factor', 'product']]]",
+    "repair_note": "answer variable set to 'unknown_factor' (source format: directive)"
   },
   {
     "statement": "Solve for the missing number in the equation: 5 × ? = 30.",
@@ -569,7 +577,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Solve for the missing number in the equation: ? × 5 = 40",
@@ -624,6 +634,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

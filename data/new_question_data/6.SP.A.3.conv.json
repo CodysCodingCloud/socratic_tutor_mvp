@@ -1,7 +1,7 @@
 [
   {
     "statement": "The heights of five students in a class are 145 cm, 150 cm, 152 cm, 160 cm, and 175 cm. Calculate the range of these heights to describe how much the values vary.",
-    "new_symbolic_struct": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 160]]\n[[var h5 = 175]]\n[[var max_h = 175]]\n[[var min_h = 145]]\n[[var range_val = max_h - min_h]]\n[[question range_val = ['max_h', 'min_h']]]",
+    "new_symbolic_struct": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 160]]\n[[var h5 = 175]]\n[[var max_h = 175]]\n[[var min_h = 145]]\n[[var range_val = max_h - min_h]]\n[[question result = ['range_val']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-300-0",
+    "original_new_symbolic_struct": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 160]]\n[[var h5 = 175]]\n[[var max_h = 175]]\n[[var min_h = 145]]\n[[var range_val = max_h - min_h]]\n[[question range_val = ['max_h', 'min_h']]]",
+    "repair_note": "answer variable set to 'range_val' (source format: directive)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 160]]\n[[var h5 = 175]]\n[[var max_h = 175]]\n[[var min_h = 145]]\n[[var range_val = max_h - min_h]]\n[[question range_val = ['max_h', 'min_h']]]",
+    "symbolic_struct_source": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 160]]\n[[var h5 = 175]]\n[[var max_h = 175]]\n[[var min_h = 145]]\n[[var range_val = max_h - min_h]]\n[[question result = ['range_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -60,20 +62,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "range_val",
+        "target": "result",
         "depends_on": [
-          "max_h",
-          "min_h"
+          "range_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"145\"}, {\"name\": \"h2\", \"expression\": \"150\"}, {\"name\": \"h3\", \"expression\": \"152\"}, {\"name\": \"h4\", \"expression\": \"160\"}, {\"name\": \"h5\", \"expression\": \"175\"}, {\"name\": \"max_h\", \"expression\": \"175\"}, {\"name\": \"min_h\", \"expression\": \"145\"}, {\"name\": \"range_val\", \"expression\": \"max_h - min_h\"}], \"equations\": [], \"question\": {\"target\": \"range_val\", \"depends_on\": [\"max_h\", \"min_h\"]}}",
-    "computed_answer_sympy": "{'max_h': 175, 'min_h': 145}",
-    "computed_answer": "{'max_h': '175', 'min_h': '145'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"145\"}, {\"name\": \"h2\", \"expression\": \"150\"}, {\"name\": \"h3\", \"expression\": \"152\"}, {\"name\": \"h4\", \"expression\": \"160\"}, {\"name\": \"h5\", \"expression\": \"175\"}, {\"name\": \"max_h\", \"expression\": \"175\"}, {\"name\": \"min_h\", \"expression\": \"145\"}, {\"name\": \"range_val\", \"expression\": \"max_h - min_h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"range_val\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -81,7 +82,7 @@
   },
   {
     "statement": "The table below shows the number of minutes five friends spent reading last week.\n\n| Friend | Minutes Read |\n| :--- | :--- |\n| Alex | 120 |\n| Ben | 135 |\n| Clara | 125 |\n| David | 140 |\n| Elena | 115 |\n\nCalculate the range of this data set. The range is found by subtracting the smallest value from the largest value.",
-    "new_symbolic_struct": "[[var values = [120, 135, 125, 140, 115]]]\n[[var max_val = 140]]\n[[var min_val = 115]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['max_val', 'min_val']]]",
+    "new_symbolic_struct": "[[var max_val = 140]]\n[[var min_val = 115]]\n[[var range_val = max_val - min_val]]\n[[question result = ['range_val']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -95,6 +96,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-301-0",
+    "original_new_symbolic_struct": "[[var values = [120, 135, 125, 140, 115]]]\n[[var max_val = 140]]\n[[var min_val = 115]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['max_val', 'min_val']]]",
+    "repair_note": "answer variable set to 'range_val' (question target; source format: directive)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -102,13 +105,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var values = [120, 135, 125, 140, 115]]]\n[[var max_val = 140]]\n[[var min_val = 115]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['max_val', 'min_val']]]",
+    "symbolic_struct_source": "[[var max_val = 140]]\n[[var min_val = 115]]\n[[var range_val = max_val - min_val]]\n[[question result = ['range_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "values",
-          "expression": "[120, 135, 125, 140, 115]"
-        },
         {
           "name": "max_val",
           "expression": "140"
@@ -124,20 +123,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "range_val",
+        "target": "result",
         "depends_on": [
-          "max_val",
-          "min_val"
+          "range_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"values\", \"expression\": \"[120, 135, 125, 140, 115]\"}, {\"name\": \"max_val\", \"expression\": \"140\"}, {\"name\": \"min_val\", \"expression\": \"115\"}, {\"name\": \"range_val\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"range_val\", \"depends_on\": [\"max_val\", \"min_val\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"max_val\", \"expression\": \"140\"}, {\"name\": \"min_val\", \"expression\": \"115\"}, {\"name\": \"range_val\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"range_val\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -145,7 +143,7 @@
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading last night.\n\n| Student | Minutes Read |\n| :--- | :--- |\n| A | 15 |\n| B | 20 |\n| C | 25 |\n| D | 30 |\n| E | 35 |\n\nCalculate the mean (average) number of minutes read by these five students. Round your answer to the nearest whole number if necessary.",
-    "new_symbolic_struct": "{\"vars\":[{\"name\":\"sum_minutes\",\"value\":\"15+20+25+30+35\"},{\"name\":\"count_students\",\"value\":\"5\"},{\"name\":\"mean_minutes\",\"value\":\"(15+20+25+30+35)/5\"}],\"question\":[\"mean_minutes\"]}",
+    "new_symbolic_struct": "[[var sum_minutes = 15+20+25+30+35]]\n[[var count_students = 5]]\n[[var mean_minutes = (15+20+25+30+35)/5]]\n[[question result = ['mean_minutes']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -158,6 +156,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-302-0",
+    "original_new_symbolic_struct": "{\"vars\":[{\"name\":\"sum_minutes\",\"value\":\"15+20+25+30+35\"},{\"name\":\"count_students\",\"value\":\"5\"},{\"name\":\"mean_minutes\",\"value\":\"(15+20+25+30+35)/5\"}],\"question\":[\"mean_minutes\"]}",
+    "repair_note": "answer variable set to 'mean_minutes' (source format: json)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -165,15 +165,37 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\"vars\":[{\"name\":\"sum_minutes\",\"value\":\"15+20+25+30+35\"},{\"name\":\"count_students\",\"value\":\"5\"},{\"name\":\"mean_minutes\",\"value\":\"(15+20+25+30+35)/5\"}],\"question\":[\"mean_minutes\"]}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\"vars\":[{\"name\":\"sum_minutes\",\"value\":\"15+20+25+30+35\"},{\"name\":\"count_students\",\"value\":\"5\"},{\"name\":\"mean_minutes\",\"value\":\"(15+20+25+30+35)/5\"}],\"question\":[\"mean_minutes\"]}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var sum_minutes = 15+20+25+30+35]]\n[[var count_students = 5]]\n[[var mean_minutes = (15+20+25+30+35)/5]]\n[[question result = ['mean_minutes']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "sum_minutes",
+          "expression": "15+20+25+30+35"
+        },
+        {
+          "name": "count_students",
+          "expression": "5"
+        },
+        {
+          "name": "mean_minutes",
+          "expression": "(15+20+25+30+35)/5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "mean_minutes"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sum_minutes\", \"expression\": \"15+20+25+30+35\"}, {\"name\": \"count_students\", \"expression\": \"5\"}, {\"name\": \"mean_minutes\", \"expression\": \"(15+20+25+30+35)/5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean_minutes\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -196,6 +218,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -219,7 +243,7 @@
   },
   {
     "statement": "A class collected data on the number of minutes each student spent reading last week. The times are: 15, 20, 25, 30, 35, 40, 45, 50, 55, and 60 minutes.\n\nCalculate the range of this data set. Recall that the range is the difference between the greatest value and the least value in the set.",
-    "new_symbolic_struct": "[[var data_set = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]\n[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['min_val', 'max_val']]]",
+    "new_symbolic_struct": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range_val = max_val - min_val]]\n[[question result = ['range_val']]]",
     "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -232,6 +256,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-304-0",
+    "original_new_symbolic_struct": "[[var data_set = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]\n[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['min_val', 'max_val']]]",
+    "repair_note": "answer variable set to 'range_val' (question target; source format: directive)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -239,13 +265,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var data_set = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]\n[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range_val = max_val - min_val]]\n[[question range_val = ['min_val', 'max_val']]]",
+    "symbolic_struct_source": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range_val = max_val - min_val]]\n[[question result = ['range_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "data_set",
-          "expression": "[15, 20, 25, 30, 35, 40, 45, 50, 55, 60]"
-        },
         {
           "name": "min_val",
           "expression": "15"
@@ -261,20 +283,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "range_val",
+        "target": "result",
         "depends_on": [
-          "min_val",
-          "max_val"
+          "range_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"data_set\", \"expression\": \"[15, 20, 25, 30, 35, 40, 45, 50, 55, 60]\"}, {\"name\": \"min_val\", \"expression\": \"15\"}, {\"name\": \"max_val\", \"expression\": \"60\"}, {\"name\": \"range_val\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"range_val\", \"depends_on\": [\"min_val\", \"max_val\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"15\"}, {\"name\": \"max_val\", \"expression\": \"60\"}, {\"name\": \"range_val\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"range_val\"]}}",
+    "computed_answer_sympy": "45",
+    "computed_answer": "45",
+    "computed_answer_fraction": "45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -295,6 +316,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -371,6 +394,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -394,7 +419,7 @@
   },
   {
     "statement": "A survey asked 10 students how many hours they spent reading last week. The data set for the number of hours is: 2, 3, 3, 4, 5, 6, 7, 8, 9, 10.\nCalculate the difference between the maximum value and the minimum value in this data set. This single number describes how much the values vary.",
-    "new_symbolic_struct": "[[var min_val = 2]]\n[[var max_val = 10]]\n[[var range = max_val - min_val]]\n[[question range = ['min_val', 'max_val']]]",
+    "new_symbolic_struct": "[[var min_val = 2]]\n[[var max_val = 10]]\n[[var range = max_val - min_val]]\n[[question result = ['range']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -407,6 +432,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-307-0",
+    "original_new_symbolic_struct": "[[var min_val = 2]]\n[[var max_val = 10]]\n[[var range = max_val - min_val]]\n[[question range = ['min_val', 'max_val']]]",
+    "repair_note": "answer variable set to 'range' (source format: directive)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -414,7 +441,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var min_val = 2]]\n[[var max_val = 10]]\n[[var range = max_val - min_val]]\n[[question range = ['min_val', 'max_val']]]",
+    "symbolic_struct_source": "[[var min_val = 2]]\n[[var max_val = 10]]\n[[var range = max_val - min_val]]\n[[question result = ['range']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -432,20 +459,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "range",
+        "target": "result",
         "depends_on": [
-          "min_val",
-          "max_val"
+          "range"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"2\"}, {\"name\": \"max_val\", \"expression\": \"10\"}, {\"name\": \"range\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"range\", \"depends_on\": [\"min_val\", \"max_val\"]}}",
-    "computed_answer_sympy": "{'min_val': 2, 'max_val': 10}",
-    "computed_answer": "{'min_val': '2', 'max_val': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"2\"}, {\"name\": \"max_val\", \"expression\": \"10\"}, {\"name\": \"range\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"range\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -467,6 +493,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -503,6 +531,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -565,7 +595,7 @@
   },
   {
     "statement": "A teacher recorded the number of pages read by 5 students in one week: 10, 20, 30, 40, and 50.\n\nCalculate the mean (average) number of pages read. Then, calculate the range (the difference between the highest and lowest values).\n\nExplain which measure summarizes the central location of the data and which measure describes how much the data varies.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"values\", \"value\": \"[10, 20, 30, 40, 50]\"},\n    {\"name\": \"count\", \"value\": \"5\"},\n    {\"name\": \"sum_val\", \"value\": \"10 + 20 + 30 + 40 + 50\"},\n    {\"name\": \"mean\", \"value\": \"(10 + 20 + 30 + 40 + 50) / 5\"},\n    {\"name\": \"max_val\", \"value\": \"50\"},\n    {\"name\": \"min_val\", \"value\": \"10\"},\n    {\"name\": \"range\", \"value\": \"50 - 10\"}\n  ],\n  \"question_target\": \"mean\"\n}",
+    "new_symbolic_struct": "[[var mean = (10 + 20 + 30 + 40 + 50) / 5]]\n[[question result = ['mean']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -578,6 +608,8 @@
     "standard": "6.SP.A.3",
     "tag": "socratic original problem",
     "id": "6.SP.A.3-310-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"values\", \"value\": \"[10, 20, 30, 40, 50]\"},\n    {\"name\": \"count\", \"value\": \"5\"},\n    {\"name\": \"sum_val\", \"value\": \"10 + 20 + 30 + 40 + 50\"},\n    {\"name\": \"mean\", \"value\": \"(10 + 20 + 30 + 40 + 50) / 5\"},\n    {\"name\": \"max_val\", \"value\": \"50\"},\n    {\"name\": \"min_val\", \"value\": \"10\"},\n    {\"name\": \"range\", \"value\": \"50 - 10\"}\n  ],\n  \"question_target\": \"mean\"\n}",
+    "repair_note": "answer variable set to 'mean' (question target; source format: json)",
     "standard_full": "6.SP.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -585,15 +617,29 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"values\", \"value\": \"[10, 20, 30, 40, 50]\"},\n    {\"name\": \"count\", \"value\": \"5\"},\n    {\"name\": \"sum_val\", \"value\": \"10 + 20 + 30 + 40 + 50\"},\n    {\"name\": \"mean\", \"value\": \"(10 + 20 + 30 + 40 + 50) / 5\"},\n    {\"name\": \"max_val\", \"value\": \"50\"},\n    {\"name\": \"min_val\", \"value\": \"10\"},\n    {\"name\": \"range\", \"value\": \"50 - 10\"}\n  ],\n  \"question_target\": \"mean\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"values\", \"value\": \"[10, 20, 30, 40, 50]\"},\\n    {\"name\": \"count\", \"value\": \"5\"},\\n    {\"name\": \"sum_val\", \"value\": \"10 + 20 + 30 + 40 + 50\"},\\n    {\"name\": \"mean\", \"value\": \"(10 + 20 + 30 + 40 + 50) / 5\"},\\n    {\"name\": \"max_val\", \"value\": \"50\"},\\n    {\"name\": \"min_val\", \"value\": \"10\"},\\n    {\"name\": \"range\", \"value\": \"50 - 10\"}\\n  ],\\n  \"question_target\": \"mean\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var mean = (10 + 20 + 30 + 40 + 50) / 5]]\n[[question result = ['mean']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mean",
+          "expression": "(10 + 20 + 30 + 40 + 50) / 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "mean"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mean\", \"expression\": \"(10 + 20 + 30 + 40 + 50) / 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

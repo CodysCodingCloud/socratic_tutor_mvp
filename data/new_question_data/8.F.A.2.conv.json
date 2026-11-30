@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the equation y = 2x + 1. Function B is represented by the following table of values:\nx | y\n--|-\n1 | 3\n2 | 5\n3 | 7\n\nCompare the two functions. Which statement is true?\nA) Both functions have the same rate of change, but Function A starts higher.\nB) Both functions have the same rate of change, but Function B starts higher.\nC) Function A has a greater rate of change than Function B.\nD) Function B has a greater rate of change than Function A.",
@@ -115,11 +117,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function f is defined by the equation f(x) = 2x + 3. Function g is represented by a table with input values x and corresponding output values y:\n\nx | y\n--+--\n0 | 5\n1 | 9\n2 | 13\n\nCompare the slopes of the two functions. What is the difference between the slope of function f and the slope of function g? (Slope of f - Slope of g)",
-    "new_symbolic_struct": "[[var m_f = 2]]\n[[var b_f = 3]]\n[[var x1 = 0]]\n[[var y1 = 5]]\n[[var x2 = 1]]\n[[var y2 = 9]]\n[[var slope_g = (y2 - y1) / (x2 - x1)]]\n[[var diff = m_f - slope_g]]\n[[question diff = ['m_f', 'slope_g']]]",
+    "new_symbolic_struct": "[[var m_f = 2]]\n[[var b_f = 3]]\n[[var x1 = 0]]\n[[var y1 = 5]]\n[[var x2 = 1]]\n[[var y2 = 9]]\n[[var slope_g = (y2 - y1) / (x2 - x1)]]\n[[var diff = m_f - slope_g]]\n[[question result = ['diff']]]",
     "answer": "-2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -140,7 +144,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var m_f = 2]]\n[[var b_f = 3]]\n[[var x1 = 0]]\n[[var y1 = 5]]\n[[var x2 = 1]]\n[[var y2 = 9]]\n[[var slope_g = (y2 - y1) / (x2 - x1)]]\n[[var diff = m_f - slope_g]]\n[[question diff = ['m_f', 'slope_g']]]",
+    "symbolic_struct_source": "[[var m_f = 2]]\n[[var b_f = 3]]\n[[var x1 = 0]]\n[[var y1 = 5]]\n[[var x2 = 1]]\n[[var y2 = 9]]\n[[var slope_g = (y2 - y1) / (x2 - x1)]]\n[[var diff = m_f - slope_g]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -178,24 +182,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "m_f",
-          "slope_g"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m_f\", \"expression\": \"2\"}, {\"name\": \"b_f\", \"expression\": \"3\"}, {\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"1\"}, {\"name\": \"y2\", \"expression\": \"9\"}, {\"name\": \"slope_g\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"diff\", \"expression\": \"m_f - slope_g\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"m_f\", \"slope_g\"]}}",
-    "computed_answer_sympy": "{'m_f': 2, 'slope_g': 4}",
-    "computed_answer": "{'m_f': '2', 'slope_g': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m_f\", \"expression\": \"2\"}, {\"name\": \"b_f\", \"expression\": \"3\"}, {\"name\": \"x1\", \"expression\": \"0\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"1\"}, {\"name\": \"y2\", \"expression\": \"9\"}, {\"name\": \"slope_g\", \"expression\": \"(y2 - y1) / (x2 - x1)\"}, {\"name\": \"diff\", \"expression\": \"m_f - slope_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "-2",
+    "computed_answer": "-2",
+    "computed_answer_fraction": "-2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var m_f = 2]]\n[[var b_f = 3]]\n[[var x1 = 0]]\n[[var y1 = 5]]\n[[var x2 = 1]]\n[[var y2 = 9]]\n[[var slope_g = (y2 - y1) / (x2 - x1)]]\n[[var diff = m_f - slope_g]]\n[[question diff = ['m_f', 'slope_g']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Function A is defined by the algebraic rule $y = 3x + 1$. Function B is represented by the table below:\n\n| x | y |\n|---|---|\n| 0 | 2 |\n| 1 | 4 |\n| 2 | 6 |\n\nCompare the two functions. Which statement correctly describes the relationship between the slope of Function A and the rate of change (slope) of Function B?",
@@ -231,7 +236,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the rule f(x) = -2x + 10. Function B is shown in the table below.\n\n| x | y |\n|---|---|\n| 0 | 8 |\n| 1 | 6 |\n| 2 | 4 |\n\nCompare the slopes of Function A and Function B to determine which function decreases faster as x increases.",
@@ -267,7 +274,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the rule $y = 3x + 1$. Function B is defined by the table below:\n\nx | y\n--|--\n0 | 5\n1 | 7\n2 | 9\n\nCompare the slopes of Function A and Function B. Which function has a greater rate of change?",
@@ -304,7 +313,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the rule f(x) = 2x + 3. Function B is a linear function whose graph passes through the points (0, 5) and (2, 9). Which of the following statements correctly compares the properties of these two functions?\nA. Function A has a greater rate of change than Function B.\nB. Function B has a greater initial value than Function A.\nC. Both functions have the same rate of change but different initial values.\nD. Both functions have the same initial value but different rates of change.",
@@ -340,7 +351,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A has a rate of change of 3 units per x-unit, and Function B has a rate of change of 5 units per x-unit. If both functions start at the same y-intercept, which function increases faster as x increases?",
@@ -379,7 +392,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the equation $y = -2x + 5$. Function B is represented by the table below:\n\n| x | y |\n|---|---|\n| -1 | 7 |\n| 0 | 5 |\n| 1 | 3 |\n| 2 | 1 |\n\nCompare the rates of change and initial values of Function A and Function B. Which statement is true?",
@@ -415,11 +430,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Function A is defined by the equation y = 3x + 1. Function B is represented by a table of values where the input x=2 gives an output y=7 and the input x=4 gives an output y=11. Compare the rates of change for these two functions. What is the difference between the rate of change of Function A and the rate of change of Function B? (Subtract the smaller rate from the larger rate.)",
-    "new_symbolic_struct": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question answer = ['func_A_slope', 'func_B_slope']]]",
+    "new_symbolic_struct": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question result = ['diff']]]",
     "answer": "-1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -440,7 +457,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question answer = ['func_A_slope', 'func_B_slope']]]",
+    "symbolic_struct_source": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -458,24 +475,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "func_A_slope",
-          "func_B_slope"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"func_A_slope\", \"expression\": \"3\"}, {\"name\": \"func_B_slope\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"func_A_slope - func_B_slope\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"func_A_slope\", \"func_B_slope\"]}}",
-    "computed_answer_sympy": "{'func_A_slope': 3, 'func_B_slope': 4}",
-    "computed_answer": "{'func_A_slope': '3', 'func_B_slope': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"func_A_slope\", \"expression\": \"3\"}, {\"name\": \"func_B_slope\", \"expression\": \"4\"}, {\"name\": \"diff\", \"expression\": \"func_A_slope - func_B_slope\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "-1",
+    "computed_answer": "-1",
+    "computed_answer_fraction": "-1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question answer = ['func_A_slope', 'func_B_slope']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Function f(x) represents the cost of a monthly gym membership where the cost is $10 per month plus a one-time sign-up fee of $50. Function g(x) represents the total cost of renting equipment for x months, where the cost is $80 for the first month and then $20 for each additional month. Compare the two functions by determining the value of x (where x > 1) at which the total costs for both methods are equal.",
@@ -511,6 +529,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

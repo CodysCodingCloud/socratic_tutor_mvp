@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A teacher recorded the number of minutes each student spent reading during a free-reading period. The data set is: 15, 20, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65. \n\nCalculate the mean (average) reading time for this group of students.",
@@ -69,7 +71,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A survey asked sixth-grade students how many hours of screen time they had last weekend. The results (in hours) are: 2, 3, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20.\n\nIf the student with 2 hours of screen time changes their value to 5 hours, which characteristic of the distribution is most likely to be affected the MOST?\nA) The mean\nB) The median\nC) The mode\nD) The range",
@@ -105,11 +109,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school surveyed 20 students about their height in inches. The data set is: {54, 55, 56, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75}. Calculate the difference between the maximum value and the minimum value in this data set to describe its spread.",
-    "new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question spread = ['min_val', 'max_val']]]",
+    "new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question result = ['spread']]]",
     "answer": "21",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -129,7 +135,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question spread = ['min_val', 'max_val']]]",
+    "symbolic_struct_source": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question result = ['spread']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -147,24 +153,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "spread",
+        "target": "result",
         "depends_on": [
-          "min_val",
-          "max_val"
+          "spread"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"54\"}, {\"name\": \"max_val\", \"expression\": \"75\"}, {\"name\": \"spread\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"spread\", \"depends_on\": [\"min_val\", \"max_val\"]}}",
-    "computed_answer_sympy": "{'min_val': 54, 'max_val': 75}",
-    "computed_answer": "{'min_val': '54', 'max_val': '75'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"54\"}, {\"name\": \"max_val\", \"expression\": \"75\"}, {\"name\": \"spread\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"spread\"]}}",
+    "computed_answer_sympy": "21",
+    "computed_answer": "21",
+    "computed_answer_fraction": "21",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var min_val = 54]]\n[[var max_val = 75]]\n[[var spread = max_val - min_val]]\n[[question spread = ['min_val', 'max_val']]]",
+    "repair_note": "answer variable set to 'spread' (source format: directive)"
   },
   {
     "statement": "A school collected data on the number of minutes students spent reading during their free time each day for one week. The daily reading times (in minutes) recorded were: 15, 20, 25, 30, 30, 25, and 20. Calculate the average (mean) amount of time the students spent reading per day based on this data set.",
@@ -200,11 +207,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A student collected data on the number of minutes spent reading each day for a week: {20, 35, 40, 45, 45, 50, 60}. Calculate the mean (average) of this dataset to describe its center.",
-    "new_symbolic_struct": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
+    "new_symbolic_struct": "[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question result = ['mean_val']]]",
     "answer": "42.1428571429",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -225,13 +234,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
+    "symbolic_struct_source": "[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question result = ['mean_val']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "data",
-          "expression": "[20, 35, 40, 45, 45, 50, 60]"
-        },
         {
           "name": "n",
           "expression": "7"
@@ -247,24 +252,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean_val",
+        "target": "result",
         "depends_on": [
-          "sum",
-          "n"
+          "mean_val"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"data\", \"expression\": \"[20, 35, 40, 45, 45, 50, 60]\"}, {\"name\": \"n\", \"expression\": \"7\"}, {\"name\": \"sum\", \"expression\": \"295\"}, {\"name\": \"mean_val\", \"expression\": \"sum / n\"}], \"equations\": [], \"question\": {\"target\": \"mean_val\", \"depends_on\": [\"sum\", \"n\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"7\"}, {\"name\": \"sum\", \"expression\": \"295\"}, {\"name\": \"mean_val\", \"expression\": \"sum / n\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean_val\"]}}",
+    "computed_answer_sympy": "295/7",
+    "computed_answer": "42.1429",
+    "computed_answer_fraction": "295/7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 6 significant digits; absolute difference 3/70000000000",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
+    "repair_note": "answer variable set to 'mean_val' (question target; source format: directive)"
   },
   {
     "statement": "A school collected data on the number of minutes each student spent studying last week. The data set is: {15, 20, 25, 25, 30, 35, 40, 45, 50, 55}. What is the median number of minutes studied?",
@@ -300,11 +306,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The heights of five students in a class are recorded as follows: 48 inches, 52 inches, 50 inches, 49 inches, and 51 inches. Calculate the mean (average) height of these five students.",
-    "new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question mean_height = ['h1', 'h2', 'h3', 'h4', 'h5']]]",
+    "new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question result = ['mean_height']]]",
     "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -324,7 +332,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question mean_height = ['h1', 'h2', 'h3', 'h4', 'h5']]]",
+    "symbolic_struct_source": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question result = ['mean_height']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -358,31 +366,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean_height",
+        "target": "result",
         "depends_on": [
-          "h1",
-          "h2",
-          "h3",
-          "h4",
-          "h5"
+          "mean_height"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"48\"}, {\"name\": \"h2\", \"expression\": \"52\"}, {\"name\": \"h3\", \"expression\": \"50\"}, {\"name\": \"h4\", \"expression\": \"49\"}, {\"name\": \"h5\", \"expression\": \"51\"}, {\"name\": \"sum_heights\", \"expression\": \"h1 + h2 + h3 + h4 + h5\"}, {\"name\": \"mean_height\", \"expression\": \"sum_heights / 5\"}], \"equations\": [], \"question\": {\"target\": \"mean_height\", \"depends_on\": [\"h1\", \"h2\", \"h3\", \"h4\", \"h5\"]}}",
-    "computed_answer_sympy": "{'h1': 48, 'h2': 52, 'h3': 50, 'h4': 49, 'h5': 51}",
-    "computed_answer": "{'h1': '48', 'h2': '52', 'h3': '50', 'h4': '49', 'h5': '51'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"48\"}, {\"name\": \"h2\", \"expression\": \"52\"}, {\"name\": \"h3\", \"expression\": \"50\"}, {\"name\": \"h4\", \"expression\": \"49\"}, {\"name\": \"h5\", \"expression\": \"51\"}, {\"name\": \"sum_heights\", \"expression\": \"h1 + h2 + h3 + h4 + h5\"}, {\"name\": \"mean_height\", \"expression\": \"sum_heights / 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean_height\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var h1 = 48]]\n[[var h2 = 52]]\n[[var h3 = 50]]\n[[var h4 = 49]]\n[[var h5 = 51]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var mean_height = sum_heights / 5]]\n[[question mean_height = ['h1', 'h2', 'h3', 'h4', 'h5']]]",
+    "repair_note": "answer variable set to 'mean_height' (source format: directive)"
   },
   {
     "statement": "The following data set shows the number of minutes five students spent reading last week: 45, 50, 45, 60, and 55. Find the mean (average) of this data set.",
-    "new_symbolic_struct": "[[var a = 45]][[var b = 50]][[var c = 45]][[var d = 60]][[var e = 55]][[var sum = a + b + c + d + e]][[var count = 5]][[var mean = sum / count]][[question mean = ['sum', 'count']]]",
+    "new_symbolic_struct": "[[var a = 45]]\n[[var b = 50]]\n[[var c = 45]]\n[[var d = 60]]\n[[var e = 55]]\n[[var sum = a + b + c + d + e]]\n[[var count = 5]]\n[[var mean = sum / count]]\n[[question result = ['mean']]]",
     "answer": "51",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -403,7 +409,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 45]][[var b = 50]][[var c = 45]][[var d = 60]][[var e = 55]][[var sum = a + b + c + d + e]][[var count = 5]][[var mean = sum / count]][[question mean = ['sum', 'count']]]",
+    "symbolic_struct_source": "[[var a = 45]]\n[[var b = 50]]\n[[var c = 45]]\n[[var d = 60]]\n[[var e = 55]]\n[[var sum = a + b + c + d + e]]\n[[var count = 5]]\n[[var mean = sum / count]]\n[[question result = ['mean']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -441,24 +447,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "mean",
+        "target": "result",
         "depends_on": [
-          "sum",
-          "count"
+          "mean"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"45\"}, {\"name\": \"b\", \"expression\": \"50\"}, {\"name\": \"c\", \"expression\": \"45\"}, {\"name\": \"d\", \"expression\": \"60\"}, {\"name\": \"e\", \"expression\": \"55\"}, {\"name\": \"sum\", \"expression\": \"a + b + c + d + e\"}, {\"name\": \"count\", \"expression\": \"5\"}, {\"name\": \"mean\", \"expression\": \"sum / count\"}], \"equations\": [], \"question\": {\"target\": \"mean\", \"depends_on\": [\"sum\", \"count\"]}}",
-    "computed_answer_sympy": "{'sum': 255, 'count': 5}",
-    "computed_answer": "{'sum': '255', 'count': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"45\"}, {\"name\": \"b\", \"expression\": \"50\"}, {\"name\": \"c\", \"expression\": \"45\"}, {\"name\": \"d\", \"expression\": \"60\"}, {\"name\": \"e\", \"expression\": \"55\"}, {\"name\": \"sum\", \"expression\": \"a + b + c + d + e\"}, {\"name\": \"count\", \"expression\": \"5\"}, {\"name\": \"mean\", \"expression\": \"sum / count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean\"]}}",
+    "computed_answer_sympy": "51",
+    "computed_answer": "51",
+    "computed_answer_fraction": "51",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var a = 45]][[var b = 50]][[var c = 45]][[var d = 60]][[var e = 55]][[var sum = a + b + c + d + e]][[var count = 5]][[var mean = sum / count]][[question mean = ['sum', 'count']]]",
+    "repair_note": "answer variable set to 'mean' (source format: directive)"
   },
   {
     "statement": "A science club measured the heights of five students in centimeters: 145, 150, 152, 158, and 163.\n\nThe data set has a center value (mean) of 153.6 cm and a range (spread) of 18 cm.\n\nIf the student with height 145 cm is replaced by a new student who is 153 cm tall, what will be the new mean of the five heights? Round your answer to the nearest tenth.",
@@ -494,7 +501,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 30 minutes\nStudent B: 45 minutes\nStudent C: 45 minutes\nStudent D: 60 minutes\nStudent E: 75 minutes\n\nWhat is the mean (average) amount of time, in minutes, that the students spent reading?",
@@ -531,6 +540,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

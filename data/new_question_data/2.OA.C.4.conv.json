@@ -1,7 +1,7 @@
 [
   {
     "statement": "There are 3 rows of apples in a basket, and each row has 4 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var rows = 3]][[var cols = 4]][[var total = rows * cols]][[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-300-0",
+    "original_new_symbolic_struct": "[[var rows = 3]][[var cols = 4]][[var total = rows * cols]][[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]][[var cols = 4]][[var total = rows * cols]][[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -74,6 +75,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -110,6 +113,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -160,7 +165,7 @@
   },
   {
     "statement": "There are 4 rows of apples in a basket. Each row has 3 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question total = ['rows', 'columns']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -174,6 +179,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-303-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question total = ['rows', 'columns']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -181,7 +188,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question total = ['rows', 'columns']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -199,20 +206,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "columns"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"columns\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows * columns\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"columns\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'columns': 3}",
-    "computed_answer": "{'rows': '4', 'columns': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"columns\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows * columns\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -220,7 +226,7 @@
   },
   {
     "statement": "There are 3 rows of apples on a table. Each row has 4 apples. How many apples are there in total?",
-    "new_symbolic_struct": "\n[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -233,6 +239,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-304-0",
+    "original_new_symbolic_struct": "\n[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -240,7 +248,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -258,20 +266,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -279,7 +286,7 @@
   },
   {
     "statement": "There are 3 rows of apples on a table. Each row has 4 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -292,6 +299,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-305-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -299,7 +308,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -317,20 +326,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -338,7 +346,7 @@
   },
   {
     "statement": "There are 4 rows of apples in a basket. Each row has 5 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -351,6 +359,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-306-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -358,7 +368,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 5]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -376,20 +386,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'cols': 5}",
-    "computed_answer": "{'rows': '4', 'cols': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"5\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -397,7 +406,7 @@
   },
   {
     "statement": "There are 4 rows of chairs in a classroom, and each row has 3 chairs. How many chairs are there in total?",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -411,6 +420,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-307-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -418,7 +429,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -436,20 +447,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'cols': 3}",
-    "computed_answer": "{'rows': '4', 'cols': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -457,7 +467,7 @@
   },
   {
     "statement": "There are 4 rows of apples on a table. Each row has 3 apples. How many apples are there in total? Use addition to find the answer.",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question result = ['total']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -470,6 +480,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-308-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -477,7 +489,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -495,20 +507,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows + cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'cols': 3}",
-    "computed_answer": "{'rows': '4', 'cols': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"rows + cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -516,7 +527,7 @@
   },
   {
     "statement": "There are 4 rows of chairs in a classroom, and each row has 3 chairs. How many chairs are there in total?",
-    "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question total_chairs = ['rows', 'columns']]]",
+    "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question result = ['total_chairs']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -530,6 +541,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-309-0",
+    "original_new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question total_chairs = ['rows', 'columns']]]",
+    "repair_note": "answer variable set to 'total_chairs' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -537,7 +550,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question total_chairs = ['rows', 'columns']]]",
+    "symbolic_struct_source": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question result = ['total_chairs']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -555,20 +568,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_chairs",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "columns"
+          "total_chairs"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"columns\", \"expression\": \"3\"}, {\"name\": \"total_chairs\", \"expression\": \"rows * columns\"}], \"equations\": [], \"question\": {\"target\": \"total_chairs\", \"depends_on\": [\"rows\", \"columns\"]}}",
-    "computed_answer_sympy": "{'rows': 4, 'columns': 3}",
-    "computed_answer": "{'rows': '4', 'columns': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"4\"}, {\"name\": \"columns\", \"expression\": \"3\"}, {\"name\": \"total_chairs\", \"expression\": \"rows * columns\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_chairs\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -576,7 +588,7 @@
   },
   {
     "statement": "There are 3 rows of apples in a basket. Each row has 4 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -589,6 +601,8 @@
     "standard": "2.OA.C.4",
     "tag": "socratic original problem",
     "id": "2.OA.C.4-310-0",
+    "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.OA.C.4",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -596,7 +610,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
+    "symbolic_struct_source": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -614,20 +628,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows",
-          "cols"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows': 3, 'cols': 4}",
-    "computed_answer": "{'rows': '3', 'cols': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows\", \"expression\": \"3\"}, {\"name\": \"cols\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"rows * cols\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

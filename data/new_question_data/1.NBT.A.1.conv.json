@@ -1,7 +1,7 @@
 [
   {
     "statement": "Count forward by ones starting at 45 until you reach 62. How many numbers did you count, including the starting number 45 and the ending number 62?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-300-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"end\", \"expression\": \"62\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"count\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 45, 'end': 62}",
-    "computed_answer": "{'start': '45', 'end': '62'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"end\", \"expression\": \"62\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -60,7 +61,7 @@
   },
   {
     "statement": "Count forward by ones starting from the number 45. What is the number you say after 62?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 62]]\n[[var next_number = target + 1]]\n[[question next_number = ['target']]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 62]]\n[[var next_number = target + 1]]\n[[question result = ['next_number']]]",
     "answer": "63",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -73,6 +74,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-301-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var target = 62]]\n[[var next_number = target + 1]]\n[[question next_number = ['target']]]",
+    "repair_note": "answer variable set to 'next_number' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -80,7 +83,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 62]]\n[[var next_number = target + 1]]\n[[question next_number = ['target']]]",
+    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 62]]\n[[var next_number = target + 1]]\n[[question result = ['next_number']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -98,18 +101,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "next_number",
+        "target": "result",
         "depends_on": [
-          "target"
+          "next_number"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"target\", \"expression\": \"62\"}, {\"name\": \"next_number\", \"expression\": \"target + 1\"}], \"equations\": [], \"question\": {\"target\": \"next_number\", \"depends_on\": [\"target\"]}}",
-    "computed_answer_sympy": "62",
-    "computed_answer": "62",
-    "computed_answer_fraction": "62",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 63, computed 62",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"target\", \"expression\": \"62\"}, {\"name\": \"next_number\", \"expression\": \"target + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next_number\"]}}",
+    "computed_answer_sympy": "63",
+    "computed_answer": "63",
+    "computed_answer_fraction": "63",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -118,7 +121,7 @@
   },
   {
     "statement": "Count by ones starting at 47 until you reach the number 56. How many numbers are in this counting sequence, including both 47 and 56?",
-    "new_symbolic_struct": "[[var start = 47]]\n[[var end = 56]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 47]]\n[[var end = 56]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -131,6 +134,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-302-0",
+    "original_new_symbolic_struct": "[[var start = 47]]\n[[var end = 56]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -138,7 +143,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 47]]\n[[var end = 56]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 47]]\n[[var end = 56]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -156,20 +161,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"47\"}, {\"name\": \"end\", \"expression\": \"56\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"count\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 47, 'end': 56}",
-    "computed_answer": "{'start': '47', 'end': '56'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"47\"}, {\"name\": \"end\", \"expression\": \"56\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -190,6 +194,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -213,7 +219,7 @@
   },
   {
     "statement": "Count forward by ones starting at the number 45 until you reach 62. How many numbers did you count, including the starting number and the ending number?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = (end - start) + 1]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = (end - start) + 1]]\n[[question result = ['count']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -226,6 +232,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-304-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = (end - start) + 1]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -233,15 +241,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = (end - start) + 1]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = (end - start) + 1]]\n[[question result = ['count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "45"
+        },
+        {
+          "name": "end",
+          "expression": "62"
+        },
+        {
+          "name": "count",
+          "expression": "(end - start) + 1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"end\", \"expression\": \"62\"}, {\"name\": \"count\", \"expression\": \"(end - start) + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -249,7 +279,7 @@
   },
   {
     "statement": "Count forward from the number 45. What is the number that comes immediately after 68?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 68]]\n[[var next = target + 1]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 68]]\n[[var next = target + 1]]\n[[question result = ['next']]]",
     "answer": "69",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -263,6 +293,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-305-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var target = 68]]\n[[var next = target + 1]]",
+    "repair_note": "answer variable set to 'next' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -270,15 +302,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 68]]\n[[var next = target + 1]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 68]]\n[[var next = target + 1]]\n[[question result = ['next']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "45"
+        },
+        {
+          "name": "target",
+          "expression": "68"
+        },
+        {
+          "name": "next",
+          "expression": "target + 1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "next"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"target\", \"expression\": \"68\"}, {\"name\": \"next\", \"expression\": \"target + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next\"]}}",
+    "computed_answer_sympy": "69",
+    "computed_answer": "69",
+    "computed_answer_fraction": "69",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -286,7 +340,7 @@
   },
   {
     "statement": "Start at the number 45. Count forward by one for each step until you have taken exactly 10 steps. What is the number you land on?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var steps = 10]]\n[[var end = start + steps]]\n[[question end = ['start', 'steps']]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var steps = 10]]\n[[var end = start + steps]]\n[[question result = ['end']]]",
     "answer": "55",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -299,6 +353,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-306-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var steps = 10]]\n[[var end = start + steps]]\n[[question end = ['start', 'steps']]]",
+    "repair_note": "answer variable set to 'end' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -306,7 +362,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var steps = 10]]\n[[var end = start + steps]]\n[[question end = ['start', 'steps']]]",
+    "symbolic_struct_source": "[[var start = 45]]\n[[var steps = 10]]\n[[var end = start + steps]]\n[[question result = ['end']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -324,20 +380,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "end",
+        "target": "result",
         "depends_on": [
-          "start",
-          "steps"
+          "end"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"steps\", \"expression\": \"10\"}, {\"name\": \"end\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"end\", \"depends_on\": [\"start\", \"steps\"]}}",
-    "computed_answer_sympy": "{'start': 45, 'steps': 10}",
-    "computed_answer": "{'start': '45', 'steps': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"steps\", \"expression\": \"10\"}, {\"name\": \"end\", \"expression\": \"start + steps\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"end\"]}}",
+    "computed_answer_sympy": "55",
+    "computed_answer": "55",
+    "computed_answer_fraction": "55",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -345,7 +400,7 @@
   },
   {
     "statement": "Count forward by ones starting from the number 78 until you reach 90. How many numbers did you count, including 78 and 90?",
-    "new_symbolic_struct": "[[var start = 78]]\n[[var end = 90]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 78]]\n[[var end = 90]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -359,6 +414,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-307-0",
+    "original_new_symbolic_struct": "[[var start = 78]]\n[[var end = 90]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -366,7 +423,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 78]]\n[[var end = 90]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 78]]\n[[var end = 90]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -384,20 +441,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"78\"}, {\"name\": \"end\", \"expression\": \"90\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"count\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 78, 'end': 90}",
-    "computed_answer": "{'start': '78', 'end': '90'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"78\"}, {\"name\": \"end\", \"expression\": \"90\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -405,7 +461,7 @@
   },
   {
     "statement": "Count forward starting at 45 until you reach 100. Write the number that comes immediately after 67 in this sequence.",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 100]]\n[[var prev = 67]]\n[[var next = prev + 1]]\n[[question next = ['prev']]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var target = 100]]\n[[var prev = 67]]\n[[var next = prev + 1]]\n[[question result = ['next']]]",
     "answer": "68",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -418,6 +474,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-308-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var target = 100]]\n[[var prev = 67]]\n[[var next = prev + 1]]\n[[question next = ['prev']]]",
+    "repair_note": "answer variable set to 'next' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -425,7 +483,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 100]]\n[[var prev = 67]]\n[[var next = prev + 1]]\n[[question next = ['prev']]]",
+    "symbolic_struct_source": "[[var start = 45]]\n[[var target = 100]]\n[[var prev = 67]]\n[[var next = prev + 1]]\n[[question result = ['next']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -447,18 +505,18 @@
       ],
       "equations": [],
       "question": {
-        "target": "next",
+        "target": "result",
         "depends_on": [
-          "prev"
+          "next"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"target\", \"expression\": \"100\"}, {\"name\": \"prev\", \"expression\": \"67\"}, {\"name\": \"next\", \"expression\": \"prev + 1\"}], \"equations\": [], \"question\": {\"target\": \"next\", \"depends_on\": [\"prev\"]}}",
-    "computed_answer_sympy": "67",
-    "computed_answer": "67",
-    "computed_answer_fraction": "67",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 68, computed 67",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"target\", \"expression\": \"100\"}, {\"name\": \"prev\", \"expression\": \"67\"}, {\"name\": \"next\", \"expression\": \"prev + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"next\"]}}",
+    "computed_answer_sympy": "68",
+    "computed_answer": "68",
+    "computed_answer_fraction": "68",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -467,7 +525,7 @@
   },
   {
     "statement": "Count forward starting at 47 and add 30 to it. Write the numeral for the number you get.",
-    "new_symbolic_struct": "[[var start = 47]]\n[[var add = 30]]\n[[var result = start + add]]\n[[question result = ['start', 'add']]]",
+    "new_symbolic_struct": "[[var start = 47]]\n[[var add = 30]]\n[[var result = start + add]]\n[[question result = ['result']]]",
     "answer": "77",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -480,6 +538,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-309-0",
+    "original_new_symbolic_struct": "[[var start = 47]]\n[[var add = 30]]\n[[var result = start + add]]\n[[question result = ['start', 'add']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -487,7 +547,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 47]]\n[[var add = 30]]\n[[var result = start + add]]\n[[question result = ['start', 'add']]]",
+    "symbolic_struct_source": "[[var start = 47]]\n[[var add = 30]]\n[[var result = start + add]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -507,18 +567,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "add"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"47\"}, {\"name\": \"add\", \"expression\": \"30\"}, {\"name\": \"result\", \"expression\": \"start + add\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"add\"]}}",
-    "computed_answer_sympy": "{'start': 47, 'add': 30}",
-    "computed_answer": "{'start': '47', 'add': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"47\"}, {\"name\": \"add\", \"expression\": \"30\"}, {\"name\": \"result\", \"expression\": \"start + add\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "77",
+    "computed_answer": "77",
+    "computed_answer_fraction": "77",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -526,7 +585,7 @@
   },
   {
     "statement": "Count forward by 1s starting from 45 until you reach 62. How many numbers are in this counting sequence, including the starting number 45 and the ending number 62?",
-    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -539,6 +598,8 @@
     "standard": "1.NBT.A.1",
     "tag": "socratic original problem",
     "id": "1.NBT.A.1-310-0",
+    "original_new_symbolic_struct": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "repair_note": "answer variable set to 'count' (source format: directive)",
     "standard_full": "1.NBT.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -546,7 +607,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question count = ['start', 'end']]]",
+    "symbolic_struct_source": "[[var start = 45]]\n[[var end = 62]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -564,20 +625,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "count",
+        "target": "result",
         "depends_on": [
-          "start",
-          "end"
+          "count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"end\", \"expression\": \"62\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"count\", \"depends_on\": [\"start\", \"end\"]}}",
-    "computed_answer_sympy": "{'start': 45, 'end': 62}",
-    "computed_answer": "{'start': '45', 'end': '62'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"45\"}, {\"name\": \"end\", \"expression\": \"62\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

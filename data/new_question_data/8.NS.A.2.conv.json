@@ -56,11 +56,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Estimate the value of the expression (\\sqrt{2} + \\pi) by first approximating each irrational number with a rational number to the nearest tenth. Then, add these two rational approximations together to find your final estimated sum.",
-    "new_symbolic_struct": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]",
+    "new_symbolic_struct": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]\n[[question result = ['total_estimate']]]",
     "answer": "4.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -80,19 +82,43 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]\n[[question result = ['total_estimate']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "sqrt2_approx",
+          "expression": "1.4"
+        },
+        {
+          "name": "pi_approx",
+          "expression": "3.1"
+        },
+        {
+          "name": "total_estimate",
+          "expression": "sqrt2_approx + pi_approx"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total_estimate"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sqrt2_approx\", \"expression\": \"1.4\"}, {\"name\": \"pi_approx\", \"expression\": \"3.1\"}, {\"name\": \"total_estimate\", \"expression\": \"sqrt2_approx + pi_approx\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_estimate\"]}}",
+    "computed_answer_sympy": "9/2",
+    "computed_answer": "4.5",
+    "computed_answer_fraction": "9/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]",
+    "repair_note": "answer variable set to 'total_estimate' (source format: directive)"
   },
   {
     "statement": "Estimate the value of $\\pi^2$ by using rational approximations for $\\pi$. Use the approximation $3.14$ for $\\pi$, square this value, and round your answer to the nearest tenth.",
@@ -148,7 +174,9 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Estimate the value of the expression $\\sqrt{50}$ by comparing it to the square roots of perfect squares. Which two consecutive integers does $\\sqrt{50}$ lie between? Explain your reasoning using known perfect squares.",
@@ -184,7 +212,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Compare the irrational numbers \\sqrt{10} and \\sqrt{29}. Determine which is larger by finding rational approximations for each. Then, estimate the value of the expression (\\sqrt{10})^2 + 3.",
@@ -220,7 +250,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Compare the values of $\\sqrt{2}$ and $1.4$. Determine which number is larger by using rational approximations of $\\sqrt{2}$ to justify your answer.",
@@ -257,11 +289,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Estimate the value of pi squared (π²) by comparing it to the perfect squares of rational numbers. Given that π ≈ 3.14, calculate the approximate range for π² by multiplying 3.14 by itself and rounding your result to the nearest whole number.",
-    "new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question calculation_expr = ['pi_approx']]]",
+    "new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question result = ['calculation_expr']]]",
     "answer": "9.8596",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -282,7 +316,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question calculation_expr = ['pi_approx']]]",
+    "symbolic_struct_source": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question result = ['calculation_expr']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -296,27 +330,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "calculation_expr",
+        "target": "result",
         "depends_on": [
-          "pi_approx"
+          "calculation_expr"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pi_approx\", \"expression\": \"3.14\"}, {\"name\": \"calculation_expr\", \"expression\": \"pi_approx * pi_approx\"}], \"equations\": [], \"question\": {\"target\": \"calculation_expr\", \"depends_on\": [\"pi_approx\"]}}",
-    "computed_answer_sympy": "157/50",
-    "computed_answer": "3.14",
-    "computed_answer_fraction": "157/50",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Decimal mismatch: source 24649/2500, computed 157/50, difference 16799/2500 > tolerance 1/2000",
-    "answer_verification_method": "decimal_precision",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pi_approx\", \"expression\": \"3.14\"}, {\"name\": \"calculation_expr\", \"expression\": \"pi_approx * pi_approx\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"calculation_expr\"]}}",
+    "computed_answer_sympy": "24649/2500",
+    "computed_answer": "9.8596",
+    "computed_answer_fraction": "24649/2500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question calculation_expr = ['pi_approx']]]",
+    "repair_note": "answer variable set to 'calculation_expr' (source format: directive)"
   },
   {
     "statement": "Estimate the value of the expression 10 divided by square root of 3 (written as 10 / √3). Round your answer to the nearest hundredth.",
-    "new_symbolic_struct": "[[var sqrt_3_approx = 1.732]]\n[[var problem_value = 10 / sqrt_3_approx]]",
+    "new_symbolic_struct": "[[var sqrt_3_approx = 1.732]]\n[[var problem_value = 10 / sqrt_3_approx]]\n[[question result = ['problem_value']]]",
     "answer": "5.77",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -337,19 +373,39 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sqrt_3_approx = 1.732]]\n[[var problem_value = 10 / sqrt_3_approx]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var sqrt_3_approx = 1.732]]\n[[var problem_value = 10 / sqrt_3_approx]]\n[[question result = ['problem_value']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "sqrt_3_approx",
+          "expression": "1.732"
+        },
+        {
+          "name": "problem_value",
+          "expression": "10 / sqrt_3_approx"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "problem_value"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sqrt_3_approx\", \"expression\": \"1.732\"}, {\"name\": \"problem_value\", \"expression\": \"10 / sqrt_3_approx\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"problem_value\"]}}",
+    "computed_answer_sympy": "2500/433",
+    "computed_answer": "5.77367",
+    "computed_answer_fraction": "2500/433",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 159/43300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var sqrt_3_approx = 1.732]]\n[[var problem_value = 10 / sqrt_3_approx]]",
+    "repair_note": "answer variable set to 'problem_value' (source format: directive)"
   },
   {
     "statement": "Use rational approximations to compare the sizes of the irrational numbers √3, √5, and √8.\n\n1. Find a rational number between 1.7 and 1.8 that approximates √3.\n2. Find a rational number between 2.2 and 2.3 that approximates √5.\n3. Find a rational number between 2.8 and 2.9 that approximates √8.\n\nOrder these three irrational numbers from least to greatest based on your rational approximations.",
@@ -409,7 +465,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Compare the values of two irrational numbers by estimating their squares: Determine whether $\\sqrt{2}$ or $\\sqrt{3}$ is larger. To do this, calculate the approximate values of $(\\sqrt{2})^2$ and $(\\sqrt{3})^2$, then use these results to decide which original number is greater.",
@@ -445,7 +503,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Estimate the value of the expression √80 by approximating it to two decimal places. Then, compare this value to 9. Is √80 greater than or less than 9?",
@@ -483,6 +543,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

@@ -35,7 +35,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the lengths of five leaves measured to the nearest eighth of an inch.\n\nLeaf A: 1/2 inch\nLeaf B: 3/4 inch\nLeaf C: 5/8 inch\nLeaf D: 1/2 inch\nLeaf E: 3/8 inch\n\nIf you were to make a line plot of this data, what would be the sum of the lengths of Leaf A and Leaf C?",
@@ -107,7 +109,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the lengths of five river stones collected by a class: Stone A (3/4 inch), Stone B (1/2 inch), Stone C (3/4 inch), Stone D (1/2 inch), and Stone E (1/8 inch). If you were to create a line plot for these measurements, how many stones would be plotted at the 3/4-inch mark? After creating the plot mentally, solve this problem: What is the total length of the three longest stones combined?",
@@ -145,11 +149,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Mr. Rivera measured the lengths of five leaves in inches. The measurements were 1/2, 1/4, 3/8, 1/2, and 5/8. Make a line plot to display this data set. Then, calculate the difference between the longest leaf and the shortest leaf.",
-    "new_symbolic_struct": "[[var lengths = [\"1/2\", \"1/4\", \"3/8\", \"1/2\", \"5/8\"]]]\n[[var max_val = \"5/8\"]]\n[[var min_val = \"1/4\"]]\n[[var diff_expr = \"5/8 - 1/4\"]]",
+    "new_symbolic_struct": "[[var diff_expr = 5/8 - 1/4]]\n[[question result = ['diff_expr']]]",
     "answer": "3/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -169,19 +175,35 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var lengths = [\"1/2\", \"1/4\", \"3/8\", \"1/2\", \"5/8\"]]]\n[[var max_val = \"5/8\"]]\n[[var min_val = \"1/4\"]]\n[[var diff_expr = \"5/8 - 1/4\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var diff_expr = 5/8 - 1/4]]\n[[question result = ['diff_expr']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "diff_expr",
+          "expression": "5/8 - 1/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "diff_expr"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"diff_expr\", \"expression\": \"5/8 - 1/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff_expr\"]}}",
+    "computed_answer_sympy": "3/8",
+    "computed_answer": "3/8",
+    "computed_answer_fraction": "3/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var lengths = [\"1/2\", \"1/4\", \"3/8\", \"1/2\", \"5/8\"]]]\n[[var max_val = \"5/8\"]]\n[[var min_val = \"1/4\"]]\n[[var diff_expr = \"5/8 - 1/4\"]]",
+    "repair_note": "answer variable set to 'diff_expr' (last calculated variable; source format: directive)"
   },
   {
     "statement": "Mr. Lee measured the length of five flower pots in his garden. He recorded the lengths as follows: one pot was 2/4 feet long, another was 3/4 feet long, a third was 1/2 foot long, a fourth was 3/4 feet long, and the fifth was 1/4 foot long. If Mr. Lee wants to find the total length of all five flower pots combined, what is that total length in feet?",
@@ -218,7 +240,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Mrs. Gable measured the lengths of her students' pencils in inches. The data set is shown below:\n1/2, 1/4, 1/8, 1/2, 3/4, 1/4, 1/2, 1/8, 3/4, 1/2.\nFirst, imagine making a line plot of this data. If you were to add the lengths of the three shortest pencils together, what would be their total length?",
@@ -256,11 +280,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the lengths of five pieces of rope in inches.\n\n- Piece A: 1/2 inch\n- Piece B: 3/4 inch\n- Piece C: 1/4 inch\n- Piece D: 5/8 inch\n- Piece E: 7/8 inch\n\nFirst, make a line plot to display this data set. Then, determine the total length of all five pieces of rope by adding the fractions shown in your line plot.",
-    "new_symbolic_struct": "[[var pA = 1/2]]\n[[var pB = 3/4]]\n[[var pC = 1/4]]\n[[var pD = 5/8]]\n[[var pE = 7/8]]\n[[var total = pA + pB + pC + pD + pE]]\n[[question total = ['pA', 'pB', 'pC', 'pD', 'pE']]]",
+    "new_symbolic_struct": "[[var pA = 1/2]]\n[[var pB = 3/4]]\n[[var pC = 1/4]]\n[[var pD = 5/8]]\n[[var pE = 7/8]]\n[[var total = pA + pB + pC + pD + pE]]\n[[question result = ['total']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -281,7 +307,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pA = 1/2]]\n[[var pB = 3/4]]\n[[var pC = 1/4]]\n[[var pD = 5/8]]\n[[var pE = 7/8]]\n[[var total = pA + pB + pC + pD + pE]]\n[[question total = ['pA', 'pB', 'pC', 'pD', 'pE']]]",
+    "symbolic_struct_source": "[[var pA = 1/2]]\n[[var pB = 3/4]]\n[[var pC = 1/4]]\n[[var pD = 5/8]]\n[[var pE = 7/8]]\n[[var total = pA + pB + pC + pD + pE]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -311,27 +337,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "pA",
-          "pB",
-          "pC",
-          "pD",
-          "pE"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pA\", \"expression\": \"1/2\"}, {\"name\": \"pB\", \"expression\": \"3/4\"}, {\"name\": \"pC\", \"expression\": \"1/4\"}, {\"name\": \"pD\", \"expression\": \"5/8\"}, {\"name\": \"pE\", \"expression\": \"7/8\"}, {\"name\": \"total\", \"expression\": \"pA + pB + pC + pD + pE\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"pA\", \"pB\", \"pC\", \"pD\", \"pE\"]}}",
-    "computed_answer_sympy": "{'pA': 1/2, 'pB': 3/4, 'pC': 1/4, 'pD': 5/8, 'pE': 7/8}",
-    "computed_answer": "{'pA': '1/2', 'pB': '3/4', 'pC': '1/4', 'pD': '5/8', 'pE': '7/8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pA\", \"expression\": \"1/2\"}, {\"name\": \"pB\", \"expression\": \"3/4\"}, {\"name\": \"pC\", \"expression\": \"1/4\"}, {\"name\": \"pD\", \"expression\": \"5/8\"}, {\"name\": \"pE\", \"expression\": \"7/8\"}, {\"name\": \"total\", \"expression\": \"pA + pB + pC + pD + pE\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var pA = 1/2]]\n[[var pB = 3/4]]\n[[var pC = 1/4]]\n[[var pD = 5/8]]\n[[var pE = 7/8]]\n[[var total = pA + pB + pC + pD + pE]]\n[[question total = ['pA', 'pB', 'pC', 'pD', 'pE']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "A scientist measured the lengths of five leaves in centimeters. The measurements were: 1/2 cm, 1/4 cm, 3/4 cm, 1/2 cm, and 5/8 cm.\n\nFirst, create a line plot to display this data set.\nThen, calculate the total length of all five leaves combined by adding the fractions shown in your line plot.",
@@ -406,11 +430,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the lengths in inches of several pencils measured by a class. The measurements are given as fractions: 1/2, 1/4, or 3/4.\n\nLength (inches): Frequency\n1/2: 2\n1/4: 3\n3/4: 4\n\nFirst, imagine a line plot where you mark an X above each tick mark corresponding to a pencil's length. If you were to add another pencil that measures exactly 1/2 inch to your data set, which of the following expressions represents the new total number of pencils measuring 1/2 inch? Use the values from the table and the count of the new pencil.",
-    "new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question final_1_2_count = ['original_1_2_count', 'new_pencil_count']]]",
+    "new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question result = ['final_1_2_count']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -431,7 +457,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question final_1_2_count = ['original_1_2_count', 'new_pencil_count']]]",
+    "symbolic_struct_source": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question result = ['final_1_2_count']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -449,24 +475,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_1_2_count",
+        "target": "result",
         "depends_on": [
-          "original_1_2_count",
-          "new_pencil_count"
+          "final_1_2_count"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_1_2_count\", \"expression\": \"2\"}, {\"name\": \"new_pencil_count\", \"expression\": \"1\"}, {\"name\": \"final_1_2_count\", \"expression\": \"original_1_2_count + new_pencil_count\"}], \"equations\": [], \"question\": {\"target\": \"final_1_2_count\", \"depends_on\": [\"original_1_2_count\", \"new_pencil_count\"]}}",
-    "computed_answer_sympy": "{'original_1_2_count': 2, 'new_pencil_count': 1}",
-    "computed_answer": "{'original_1_2_count': '2', 'new_pencil_count': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_1_2_count\", \"expression\": \"2\"}, {\"name\": \"new_pencil_count\", \"expression\": \"1\"}, {\"name\": \"final_1_2_count\", \"expression\": \"original_1_2_count + new_pencil_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_1_2_count\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question final_1_2_count = ['original_1_2_count', 'new_pencil_count']]]",
+    "repair_note": "answer variable set to 'final_1_2_count' (source format: directive)"
   },
   {
     "statement": "Mr. Lee measured the lengths of five leaves in millimeters and recorded them as fractions: 1/2, 1/4, 1/2, 3/4, and 1/8. He wants to find the total length of all five leaves combined. What is the sum of these measurements?",
@@ -541,11 +568,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Mr. Henderson measured the lengths of five small stones in inches. The measurements were: Stone A is 1/2 inch, Stone B is 1/4 inch, Stone C is 3/8 inch, Stone D is 1/2 inch, and Stone E is 5/8 inch.\nIf Mr. Henderson combines Stone A and Stone E into a single pile, what is the total length of that combined pile in inches?",
-    "new_symbolic_struct": "[[var stone_a = 1/2]]\n[[var stone_b = 1/4]]\n[[var stone_c = 3/8]]\n[[var stone_d = 1/2]]\n[[var stone_e = 5/8]]\n[[var combined_pile = stone_a + stone_e]]\n[[question combined_pile = ['stone_a', 'stone_e']]]",
+    "new_symbolic_struct": "[[var stone_a = 1/2]]\n[[var stone_b = 1/4]]\n[[var stone_c = 3/8]]\n[[var stone_d = 1/2]]\n[[var stone_e = 5/8]]\n[[var combined_pile = stone_a + stone_e]]\n[[question result = ['combined_pile']]]",
     "answer": "9/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -566,7 +595,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var stone_a = 1/2]]\n[[var stone_b = 1/4]]\n[[var stone_c = 3/8]]\n[[var stone_d = 1/2]]\n[[var stone_e = 5/8]]\n[[var combined_pile = stone_a + stone_e]]\n[[question combined_pile = ['stone_a', 'stone_e']]]",
+    "symbolic_struct_source": "[[var stone_a = 1/2]]\n[[var stone_b = 1/4]]\n[[var stone_c = 3/8]]\n[[var stone_d = 1/2]]\n[[var stone_e = 5/8]]\n[[var combined_pile = stone_a + stone_e]]\n[[question result = ['combined_pile']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -596,23 +625,24 @@
       ],
       "equations": [],
       "question": {
-        "target": "combined_pile",
+        "target": "result",
         "depends_on": [
-          "stone_a",
-          "stone_e"
+          "combined_pile"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"stone_a\", \"expression\": \"1/2\"}, {\"name\": \"stone_b\", \"expression\": \"1/4\"}, {\"name\": \"stone_c\", \"expression\": \"3/8\"}, {\"name\": \"stone_d\", \"expression\": \"1/2\"}, {\"name\": \"stone_e\", \"expression\": \"5/8\"}, {\"name\": \"combined_pile\", \"expression\": \"stone_a + stone_e\"}], \"equations\": [], \"question\": {\"target\": \"combined_pile\", \"depends_on\": [\"stone_a\", \"stone_e\"]}}",
-    "computed_answer_sympy": "{'stone_a': 1/2, 'stone_e': 5/8}",
-    "computed_answer": "{'stone_a': '1/2', 'stone_e': '5/8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"stone_a\", \"expression\": \"1/2\"}, {\"name\": \"stone_b\", \"expression\": \"1/4\"}, {\"name\": \"stone_c\", \"expression\": \"3/8\"}, {\"name\": \"stone_d\", \"expression\": \"1/2\"}, {\"name\": \"stone_e\", \"expression\": \"5/8\"}, {\"name\": \"combined_pile\", \"expression\": \"stone_a + stone_e\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"combined_pile\"]}}",
+    "computed_answer_sympy": "9/8",
+    "computed_answer": "9/8",
+    "computed_answer_fraction": "9/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var stone_a = 1/2]]\n[[var stone_b = 1/4]]\n[[var stone_c = 3/8]]\n[[var stone_d = 1/2]]\n[[var stone_e = 5/8]]\n[[var combined_pile = stone_a + stone_e]]\n[[question combined_pile = ['stone_a', 'stone_e']]]",
+    "repair_note": "answer variable set to 'combined_pile' (source format: directive)"
   }
 ]

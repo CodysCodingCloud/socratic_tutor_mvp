@@ -1,7 +1,7 @@
 [
   {
     "statement": "Sarah wants to compare two lengths of ribbon. She has one ribbon that is 4 units long. She compares it to a second ribbon that is 5/2 units long. If she multiplies the length of the first ribbon (4) by a factor of 5/2, what is the resulting length? Does this new length represent an increase or a decrease in size compared to the original 4-unit ribbon?",
-    "new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
+    "new_symbolic_struct": "[[var original_length = 4]]\n[[var scaling_factor_num = 5]]\n[[var scaling_factor_denom = 2]]\n[[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]\n[[question result = ['new_length']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -16,6 +16,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-300-0",
+    "original_new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
+    "repair_note": "answer variable set to 'new_length' (last calculated variable; source format: directive)",
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,15 +25,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var original_length = 4]]\n[[var scaling_factor_num = 5]]\n[[var scaling_factor_denom = 2]]\n[[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]\n[[question result = ['new_length']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "original_length",
+          "expression": "4"
+        },
+        {
+          "name": "scaling_factor_num",
+          "expression": "5"
+        },
+        {
+          "name": "scaling_factor_denom",
+          "expression": "2"
+        },
+        {
+          "name": "new_length",
+          "expression": "original_length * (scaling_factor_num / scaling_factor_denom)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "new_length"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"4\"}, {\"name\": \"scaling_factor_num\", \"expression\": \"5\"}, {\"name\": \"scaling_factor_denom\", \"expression\": \"2\"}, {\"name\": \"new_length\", \"expression\": \"original_length * (scaling_factor_num / scaling_factor_denom)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"new_length\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -52,6 +80,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -88,6 +118,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -124,6 +156,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -147,7 +181,7 @@
   },
   {
     "statement": "Compare the size of the product to the size of one factor by interpreting multiplication as scaling. If a length of 3 meters is scaled by a factor of 0.2, what is the resulting length in meters? Explain how the size of the other factor (0.2) affects the size of the product compared to the original length.",
-    "new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['original_length', 'scaling_factor']]]",
+    "new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['result']]]",
     "answer": "0.6",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -161,6 +195,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-304-0",
+    "original_new_symbolic_struct": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['original_length', 'scaling_factor']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -168,7 +204,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['original_length', 'scaling_factor']]]",
+    "symbolic_struct_source": "[[var original_length = 3]]\n[[var scaling_factor = 0.2]]\n[[var result = original_length * scaling_factor]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -188,19 +224,18 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "original_length",
-          "scaling_factor"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"3\"}, {\"name\": \"scaling_factor\", \"expression\": \"0.2\"}, {\"name\": \"result\", \"expression\": \"original_length * scaling_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"original_length\", \"scaling_factor\"]}}",
-    "computed_answer_sympy": "{'original_length': 3, 'scaling_factor': 1/5}",
-    "computed_answer": "{'original_length': '3', 'scaling_factor': '1/5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_length\", \"expression\": \"3\"}, {\"name\": \"scaling_factor\", \"expression\": \"0.2\"}, {\"name\": \"result\", \"expression\": \"original_length * scaling_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "3/5",
+    "computed_answer": "0.6",
+    "computed_answer_fraction": "3/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -221,6 +256,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -257,6 +294,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -303,7 +342,7 @@
   },
   {
     "statement": "Imagine a rectangle has an area of 2 square units. If you multiply this area by the fraction 3/2, what is the size of the new area? Does the new area represent a larger amount or a smaller amount than the original 2 square units?",
-    "new_symbolic_struct": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
+    "new_symbolic_struct": "[[var original_area = 2]]\n[[var multiplier = 3/2]]\n[[var new_area_expr = original_area * multiplier]]\n[[question result = ['new_area_expr']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -319,6 +358,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-307-0",
+    "original_new_symbolic_struct": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
+    "repair_note": "answer variable set to 'new_area_expr' (last calculated variable; source format: directive)",
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -326,7 +367,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
+    "symbolic_struct_source": "[[var original_area = 2]]\n[[var multiplier = 3/2]]\n[[var new_area_expr = original_area * multiplier]]\n[[question result = ['new_area_expr']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -335,34 +376,28 @@
         },
         {
           "name": "multiplier",
-          "expression": "\"3/2\""
+          "expression": "3/2"
         },
         {
           "name": "new_area_expr",
           "expression": "original_area * multiplier"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'new_area_expr', deps"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "original_area",
-          "multiplier"
+          "new_area_expr"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_area\", \"expression\": \"2\"}, {\"name\": \"multiplier\", \"expression\": \"\\\"3/2\\\"\"}, {\"name\": \"new_area_expr\", \"expression\": \"original_area * multiplier\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'new_area_expr', deps\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"original_area\", \"multiplier\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_area\", \"expression\": \"2\"}, {\"name\": \"multiplier\", \"expression\": \"3/2\"}, {\"name\": \"new_area_expr\", \"expression\": \"original_area * multiplier\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"new_area_expr\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -383,6 +418,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -419,6 +456,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -457,6 +496,8 @@
     "standard": "5.NF.B.5",
     "tag": "socratic original problem",
     "id": "5.NF.B.5-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 310,
     "question_order": 0,

@@ -33,7 +33,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class measured the heights of their students in centimeters. The data collected is: 145, 148, 150, 150, 152, 155, 155, 158, 160, 162.\n\nCalculate the median height of these students.",
@@ -70,7 +72,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five students spent studying for a math test.\n\nStudent A: 45 minutes\nStudent B: 30 minutes\nStudent C: 55 minutes\nStudent D: 40 minutes\nStudent E: 60 minutes\n\nIf you were to create a dot plot to represent this data, how many dots would appear above the number 45 on the number line?",
@@ -145,7 +149,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A class surveyed 10 students about how many minutes they spend reading each day. The results are: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Construct a dot plot for these data points. If you were to add one more student who reads for 42 minutes, which specific value on the number line of your dot plot would now have two dots stacked directly on top of each other?",
@@ -204,7 +210,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of steps taken by five students on a hike:\n\nStudent A: 1,200 steps\nStudent B: 1,350 steps\nStudent C: 1,450 steps\nStudent D: 1,600 steps\nStudent E: 1,750 steps\n\nIf you were to draw a dot plot for this data, how many dots should appear exactly at the position representing 1,450?",
@@ -262,7 +270,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 30 minutes\nStudent B: 45 minutes\nStudent C: 60 minutes\nStudent D: 75 minutes\nStudent E: 90 minutes\n\nIf you were to create a dot plot for this data, how many dots would appear above the number 60?",
@@ -298,11 +308,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five friends spent reading on Saturday.\n\nFriend A: 45 minutes\nFriend B: 30 minutes\nFriend C: 20 minutes\nFriend D: 60 minutes\nFriend E: 15 minutes\n\nCreate a dot plot to display this data. If you were to draw the number line for this dot plot, what is the difference between the smallest and largest values that must be marked on the number line?",
-    "new_symbolic_struct": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question diff = ['min_val', 'max_val']]]",
+    "new_symbolic_struct": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question result = ['diff']]]",
     "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -322,7 +334,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question diff = ['min_val', 'max_val']]]",
+    "symbolic_struct_source": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -340,24 +352,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "min_val",
-          "max_val"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"15\"}, {\"name\": \"max_val\", \"expression\": \"60\"}, {\"name\": \"diff\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"min_val\", \"max_val\"]}}",
-    "computed_answer_sympy": "{'min_val': 15, 'max_val': 60}",
-    "computed_answer": "{'min_val': '15', 'max_val': '60'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"min_val\", \"expression\": \"15\"}, {\"name\": \"max_val\", \"expression\": \"60\"}, {\"name\": \"diff\", \"expression\": \"max_val - min_val\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "45",
+    "computed_answer": "45",
+    "computed_answer_fraction": "45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question diff = ['min_val', 'max_val']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
   {
     "statement": "Create a dot plot to display the following data set: 2, 3, 3, 4, 5, 5, 5, 6, 7, 8. How many dots should appear above the number 5 on your plot?",
@@ -393,7 +406,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of minutes five friends spent reading last week.\n\nFriend: A, Minutes: 45\nFriend: B, Minutes: 60\nFriend: C, Minutes: 45\nFriend: D, Minutes: 75\nFriend: E, Minutes: 45\n\nIf you were to create a dot plot for this data, how many dots would appear on the number line at the position labeled '45'?",
@@ -451,7 +466,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The table below shows the number of hours spent reading last week by 8 students in a class.\n\nStudent | Hours Read\n--- | ---\nA | 2\nB | 3\nC | 4\nD | 5\nE | 6\nF | 7\nG | 8\nH | 9\n\nIf you were to create a dot plot for this data, how many dots would appear directly above the number 5 on the number line?",
@@ -510,7 +527,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A teacher recorded the number of minutes five students spent reading during a study hall. The times (in minutes) are: 12, 15, 18, 20, and 25. If these data points were plotted on a dot plot, how many distinct dots would appear on the number line?",
@@ -547,6 +566,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

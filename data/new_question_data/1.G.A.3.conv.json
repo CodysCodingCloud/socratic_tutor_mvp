@@ -1,7 +1,7 @@
 [
   {
     "statement": "A circle is partitioned into two equal shares called halves. Each half is then partitioned into two equal shares. How many total equal shares does the whole circle now have? Describe these smaller shares using the correct fraction word.",
-    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question total_shares = ['original_shares', 'second_partition']]]",
+    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question result = ['total_shares']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-300-0",
+    "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question total_shares = ['original_shares', 'second_partition']]]",
+    "repair_note": "answer variable set to 'total_shares' (source format: directive)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question total_shares = ['original_shares', 'second_partition']]]",
+    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var second_partition = 2]]\n[[var total_shares = original_shares * second_partition]]\n[[question result = ['total_shares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -39,20 +41,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_shares",
+        "target": "result",
         "depends_on": [
-          "original_shares",
-          "second_partition"
+          "total_shares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"second_partition\", \"expression\": \"2\"}, {\"name\": \"total_shares\", \"expression\": \"original_shares * second_partition\"}], \"equations\": [], \"question\": {\"target\": \"total_shares\", \"depends_on\": [\"original_shares\", \"second_partition\"]}}",
-    "computed_answer_sympy": "{'original_shares': 2, 'second_partition': 2}",
-    "computed_answer": "{'original_shares': '2', 'second_partition': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"second_partition\", \"expression\": \"2\"}, {\"name\": \"total_shares\", \"expression\": \"original_shares * second_partition\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_shares\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -73,6 +74,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -109,6 +112,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -145,6 +150,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -168,7 +175,7 @@
   },
   {
     "statement": "A circle is divided into two equal shares. If you take one of those shares, what fraction of the whole circle do you have?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"whole\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"target_fraction\",\n      \"expression\": \"1 / halves_count\"\n    }\n  ],\n  \"question\": \"target_fraction = ['whole', 'halves_count']\"\n}",
+    "new_symbolic_struct": "[[var whole = 1]]\n[[var halves_count = 2]]\n[[var target_fraction = 1 / halves_count]]\n[[question result = ['target_fraction']]]",
     "answer": "0.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -183,6 +190,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-304-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"whole\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"target_fraction\",\n      \"expression\": \"1 / halves_count\"\n    }\n  ],\n  \"question\": \"target_fraction = ['whole', 'halves_count']\"\n}",
+    "repair_note": "answer variable set to 'target_fraction' (source format: json)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -190,16 +199,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"whole\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"target_fraction\",\n      \"expression\": \"1 / halves_count\"\n    }\n  ],\n  \"question\": \"target_fraction = ['whole', 'halves_count']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"whole\",\\n      \"expression\": \"1\"\\n    },\\n    {\\n      \"name\": \"halves_count\",\\n      \"expression\": \"2\"\\n    },\\n    {\\n      \"name\": \"target_fraction\",\\n      \"expression\": \"1 / halves_count\"\\n    }\\n  ],\\n  \"question\": \"target_fraction = [\\'whole\\', \\'halves_count\\']\"\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var whole = 1]]\n[[var halves_count = 2]]\n[[var target_fraction = 1 / halves_count]]\n[[question result = ['target_fraction']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole",
+          "expression": "1"
+        },
+        {
+          "name": "halves_count",
+          "expression": "2"
+        },
+        {
+          "name": "target_fraction",
+          "expression": "1 / halves_count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target_fraction"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"halves_count\", \"expression\": \"2\"}, {\"name\": \"target_fraction\", \"expression\": \"1 / halves_count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_fraction\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "0.5",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
@@ -220,6 +251,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -243,7 +276,7 @@
   },
   {
     "statement": "Sarah has a circle divided into two equal parts. If she cuts one of those halves in half again, how many equal pieces does she have now? Use the word 'fourths' or 'quarters' to describe these new pieces.",
-    "new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
+    "new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question result = ['total_fourths']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -257,6 +290,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-306-0",
+    "original_new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
+    "repair_note": "answer variable set to 'total_fourths' (source format: directive)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -264,7 +299,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
+    "symbolic_struct_source": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question result = ['total_fourths']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -282,20 +317,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_fourths",
+        "target": "result",
         "depends_on": [
-          "original_pieces",
-          "cut_half"
+          "total_fourths"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_pieces\", \"expression\": \"2\"}, {\"name\": \"cut_half\", \"expression\": \"1\"}, {\"name\": \"total_fourths\", \"expression\": \"original_pieces * cut_half * 2\"}], \"equations\": [], \"question\": {\"target\": \"total_fourths\", \"depends_on\": [\"original_pieces\", \"cut_half\"]}}",
-    "computed_answer_sympy": "{'original_pieces': 2, 'cut_half': 1}",
-    "computed_answer": "{'original_pieces': '2', 'cut_half': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_pieces\", \"expression\": \"2\"}, {\"name\": \"cut_half\", \"expression\": \"1\"}, {\"name\": \"total_fourths\", \"expression\": \"original_pieces * cut_half * 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_fourths\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -303,7 +337,7 @@
   },
   {
     "statement": "A circle is divided into two equal parts. Each part is called a half. If you divide one of those halves in half again, how many equal shares does the whole circle have now? Describe these new smaller shares using the words 'fourths' or 'quarters'.",
-    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
+    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question result = ['total_shares']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -316,6 +350,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-307-0",
+    "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
+    "repair_note": "answer variable set to 'total_shares' (source format: directive)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -323,7 +359,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
+    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question result = ['total_shares']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -341,20 +377,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_shares",
+        "target": "result",
         "depends_on": [
-          "original_shares",
-          "division_factor"
+          "total_shares"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"division_factor\", \"expression\": \"2\"}, {\"name\": \"total_shares\", \"expression\": \"original_shares * division_factor\"}], \"equations\": [], \"question\": {\"target\": \"total_shares\", \"depends_on\": [\"original_shares\", \"division_factor\"]}}",
-    "computed_answer_sympy": "{'original_shares': 2, 'division_factor': 2}",
-    "computed_answer": "{'original_shares': '2', 'division_factor': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"division_factor\", \"expression\": \"2\"}, {\"name\": \"total_shares\", \"expression\": \"original_shares * division_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_shares\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -362,7 +397,7 @@
   },
   {
     "statement": "A rectangle is divided into 4 equal parts. If you color in 1 of those parts, what fraction of the whole rectangle have you colored? Express your answer using the word 'fourths' or 'quarters'.",
-    "new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question fraction = ['total_parts', 'colored_parts']]]",
+    "new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question result = ['fraction']]]",
     "answer": "1/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -378,6 +413,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-308-0",
+    "original_new_symbolic_struct": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question fraction = ['total_parts', 'colored_parts']]]",
+    "repair_note": "answer variable set to 'fraction' (source format: directive)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -385,7 +422,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question fraction = ['total_parts', 'colored_parts']]]",
+    "symbolic_struct_source": "[[var total_parts = 4]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question result = ['fraction']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -403,20 +440,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "fraction",
+        "target": "result",
         "depends_on": [
-          "total_parts",
-          "colored_parts"
+          "fraction"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"4\"}, {\"name\": \"colored_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"colored_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"fraction\", \"depends_on\": [\"total_parts\", \"colored_parts\"]}}",
-    "computed_answer_sympy": "{'total_parts': 4, 'colored_parts': 1}",
-    "computed_answer": "{'total_parts': '4', 'colored_parts': '1'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"4\"}, {\"name\": \"colored_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"colored_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -437,6 +473,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -483,7 +521,7 @@
   },
   {
     "statement": "A rectangle is divided into two equal shares. Each share is called a half. If you divide each of those halves again into two equal shares, how many equal fourths (or quarters) will the whole rectangle be divided into in total?",
-    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question target = 'total_fourths', dependencies = ['original_shares', 'division_factor']]]",
+    "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question result = ['total_fourths']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -497,6 +535,8 @@
     "standard": "1.G.A.3",
     "tag": "socratic original problem",
     "id": "1.G.A.3-310-0",
+    "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question target = 'total_fourths', dependencies = ['original_shares', 'division_factor']]]",
+    "repair_note": "answer variable set to 'total_fourths' (source format: directive)",
     "standard_full": "1.G.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -504,7 +544,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question target = 'total_fourths', dependencies = ['original_shares', 'division_factor']]]",
+    "symbolic_struct_source": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_fourths = original_shares * division_factor]]\n[[question result = ['total_fourths']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -520,27 +560,21 @@
           "expression": "original_shares * division_factor"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'total_fourths', dependencies"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "original_shares",
-          "division_factor"
+          "total_fourths"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"division_factor\", \"expression\": \"2\"}, {\"name\": \"total_fourths\", \"expression\": \"original_shares * division_factor\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'total_fourths', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"original_shares\", \"division_factor\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_shares\", \"expression\": \"2\"}, {\"name\": \"division_factor\", \"expression\": \"2\"}, {\"name\": \"total_fourths\", \"expression\": \"original_shares * division_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_fourths\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -1,7 +1,7 @@
 [
   {
     "statement": "A bottle of water weighs 500 grams. A large jug of water weighs 2 kilograms. How many more grams is the large jug than the bottle? (Note: 1 kilogram = 1,000 grams)",
-    "new_symbolic_struct": "[[var bottle_g = 500]][[var kg_to_g = 1000]][[var jug_kg = 2]][[var jug_g = jug_kg * kg_to_g]][[var difference = jug_g - bottle_g]][[question difference = ['bottle_g', 'jug_kg', 'kg_to_g']]]",
+    "new_symbolic_struct": "[[var bottle_g = 500]]\n[[var kg_to_g = 1000]]\n[[var jug_kg = 2]]\n[[var jug_g = jug_kg * kg_to_g]]\n[[var difference = jug_g - bottle_g]]\n[[question result = ['difference']]]",
     "answer": "1500",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-300-0",
+    "original_new_symbolic_struct": "[[var bottle_g = 500]][[var kg_to_g = 1000]][[var jug_kg = 2]][[var jug_g = jug_kg * kg_to_g]][[var difference = jug_g - bottle_g]][[question difference = ['bottle_g', 'jug_kg', 'kg_to_g']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bottle_g = 500]][[var kg_to_g = 1000]][[var jug_kg = 2]][[var jug_g = jug_kg * kg_to_g]][[var difference = jug_g - bottle_g]][[question difference = ['bottle_g', 'jug_kg', 'kg_to_g']]]",
+    "symbolic_struct_source": "[[var bottle_g = 500]]\n[[var kg_to_g = 1000]]\n[[var jug_kg = 2]]\n[[var jug_g = jug_kg * kg_to_g]]\n[[var difference = jug_g - bottle_g]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -48,21 +50,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "bottle_g",
-          "jug_kg",
-          "kg_to_g"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bottle_g\", \"expression\": \"500\"}, {\"name\": \"kg_to_g\", \"expression\": \"1000\"}, {\"name\": \"jug_kg\", \"expression\": \"2\"}, {\"name\": \"jug_g\", \"expression\": \"jug_kg * kg_to_g\"}, {\"name\": \"difference\", \"expression\": \"jug_g - bottle_g\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"bottle_g\", \"jug_kg\", \"kg_to_g\"]}}",
-    "computed_answer_sympy": "{'bottle_g': 500, 'jug_kg': 2, 'kg_to_g': 1000}",
-    "computed_answer": "{'bottle_g': '500', 'jug_kg': '2', 'kg_to_g': '1000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bottle_g\", \"expression\": \"500\"}, {\"name\": \"kg_to_g\", \"expression\": \"1000\"}, {\"name\": \"jug_kg\", \"expression\": \"2\"}, {\"name\": \"jug_g\", \"expression\": \"jug_kg * kg_to_g\"}, {\"name\": \"difference\", \"expression\": \"jug_g - bottle_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "1500",
+    "computed_answer": "1500",
+    "computed_answer_fraction": "1500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -70,7 +70,7 @@
   },
   {
     "statement": "A bottle of water has a mass of 500 grams (g). A jar of honey has a mass of 2 kilograms (kg). How many more grams does the jar of honey have compared to the bottle of water? Remember that 1 kilogram equals 1,000 grams.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
+    "new_symbolic_struct": "[[var mass_bottle = 500]]\n[[var mass_honey_kg = 2]]\n[[var conversion_factor = 1000]]\n[[var mass_honey_g = mass_honey_kg * conversion_factor]]\n[[var difference = mass_honey_g - mass_bottle]]\n[[question result = ['difference']]]",
     "answer": "1500",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -84,6 +84,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-301-0",
+    "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
+    "repair_note": "answer variable set to 'difference' (source format: json)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -91,15 +93,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\\n  ],\\n  \"question\": {\\n    \"target\": [\"difference\"],\\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var mass_bottle = 500]]\n[[var mass_honey_kg = 2]]\n[[var conversion_factor = 1000]]\n[[var mass_honey_g = mass_honey_kg * conversion_factor]]\n[[var difference = mass_honey_g - mass_bottle]]\n[[question result = ['difference']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mass_bottle",
+          "expression": "500"
+        },
+        {
+          "name": "mass_honey_kg",
+          "expression": "2"
+        },
+        {
+          "name": "conversion_factor",
+          "expression": "1000"
+        },
+        {
+          "name": "mass_honey_g",
+          "expression": "mass_honey_kg * conversion_factor"
+        },
+        {
+          "name": "difference",
+          "expression": "mass_honey_g - mass_bottle"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "difference"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_bottle\", \"expression\": \"500\"}, {\"name\": \"mass_honey_kg\", \"expression\": \"2\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"}, {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "1500",
+    "computed_answer": "1500",
+    "computed_answer_fraction": "1500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -107,7 +139,7 @@
   },
   {
     "statement": "A pitcher of juice weighs 2 kilograms (kg). A small bottle of water weighs 500 grams (g). How much heavier is the pitcher of juice than the bottle of water? Express your answer in grams.",
-    "new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
+    "new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]\n[[question result = ['difference']]]",
     "answer": "1500",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -120,6 +152,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-302-0",
+    "original_new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -127,15 +161,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]\n[[question result = ['difference']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "mass_pitcher_kg",
+          "expression": "2"
+        },
+        {
+          "name": "mass_bottle_g",
+          "expression": "500"
+        },
+        {
+          "name": "mass_pitcher_g",
+          "expression": "mass_pitcher_kg * 1000"
+        },
+        {
+          "name": "difference",
+          "expression": "mass_pitcher_g - mass_bottle_g"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "difference"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_pitcher_kg\", \"expression\": \"2\"}, {\"name\": \"mass_bottle_g\", \"expression\": \"500\"}, {\"name\": \"mass_pitcher_g\", \"expression\": \"mass_pitcher_kg * 1000\"}, {\"name\": \"difference\", \"expression\": \"mass_pitcher_g - mass_bottle_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "1500",
+    "computed_answer": "1500",
+    "computed_answer_fraction": "1500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -143,7 +203,7 @@
   },
   {
     "statement": "A jug of water weighs 2 kilograms. A bottle of juice weighs 1.5 kilograms. How many more kilograms does the jug of water weigh than the bottle of juice?",
-    "new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question difference = ['weight_jug', 'weight_bottle']]]",
+    "new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question result = ['difference']]]",
     "answer": "0.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -158,6 +218,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-303-0",
+    "original_new_symbolic_struct": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question difference = ['weight_jug', 'weight_bottle']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -165,7 +227,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question difference = ['weight_jug', 'weight_bottle']]]",
+    "symbolic_struct_source": "[[var weight_jug = 2]]\n[[var weight_bottle = 1.5]]\n[[var difference = weight_jug - weight_bottle]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -183,28 +245,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "weight_jug",
-          "weight_bottle"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"weight_jug\", \"expression\": \"2\"}, {\"name\": \"weight_bottle\", \"expression\": \"1.5\"}, {\"name\": \"difference\", \"expression\": \"weight_jug - weight_bottle\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"weight_jug\", \"weight_bottle\"]}}",
-    "computed_answer_sympy": "{'weight_jug': 2, 'weight_bottle': 3/2}",
-    "computed_answer": "{'weight_jug': '2', 'weight_bottle': '3/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"weight_jug\", \"expression\": \"2\"}, {\"name\": \"weight_bottle\", \"expression\": \"1.5\"}, {\"name\": \"difference\", \"expression\": \"weight_jug - weight_bottle\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "0.5",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A jar of honey weighs 1 kilogram. A box of cookies weighs 200 grams. If you have one jar of honey and one box of cookies, what is the total mass of these two items in grams? Remember that 1 kilogram equals 1,000 grams.",
-    "new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question total_mass = ['h_g', 'c_g']]]",
+    "new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question result = ['total_mass']]]",
     "answer": "1200",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -218,6 +279,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-304-0",
+    "original_new_symbolic_struct": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question total_mass = ['h_g', 'c_g']]]",
+    "repair_note": "answer variable set to 'total_mass' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -225,7 +288,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question total_mass = ['h_g', 'c_g']]]",
+    "symbolic_struct_source": "[[var h_kg = 1]]\n[[var c_g = 200]]\n[[var conversion = 1000]]\n[[var h_g = h_kg * conversion]]\n[[var total_mass = h_g + c_g]]\n[[question result = ['total_mass']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -251,20 +314,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_mass",
+        "target": "result",
         "depends_on": [
-          "h_g",
-          "c_g"
+          "total_mass"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h_kg\", \"expression\": \"1\"}, {\"name\": \"c_g\", \"expression\": \"200\"}, {\"name\": \"conversion\", \"expression\": \"1000\"}, {\"name\": \"h_g\", \"expression\": \"h_kg * conversion\"}, {\"name\": \"total_mass\", \"expression\": \"h_g + c_g\"}], \"equations\": [], \"question\": {\"target\": \"total_mass\", \"depends_on\": [\"h_g\", \"c_g\"]}}",
-    "computed_answer_sympy": "{'h_g': 1000, 'c_g': 200}",
-    "computed_answer": "{'h_g': '1000', 'c_g': '200'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h_kg\", \"expression\": \"1\"}, {\"name\": \"c_g\", \"expression\": \"200\"}, {\"name\": \"conversion\", \"expression\": \"1000\"}, {\"name\": \"h_g\", \"expression\": \"h_kg * conversion\"}, {\"name\": \"total_mass\", \"expression\": \"h_g + c_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_mass\"]}}",
+    "computed_answer_sympy": "1200",
+    "computed_answer": "1200",
+    "computed_answer_fraction": "1200",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -272,7 +334,7 @@
   },
   {
     "statement": "A jar of water weighs 1 kilogram. A jug of water weighs 2 kilograms. How many grams more does the jug weigh than the jar? (Note: 1 kilogram = 1000 grams)",
-    "new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question difference_g = ['mass_jar_g', 'mass_jug_g']]]",
+    "new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question result = ['difference_g']]]",
     "answer": "1000",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -286,6 +348,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-305-0",
+    "original_new_symbolic_struct": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question difference_g = ['mass_jar_g', 'mass_jug_g']]]",
+    "repair_note": "answer variable set to 'difference_g' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -293,7 +357,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question difference_g = ['mass_jar_g', 'mass_jug_g']]]",
+    "symbolic_struct_source": "[[var mass_jar_kg = 1]]\n[[var mass_jug_kg = 2]]\n[[var mass_jar_g = mass_jar_kg * 1000]]\n[[var mass_jug_g = mass_jug_kg * 1000]]\n[[var difference_g = mass_jug_g - mass_jar_g]]\n[[question result = ['difference_g']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -319,20 +383,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference_g",
+        "target": "result",
         "depends_on": [
-          "mass_jar_g",
-          "mass_jug_g"
+          "difference_g"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_jar_kg\", \"expression\": \"1\"}, {\"name\": \"mass_jug_kg\", \"expression\": \"2\"}, {\"name\": \"mass_jar_g\", \"expression\": \"mass_jar_kg * 1000\"}, {\"name\": \"mass_jug_g\", \"expression\": \"mass_jug_kg * 1000\"}, {\"name\": \"difference_g\", \"expression\": \"mass_jug_g - mass_jar_g\"}], \"equations\": [], \"question\": {\"target\": \"difference_g\", \"depends_on\": [\"mass_jar_g\", \"mass_jug_g\"]}}",
-    "computed_answer_sympy": "{'mass_jar_g': 1000, 'mass_jug_g': 2000}",
-    "computed_answer": "{'mass_jar_g': '1000', 'mass_jug_g': '2000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"mass_jar_kg\", \"expression\": \"1\"}, {\"name\": \"mass_jug_kg\", \"expression\": \"2\"}, {\"name\": \"mass_jar_g\", \"expression\": \"mass_jar_kg * 1000\"}, {\"name\": \"mass_jug_g\", \"expression\": \"mass_jug_kg * 1000\"}, {\"name\": \"difference_g\", \"expression\": \"mass_jug_g - mass_jar_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference_g\"]}}",
+    "computed_answer_sympy": "1000",
+    "computed_answer": "1000",
+    "computed_answer_fraction": "1000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -340,7 +403,7 @@
   },
   {
     "statement": "Sarah has a jar of water that weighs 500 grams. She pours some of the water into a bucket, and the remaining water in the jar weighs 250 grams. How many grams of water did she pour into the bucket?",
-    "new_symbolic_struct": "[[var initial_weight = 500]][[var final_weight = 250]][[var poured_amount = initial_weight - final_weight]][[question poured_amount = ['initial_weight', 'final_weight']]]",
+    "new_symbolic_struct": "[[var initial_weight = 500]]\n[[var final_weight = 250]]\n[[var poured_amount = initial_weight - final_weight]]\n[[question result = ['poured_amount']]]",
     "answer": "250",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -353,6 +416,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-306-0",
+    "original_new_symbolic_struct": "[[var initial_weight = 500]][[var final_weight = 250]][[var poured_amount = initial_weight - final_weight]][[question poured_amount = ['initial_weight', 'final_weight']]]",
+    "repair_note": "answer variable set to 'poured_amount' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -360,7 +425,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_weight = 500]][[var final_weight = 250]][[var poured_amount = initial_weight - final_weight]][[question poured_amount = ['initial_weight', 'final_weight']]]",
+    "symbolic_struct_source": "[[var initial_weight = 500]]\n[[var final_weight = 250]]\n[[var poured_amount = initial_weight - final_weight]]\n[[question result = ['poured_amount']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -378,20 +443,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "poured_amount",
+        "target": "result",
         "depends_on": [
-          "initial_weight",
-          "final_weight"
+          "poured_amount"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_weight\", \"expression\": \"500\"}, {\"name\": \"final_weight\", \"expression\": \"250\"}, {\"name\": \"poured_amount\", \"expression\": \"initial_weight - final_weight\"}], \"equations\": [], \"question\": {\"target\": \"poured_amount\", \"depends_on\": [\"initial_weight\", \"final_weight\"]}}",
-    "computed_answer_sympy": "{'initial_weight': 500, 'final_weight': 250}",
-    "computed_answer": "{'initial_weight': '500', 'final_weight': '250'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_weight\", \"expression\": \"500\"}, {\"name\": \"final_weight\", \"expression\": \"250\"}, {\"name\": \"poured_amount\", \"expression\": \"initial_weight - final_weight\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"poured_amount\"]}}",
+    "computed_answer_sympy": "250",
+    "computed_answer": "250",
+    "computed_answer_fraction": "250",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -399,7 +463,7 @@
   },
   {
     "statement": "Lena measures a bottle of water and finds it weighs 500 grams. She adds another identical bottle to the scale, but she forgets to reset the zero. The scale now shows 950 grams for both bottles together. How many grams does one bottle of water weigh?",
-    "new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
+    "new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question result = ['weight_second_bottle']]]",
     "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -412,6 +476,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-307-0",
+    "original_new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
+    "repair_note": "answer variable set to 'weight_second_bottle' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -419,7 +485,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
+    "symbolic_struct_source": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question result = ['weight_second_bottle']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -437,20 +503,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "w_one",
           "weight_second_bottle"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"w_one\", \"expression\": \"500\"}, {\"name\": \"total_weight\", \"expression\": \"950\"}, {\"name\": \"weight_second_bottle\", \"expression\": \"total_weight - w_one\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"w_one\", \"weight_second_bottle\"]}}",
-    "computed_answer_sympy": "{'w_one': 500, 'weight_second_bottle': 450}",
-    "computed_answer": "{'w_one': '500', 'weight_second_bottle': '450'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"w_one\", \"expression\": \"500\"}, {\"name\": \"total_weight\", \"expression\": \"950\"}, {\"name\": \"weight_second_bottle\", \"expression\": \"total_weight - w_one\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"weight_second_bottle\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -458,7 +523,7 @@
   },
   {
     "statement": "A jar of honey weighs 2 kilograms. A jar of syrup weighs 1.5 kilograms. How much heavier is the jar of honey than the jar of syrup?",
-    "new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question diff = ['h', 's']]]",
+    "new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question result = ['diff']]]",
     "answer": "0.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -472,6 +537,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-308-0",
+    "original_new_symbolic_struct": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question diff = ['h', 's']]]",
+    "repair_note": "answer variable set to 'diff' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -479,7 +546,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question diff = ['h', 's']]]",
+    "symbolic_struct_source": "[[var h = 2]]\n[[var s = 1.5]]\n[[var diff = h - s]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -497,28 +564,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "h",
-          "s"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"s\", \"expression\": \"1.5\"}, {\"name\": \"diff\", \"expression\": \"h - s\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"h\", \"s\"]}}",
-    "computed_answer_sympy": "{'h': 2, 's': 3/2}",
-    "computed_answer": "{'h': '2', 's': '3/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"s\", \"expression\": \"1.5\"}, {\"name\": \"diff\", \"expression\": \"h - s\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "0.5",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A jar of honey has a mass of 850 grams. A jar of maple syrup has a mass of 1 kilogram. How many more grams does the maple syrup weigh than the honey? (Note: 1 kilogram = 1,000 grams)",
-    "new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question difference = ['honey_mass_g', 'syrup_mass_kg', 'conversion_factor']]]",
+    "new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question result = ['difference']]]",
     "answer": "150",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -532,6 +598,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-309-0",
+    "original_new_symbolic_struct": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question difference = ['honey_mass_g', 'syrup_mass_kg', 'conversion_factor']]]",
+    "repair_note": "answer variable set to 'difference' (source format: directive)",
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -539,7 +607,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question difference = ['honey_mass_g', 'syrup_mass_kg', 'conversion_factor']]]",
+    "symbolic_struct_source": "[[var honey_mass_g = 850]]\n[[var syrup_mass_kg = 1]]\n[[var conversion_factor = 1000]]\n[[var syrup_mass_g = syrup_mass_kg * conversion_factor]]\n[[var difference = syrup_mass_g - honey_mass_g]]\n[[question result = ['difference']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -565,21 +633,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "honey_mass_g",
-          "syrup_mass_kg",
-          "conversion_factor"
+          "difference"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"honey_mass_g\", \"expression\": \"850\"}, {\"name\": \"syrup_mass_kg\", \"expression\": \"1\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"syrup_mass_g\", \"expression\": \"syrup_mass_kg * conversion_factor\"}, {\"name\": \"difference\", \"expression\": \"syrup_mass_g - honey_mass_g\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"honey_mass_g\", \"syrup_mass_kg\", \"conversion_factor\"]}}",
-    "computed_answer_sympy": "{'honey_mass_g': 850, 'syrup_mass_kg': 1, 'conversion_factor': 1000}",
-    "computed_answer": "{'honey_mass_g': '850', 'syrup_mass_kg': '1', 'conversion_factor': '1000'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"honey_mass_g\", \"expression\": \"850\"}, {\"name\": \"syrup_mass_kg\", \"expression\": \"1\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"syrup_mass_g\", \"expression\": \"syrup_mass_kg * conversion_factor\"}, {\"name\": \"difference\", \"expression\": \"syrup_mass_g - honey_mass_g\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"difference\"]}}",
+    "computed_answer_sympy": "150",
+    "computed_answer": "150",
+    "computed_answer_fraction": "150",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -601,6 +667,8 @@
     "standard": "3.MD.A.2",
     "tag": "socratic original problem",
     "id": "3.MD.A.2-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "3.MD.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,

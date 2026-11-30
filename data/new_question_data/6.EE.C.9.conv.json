@@ -66,7 +66,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A car rental company charges a flat fee of $20 plus $35 for every day the car is rented. Let d represent the number of days rented and t represent the total cost in dollars. Write an equation to express t as a function of d.",
@@ -136,7 +138,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school charges a registration fee of $50 plus $15 for every hour of tutoring. Let h represent the number of hours of tutoring and T represent the total cost. Write an equation that expresses T in terms of h.",
@@ -175,7 +179,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The temperature at a ski resort drops by 5 degrees Fahrenheit for every hour that passes after 9:00 AM. Let h represent the number of hours passed since 9:00 AM, and let T represent the temperature in degrees Fahrenheit. Write an equation to express T in terms of h, assuming the temperature was 28°F at 9:00 AM.",
@@ -238,11 +244,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school library has a collection of books that grows by adding 12 new books every year. In 2023, the library had 450 books. Let y represent the total number of books in the library and x represent the number of years since 2023.\n\na) Write an equation to express y in terms of x.\nb) Create a table showing the value of y for x = 0, 1, and 2.\nc) Based on your equation and table, how many books will the library have in the year 2026?",
-    "new_symbolic_struct": "[[var initial_books = 450]]\n[[var growth_per_year = 12]]\n[[var years_since_2023_x0 = 0]]\n[[var years_since_2023_x1 = 1]]\n[[var years_since_2023_x2 = 2]]\n[[var books_at_x0 = initial_books + (growth_per_year * years_since_2023_x0)]]\n[[var books_at_x1 = initial_books + (growth_per_year * years_since_2023_x1)]]\n[[var books_at_x2 = initial_books + (growth_per_year * years_since_2023_x2)]]\n[[var years_until_2026 = 3]]\n[[var target_year_total = initial_books + (growth_per_year * years_until_2026)]]",
+    "new_symbolic_struct": "[[var initial_books = 450]]\n[[var growth_per_year = 12]]\n[[var years_since_2023_x0 = 0]]\n[[var years_since_2023_x1 = 1]]\n[[var years_since_2023_x2 = 2]]\n[[var books_at_x0 = initial_books + (growth_per_year * years_since_2023_x0)]]\n[[var books_at_x1 = initial_books + (growth_per_year * years_since_2023_x1)]]\n[[var books_at_x2 = initial_books + (growth_per_year * years_since_2023_x2)]]\n[[var years_until_2026 = 3]]\n[[var target_year_total = initial_books + (growth_per_year * years_until_2026)]]\n[[question result = ['target_year_total']]]",
     "answer": "486",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -262,19 +270,71 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_books = 450]]\n[[var growth_per_year = 12]]\n[[var years_since_2023_x0 = 0]]\n[[var years_since_2023_x1 = 1]]\n[[var years_since_2023_x2 = 2]]\n[[var books_at_x0 = initial_books + (growth_per_year * years_since_2023_x0)]]\n[[var books_at_x1 = initial_books + (growth_per_year * years_since_2023_x1)]]\n[[var books_at_x2 = initial_books + (growth_per_year * years_since_2023_x2)]]\n[[var years_until_2026 = 3]]\n[[var target_year_total = initial_books + (growth_per_year * years_until_2026)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var initial_books = 450]]\n[[var growth_per_year = 12]]\n[[var years_since_2023_x0 = 0]]\n[[var years_since_2023_x1 = 1]]\n[[var years_since_2023_x2 = 2]]\n[[var books_at_x0 = initial_books + (growth_per_year * years_since_2023_x0)]]\n[[var books_at_x1 = initial_books + (growth_per_year * years_since_2023_x1)]]\n[[var books_at_x2 = initial_books + (growth_per_year * years_since_2023_x2)]]\n[[var years_until_2026 = 3]]\n[[var target_year_total = initial_books + (growth_per_year * years_until_2026)]]\n[[question result = ['target_year_total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "initial_books",
+          "expression": "450"
+        },
+        {
+          "name": "growth_per_year",
+          "expression": "12"
+        },
+        {
+          "name": "years_since_2023_x0",
+          "expression": "0"
+        },
+        {
+          "name": "years_since_2023_x1",
+          "expression": "1"
+        },
+        {
+          "name": "years_since_2023_x2",
+          "expression": "2"
+        },
+        {
+          "name": "books_at_x0",
+          "expression": "initial_books + (growth_per_year * years_since_2023_x0)"
+        },
+        {
+          "name": "books_at_x1",
+          "expression": "initial_books + (growth_per_year * years_since_2023_x1)"
+        },
+        {
+          "name": "books_at_x2",
+          "expression": "initial_books + (growth_per_year * years_since_2023_x2)"
+        },
+        {
+          "name": "years_until_2026",
+          "expression": "3"
+        },
+        {
+          "name": "target_year_total",
+          "expression": "initial_books + (growth_per_year * years_until_2026)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "target_year_total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_books\", \"expression\": \"450\"}, {\"name\": \"growth_per_year\", \"expression\": \"12\"}, {\"name\": \"years_since_2023_x0\", \"expression\": \"0\"}, {\"name\": \"years_since_2023_x1\", \"expression\": \"1\"}, {\"name\": \"years_since_2023_x2\", \"expression\": \"2\"}, {\"name\": \"books_at_x0\", \"expression\": \"initial_books + (growth_per_year * years_since_2023_x0)\"}, {\"name\": \"books_at_x1\", \"expression\": \"initial_books + (growth_per_year * years_since_2023_x1)\"}, {\"name\": \"books_at_x2\", \"expression\": \"initial_books + (growth_per_year * years_since_2023_x2)\"}, {\"name\": \"years_until_2026\", \"expression\": \"3\"}, {\"name\": \"target_year_total\", \"expression\": \"initial_books + (growth_per_year * years_until_2026)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_year_total\"]}}",
+    "computed_answer_sympy": "486",
+    "computed_answer": "486",
+    "computed_answer_fraction": "486",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var initial_books = 450]]\n[[var growth_per_year = 12]]\n[[var years_since_2023_x0 = 0]]\n[[var years_since_2023_x1 = 1]]\n[[var years_since_2023_x2 = 2]]\n[[var books_at_x0 = initial_books + (growth_per_year * years_since_2023_x0)]]\n[[var books_at_x1 = initial_books + (growth_per_year * years_since_2023_x1)]]\n[[var books_at_x2 = initial_books + (growth_per_year * years_since_2023_x2)]]\n[[var years_until_2026 = 3]]\n[[var target_year_total = initial_books + (growth_per_year * years_until_2026)]]",
+    "repair_note": "answer variable set to 'target_year_total' (source format: directive)"
   },
   {
     "statement": "The number of hours spent studying (s) is directly related to the number of practice problems solved (p). If a student studies for 2 hours and solves 10 problems, and for every additional hour studied they solve 5 more problems, write an equation that expresses the number of practice problems solved (p) in terms of the number of hours spent studying (s). Use s as the independent variable and p as the dependent variable.",
@@ -341,7 +401,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A school fundraiser sells bracelets for $3 each. The total cost, c, to make a bracelet includes a fixed fee of $5 for materials and the variable cost of $3 per bracelet, b. Write an equation that expresses the total cost c in terms of the number of bracelets b.",
@@ -381,7 +443,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The cost $c$ (in dollars) to rent a bike is given by the equation $c = 5 + 2t$, where $t$ is the number of hours rented. If the total cost for renting the bike is $17$ dollars, how many hours was the bike rented?",
@@ -417,7 +481,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The price of a movie ticket at a theater is $8.50. There is an additional service fee of $1.25 per ticket. Let t represent the number of tickets purchased and p represent the total price paid in dollars. Write an equation to express the total price p as a function of the number of tickets t.",
@@ -456,7 +522,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "The cost to rent a bike is $15 per hour plus a $5 deposit fee. Let h represent the number of hours rented and C represent the total cost in dollars.\n\na) Write an equation for the relationship between h and C.\nb) Complete the table below to show the total cost for renting the bike for 1, 2, 3, and 4 hours.\n\n| Hours (h) | Total Cost (C) |\n| :---: | :---: |\n| 1 | |\n| 2 | |\n| 3 | |\n| 4 | |\nc) If the total cost is $55, how many hours was the bike rented?",
@@ -552,7 +620,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A bakery sells cupcakes for $2 each. Let x represent the number of cupcakes sold and y represent the total amount of money earned. Write an equation to express y in terms of x.",
@@ -617,6 +687,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

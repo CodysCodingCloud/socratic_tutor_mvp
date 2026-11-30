@@ -1,7 +1,7 @@
 [
   {
     "statement": "A right rectangular prism has a length of 12 units, a width of 8 units, and a height of 6 units. If you slice this prism horizontally through its exact center (at a height of 3 units), what is the area of the resulting two-dimensional cross-section? Express your answer as an integer.",
-    "new_symbolic_struct": "[[var L = 12]][[var W = 8]][[var H = 6]][[var slice_height = 3]][[var condition = \"slice_height == H / 2\"]][[var Area = L * W]][[question Area = ['L', 'W']]]",
+    "new_symbolic_struct": "[[var L = 12]]\n[[var W = 8]]\n[[var Area = L * W]]\n[[question result = ['Area']]]",
     "answer": "96",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-300-0",
+    "original_new_symbolic_struct": "[[var L = 12]][[var W = 8]][[var H = 6]][[var slice_height = 3]][[var condition = \"slice_height == H / 2\"]][[var Area = L * W]][[question Area = ['L', 'W']]]",
+    "repair_note": "answer variable set to 'Area' (question target; source format: directive)",
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,7 +24,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var L = 12]][[var W = 8]][[var H = 6]][[var slice_height = 3]][[var condition = \"slice_height == H / 2\"]][[var Area = L * W]][[question Area = ['L', 'W']]]",
+    "symbolic_struct_source": "[[var L = 12]]\n[[var W = 8]]\n[[var Area = L * W]]\n[[question result = ['Area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -34,38 +36,25 @@
           "expression": "8"
         },
         {
-          "name": "H",
-          "expression": "6"
-        },
-        {
-          "name": "slice_height",
-          "expression": "3"
-        },
-        {
-          "name": "condition",
-          "expression": "\"slice_height == H / 2\""
-        },
-        {
           "name": "Area",
           "expression": "L * W"
         }
       ],
       "equations": [],
       "question": {
-        "target": "Area",
+        "target": "result",
         "depends_on": [
-          "L",
-          "W"
+          "Area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"L\", \"expression\": \"12\"}, {\"name\": \"W\", \"expression\": \"8\"}, {\"name\": \"H\", \"expression\": \"6\"}, {\"name\": \"slice_height\", \"expression\": \"3\"}, {\"name\": \"condition\", \"expression\": \"\\\"slice_height == H / 2\\\"\"}, {\"name\": \"Area\", \"expression\": \"L * W\"}], \"equations\": [], \"question\": {\"target\": \"Area\", \"depends_on\": [\"L\", \"W\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"L\", \"expression\": \"12\"}, {\"name\": \"W\", \"expression\": \"8\"}, {\"name\": \"Area\", \"expression\": \"L * W\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"Area\"]}}",
+    "computed_answer_sympy": "96",
+    "computed_answer": "96",
+    "computed_answer_fraction": "96",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -87,6 +76,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-301-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -110,7 +101,7 @@
   },
   {
     "statement": "A right rectangular pyramid has a square base with side length 6 units and a height of 8 units. If you slice this pyramid horizontally at a height of 4 units from the base, what is the area of the resulting two-dimensional figure?",
-    "new_symbolic_struct": "\n[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question area = ['base_side', 'total_height', 'slice_height']]]",
+    "new_symbolic_struct": "[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question result = ['area']]]",
     "answer": "9.0",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -123,6 +114,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-302-0",
+    "original_new_symbolic_struct": "\n[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question area = ['base_side', 'total_height', 'slice_height']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -130,7 +123,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question area = ['base_side', 'total_height', 'slice_height']]]",
+    "symbolic_struct_source": "[[var base_side = 6]]\n[[var total_height = 8]]\n[[var slice_height = 4]]\n[[var remaining_height = total_height - slice_height]]\n[[var sim_scale = slice_height / total_height]]\n[[var top_side = base_side * sim_scale]]\n[[var area = top_side * top_side]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -164,29 +157,27 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "base_side",
-          "total_height",
-          "slice_height"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_side\", \"expression\": \"6\"}, {\"name\": \"total_height\", \"expression\": \"8\"}, {\"name\": \"slice_height\", \"expression\": \"4\"}, {\"name\": \"remaining_height\", \"expression\": \"total_height - slice_height\"}, {\"name\": \"sim_scale\", \"expression\": \"slice_height / total_height\"}, {\"name\": \"top_side\", \"expression\": \"base_side * sim_scale\"}, {\"name\": \"area\", \"expression\": \"top_side * top_side\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"base_side\", \"total_height\", \"slice_height\"]}}",
-    "computed_answer_sympy": "{'base_side': 6, 'total_height': 8, 'slice_height': 4}",
-    "computed_answer": "{'base_side': '6', 'total_height': '8', 'slice_height': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_side\", \"expression\": \"6\"}, {\"name\": \"total_height\", \"expression\": \"8\"}, {\"name\": \"slice_height\", \"expression\": \"4\"}, {\"name\": \"remaining_height\", \"expression\": \"total_height - slice_height\"}, {\"name\": \"sim_scale\", \"expression\": \"slice_height / total_height\"}, {\"name\": \"top_side\", \"expression\": \"base_side * sim_scale\"}, {\"name\": \"area\", \"expression\": \"top_side * top_side\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If you slice this prism with a plane parallel to its base at a height of 2 units from the bottom, what is the area of the resulting two-dimensional cross-section?",
-    "new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var original_height = 3]][[var slice_height = 2]][[var cross_section_area = length * width]][[question cross_section_area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var original_height = 3]]\n[[var slice_height = 2]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -200,6 +191,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-303-0",
+    "original_new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var original_height = 3]][[var slice_height = 2]][[var cross_section_area = length * width]][[question cross_section_area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'cross_section_area' (source format: directive)",
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -207,7 +200,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 6]][[var width = 4]][[var original_height = 3]][[var slice_height = 2]][[var cross_section_area = length * width]][[question cross_section_area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var original_height = 3]]\n[[var slice_height = 2]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -233,20 +226,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "cross_section_area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "cross_section_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"original_height\", \"expression\": \"3\"}, {\"name\": \"slice_height\", \"expression\": \"2\"}, {\"name\": \"cross_section_area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"cross_section_area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 6, 'width': 4}",
-    "computed_answer": "{'length': '6', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"original_height\", \"expression\": \"3\"}, {\"name\": \"slice_height\", \"expression\": \"2\"}, {\"name\": \"cross_section_area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"cross_section_area\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -254,7 +246,7 @@
   },
   {
     "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 5 units. If you slice this prism horizontally through the middle of its height (at 2.5 units from the bottom), what is the area of the resulting two-dimensional cross-section?",
-    "new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var height = 5]][[var slice_height = 2.5]][[var area = length * width]][[question area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 5]]\n[[var slice_height = 2.5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -267,6 +259,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-304-0",
+    "original_new_symbolic_struct": "[[var length = 6]][[var width = 4]][[var height = 5]][[var slice_height = 2.5]][[var area = length * width]][[question area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'area' (source format: directive)",
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -274,7 +268,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 6]][[var width = 4]][[var height = 5]][[var slice_height = 2.5]][[var area = length * width]][[question area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 5]]\n[[var slice_height = 2.5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -300,20 +294,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"5\"}, {\"name\": \"slice_height\", \"expression\": \"2.5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 6, 'width': 4}",
-    "computed_answer": "{'length': '6', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"5\"}, {\"name\": \"slice_height\", \"expression\": \"2.5\"}, {\"name\": \"area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -335,6 +328,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-305-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -358,7 +353,7 @@
   },
   {
     "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If you slice this prism horizontally through its midpoint (1.5 units from the bottom), what is the area of the resulting cross-section? Express your answer as a decimal.",
-    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question cross_section_area = ['length', 'width']]]",
+    "new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -373,6 +368,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-306-0",
+    "original_new_symbolic_struct": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question cross_section_area = ['length', 'width']]]",
+    "repair_note": "answer variable set to 'cross_section_area' (source format: directive)",
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -380,7 +377,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question cross_section_area = ['length', 'width']]]",
+    "symbolic_struct_source": "[[var length = 6]]\n[[var width = 4]]\n[[var height = 3]]\n[[var slice_height = 1.5]]\n[[var cross_section_area = length * width]]\n[[question result = ['cross_section_area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -406,20 +403,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "cross_section_area",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width"
+          "cross_section_area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"3\"}, {\"name\": \"slice_height\", \"expression\": \"1.5\"}, {\"name\": \"cross_section_area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"cross_section_area\", \"depends_on\": [\"length\", \"width\"]}}",
-    "computed_answer_sympy": "{'length': 6, 'width': 4}",
-    "computed_answer": "{'length': '6', 'width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"6\"}, {\"name\": \"width\", \"expression\": \"4\"}, {\"name\": \"height\", \"expression\": \"3\"}, {\"name\": \"slice_height\", \"expression\": \"1.5\"}, {\"name\": \"cross_section_area\", \"expression\": \"length * width\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"cross_section_area\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -441,6 +437,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-307-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -514,6 +512,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -551,6 +551,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-309-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -588,6 +590,8 @@
     "standard": "7.G.A.3",
     "tag": "socratic original problem",
     "id": "7.G.A.3-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "7.G.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,

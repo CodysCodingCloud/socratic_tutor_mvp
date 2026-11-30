@@ -58,11 +58,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A circle is divided into two equal shares. Each share is called a half. A rectangle is divided into three equal shares. Each share is called a third. If you combine one half of the circle with one third of the rectangle, how many total pieces do you have?",
-    "new_symbolic_struct": "[[var circle_pieces = 2]][[var rect_pieces = 3]][[var total_pieces = circle_pieces + rect_pieces]][[question total_pieces = ['circle_pieces', 'rect_pieces']]]",
+    "new_symbolic_struct": "[[var circle_pieces = 2]]\n[[var rect_pieces = 3]]\n[[var total_pieces = circle_pieces + rect_pieces]]\n[[question result = ['total_pieces']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -82,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var circle_pieces = 2]][[var rect_pieces = 3]][[var total_pieces = circle_pieces + rect_pieces]][[question total_pieces = ['circle_pieces', 'rect_pieces']]]",
+    "symbolic_struct_source": "[[var circle_pieces = 2]]\n[[var rect_pieces = 3]]\n[[var total_pieces = circle_pieces + rect_pieces]]\n[[question result = ['total_pieces']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -100,24 +102,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_pieces",
+        "target": "result",
         "depends_on": [
-          "circle_pieces",
-          "rect_pieces"
+          "total_pieces"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"circle_pieces\", \"expression\": \"2\"}, {\"name\": \"rect_pieces\", \"expression\": \"3\"}, {\"name\": \"total_pieces\", \"expression\": \"circle_pieces + rect_pieces\"}], \"equations\": [], \"question\": {\"target\": \"total_pieces\", \"depends_on\": [\"circle_pieces\", \"rect_pieces\"]}}",
-    "computed_answer_sympy": "{'circle_pieces': 2, 'rect_pieces': 3}",
-    "computed_answer": "{'circle_pieces': '2', 'rect_pieces': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"circle_pieces\", \"expression\": \"2\"}, {\"name\": \"rect_pieces\", \"expression\": \"3\"}, {\"name\": \"total_pieces\", \"expression\": \"circle_pieces + rect_pieces\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_pieces\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var circle_pieces = 2]][[var rect_pieces = 3]][[var total_pieces = circle_pieces + rect_pieces]][[question total_pieces = ['circle_pieces', 'rect_pieces']]]",
+    "repair_note": "answer variable set to 'total_pieces' (source format: directive)"
   },
   {
     "statement": "A rectangle is divided into four equal shares. One share is shaded. What fraction of the rectangle is shaded? Use the words 'one-fourth' or 'fourths' in your answer.",
@@ -157,7 +160,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A circle is divided into four equal shares. Each share is called a quarter. If you take one of these shares, what fraction of the whole circle do you have?",
@@ -222,11 +227,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has a circle divided into two equal parts. She colors one part red and leaves the other part white. What fraction of the circle is red?",
-    "new_symbolic_struct": "[[var shape = \"circle\"]][[var total_parts = 2]][[var colored_parts = 1]][[var fraction = colored_parts / total_parts]][[question fraction = ['colored_parts', 'total_parts']]]",
+    "new_symbolic_struct": "[[var total_parts = 2]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question result = ['fraction']]]",
     "answer": "1/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -248,13 +255,9 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var shape = \"circle\"]][[var total_parts = 2]][[var colored_parts = 1]][[var fraction = colored_parts / total_parts]][[question fraction = ['colored_parts', 'total_parts']]]",
+    "symbolic_struct_source": "[[var total_parts = 2]]\n[[var colored_parts = 1]]\n[[var fraction = colored_parts / total_parts]]\n[[question result = ['fraction']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "shape",
-          "expression": "\"circle\""
-        },
         {
           "name": "total_parts",
           "expression": "2"
@@ -270,28 +273,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "fraction",
+        "target": "result",
         "depends_on": [
-          "colored_parts",
-          "total_parts"
+          "fraction"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shape\", \"expression\": \"\\\"circle\\\"\"}, {\"name\": \"total_parts\", \"expression\": \"2\"}, {\"name\": \"colored_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"colored_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"fraction\", \"depends_on\": [\"colored_parts\", \"total_parts\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_parts\", \"expression\": \"2\"}, {\"name\": \"colored_parts\", \"expression\": \"1\"}, {\"name\": \"fraction\", \"expression\": \"colored_parts / total_parts\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "1/2",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var shape = \"circle\"]][[var total_parts = 2]][[var colored_parts = 1]][[var fraction = colored_parts / total_parts]][[question fraction = ['colored_parts', 'total_parts']]]",
+    "repair_note": "answer variable set to 'fraction' (question target; source format: directive)"
   },
   {
     "statement": "A circle is divided into two equal shares. Each share represents a half. If you take one of these halves and add another half, what whole shape do you create?",
-    "new_symbolic_struct": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question whole = ['half1', 'half2']]]",
+    "new_symbolic_struct": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question result = ['whole']]]",
     "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -311,7 +315,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question whole = ['half1', 'half2']]]",
+    "symbolic_struct_source": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question result = ['whole']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -329,28 +333,29 @@
       ],
       "equations": [],
       "question": {
-        "target": "whole",
+        "target": "result",
         "depends_on": [
-          "half1",
-          "half2"
+          "whole"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"half1\", \"expression\": \"0.5\"}, {\"name\": \"half2\", \"expression\": \"0.5\"}, {\"name\": \"whole\", \"expression\": \"half1 + half2\"}], \"equations\": [], \"question\": {\"target\": \"whole\", \"depends_on\": [\"half1\", \"half2\"]}}",
-    "computed_answer_sympy": "{'half1': 1/2, 'half2': 1/2}",
-    "computed_answer": "{'half1': '1/2', 'half2': '1/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"half1\", \"expression\": \"0.5\"}, {\"name\": \"half2\", \"expression\": \"0.5\"}, {\"name\": \"whole\", \"expression\": \"half1 + half2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"whole\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question whole = ['half1', 'half2']]]",
+    "repair_note": "answer variable set to 'whole' (source format: directive)"
   },
   {
     "statement": "A pizza is divided into two equal shares. If one share represents a half, what fraction of the entire pizza does the other share represent? Express your answer as a fraction.",
-    "new_symbolic_struct": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question part2 = ['whole', 'part1']]]",
+    "new_symbolic_struct": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question result = ['part2']]]",
     "answer": "0.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -371,7 +376,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question part2 = ['whole', 'part1']]]",
+    "symbolic_struct_source": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question result = ['part2']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -389,24 +394,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "part2",
+        "target": "result",
         "depends_on": [
-          "whole",
-          "part1"
+          "part2"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"part1\", \"expression\": \"0.5\"}, {\"name\": \"part2\", \"expression\": \"1 - 0.5\"}], \"equations\": [], \"question\": {\"target\": \"part2\", \"depends_on\": [\"whole\", \"part1\"]}}",
-    "computed_answer_sympy": "{'whole': 1, 'part1': 1/2}",
-    "computed_answer": "{'whole': '1', 'part1': '1/2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"part1\", \"expression\": \"0.5\"}, {\"name\": \"part2\", \"expression\": \"1 - 0.5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"part2\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "0.5",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question part2 = ['whole', 'part1']]]",
+    "repair_note": "answer variable set to 'part2' (source format: directive)"
   },
   {
     "statement": "A circle is divided into three equal shares. What fraction of the whole circle does one share represent?",
@@ -465,7 +471,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A circle is divided into 4 equal shares. If you take 1 of those shares, what fraction of the whole circle do you have?",
@@ -504,11 +512,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "A circle is divided into two equal shares. Each share is called a half. If you have one whole circle and divide it into two halves, how many halves do you have in total?",
-    "new_symbolic_struct": "[[var whole = 1]][[var parts_per_half = 2]][[var total_halves = whole * parts_per_half]][[question total_halves = ['whole', 'parts_per_half']]]",
+    "new_symbolic_struct": "[[var whole = 1]]\n[[var parts_per_half = 2]]\n[[var total_halves = whole * parts_per_half]]\n[[question result = ['total_halves']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -529,7 +539,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole = 1]][[var parts_per_half = 2]][[var total_halves = whole * parts_per_half]][[question total_halves = ['whole', 'parts_per_half']]]",
+    "symbolic_struct_source": "[[var whole = 1]]\n[[var parts_per_half = 2]]\n[[var total_halves = whole * parts_per_half]]\n[[question result = ['total_halves']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -547,24 +557,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_halves",
+        "target": "result",
         "depends_on": [
-          "whole",
-          "parts_per_half"
+          "total_halves"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"parts_per_half\", \"expression\": \"2\"}, {\"name\": \"total_halves\", \"expression\": \"whole * parts_per_half\"}], \"equations\": [], \"question\": {\"target\": \"total_halves\", \"depends_on\": [\"whole\", \"parts_per_half\"]}}",
-    "computed_answer_sympy": "{'whole': 1, 'parts_per_half': 2}",
-    "computed_answer": "{'whole': '1', 'parts_per_half': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"parts_per_half\", \"expression\": \"2\"}, {\"name\": \"total_halves\", \"expression\": \"whole * parts_per_half\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_halves\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var whole = 1]][[var parts_per_half = 2]][[var total_halves = whole * parts_per_half]][[question total_halves = ['whole', 'parts_per_half']]]",
+    "repair_note": "answer variable set to 'total_halves' (source format: directive)"
   },
   {
     "statement": "A circle is divided into two equal parts. What fraction of the whole circle does one part represent? Use the word 'halves' in your answer.",
@@ -601,6 +612,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

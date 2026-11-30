@@ -1,7 +1,7 @@
 [
   {
     "statement": "A number has 3 hundreds, 4 tens, and 5 ones. What is this number?",
-    "new_symbolic_struct": "[[var h = 3]]\n[[var t = 4]]\n[[var o = 5]]\n[[var n = h * 100 + t * 10 + o * 1]]\n[[question n = ['h', 't', 'o']]]",
+    "new_symbolic_struct": "[[var h = 3]]\n[[var t = 4]]\n[[var o = 5]]\n[[var n = h * 100 + t * 10 + o * 1]]\n[[question result = ['n']]]",
     "answer": "345",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-300-0",
+    "original_new_symbolic_struct": "[[var h = 3]]\n[[var t = 4]]\n[[var o = 5]]\n[[var n = h * 100 + t * 10 + o * 1]]\n[[question n = ['h', 't', 'o']]]",
+    "repair_note": "answer variable set to 'n' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,7 +23,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 3]]\n[[var t = 4]]\n[[var o = 5]]\n[[var n = h * 100 + t * 10 + o * 1]]\n[[question n = ['h', 't', 'o']]]",
+    "symbolic_struct_source": "[[var h = 3]]\n[[var t = 4]]\n[[var o = 5]]\n[[var n = h * 100 + t * 10 + o * 1]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -43,21 +45,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "n",
+        "target": "result",
         "depends_on": [
-          "h",
-          "t",
-          "o"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"4\"}, {\"name\": \"o\", \"expression\": \"5\"}, {\"name\": \"n\", \"expression\": \"h * 100 + t * 10 + o * 1\"}], \"equations\": [], \"question\": {\"target\": \"n\", \"depends_on\": [\"h\", \"t\", \"o\"]}}",
-    "computed_answer_sympy": "{'h': 3, 't': 4, 'o': 5}",
-    "computed_answer": "{'h': '3', 't': '4', 'o': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"3\"}, {\"name\": \"t\", \"expression\": \"4\"}, {\"name\": \"o\", \"expression\": \"5\"}, {\"name\": \"n\", \"expression\": \"h * 100 + t * 10 + o * 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "345",
+    "computed_answer": "345",
+    "computed_answer_fraction": "345",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -65,7 +65,7 @@
   },
   {
     "statement": "A number has 4 hundreds, 5 tens, and 2 ones. What is this number?",
-    "new_symbolic_struct": "[[var h = 4]][[var t = 5]][[var o = 2]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 5]]\n[[var o = 2]]\n[[var n = (h * 100) + (t * 10) + o]]\n[[question result = ['n']]]",
     "answer": "452",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -78,6 +78,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-301-0",
+    "original_new_symbolic_struct": "[[var h = 4]][[var t = 5]][[var o = 2]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "repair_note": "answer variable set to 'n' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -85,7 +87,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 4]][[var t = 5]][[var o = 2]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 5]]\n[[var o = 2]]\n[[var n = (h * 100) + (t * 10) + o]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -107,21 +109,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "n",
+        "target": "result",
         "depends_on": [
-          "h",
-          "t",
-          "o"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"5\"}, {\"name\": \"o\", \"expression\": \"2\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + o\"}], \"equations\": [], \"question\": {\"target\": \"n\", \"depends_on\": [\"h\", \"t\", \"o\"]}}",
-    "computed_answer_sympy": "{'h': 4, 't': 5, 'o': 2}",
-    "computed_answer": "{'h': '4', 't': '5', 'o': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"5\"}, {\"name\": \"o\", \"expression\": \"2\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + o\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "452",
+    "computed_answer": "452",
+    "computed_answer_fraction": "452",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -142,6 +142,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-302-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -192,6 +194,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-303-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -244,7 +248,7 @@
   },
   {
     "statement": "The number 437 is made up of hundreds, tens, and ones. If you have 4 hundreds, 3 tens, and 7 ones, what is the total value?",
-    "new_symbolic_struct": "[[var h = 4]][[var t = 3]][[var o = 7]][[var n = (h * 100) + (t * 10) + (o * 1)]][[question n = ['h', 't', 'o']]]",
+    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 3]]\n[[var o = 7]]\n[[var n = (h * 100) + (t * 10) + (o * 1)]]\n[[question result = ['n']]]",
     "answer": "437",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -257,6 +261,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-304-0",
+    "original_new_symbolic_struct": "[[var h = 4]][[var t = 3]][[var o = 7]][[var n = (h * 100) + (t * 10) + (o * 1)]][[question n = ['h', 't', 'o']]]",
+    "repair_note": "answer variable set to 'n' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -264,7 +270,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 4]][[var t = 3]][[var o = 7]][[var n = (h * 100) + (t * 10) + (o * 1)]][[question n = ['h', 't', 'o']]]",
+    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 3]]\n[[var o = 7]]\n[[var n = (h * 100) + (t * 10) + (o * 1)]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -286,21 +292,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "n",
+        "target": "result",
         "depends_on": [
-          "h",
-          "t",
-          "o"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"3\"}, {\"name\": \"o\", \"expression\": \"7\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + (o * 1)\"}], \"equations\": [], \"question\": {\"target\": \"n\", \"depends_on\": [\"h\", \"t\", \"o\"]}}",
-    "computed_answer_sympy": "{'h': 4, 't': 3, 'o': 7}",
-    "computed_answer": "{'h': '4', 't': '3', 'o': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"3\"}, {\"name\": \"o\", \"expression\": \"7\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + (o * 1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "437",
+    "computed_answer": "437",
+    "computed_answer_fraction": "437",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -308,7 +312,7 @@
   },
   {
     "statement": "A number has 5 hundreds, 2 tens, and 6 ones. What is this number?",
-    "new_symbolic_struct": "[[var h = 5]][[var t = 2]][[var o = 6]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "new_symbolic_struct": "[[var h = 5]]\n[[var t = 2]]\n[[var o = 6]]\n[[var n = (h * 100) + (t * 10) + o]]\n[[question result = ['n']]]",
     "answer": "526",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -321,6 +325,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-305-0",
+    "original_new_symbolic_struct": "[[var h = 5]][[var t = 2]][[var o = 6]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "repair_note": "answer variable set to 'n' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -328,7 +334,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 5]][[var t = 2]][[var o = 6]][[var n = (h * 100) + (t * 10) + o]][[question n = ['h', 't', 'o']]]",
+    "symbolic_struct_source": "[[var h = 5]]\n[[var t = 2]]\n[[var o = 6]]\n[[var n = (h * 100) + (t * 10) + o]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -350,21 +356,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "n",
+        "target": "result",
         "depends_on": [
-          "h",
-          "t",
-          "o"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"t\", \"expression\": \"2\"}, {\"name\": \"o\", \"expression\": \"6\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + o\"}], \"equations\": [], \"question\": {\"target\": \"n\", \"depends_on\": [\"h\", \"t\", \"o\"]}}",
-    "computed_answer_sympy": "{'h': 5, 't': 2, 'o': 6}",
-    "computed_answer": "{'h': '5', 't': '2', 'o': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"5\"}, {\"name\": \"t\", \"expression\": \"2\"}, {\"name\": \"o\", \"expression\": \"6\"}, {\"name\": \"n\", \"expression\": \"(h * 100) + (t * 10) + o\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "526",
+    "computed_answer": "526",
+    "computed_answer_fraction": "526",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -385,6 +389,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-306-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -434,7 +440,7 @@
   },
   {
     "statement": "Consider the number 472. The digit 4 represents 4 hundreds, which is 400. The digit 7 represents 7 tens, which is 70. The digit 2 represents 2 ones, which is 2. What is the total value of this three-digit number?",
-    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 7]]\n[[var o = 2]]\n[[var hundred_value = h * 100]]\n[[var ten_value = t * 10]]\n[[var one_value = o * 1]]\n[[var total_value = hundred_value + ten_value + one_value]]\n[[question total_value = ['h', 't', 'o']]]",
+    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 7]]\n[[var o = 2]]\n[[var hundred_value = h * 100]]\n[[var ten_value = t * 10]]\n[[var one_value = o * 1]]\n[[var total_value = hundred_value + ten_value + one_value]]\n[[question result = ['total_value']]]",
     "answer": "472",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -448,6 +454,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-307-0",
+    "original_new_symbolic_struct": "[[var h = 4]]\n[[var t = 7]]\n[[var o = 2]]\n[[var hundred_value = h * 100]]\n[[var ten_value = t * 10]]\n[[var one_value = o * 1]]\n[[var total_value = hundred_value + ten_value + one_value]]\n[[question total_value = ['h', 't', 'o']]]",
+    "repair_note": "answer variable set to 'total_value' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -455,7 +463,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 7]]\n[[var o = 2]]\n[[var hundred_value = h * 100]]\n[[var ten_value = t * 10]]\n[[var one_value = o * 1]]\n[[var total_value = hundred_value + ten_value + one_value]]\n[[question total_value = ['h', 't', 'o']]]",
+    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 7]]\n[[var o = 2]]\n[[var hundred_value = h * 100]]\n[[var ten_value = t * 10]]\n[[var one_value = o * 1]]\n[[var total_value = hundred_value + ten_value + one_value]]\n[[question result = ['total_value']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -489,21 +497,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total_value",
+        "target": "result",
         "depends_on": [
-          "h",
-          "t",
-          "o"
+          "total_value"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"7\"}, {\"name\": \"o\", \"expression\": \"2\"}, {\"name\": \"hundred_value\", \"expression\": \"h * 100\"}, {\"name\": \"ten_value\", \"expression\": \"t * 10\"}, {\"name\": \"one_value\", \"expression\": \"o * 1\"}, {\"name\": \"total_value\", \"expression\": \"hundred_value + ten_value + one_value\"}], \"equations\": [], \"question\": {\"target\": \"total_value\", \"depends_on\": [\"h\", \"t\", \"o\"]}}",
-    "computed_answer_sympy": "{'h': 4, 't': 7, 'o': 2}",
-    "computed_answer": "{'h': '4', 't': '7', 'o': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"7\"}, {\"name\": \"o\", \"expression\": \"2\"}, {\"name\": \"hundred_value\", \"expression\": \"h * 100\"}, {\"name\": \"ten_value\", \"expression\": \"t * 10\"}, {\"name\": \"one_value\", \"expression\": \"o * 1\"}, {\"name\": \"total_value\", \"expression\": \"hundred_value + ten_value + one_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_value\"]}}",
+    "computed_answer_sympy": "472",
+    "computed_answer": "472",
+    "computed_answer_fraction": "472",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -524,6 +530,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-308-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -569,7 +577,7 @@
   },
   {
     "statement": "A number has 4 hundreds, 0 tens, and 9 ones. What is this number?",
-    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 0]]\n[[var o = 9]]\n[[var n = h * 100 + t * 10 + o]]",
+    "new_symbolic_struct": "[[var h = 4]]\n[[var t = 0]]\n[[var o = 9]]\n[[var n = h * 100 + t * 10 + o]]\n[[question result = ['n']]]",
     "answer": "409",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -582,6 +590,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-309-0",
+    "original_new_symbolic_struct": "[[var h = 4]]\n[[var t = 0]]\n[[var o = 9]]\n[[var n = h * 100 + t * 10 + o]]",
+    "repair_note": "answer variable set to 'n' (source format: directive)",
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -589,15 +599,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 0]]\n[[var o = 9]]\n[[var n = h * 100 + t * 10 + o]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var h = 4]]\n[[var t = 0]]\n[[var o = 9]]\n[[var n = h * 100 + t * 10 + o]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "h",
+          "expression": "4"
+        },
+        {
+          "name": "t",
+          "expression": "0"
+        },
+        {
+          "name": "o",
+          "expression": "9"
+        },
+        {
+          "name": "n",
+          "expression": "h * 100 + t * 10 + o"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h\", \"expression\": \"4\"}, {\"name\": \"t\", \"expression\": \"0\"}, {\"name\": \"o\", \"expression\": \"9\"}, {\"name\": \"n\", \"expression\": \"h * 100 + t * 10 + o\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "409",
+    "computed_answer": "409",
+    "computed_answer_fraction": "409",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -618,6 +654,8 @@
     "standard": "2.NBT.A.1",
     "tag": "socratic original problem",
     "id": "2.NBT.A.1-310-0",
+    "original_new_symbolic_struct": null,
+    "repair_note": null,
     "standard_full": "2.NBT.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,

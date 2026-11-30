@@ -53,7 +53,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Evaluate the expression: 3 × (4 + 2) - 5.",
@@ -120,7 +122,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to show that you subtract 8 from 15 and then multiply the difference by 4.",
@@ -158,7 +162,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to record the calculation: subtract 15 from 48, then multiply the result by 3. Do not evaluate the expression.",
@@ -222,7 +228,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to show the total cost of buying 4 tickets at $8 each and then adding a $5 service fee. Next, write an equivalent expression that uses parentheses to group the ticket cost first.",
@@ -259,7 +267,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to record the calculation: subtract 4 from the product of 3 and 6.",
@@ -297,7 +307,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Sarah has a jar of marbles. She writes an expression to show how many marbles she will have after adding 15 more and then giving away 8. The expression is: (24 + 15) - 8.\n\nWithout calculating the final number, explain what each part of the expression represents in the context of her marbles.",
@@ -333,11 +345,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to record the calculation: subtract 3.8 from 12.5, then multiply the result by 4.",
-    "new_symbolic_struct": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question final_expr = ['part1']]]",
+    "new_symbolic_struct": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question result = ['final_expr']]]",
     "answer": "36.0",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -357,7 +371,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question final_expr = ['part1']]]",
+    "symbolic_struct_source": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question result = ['final_expr']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -371,23 +385,25 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_expr",
+        "target": "result",
         "depends_on": [
-          "part1"
+          "final_expr"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"12.5 - 3.8\"}, {\"name\": \"final_expr\", \"expression\": \"part1 * 4\"}], \"equations\": [], \"question\": {\"target\": \"final_expr\", \"depends_on\": [\"part1\"]}}",
-    "computed_answer_sympy": "87/10",
-    "computed_answer": "8.7",
-    "computed_answer_fraction": "87/10",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Decimal mismatch: source 36, computed 87/10, difference 273/10 > tolerance 5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"part1\", \"expression\": \"12.5 - 3.8\"}, {\"name\": \"final_expr\", \"expression\": \"part1 * 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_expr\"]}}",
+    "computed_answer_sympy": "174/5",
+    "computed_answer": "34.8",
+    "computed_answer_fraction": "174/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference 6/5",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question final_expr = ['part1']]]",
+    "repair_note": "answer variable set to 'final_expr' (source format: directive)"
   },
   {
     "statement": "Write a numerical expression to record the total cost of 3 apples at $1 each and 2 oranges at $2 each, without evaluating the expression.",
@@ -458,7 +474,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression to record the calculation: add -45 to the result of multiplying 2.5 by 10.\n\nWhat is the value of this expression without evaluating it fully?",
@@ -519,7 +537,9 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   },
   {
     "statement": "Write a numerical expression that records the calculation: add 14 to the product of 8 and 2, then subtract 5 from the result. Next, interpret this expression by describing exactly what calculation it represents without evaluating it.",
@@ -580,6 +600,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "original_new_symbolic_struct": null,
+    "repair_note": null
   }
 ]

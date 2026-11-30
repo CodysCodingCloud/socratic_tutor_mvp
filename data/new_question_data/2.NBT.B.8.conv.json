@@ -1,7 +1,7 @@
 [
   {
     "statement": "Mentally add 10 to 450. What is the sum?",
-    "new_symbolic_struct": "[[var start_number = 450]][[var operation = \"add\"]][[var amount = 10]][[var result = start_number + amount]][[question result = ['start_number', 'amount']]]",
+    "new_symbolic_struct": "[[var start_number = 450]]\n[[var amount = 10]]\n[[var result = start_number + amount]]\n[[question result = ['result']]]",
     "answer": "460",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-300-0",
+    "original_new_symbolic_struct": "[[var start_number = 450]][[var operation = \"add\"]][[var amount = 10]][[var result = start_number + amount]][[question result = ['start_number', 'amount']]]",
+    "repair_note": "answer variable set to 'result' (question target; source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,16 +24,12 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 450]][[var operation = \"add\"]][[var amount = 10]][[var result = start_number + amount]][[question result = ['start_number', 'amount']]]",
+    "symbolic_struct_source": "[[var start_number = 450]]\n[[var amount = 10]]\n[[var result = start_number + amount]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "start_number",
           "expression": "450"
-        },
-        {
-          "name": "operation",
-          "expression": "\"add\""
         },
         {
           "name": "amount",
@@ -46,18 +44,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start_number",
-          "amount"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"450\"}, {\"name\": \"operation\", \"expression\": \"\\\"add\\\"\"}, {\"name\": \"amount\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"start_number + amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start_number\", \"amount\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"450\"}, {\"name\": \"amount\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"start_number + amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "460",
+    "computed_answer": "460",
+    "computed_answer_fraction": "460",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -65,7 +62,7 @@
   },
   {
     "statement": "Mentally add 10 to the number 458. What is the result?",
-    "new_symbolic_struct": "[[var base = 458]]\n[[var added_amount = 10]]\n[[var final_result = base + added_amount]]\n[[question final_result = ['base', 'added_amount']]]",
+    "new_symbolic_struct": "[[var base = 458]]\n[[var added_amount = 10]]\n[[var final_result = base + added_amount]]\n[[question result = ['final_result']]]",
     "answer": "468",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -78,6 +75,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-301-0",
+    "original_new_symbolic_struct": "[[var base = 458]]\n[[var added_amount = 10]]\n[[var final_result = base + added_amount]]\n[[question final_result = ['base', 'added_amount']]]",
+    "repair_note": "answer variable set to 'final_result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -85,7 +84,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 458]]\n[[var added_amount = 10]]\n[[var final_result = base + added_amount]]\n[[question final_result = ['base', 'added_amount']]]",
+    "symbolic_struct_source": "[[var base = 458]]\n[[var added_amount = 10]]\n[[var final_result = base + added_amount]]\n[[question result = ['final_result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -103,20 +102,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final_result",
+        "target": "result",
         "depends_on": [
-          "base",
-          "added_amount"
+          "final_result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"458\"}, {\"name\": \"added_amount\", \"expression\": \"10\"}, {\"name\": \"final_result\", \"expression\": \"base + added_amount\"}], \"equations\": [], \"question\": {\"target\": \"final_result\", \"depends_on\": [\"base\", \"added_amount\"]}}",
-    "computed_answer_sympy": "{'base': 458, 'added_amount': 10}",
-    "computed_answer": "{'base': '458', 'added_amount': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"458\"}, {\"name\": \"added_amount\", \"expression\": \"10\"}, {\"name\": \"final_result\", \"expression\": \"base + added_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_result\"]}}",
+    "computed_answer_sympy": "468",
+    "computed_answer": "468",
+    "computed_answer_fraction": "468",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -124,7 +122,7 @@
   },
   {
     "statement": "Sarah has 340 stickers. Her friend gives her another 100 stickers. How many stickers does Sarah have now?",
-    "new_symbolic_struct": "[[var initial = 340]]\n[[var added = 100]]\n[[var final = initial + added]]\n[[question final = ['initial', 'added']]]",
+    "new_symbolic_struct": "[[var initial = 340]]\n[[var added = 100]]\n[[var final = initial + added]]\n[[question result = ['final']]]",
     "answer": "440",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -137,6 +135,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-302-0",
+    "original_new_symbolic_struct": "[[var initial = 340]]\n[[var added = 100]]\n[[var final = initial + added]]\n[[question final = ['initial', 'added']]]",
+    "repair_note": "answer variable set to 'final' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -144,7 +144,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial = 340]]\n[[var added = 100]]\n[[var final = initial + added]]\n[[question final = ['initial', 'added']]]",
+    "symbolic_struct_source": "[[var initial = 340]]\n[[var added = 100]]\n[[var final = initial + added]]\n[[question result = ['final']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -162,20 +162,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "final",
+        "target": "result",
         "depends_on": [
-          "initial",
-          "added"
+          "final"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"340\"}, {\"name\": \"added\", \"expression\": \"100\"}, {\"name\": \"final\", \"expression\": \"initial + added\"}], \"equations\": [], \"question\": {\"target\": \"final\", \"depends_on\": [\"initial\", \"added\"]}}",
-    "computed_answer_sympy": "{'initial': 340, 'added': 100}",
-    "computed_answer": "{'initial': '340', 'added': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"340\"}, {\"name\": \"added\", \"expression\": \"100\"}, {\"name\": \"final\", \"expression\": \"initial + added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final\"]}}",
+    "computed_answer_sympy": "440",
+    "computed_answer": "440",
+    "computed_answer_fraction": "440",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -183,7 +182,7 @@
   },
   {
     "statement": "Mentally add 10 to the number 450. What is the result?",
-    "new_symbolic_struct": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['base', 'added_value']]]",
+    "new_symbolic_struct": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['result']]]",
     "answer": "460",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -196,6 +195,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-303-0",
+    "original_new_symbolic_struct": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['base', 'added_value']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -203,7 +204,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['base', 'added_value']]]",
+    "symbolic_struct_source": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -223,18 +224,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "base",
-          "added_value"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"450\"}, {\"name\": \"added_value\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"base + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"base\", \"added_value\"]}}",
-    "computed_answer_sympy": "{'base': 450, 'added_value': 10}",
-    "computed_answer": "{'base': '450', 'added_value': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"450\"}, {\"name\": \"added_value\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"base + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "460",
+    "computed_answer": "460",
+    "computed_answer_fraction": "460",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -242,7 +242,7 @@
   },
   {
     "statement": "Sarah has 450 blocks. She adds another 100 blocks to her collection. How many blocks does Sarah have now?",
-    "new_symbolic_struct": "[[var start = 450]]\n[[var added = 100]]\n[[var total = start + added]]\n[[question total = ['start', 'added']]]",
+    "new_symbolic_struct": "[[var start = 450]]\n[[var added = 100]]\n[[var total = start + added]]\n[[question result = ['total']]]",
     "answer": "550",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -255,6 +255,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-304-0",
+    "original_new_symbolic_struct": "[[var start = 450]]\n[[var added = 100]]\n[[var total = start + added]]\n[[question total = ['start', 'added']]]",
+    "repair_note": "answer variable set to 'total' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -262,7 +264,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 450]]\n[[var added = 100]]\n[[var total = start + added]]\n[[question total = ['start', 'added']]]",
+    "symbolic_struct_source": "[[var start = 450]]\n[[var added = 100]]\n[[var total = start + added]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -280,20 +282,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "start",
-          "added"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"450\"}, {\"name\": \"added\", \"expression\": \"100\"}, {\"name\": \"total\", \"expression\": \"start + added\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"start\", \"added\"]}}",
-    "computed_answer_sympy": "{'start': 450, 'added': 100}",
-    "computed_answer": "{'start': '450', 'added': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"450\"}, {\"name\": \"added\", \"expression\": \"100\"}, {\"name\": \"total\", \"expression\": \"start + added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "550",
+    "computed_answer": "550",
+    "computed_answer_fraction": "550",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -301,7 +302,7 @@
   },
   {
     "statement": "Mentally subtract 50 from the number 340. What is the result?",
-    "new_symbolic_struct": "[[var start = 340]][[var diff = 50]][[var result = start - diff]][[question result = ['start', 'diff']]]",
+    "new_symbolic_struct": "[[var start = 340]]\n[[var diff = 50]]\n[[var result = start - diff]]\n[[question result = ['result']]]",
     "answer": "290",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -316,6 +317,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-305-0",
+    "original_new_symbolic_struct": "[[var start = 340]][[var diff = 50]][[var result = start - diff]][[question result = ['start', 'diff']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -323,7 +326,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 340]][[var diff = 50]][[var result = start - diff]][[question result = ['start', 'diff']]]",
+    "symbolic_struct_source": "[[var start = 340]]\n[[var diff = 50]]\n[[var result = start - diff]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -343,18 +346,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "diff"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"diff\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start - diff\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"diff\"]}}",
-    "computed_answer_sympy": "{'start': 340, 'diff': 50}",
-    "computed_answer": "{'start': '340', 'diff': '50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"diff\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start - diff\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "290",
+    "computed_answer": "290",
+    "computed_answer_fraction": "290",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -362,7 +364,7 @@
   },
   {
     "statement": "Mentally subtract 50 from 342. What is the result?",
-    "new_symbolic_struct": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['start_number', 'subtract_amount']]]",
+    "new_symbolic_struct": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['result']]]",
     "answer": "292",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -376,6 +378,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-306-0",
+    "original_new_symbolic_struct": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['start_number', 'subtract_amount']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -383,7 +387,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['start_number', 'subtract_amount']]]",
+    "symbolic_struct_source": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -403,18 +407,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start_number",
-          "subtract_amount"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"342\"}, {\"name\": \"subtract_amount\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start_number - subtract_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start_number\", \"subtract_amount\"]}}",
-    "computed_answer_sympy": "{'start_number': 342, 'subtract_amount': 50}",
-    "computed_answer": "{'start_number': '342', 'subtract_amount': '50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"342\"}, {\"name\": \"subtract_amount\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start_number - subtract_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "292",
+    "computed_answer": "292",
+    "computed_answer_fraction": "292",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -422,7 +425,7 @@
   },
   {
     "statement": "Mentally add 10 to 345. What is the sum?",
-    "new_symbolic_struct": "[[var a = 345]]\n[[var b = 10]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var a = 345]]\n[[var b = 10]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "answer": "355",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -436,6 +439,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-307-0",
+    "original_new_symbolic_struct": "[[var a = 345]]\n[[var b = 10]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "repair_note": "answer variable set to 'c' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -443,7 +448,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 345]]\n[[var b = 10]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 345]]\n[[var b = 10]]\n[[var c = a + b]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -461,20 +466,19 @@
       ],
       "equations": [],
       "question": {
-        "target": "c",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"345\"}, {\"name\": \"b\", \"expression\": \"10\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"c\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 345, 'b': 10}",
-    "computed_answer": "{'a': '345', 'b': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"345\"}, {\"name\": \"b\", \"expression\": \"10\"}, {\"name\": \"c\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "355",
+    "computed_answer": "355",
+    "computed_answer_fraction": "355",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -482,7 +486,7 @@
   },
   {
     "statement": "Start with the number 450. Mentally subtract 100 from it. What is the result?",
-    "new_symbolic_struct": "[[var start = 450]]\n[[var amount = 100]]\n[[var result = start - amount]]\n[[question result = ['start', 'amount']]]",
+    "new_symbolic_struct": "[[var start = 450]]\n[[var amount = 100]]\n[[var result = start - amount]]\n[[question result = ['result']]]",
     "answer": "350",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -496,6 +500,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-308-0",
+    "original_new_symbolic_struct": "[[var start = 450]]\n[[var amount = 100]]\n[[var result = start - amount]]\n[[question result = ['start', 'amount']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -503,7 +509,7 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 450]]\n[[var amount = 100]]\n[[var result = start - amount]]\n[[question result = ['start', 'amount']]]",
+    "symbolic_struct_source": "[[var start = 450]]\n[[var amount = 100]]\n[[var result = start - amount]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -523,18 +529,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start",
-          "amount"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"450\"}, {\"name\": \"amount\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"start - amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start\", \"amount\"]}}",
-    "computed_answer_sympy": "{'start': 450, 'amount': 100}",
-    "computed_answer": "{'start': '450', 'amount': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"450\"}, {\"name\": \"amount\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"start - amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "350",
+    "computed_answer": "350",
+    "computed_answer_fraction": "350",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -542,7 +547,7 @@
   },
   {
     "statement": "Mentally subtract 10 from the number 430. What is the result?",
-    "new_symbolic_struct": "[[var start_number = 430]]\n[[var operation = \"subtract\"]]\n[[var amount = 10]]\n[[var result = start_number - amount]]\n[[question result = ['start_number', 'amount']]]",
+    "new_symbolic_struct": "[[var start_number = 430]]\n[[var amount = 10]]\n[[var result = start_number - amount]]\n[[question result = ['result']]]",
     "answer": "420",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -556,6 +561,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-309-0",
+    "original_new_symbolic_struct": "[[var start_number = 430]]\n[[var operation = \"subtract\"]]\n[[var amount = 10]]\n[[var result = start_number - amount]]\n[[question result = ['start_number', 'amount']]]",
+    "repair_note": "answer variable set to 'result' (question target; source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -563,16 +570,12 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 430]]\n[[var operation = \"subtract\"]]\n[[var amount = 10]]\n[[var result = start_number - amount]]\n[[question result = ['start_number', 'amount']]]",
+    "symbolic_struct_source": "[[var start_number = 430]]\n[[var amount = 10]]\n[[var result = start_number - amount]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "start_number",
           "expression": "430"
-        },
-        {
-          "name": "operation",
-          "expression": "\"subtract\""
         },
         {
           "name": "amount",
@@ -587,18 +590,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start_number",
-          "amount"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"430\"}, {\"name\": \"operation\", \"expression\": \"\\\"subtract\\\"\"}, {\"name\": \"amount\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"start_number - amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start_number\", \"amount\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"430\"}, {\"name\": \"amount\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"start_number - amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "420",
+    "computed_answer": "420",
+    "computed_answer_fraction": "420",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -606,7 +608,7 @@
   },
   {
     "statement": "Start with the number 430. If you add 100 to it, what is the result?",
-    "new_symbolic_struct": "[[var start_number = 430]]\n[[var added_value = 100]]\n[[var result = start_number + added_value]]\n[[question result = ['start_number', 'added_value']]]",
+    "new_symbolic_struct": "[[var start_number = 430]]\n[[var added_value = 100]]\n[[var result = start_number + added_value]]\n[[question result = ['result']]]",
     "answer": "530",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -619,6 +621,8 @@
     "standard": "2.NBT.B.8",
     "tag": "socratic original problem",
     "id": "2.NBT.B.8-310-0",
+    "original_new_symbolic_struct": "[[var start_number = 430]]\n[[var added_value = 100]]\n[[var result = start_number + added_value]]\n[[question result = ['start_number', 'added_value']]]",
+    "repair_note": "answer variable set to 'result' (source format: directive)",
     "standard_full": "2.NBT.B.8",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -626,7 +630,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 430]]\n[[var added_value = 100]]\n[[var result = start_number + added_value]]\n[[question result = ['start_number', 'added_value']]]",
+    "symbolic_struct_source": "[[var start_number = 430]]\n[[var added_value = 100]]\n[[var result = start_number + added_value]]\n[[question result = ['result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -646,18 +650,17 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "start_number",
-          "added_value"
+          "result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"430\"}, {\"name\": \"added_value\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"start_number + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"start_number\", \"added_value\"]}}",
-    "computed_answer_sympy": "{'start_number': 430, 'added_value': 100}",
-    "computed_answer": "{'start_number': '430', 'added_value': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"430\"}, {\"name\": \"added_value\", \"expression\": \"100\"}, {\"name\": \"result\", \"expression\": \"start_number + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
+    "computed_answer_sympy": "530",
+    "computed_answer": "530",
+    "computed_answer_fraction": "530",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
