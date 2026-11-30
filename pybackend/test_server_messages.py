@@ -774,23 +774,17 @@ def _random_standard(cc_data: list[dict]) -> dict:
         for standard in cluster.get("standards", [])
     ]
     grade_doc, domain, cluster, standard = random.choice(choices)
-    grade = str(grade_doc["gradeLevel"])
-    # common_core_info stores codes as "CCSS.Math.Content.6.NS.C.7".
-    # Questions use the short form "6.NS.C.7".
-    standard_num = standard["standardCode"].split(".")[-1]
     return {
-        "grade": grade,
+        "grade": str(grade_doc["gradeLevel"]),
         "domain": domain["domainId"],
         "domainName": domain.get("domainName"),
         "cluster": cluster["clusterId"],
         "clusterName": cluster.get("clusterName"),
-        "standard_num": standard_num,
+        "standard_num": standard["standardNum"],
         "standardLearningObjectiveText": standard.get(
             "standardLearningObjectiveText"
         ),
-        "standard": (
-            f"{grade}.{domain['domainId']}.{cluster['clusterId']}.{standard_num}"
-        ),
+        "standard": standard["standardCode"],
     }
 
 

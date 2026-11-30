@@ -96,9 +96,11 @@ cc_info_validator = {
                                         "description": "The actual target educational standards",
                                         "items": {
                                             "bsonType": "object",
-                                            "required": ["standardCode", "standardLearningObjectiveText"],
+                                            "required": ["standardCode", "standardNum", "standardLearningObjectiveText"],
                                             "properties": {
+                                                # Same form as standardCode in common_core_questions: grade.domain.cluster.standardNum
                                                 "standardCode": {"bsonType": "string"},
+                                                "standardNum": {"bsonType": "string"},
                                                 "standardLearningObjectiveText": {"bsonType": "string"}
                                             }
                                         }
@@ -241,6 +243,25 @@ cc_questions_validator = {
 }
 
 
+def standard_code_parts(row: dict) -> tuple[str, str] | None:
+    """Return (standardCode, standardNum) for one CSV row, or None.
+
+    The CSV "Standard ID" column has the form
+    "CCSS.Math.Content.6.NS.C.7". Only its last segment, the standard
+    number, is used. standardCode is made from the grade, domain, cluster
+    and standard number, the same way as in common_core_questions,
+    for example "6.NS.C.7" or "High School.HSN-RN.A.1".
+    """
+    standard_id = (row.get("Standard ID") or "").strip()
+    grade = row.get("Grade Level")
+    domain_id = row.get("Domain ID")
+    cluster_id = row.get("Cluster ID")
+    if not (standard_id and grade and domain_id and cluster_id):
+        return None
+    standard_num = standard_id.split(".")[-1]
+    return f"{grade}.{domain_id}.{cluster_id}.{standard_num}", standard_num
+
+
 def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
     if os.path.exists(csv_path):
         if flatter_ver:
@@ -249,17 +270,20 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
             with open(csv_path, mode="r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
-                    doc = {
+                    parts = standard_code_parts(row)
+                    if parts is None:
+                        continue
+                    standard_code, standard_num = parts
+                    info_docs.append({
                         "gradeLevel": row.get("Grade Level"),
                         "domainId": row.get("Domain ID"),
                         "domainName": row.get("Domain Name"),
                         "clusterId": row.get("Cluster ID"),
                         "clusterName": row.get("Cluster Name"),
-                        "standardCode": row.get("Standard ID"),
+                        "standardCode": standard_code,
+                        "standardNum": standard_num,
                         "standardLearningObjectiveText": row.get("Standard Learning Objective Text")
-                    }
-                    if doc["standardCode"]:
-                        info_docs.append(doc)
+                    })
 
             if info_docs:
                 cc_db.common_core_info.insert_many(info_docs)
@@ -279,12 +303,13 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
                     domain_name = row.get("Domain Name")
                     cluster_id = row.get("Cluster ID")
                     cluster_name = row.get("Cluster Name")
-                    standard_code = row.get("Standard ID")
                     objective_text = row.get(
                         "Standard Learning Objective Text")
 
-                    if not standard_code or not grade:
+                    parts = standard_code_parts(row)
+                    if parts is None:
                         continue
+                    standard_code, standard_num = parts
 
                     if grade not in tree:
                         tree[grade] = {}
@@ -303,6 +328,7 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
 
                     tree[grade][domain_id]["clusters"][cluster_id]["standards"].append({
                         "standardCode": standard_code,
+                        "standardNum": standard_num,
                         "standardLearningObjectiveText": objective_text
                     })
 
@@ -417,7 +443,16 @@ def init_data_questions(
                     or inferred_type
                 )
 
-                standard_code = q.get("standard")
+                # Build standardCode from its parts, the same way as in
+                # common_core_info. The "standard" value in the files can
+                # have a suffix such as "-decimal" that does not match
+                # answer_type, so it is used only if a part is missing.
+                if all(q.get(k) for k in ("grade", "domain", "cluster")) and standard_num:
+                    standard_code = (
+                        f"{q['grade']}.{q['domain']}.{q['cluster']}.{standard_num}"
+                    )
+                else:
+                    standard_code = q.get("standard")
 
                 if standard_code and answer_type:
                     suffix = f"-{answer_type}"
