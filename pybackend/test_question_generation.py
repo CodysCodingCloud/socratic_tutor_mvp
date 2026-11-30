@@ -58,6 +58,8 @@ def _print_json(title: str, value: dict) -> None:
 class LiveQuestionGenerationTest(unittest.TestCase):
     def test_generate_new_question_is_stored_in_db(self) -> None:
         srv = Server()
+        # Cleanups run in reverse order, so the client closes last.
+        self.addCleanup(srv.controller.client.close)
         try:
             srv.controller.client.admin.command("ping")
         except Exception as error:
