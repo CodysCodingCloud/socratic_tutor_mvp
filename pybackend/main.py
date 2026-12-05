@@ -1,5 +1,6 @@
 import math
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -31,10 +32,22 @@ from server import (
 )
 
 app = FastAPI(title="Socratic Tutor Server")
+
+# Frontend origins that the browser can send requests from.
+# Set ALLOWED_ORIGINS as a comma-separated list in production,
+# e.g. "https://yourdomain.com,https://www.yourdomain.com".
+# The default allows the local Vite dev server.
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    # So the browser won't reject requests by the vite dev server
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
