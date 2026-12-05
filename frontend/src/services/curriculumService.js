@@ -1,6 +1,7 @@
+import { API_URL } from './apiConfig'
 
 export async function getCurriculum() {
-  const response = await fetch('http://localhost:8000/common_core')
+  const response = await fetch(`${API_URL}/common_core`)
 
   if (!response.ok) {
     throw new Error('Could not load curriculum')
@@ -11,7 +12,7 @@ export async function getCurriculum() {
 
 export async function getProblem(grade, domain) {
   const response = await fetch(
-    'http://localhost:8000/get_question_data',
+    `${API_URL}/get_question_data`,
     {
       method: 'POST',
       headers: {

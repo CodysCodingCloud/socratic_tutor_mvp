@@ -21,8 +21,15 @@ MONGO_URI = os.environ.get(
     "MONGO_URI", "mongodb://root:password@localhost:27018/"
 )
 
+# Database names. Use other names (e.g. app_db_dev) to keep local test
+# data out of the production database on the same cluster.
+APP_DB_NAME = os.environ.get("APP_DB_NAME") or "app_db"
+CC_DB_NAME = os.environ.get("CC_DB_NAME") or "common_core"
+
 SIGNUP_RECLAIM_AFTER = timedelta(minutes=5)
 SESSION_TTL = timedelta(days=7)
+# Strength 2 compares letters without case.
+STATEMENT_COLLATION = {"locale": "en", "strength": 2}
 
 
 class TutorDataController:
@@ -33,8 +40,8 @@ class TutorDataController:
         """
         self.mongo_uri = uri or MONGO_URI
         self.client = MongoClient(self.mongo_uri)
-        self.app_db = self.client["app_db"]
-        self.cc_db = self.client["common_core"]
+        self.app_db = self.client[APP_DB_NAME]
+        self.cc_db = self.client[CC_DB_NAME]
 
         # Unique indexes protect registration when requests run concurrently.
         self.app_db["credentials"].create_index(
@@ -62,6 +69,14 @@ class TutorDataController:
         # data/createdb.py makes the same index when it seeds the database.
         self.cc_db["common_core_questions"].create_index(
             [("id", ASCENDING)], unique=True
+        )
+        # Finds a question by its statement. Case is ignored.
+        # It is not unique, because seeded questions can have the same
+        # statement, and two requests can insert one statement at one time.
+        self.cc_db["common_core_questions"].create_index(
+            [("statement", ASCENDING)],
+            collation=STATEMENT_COLLATION,
+            name="statement_case_insensitive",
         )
 
     def sign_in(self, email: str, plain_password: str) -> dict | None:
@@ -548,6 +563,23 @@ class TutorDataController:
 
         question = self.cc_db["common_core_questions"].find_one(
             {"_id": question_object_id}
+        )
+        if question is None:
+            return None
+
+        question["_id"] = str(question["_id"])
+        return question
+
+    def find_question_by_statement(self, statement: str) -> dict | None:
+        """
+        Return the question that has the same statement, or None.
+        Case is ignored
+        """
+        normalized = " ".join(statement.split())
+        question = self.cc_db["common_core_questions"].find_one(
+            {"statement": normalized},
+            sort=[("createdAt", ASCENDING)],
+            collation=STATEMENT_COLLATION,
         )
         if question is None:
             return None

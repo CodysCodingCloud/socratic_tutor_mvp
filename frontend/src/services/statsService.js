@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8000';
+import { API_URL } from './apiConfig';
 
 export async function getStats() {
   const token = localStorage.getItem('token');

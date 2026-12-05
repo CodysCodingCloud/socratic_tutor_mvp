@@ -29,7 +29,15 @@ from request_types import (
     SendMessageRequest,
     decode_image_data_url,
 )
-from tutor_data_controller import TutorDataController, MathProblemSchema, gen_question_prompt
+from bson import ObjectId
+from tutor_data_controller import (
+    MathProblemSchema,
+    TutorDataController,
+    UserPosedQuestionSchema,
+    gen_question_prompt,
+    user_question_prompt,
+)
+from tutor_data_controller.symbolic_validation import infer_answer_type
 from tutor_turn import TutorTurn
 
 
@@ -54,7 +62,15 @@ class AgentFailure(Exception):
 
 
 class QuestionValidationFailed(Exception):
-    """A generated question has no statement, or its standard information is missing."""
+    """
+    A generated question cannot be stored. The statement or answer is
+    empty, the standard is not known, the answer check failed, or a
+    concept question has a numeric answer.
+    """
+
+
+class NotAcademicQuestion(Exception):
+    """The user text is not about mathematics."""
 
 
 class MessageSaveFailed(Exception):
@@ -85,10 +101,26 @@ HINT_LIMIT = 3
 # Rule 3 in sysprompt.md tells the tutor to conclude at this turn number.
 MAX_TURNS = 10
 # The tutor model. OPENAI_BASE_URL must point at a provider that knows this id.
-TUTOR_MODEL = "nvidia/nemotron-3.5-super-vl:free"
-# The model that generates new questions
-QUESTION_GENERATION_MODEL = (
-    os.getenv("QUESTION_GENERATION_MODEL", TUTOR_MODEL) or "qwen3.5:14b"
+# "or" also uses the default when the variable is set but empty.
+TUTOR_MODEL = os.getenv("TUTOR_MODEL") or "nvidia/nemotron-3.5-super-vl:free"
+# The model that generates new questions. Default: the tutor model.
+QUESTION_GENERATION_MODEL = os.getenv(
+    "QUESTION_GENERATION_MODEL") or TUTOR_MODEL
+# Requests per minute sent to the model provider. Keep this at or below
+# the provider's limit.
+try:
+    RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM") or 40)
+except ValueError:
+    print(
+        f"RATE_LIMIT_RPM must be a whole number got {os.getenv('RATE_LIMIT_RPM')!r}"
+    )
+    RATE_LIMIT_RPM = 40
+# Fields that are not sent to the user, because they show the answer.
+HIDDEN_QUESTION_FIELDS = (
+    "answer",
+    "new_symbolic_struct",
+    "parsedSymbolicStruct",
+    "answerVerificationDetail",
 )
 # Placeholder until streak days are recorded.
 DUMMY_STREAK = {"current": 0, "longest": 0}
@@ -298,7 +330,7 @@ class Server:
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
         self.common_core_standard_info: dict | None = None
-        self.limiter = RateLimiter()
+        self.limiter = RateLimiter(RATE_LIMIT_RPM)
 
     @asynccontextmanager
     async def _try_get_lock(self, user_id: str, conversation_id: str):
@@ -664,22 +696,45 @@ class Server:
         )
         return result
 
-    async def _gen_new_question(self, standard: dict) -> MathProblemSchema:
-        """Ask the model for one question for a standard. Does not store it."""
+    def _standards_by_code(self) -> dict[str, dict]:
+        """
+        Return each standard by its standardCode. The values have the
+        same keys as the standard that generate_new_question accepts.
+        """
+        standards: dict[str, dict] = {}
+        for grade_doc in self.get_common_core():
+            for domain in grade_doc.get("domains", []):
+                for cluster in domain.get("clusters", []):
+                    for standard in cluster.get("standards", []):
+                        standards[standard["standardCode"]] = {
+                            "grade": str(grade_doc["gradeLevel"]),
+                            "domain": domain["domainId"],
+                            "domainName": domain.get("domainName"),
+                            "cluster": cluster["clusterId"],
+                            "clusterName": cluster.get("clusterName"),
+                            "standard_num": standard["standardNum"],
+                            "standardLearningObjectiveText": standard.get(
+                                "standardLearningObjectiveText"
+                            ),
+                            "standard": standard["standardCode"],
+                        }
+        return standards
+
+    async def _run_question_agent(
+        self, prompt: str, schema
+    ):
+        """Send one prompt to the question model and return the parsed result."""
         options: AgentOptions = {"model": QUESTION_GENERATION_MODEL}
-        cc_standard_prompt = gen_question_prompt.replace(
-            "{standard_info}", json.dumps(standard, indent=2)
-        )
         messages: list[Message] = [
             {"role": "system", "content": self.question_generator_system_prompt},
-            {"role": "user", "content": cc_standard_prompt},
+            {"role": "user", "content": prompt},
         ]
         agent = Agent.with_messages(
             self.backend,
             options=options,
             messages=messages
         )
-        event = await agent.step([], MathProblemSchema)
+        event = await agent.step([], schema)
 
         if isinstance(event, StepEventError):
             raise AgentFailure(f"Question generation failed: {event.error}")
@@ -689,8 +744,15 @@ class Server:
             raise AgentFailure(
                 "Agent finished without returning a parsed result.")
 
-        # Validate again so the return type is always MathProblemSchema.
-        return MathProblemSchema.model_validate(event.result.model_dump())
+        # Validate again so the return type is always the given schema.
+        return schema.model_validate(event.result.model_dump())
+
+    async def _gen_new_question(self, standard: dict) -> MathProblemSchema:
+        """Ask the model for one question for a standard. Does not store it."""
+        prompt = gen_question_prompt.replace(
+            "{standard_info}", json.dumps(standard, indent=2)
+        )
+        return await self._run_question_agent(prompt, MathProblemSchema)
 
     async def generate_new_question(self, standard: dict) -> dict:
         """
@@ -714,3 +776,114 @@ class Server:
         return await run_in_threadpool(
             self.controller.insert_new_question, question_doc
         )
+
+    @staticmethod
+    def _public_question(
+        question: dict, standards: dict[str, dict], is_existing: bool
+    ) -> dict:
+        """Return the question without the fields that show the answer."""
+        public = {
+            key: value
+            for key, value in question.items()
+            if key not in HIDDEN_QUESTION_FIELDS
+        }
+        if "userId" in public:
+            public["userId"] = str(public["userId"])
+        standard = standards.get(question.get("standardCode", ""), {})
+        public["standardLearningObjectiveText"] = standard.get(
+            "standardLearningObjectiveText"
+        )
+        public["isExisting"] = is_existing
+        return public
+
+    async def user_posed_academic_question(
+        self, user_id: str, message: str
+    ) -> dict:
+        """
+        Convert a math question from the user into a stored question.
+
+        If a stored question has the same statement as the message, that
+        question is returned and the model is not used. Otherwise the model finds the
+        standard of the question and writes the statement, symbolic
+        structure and answer. The question is stored only if the standard
+        exists and the answer check does not fail. A concept question has
+        no calculated answer, so its answer is a reference answer in words
+        and is not checked.
+        Returns the question without the fields that show the answer, so
+        that the user cannot see the answer. isExisting is True if the
+        question was already stored.
+        """
+        standards = await run_in_threadpool(self._standards_by_code)
+
+        existing = await run_in_threadpool(
+            self.controller.find_question_by_statement, message
+        )
+        if existing is not None:
+            return self._public_question(existing, standards, True)
+
+        standard_lines = "\n".join(
+            f"{code}: {info['standardLearningObjectiveText']}"
+            for code, info in standards.items()
+        )
+        # Replace the standards first, so that text in the user message
+        # cannot add placeholders.
+        prompt = user_question_prompt.replace(
+            "{standards}", standard_lines
+        ).replace("{user_question}", message)
+
+        if not self.limiter.allow():
+            raise RateLimitExceeded(self.limiter.retry_after())
+        generated = await self._run_question_agent(
+            prompt, UserPosedQuestionSchema
+        )
+
+        if not generated.is_math_question:
+            raise NotAcademicQuestion()
+        if not generated.answer.strip():
+            raise QuestionValidationFailed("Generated question has no answer.")
+        if generated.is_concept_question:
+            # An answer that is only a number has a calculation. As a
+            # concept question it would skip the answer check.
+            if infer_answer_type(generated.answer) != "string":
+                raise QuestionValidationFailed(
+                    "Concept question has a numeric answer: "
+                    f"{generated.answer!r}"
+                )
+            # There is no calculation, so there is nothing to parse.
+            generated.new_symbolic_struct = ""
+            generated.answer_type = "string"
+            generated.accepted_answer_types = ["string"]
+        standard = standards.get(generated.standard.strip())
+        if standard is None:
+            raise QuestionValidationFailed(
+                f"Unknown standard code: {generated.standard!r}"
+            )
+
+        try:
+            question_doc = await run_in_threadpool(
+                self.controller.build_question_doc,
+                generated,
+                standard,
+                QUESTION_GENERATION_MODEL,
+            )
+        except ValueError as error:
+            raise QuestionValidationFailed(str(error)) from error
+
+        if generated.is_concept_question:
+            question_doc["answerVerificationStatus"] = "unchecked"
+            question_doc["answerVerificationDetail"] = (
+                "Concept question: there is no calculated answer to check"
+            )
+        # A wrong reference answer would make the tutor give wrong feedback.
+        if question_doc["answerVerificationStatus"] == "fail":
+            raise QuestionValidationFailed(
+                question_doc["answerVerificationDetail"]
+            )
+        question_doc["user_generated"] = True
+        question_doc["is_concept_question"] = generated.is_concept_question
+        question_doc["userId"] = ObjectId(user_id)
+
+        inserted = await run_in_threadpool(
+            self.controller.insert_new_question, question_doc
+        )
+        return self._public_question(inserted, standards, False)

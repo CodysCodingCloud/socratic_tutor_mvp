@@ -1,5 +1,6 @@
 import math
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +13,8 @@ from request_types import (
     LoginRequest,
     RegisterRequest,
     SendMessageRequest,
-    QuestionPayload
+    QuestionPayload,
+    UserQuestionRequest,
 )
 from server import (
     AccountIncomplete,
@@ -21,17 +23,31 @@ from server import (
     ConversationClosed,
     ConversationNotFound,
     MessageSaveFailed,
+    NotAcademicQuestion,
     QuestionNotFound,
+    QuestionValidationFailed,
     RateLimitExceeded,
     RegistrationFailed,
     Server,
 )
 
 app = FastAPI(title="Socratic Tutor Server")
+
+# Frontend origins that the browser can send requests from.
+# Set ALLOWED_ORIGINS as a comma-separated list in production,
+# e.g. "https://yourdomain.com,https://www.yourdomain.com".
+# The default allows the local Vite dev server.
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    # So the browser won't reject requests by the vite dev server
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -189,6 +205,44 @@ async def get_question(payload:QuestionPayload):
         raise HTTPException(
             status_code=500, detail="common core data could not be retrieved")
     return data
+
+
+@app.post("/user_question", status_code=201)
+async def user_question(
+    payload: UserQuestionRequest,
+    user_id: str = Depends(get_user_id),
+):
+    """Store a math question from the user. The answer is not returned."""
+    try:
+        return await server.user_posed_academic_question(
+            user_id, payload.message
+        )
+    except NotAcademicQuestion:
+        raise HTTPException(
+            status_code=422,
+            detail="The message is not a math question",
+        )
+    except QuestionValidationFailed as error:
+        logger.warning("User question failed validation: %s", error)
+        raise HTTPException(
+            status_code=422,
+            detail="The question could not be validated",
+        )
+    except RateLimitExceeded as error:
+        retry_after = max(1, math.ceil(error.retry_after))
+        raise HTTPException(
+            status_code=429,
+            detail="The backend is busy. Please try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    except AgentFailure as error:
+        logger.exception("Question backend failed: %s", error)
+        raise HTTPException(status_code=502, detail="The backend could not respond")
+    except (PyMongoError, RuntimeError):
+        logger.exception("Could not store the user question")
+        raise HTTPException(status_code=500, detail="Could not store the question")
+
+
 # @app.post("/get_random_question_for_user", status_code=201)
 
 if __name__ == "__main__":
