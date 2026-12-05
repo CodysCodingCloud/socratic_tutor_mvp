@@ -239,6 +239,7 @@ class Agent(Generic[B]):
             options["tools"] = list(tools)
 
         response: Coroutine[Any, Any, ChatCompletion]
+
         if response_format is None:
             response = self._backend.chat.completions.create(
                 messages=self.messages(), stream=False, **options
@@ -271,6 +272,7 @@ class Agent(Generic[B]):
         finally:
             if self._pending_response is pending:
                 self._pending_response = None
+
 
         if response.usage is not None:
             self._token_usage = response.usage

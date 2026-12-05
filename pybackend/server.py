@@ -569,6 +569,7 @@ class Server:
                 raise AgentFailure("The model returned no structured output.")
             turn = cast(TutorTurn, turn)
 
+
             chat_attempt_num = int(conversation.get("chat_attempt_num", 0)) + 1
             hints_received = int(conversation.get("hints_received", 0))
             answer_attempt_num = int(conversation.get("answer_attempt_num", 0))

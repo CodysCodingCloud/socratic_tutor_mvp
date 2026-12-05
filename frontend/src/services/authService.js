@@ -13,7 +13,12 @@ export async function registerUser(userData) {
     const data = await response.json();
 
     if (!response.ok) {
-        throw new Error(data.detail[0].msg);
+        const message =
+            typeof data.detail === 'string'
+                ? data.detail
+                : data.detail?.[0]?.msg;
+
+        throw new Error(message || 'Registration failed. Please try again.');
     }
 
     return data;

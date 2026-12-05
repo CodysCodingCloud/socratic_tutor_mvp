@@ -594,8 +594,13 @@ def init_data_questions(
                     "statement": q.get("statement") or "",
                     "answer": q.get("answer") or "",
 
-                    "answerVerificationStatus": (
-                        q.get("answerVerificationStatus") or "unchecked"
+                    "answerVerificationStatus": {
+                        "pass": "pass",
+                        "fail": "fail",
+                    }.get(
+                        q.get("answerVerificationStatus")
+                        or q.get("answer_verification_status"),
+                        "unchecked"
                     ),
 
                     "equationCount": (

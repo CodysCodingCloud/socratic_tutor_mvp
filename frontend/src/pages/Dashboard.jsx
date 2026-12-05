@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import SideMenu from '../components/SideMenu'
 import { listConversations } from '../services/conversationService'
+import { getStats } from '../services/statsService'
 import './Dashboard.css'
 
 // Describe one conversation in the list: its end state, or its turn count.
@@ -19,6 +20,16 @@ function Dashboard() {
   // null while the list loads.
   const [conversations, setConversations] = useState(null)
   const [conversationsError, setConversationsError] = useState('')
+
+  const [performance, setPerformance] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    getStats().then(data => {
+      if (!cancelled) setPerformance(data.performance ?? null)
+    }).catch(() => {})
+    return () => { cancelled = true }
+  }, [])
 
   // Load the earlier conversations of the user.
   useEffect(() => {
@@ -55,8 +66,39 @@ function Dashboard() {
 
       <Link className="button-link dashboard-start" to="/conversation">✏️ Start practicing</Link>
       <div className="progress-preview">
-        <h2>⭐ Your progress</h2>
-        <p>Progress tracking is coming soon!</p>
+        <h2>⭐ Look how far you've come!</h2>
+
+        {performance ? (
+          <div className="dashboard-progress-grid">
+            <div>
+              <strong>{performance.problemsTried}</strong>
+              <span>Practiced</span>
+            </div>
+
+            <div>
+              <strong>{performance.solvedCorrectly}</strong>
+              <span>Solved</span>
+            </div>
+
+            <div>
+              <strong>
+                {performance.problemsTried > 0
+                  ? `${Math.round(
+                      (performance.solvedCorrectly /
+                        performance.problemsTried) * 100
+                    )}%`
+                  : '—'}
+              </strong>
+              <span>Success rate</span>
+            </div>
+          </div>
+        ) : (
+          <p>Your learning journey awaits!</p>
+        )}
+
+        <Link className="button-link" to="/stats">
+          Explore my progress →
+        </Link>
       </div>
 
       <section className="conversation-list" aria-labelledby="conversation-list-heading">
