@@ -700,11 +700,11 @@ def init_databases(reset_all=False):
     print("Initializing schemas and indexes...")
 
     # --- APP_DB SETUP ---
-    app_db = client["app_db"]
+    app_db = client[APP_DB_NAME]
     init_app_db(app_db, reset_all=reset_all)
 
     # --- COMMON_CORE SETUP ---
-    cc_db = client["common_core"]
+    cc_db = client[CC_DB_NAME]
     cc_db.drop_collection("common_core_info")
     cc_db.drop_collection("common_core_questions")
 

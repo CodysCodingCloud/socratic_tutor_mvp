@@ -101,11 +101,20 @@ HINT_LIMIT = 3
 # Rule 3 in sysprompt.md tells the tutor to conclude at this turn number.
 MAX_TURNS = 10
 # The tutor model. OPENAI_BASE_URL must point at a provider that knows this id.
-TUTOR_MODEL = "nvidia/nemotron-3.5-super-vl:free"
-# The model that generates new questions
-QUESTION_GENERATION_MODEL = (
-    os.getenv("QUESTION_GENERATION_MODEL", TUTOR_MODEL) or "qwen3.5:14b"
-)
+# "or" also uses the default when the variable is set but empty.
+TUTOR_MODEL = os.getenv("TUTOR_MODEL") or "nvidia/nemotron-3.5-super-vl:free"
+# The model that generates new questions. Default: the tutor model.
+QUESTION_GENERATION_MODEL = os.getenv(
+    "QUESTION_GENERATION_MODEL") or TUTOR_MODEL
+# Requests per minute sent to the model provider. Keep this at or below
+# the provider's limit.
+try:
+    RATE_LIMIT_RPM = int(os.getenv("RATE_LIMIT_RPM") or 40)
+except ValueError:
+    print(
+        f"RATE_LIMIT_RPM must be a whole number got {os.getenv('RATE_LIMIT_RPM')!r}"
+    )
+    RATE_LIMIT_RPM = 40
 # Fields that are not sent to the user, because they show the answer.
 HIDDEN_QUESTION_FIELDS = (
     "answer",
@@ -321,7 +330,7 @@ class Server:
         self._backend: AsyncOpenAI | None = None
         self._conversation_locks: dict[tuple[str, str], asyncio.Lock] = {}
         self.common_core_standard_info: dict | None = None
-        self.limiter = RateLimiter()
+        self.limiter = RateLimiter(RATE_LIMIT_RPM)
 
     @asynccontextmanager
     async def _try_get_lock(self, user_id: str, conversation_id: str):

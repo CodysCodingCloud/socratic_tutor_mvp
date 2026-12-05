@@ -21,6 +21,11 @@ MONGO_URI = os.environ.get(
     "MONGO_URI", "mongodb://root:password@localhost:27018/"
 )
 
+# Database names. Use other names (e.g. app_db_dev) to keep local test
+# data out of the production database on the same cluster.
+APP_DB_NAME = os.environ.get("APP_DB_NAME") or "app_db"
+CC_DB_NAME = os.environ.get("CC_DB_NAME") or "common_core"
+
 SIGNUP_RECLAIM_AFTER = timedelta(minutes=5)
 SESSION_TTL = timedelta(days=7)
 # Strength 2 compares letters without case.
@@ -35,8 +40,8 @@ class TutorDataController:
         """
         self.mongo_uri = uri or MONGO_URI
         self.client = MongoClient(self.mongo_uri)
-        self.app_db = self.client["app_db"]
-        self.cc_db = self.client["common_core"]
+        self.app_db = self.client[APP_DB_NAME]
+        self.cc_db = self.client[CC_DB_NAME]
 
         # Unique indexes protect registration when requests run concurrently.
         self.app_db["credentials"].create_index(

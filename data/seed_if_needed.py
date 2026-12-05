@@ -1,12 +1,12 @@
 """Seed only a completely fresh database; never overwrite partial or existing data."""
 from pymongo import MongoClient
-from env_setup import MONGO_URI
+from env_setup import MONGO_URI, APP_DB_NAME, CC_DB_NAME
 from createdb import init_databases
 
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=10000)
 client.admin.command('ping')
-app = client['app_db']
-cc = client['common_core']
+app = client[APP_DB_NAME]
+cc = client[CC_DB_NAME]
 app_names = set(app.list_collection_names())
 cc_names = set(cc.list_collection_names())
 expected_app = {'users', 'credentials'}
