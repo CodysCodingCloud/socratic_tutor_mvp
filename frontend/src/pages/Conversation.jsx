@@ -17,6 +17,18 @@ import {
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024
 
+// Return a local id for one message. The id is used only as a React key.
+// crypto.randomUUID exists only in secure contexts (HTTPS or localhost).
+// Over plain HTTP, for example through a Tailscale IP, it is undefined.
+let nextMessageId = 0
+function newMessageId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  nextMessageId += 1
+  return `message-${Date.now()}-${nextMessageId}`
+}
+
 // Read one image file as the data URL that the backend accepts.
 function readImage(file) {
   return new Promise((resolve, reject) => {
@@ -145,7 +157,7 @@ function Conversation() {
     setSelectedProblem(data.question)
     setMessages(
       (data.messages ?? []).map((message) => ({
-        id: crypto.randomUUID(),
+        id: newMessageId(),
         sender: message.sender,
         text: message.text,
         images: message.images ?? [],
@@ -310,19 +322,22 @@ function Conversation() {
     setError('')
     setIsLoading(true)
 
-    // Display the student message
-    const studentMessage = {
-      id: crypto.randomUUID(),
-      sender: 'student',
-      text,
-      images: image ? [image] : []
-    }
-
-    setMessages((prev) => [...prev, studentMessage])
-    setInput('')
-    setImage(null)
-
+    // Start the try block here, so that the finally block always clears
+    // isLoading. Before, an error at this point left the page on
+    // "Tutor is responding..." with no end.
     try {
+      // Display the student message
+      const studentMessage = {
+        id: newMessageId(),
+        sender: 'student',
+        text,
+        images: image ? [image] : []
+      }
+
+      setMessages((prev) => [...prev, studentMessage])
+      setInput('')
+      setImage(null)
+
       // Send message to FastAPI
       const response = await sendMessage(
         conversationId,
@@ -340,7 +355,7 @@ function Conversation() {
       }
 
       const tutorMessage = {
-        id: crypto.randomUUID(),
+        id: newMessageId(),
         sender: 'tutor',
         text: replyText,
         images: []
