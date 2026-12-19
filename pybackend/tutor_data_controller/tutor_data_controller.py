@@ -537,6 +537,9 @@ class TutorDataController:
         else:
             match_filter["question_order"] = 0
 
+        # Questions marked as excluded are kept but never shown.
+        match_filter["excluded"] = {"$ne": True}
+
         # Retrieve one random matching question
         pipeline = [
             {"$match": match_filter},
@@ -577,7 +580,7 @@ class TutorDataController:
         """
         normalized = " ".join(statement.split())
         question = self.cc_db["common_core_questions"].find_one(
-            {"statement": normalized},
+            {"statement": normalized, "excluded": {"$ne": True}},
             sort=[("createdAt", ASCENDING)],
             collation=STATEMENT_COLLATION,
         )

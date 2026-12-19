@@ -193,6 +193,10 @@ cc_questions_validator = {
                 "enum": ["pass", "fail", "unchecked"],
                 "description": "Algorithmic answer verification status"
             },
+            "excluded": {
+                "bsonType": "bool",
+                "description": "True if the question must not be shown to students"
+            },
             "equationCount": {
                 "bsonType": "int",
                 "description": "Count of equations or constraints in the problem"
@@ -368,6 +372,209 @@ def init_data_cc(cc_db, csv_path=csv_path, flatter_ver=False):
 
 
 
+def build_question_doc(q: dict) -> dict:
+    """Convert one record of a .conv.json file to a common_core_questions document."""
+    if not isinstance(q, dict):
+        raise ValueError(
+            f"Expected question dictionary, got "
+            f"{type(q).__name__}"
+        )
+
+    # --------------------------------------------------
+    # Standard and answer type normalization
+    # --------------------------------------------------
+
+    raw_standard_num = str(
+        q.get("standard_num") or ""
+    )
+
+    if "-" in raw_standard_num:
+        standard_num, inferred_type = (
+            raw_standard_num.split("-", 1)
+        )
+    else:
+        standard_num = raw_standard_num
+        inferred_type = None
+
+    answer_type = (
+        q.get("answer_type")
+        or inferred_type
+    )
+
+    # Build standardCode from its parts, the same way as in
+    # common_core_info. The "standard" value in the files can
+    # have a suffix such as "-decimal" that does not match
+    # answer_type, so it is used only if a part is missing.
+    if all(q.get(k) for k in ("grade", "domain", "cluster")) and standard_num:
+        standard_code = (
+            f"{q['grade']}.{q['domain']}.{q['cluster']}.{standard_num}"
+        )
+    else:
+        standard_code = q.get("standard")
+
+    if standard_code and answer_type:
+        suffix = f"-{answer_type}"
+
+        if standard_code.endswith(suffix):
+            standard_code = standard_code[:-len(suffix)]
+
+    # --------------------------------------------------
+    # Parsed symbolic structure normalization
+    # --------------------------------------------------
+
+    raw_struct = q.get("parsed_symbolic_struct")
+
+    if not isinstance(raw_struct, dict):
+        raw_struct = {}
+
+    # Variables
+    raw_variables = raw_struct.get("variables") or []
+
+    if not isinstance(raw_variables, list):
+        raise ValueError(
+            "Variables must be a list"
+        )
+
+    variables = []
+
+    for var in raw_variables:
+        if not isinstance(var, dict):
+            raise ValueError(
+                f"Invalid variable definition: {var!r}"
+            )
+
+        name = var.get("name")
+        expression = var.get("expression")
+
+        if not name or expression is None:
+            raise ValueError(
+                f"Variable missing name or expression: {var}"
+            )
+
+        variables.append({
+            "name": str(name),
+            "expression": str(expression)
+        })
+
+    # Equations
+    raw_equations = raw_struct.get("equations") or []
+
+    if not isinstance(raw_equations, list):
+        raise ValueError(
+            "Equations must be a list"
+        )
+
+    equations = []
+
+    for eq in raw_equations:
+        if not isinstance(eq, dict):
+            raise ValueError(
+                f"Invalid equation definition: {eq!r}"
+            )
+
+        lhs = eq.get("lhs")
+        rhs = eq.get("rhs")
+
+        if lhs is None or rhs is None:
+            raise ValueError(
+                f"Equation missing lhs or rhs: {eq}"
+            )
+
+        equations.append({
+            "lhs": str(lhs),
+            "rhs": str(rhs)
+        })
+
+    # Question metadata
+    raw_question_meta = raw_struct.get("question")
+
+    if raw_question_meta is None:
+        raw_question_meta = {}
+
+    if not isinstance(raw_question_meta, dict):
+        raise ValueError(
+            "Question metadata must be a dictionary"
+        )
+
+    target = raw_question_meta.get("target")
+
+    depends_on = raw_question_meta.get(
+        "depends_on",
+        raw_question_meta.get("dependsOn", [])
+    )
+
+    if depends_on is None:
+        depends_on = []
+
+    if not isinstance(depends_on, list) or not all(
+        isinstance(x, str) for x in depends_on
+    ):
+        raise ValueError(
+            "Question dependencies must be a list of strings"
+        )
+
+    question_meta = {
+        "target": str(target) if target is not None else "",
+        "dependsOn": depends_on
+    }
+
+    parsed_struct = {
+        "variables": variables,
+        "equations": equations,
+        "question": question_meta
+    }
+
+    # --------------------------------------------------
+    # Build MongoDB document
+    # --------------------------------------------------
+
+    clean_q = {
+        "id": q.get("id") or "",
+        "grade": q.get("grade") or "",
+        "domain": q.get("domain") or "",
+        "cluster": q.get("cluster") or "",
+        "standard_num": standard_num,
+        "answer_type": answer_type or "",
+
+        "question_sub_num_id": (
+            q.get("question_sub_num_id")
+            if q.get("question_sub_num_id") is not None
+            else 0
+        ),
+
+        "question_order": (
+            q.get("question_order")
+            if q.get("question_order") is not None
+            else 0
+        ),
+
+        "standardCode": standard_code or "",
+        "statement": q.get("statement") or "",
+        "answer": q.get("answer") or "",
+
+        "answerVerificationStatus": {
+            "pass": "pass",
+            "fail": "fail",
+        }.get(
+            q.get("answerVerificationStatus")
+            or q.get("answer_verification_status"),
+            "unchecked"
+        ),
+
+        "equationCount": (
+            q.get("equationCount")
+            if q.get("equationCount") is not None
+            else len(equations)
+        ),
+
+        "parsedSymbolicStruct": parsed_struct,
+
+        # A question with "excluded": true is kept but not shown to students.
+        "excluded": bool(q.get("excluded", False)),
+    }
+    return clean_q
+
+
 def init_data_questions(
     cc_db: database.Database,
     json_glob_pattern=json_glob_pattern
@@ -416,201 +623,7 @@ def init_data_questions(
         for index, q in enumerate(questions_array):
 
             try:
-                if not isinstance(q, dict):
-                    raise ValueError(
-                        f"Expected question dictionary, got "
-                        f"{type(q).__name__}"
-                    )
-
-                # --------------------------------------------------
-                # Standard and answer type normalization
-                # --------------------------------------------------
-
-                raw_standard_num = str(
-                    q.get("standard_num") or ""
-                )
-
-                if "-" in raw_standard_num:
-                    standard_num, inferred_type = (
-                        raw_standard_num.split("-", 1)
-                    )
-                else:
-                    standard_num = raw_standard_num
-                    inferred_type = None
-
-                answer_type = (
-                    q.get("answer_type")
-                    or inferred_type
-                )
-
-                # Build standardCode from its parts, the same way as in
-                # common_core_info. The "standard" value in the files can
-                # have a suffix such as "-decimal" that does not match
-                # answer_type, so it is used only if a part is missing.
-                if all(q.get(k) for k in ("grade", "domain", "cluster")) and standard_num:
-                    standard_code = (
-                        f"{q['grade']}.{q['domain']}.{q['cluster']}.{standard_num}"
-                    )
-                else:
-                    standard_code = q.get("standard")
-
-                if standard_code and answer_type:
-                    suffix = f"-{answer_type}"
-
-                    if standard_code.endswith(suffix):
-                        standard_code = standard_code[:-len(suffix)]
-
-                # --------------------------------------------------
-                # Parsed symbolic structure normalization
-                # --------------------------------------------------
-
-                raw_struct = q.get("parsed_symbolic_struct")
-
-                if not isinstance(raw_struct, dict):
-                    raw_struct = {}
-
-                # Variables
-                raw_variables = raw_struct.get("variables") or []
-
-                if not isinstance(raw_variables, list):
-                    raise ValueError(
-                        "Variables must be a list"
-                    )
-
-                variables = []
-
-                for var in raw_variables:
-                    if not isinstance(var, dict):
-                        raise ValueError(
-                            f"Invalid variable definition: {var!r}"
-                        )
-
-                    name = var.get("name")
-                    expression = var.get("expression")
-
-                    if not name or expression is None:
-                        raise ValueError(
-                            f"Variable missing name or expression: {var}"
-                        )
-
-                    variables.append({
-                        "name": str(name),
-                        "expression": str(expression)
-                    })
-
-                # Equations
-                raw_equations = raw_struct.get("equations") or []
-
-                if not isinstance(raw_equations, list):
-                    raise ValueError(
-                        "Equations must be a list"
-                    )
-
-                equations = []
-
-                for eq in raw_equations:
-                    if not isinstance(eq, dict):
-                        raise ValueError(
-                            f"Invalid equation definition: {eq!r}"
-                        )
-
-                    lhs = eq.get("lhs")
-                    rhs = eq.get("rhs")
-
-                    if lhs is None or rhs is None:
-                        raise ValueError(
-                            f"Equation missing lhs or rhs: {eq}"
-                        )
-
-                    equations.append({
-                        "lhs": str(lhs),
-                        "rhs": str(rhs)
-                    })
-
-                # Question metadata
-                raw_question_meta = raw_struct.get("question")
-
-                if raw_question_meta is None:
-                    raw_question_meta = {}
-
-                if not isinstance(raw_question_meta, dict):
-                    raise ValueError(
-                        "Question metadata must be a dictionary"
-                    )
-
-                target = raw_question_meta.get("target")
-
-                depends_on = raw_question_meta.get(
-                    "depends_on",
-                    raw_question_meta.get("dependsOn", [])
-                )
-
-                if depends_on is None:
-                    depends_on = []
-
-                if not isinstance(depends_on, list) or not all(
-                    isinstance(x, str) for x in depends_on
-                ):
-                    raise ValueError(
-                        "Question dependencies must be a list of strings"
-                    )
-
-                question_meta = {
-                    "target": str(target) if target is not None else "",
-                    "dependsOn": depends_on
-                }
-
-                parsed_struct = {
-                    "variables": variables,
-                    "equations": equations,
-                    "question": question_meta
-                }
-
-                # --------------------------------------------------
-                # Build MongoDB document
-                # --------------------------------------------------
-
-                clean_q = {
-                    "id": q.get("id") or "",
-                    "grade": q.get("grade") or "",
-                    "domain": q.get("domain") or "",
-                    "cluster": q.get("cluster") or "",
-                    "standard_num": standard_num,
-                    "answer_type": answer_type or "",
-
-                    "question_sub_num_id": (
-                        q.get("question_sub_num_id")
-                        if q.get("question_sub_num_id") is not None
-                        else 0
-                    ),
-
-                    "question_order": (
-                        q.get("question_order")
-                        if q.get("question_order") is not None
-                        else 0
-                    ),
-
-                    "standardCode": standard_code or "",
-                    "statement": q.get("statement") or "",
-                    "answer": q.get("answer") or "",
-
-                    "answerVerificationStatus": {
-                        "pass": "pass",
-                        "fail": "fail",
-                    }.get(
-                        q.get("answerVerificationStatus")
-                        or q.get("answer_verification_status"),
-                        "unchecked"
-                    ),
-
-                    "equationCount": (
-                        q.get("equationCount")
-                        if q.get("equationCount") is not None
-                        else len(equations)
-                    ),
-
-                    "parsedSymbolicStruct": parsed_struct
-                }
+                clean_q = build_question_doc(q)
 
                 if not clean_q["id"]:
                     raise ValueError("Missing question ID")
