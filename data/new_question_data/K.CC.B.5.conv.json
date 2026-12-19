@@ -176,7 +176,7 @@
   },
   {
     "statement": "Count the apples in the basket. There are 3 rows of apples with 4 apples in each row. How many apples are there in total?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"rows\", \"value\": 3},\n    {\"name\": \"cols\", \"value\": 4}\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"rows\", \"cols\"]\n}",
+    "new_symbolic_struct": "[[var n = 3*4]]\n[[question result = ['n']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -197,22 +197,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"rows\", \"value\": 3},\n    {\"name\": \"cols\", \"value\": 4}\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"rows\", \"cols\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"rows\", \"value\": 3},\\n    {\"name\": \"cols\", \"value\": 4}\\n  ],\\n  \"question_target\": \"total_apples\",\\n  \"dependencies\": [\"rows\", \"cols\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 3*4]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "3*4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"3*4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "symbolic structure code in statement"
+    "review_note": "symbolic structure code in statement; struct written for unchecked problem"
   },
   {
     "statement": "There are 7 apples in a line on the table. There are also 6 oranges in a line next to the apples. How many fruits are there in total?",

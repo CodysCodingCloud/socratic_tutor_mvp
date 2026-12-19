@@ -239,7 +239,7 @@
   },
   {
     "statement": "An open storage box (with no lid) is made from a net of five rectangles: two rectangles measuring 4 inches by 6 inches, two rectangles measuring 4 inches by 3 inches, and one rectangle measuring 6 inches by 3 inches. What is the total surface area of the open box in square inches?",
-    "new_symbolic_struct": "[[var l = 6]][[var w = 4]][[var h = 3]][[var rect1 = l * w]][[var rect2 = l * h]][[var rect3 = w * h]][[var total_area = (rect1 + rect1) + (rect2 + rect2) + rect3]]",
+    "new_symbolic_struct": "[[var a = 2*4*6 + 2*4*3 + 6*3]]\n[[question result = ['a']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -254,23 +254,37 @@
     "standard": "6.G.A.4",
     "tag": "socratic original problem",
     "id": "6.G.A.4-304-0",
-    "review_note": "did not say the box has no lid",
+    "review_note": "did not say the box has no lid; struct written for unchecked problem",
     "standard_full": "6.G.A.4",
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 6]][[var w = 4]][[var h = 3]][[var rect1 = l * w]][[var rect2 = l * h]][[var rect3 = w * h]][[var total_area = (rect1 + rect1) + (rect2 + rect2) + rect3]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 2*4*6 + 2*4*3 + 6*3]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "2*4*6 + 2*4*3 + 6*3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2*4*6 + 2*4*3 + 6*3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -412,8 +426,8 @@
   },
   {
     "statement": "A rectangular prism-shaped shipping box has a length of 10 inches, a width of 6 inches, and a height of 4 inches. If you were to unfold this box into a net made of rectangles, what is the total surface area of the box in square inches?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"l\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"h\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"SA\",\n      \"expression\": \"2 * (l * w + l * h + w * h)\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"SA\",\n    \"dependencies\": [\"l\", \"w\", \"h\"]\n  }\n}",
-    "answer": "184",
+    "new_symbolic_struct": "[[var a = 2*(10*6 + 10*4 + 6*4)]]\n[[question result = ['a']]]",
+    "answer": "248",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -425,7 +439,7 @@
     "standard": "6.G.A.4",
     "tag": "socratic original problem",
     "id": "6.G.A.4-307-0",
-    "review_note": null,
+    "review_note": "wrong answer (2(60 + 40 + 24) = 248); struct written for unchecked problem",
     "standard_full": "6.G.A.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -433,15 +447,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"l\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"h\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"SA\",\n      \"expression\": \"2 * (l * w + l * h + w * h)\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"SA\",\n    \"dependencies\": [\"l\", \"w\", \"h\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"l\",\\n      \"expression\": \"10\"\\n    },\\n    {\\n      \"name\": \"w\",\\n      \"expression\": \"6\"\\n    },\\n    {\\n      \"name\": \"h\",\\n      \"expression\": \"4\"\\n    },\\n    {\\n      \"name\": \"SA\",\\n      \"expression\": \"2 * (l * w + l * h + w * h)\"\\n    }\\n  ],\\n  \"question\": {\\n    \"target\": \"SA\",\\n    \"dependencies\": [\"l\", \"w\", \"h\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 2*(10*6 + 10*4 + 6*4)]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "2*(10*6 + 10*4 + 6*4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2*(10*6 + 10*4 + 6*4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "248",
+    "computed_answer": "248",
+    "computed_answer_fraction": "248",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

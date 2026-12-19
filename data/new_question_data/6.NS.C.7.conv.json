@@ -1,7 +1,7 @@
 [
   {
     "statement": "Compare the temperatures of two cities. City A is at -3.5 degrees Celsius, and City B is at 2.8 degrees Celsius. If you place these two values on a number line, which temperature is greater? Explain your reasoning by comparing their positions relative to zero.",
-    "new_symbolic_struct": "[[var tempA = -3.5]]\n[[var tempB = 2.8]]\n[[question target = \"whichIsGreater\"]]",
+    "new_symbolic_struct": "[[var t = Max(-3.5, 2.8)]]\n[[question result = ['t']]]",
     "answer": "2.8",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -17,29 +17,43 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-300-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 300,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var tempA = -3.5]]\n[[var tempB = 2.8]]\n[[question target = \"whichIsGreater\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = \"whichIsGreater\"",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var t = Max(-3.5, 2.8)]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t",
+          "expression": "Max(-3.5, 2.8)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t\", \"expression\": \"Max(-3.5, 2.8)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "14/5",
+    "computed_answer": "2.8",
+    "computed_answer_fraction": "14/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Use a number line to compare the two rational numbers -3/4 and 0.5. Which statement correctly describes their relationship?\nA) -3/4 is to the right of 0.5, so -3/4 > 0.5\nB) -3/4 is to the left of 0.5, so -3/4 < 0.5\nC) -3/4 and 0.5 are at the same position on the number line\nD) The position cannot be determined from the given information",
@@ -56,6 +70,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-301-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -77,8 +92,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Order the following rational numbers from least to greatest: -3.5, 0, 2/3, and -1/4.",
@@ -95,6 +109,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-302-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -145,8 +160,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Compare the absolute values of -8.5 and -3.2. Which number has the greater absolute value?",
@@ -165,6 +179,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-303-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -213,8 +228,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Compare the absolute values of -12 and -8. Which number has the greater absolute value?",
@@ -233,6 +247,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-304-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -286,8 +301,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Evaluate the absolute value of -12.8. What is the result?",
@@ -304,6 +318,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-305-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -343,12 +358,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = -12.8]]\n[[var y = abs(x)]]\n[[question y = ['x']]]",
-    "repair_note": "answer variable set to 'y' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'y' (source format: directive)"
   },
   {
     "statement": "Use a number line to represent -3/4 and 2/5. Which of these two rational numbers is greater?",
-    "new_symbolic_struct": "[[var a = -3/4]][[var b = 2/5]][[question target = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var n = Max(-3/4, 2/5)]]\n[[question result = ['n']]]",
     "answer": "2/5",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -363,48 +377,43 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-306-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3/4]][[var b = 2/5]][[question target = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var n = Max(-3/4, 2/5)]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "-3/4"
-        },
-        {
-          "name": "b",
-          "expression": "2/5"
+          "name": "n",
+          "expression": "Max(-3/4, 2/5)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3/4\"}, {\"name\": \"b\", \"expression\": \"2/5\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': -3/4, 'b': 2/5}",
-    "computed_answer": "{'a': '-3/4', 'b': '2/5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"Max(-3/4, 2/5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "2/5",
+    "computed_answer": "2/5",
+    "computed_answer_fraction": "2/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Consider the rational numbers -15 and -8 on a number line.\n(a) Which number is to the left of the other?\n(b) What is the absolute value of -15?\n(c) What is the absolute value of -8?\n(d) Order the two numbers from least to greatest based on their positions on the number line.",
@@ -421,6 +430,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-307-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -442,8 +452,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "A submarine is at sea level (0 meters). It descends 145 meters, then ascends 89 meters. What is the submarine's final position relative to sea level?",
@@ -461,6 +470,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-308-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -504,8 +514,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var depth = -145]]\n[[var ascent = 89]]\n[[var final_position = depth + ascent]]\n[[question final_position = ['depth', 'ascent']]]",
-    "repair_note": "answer variable set to 'final_position' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'final_position' (source format: directive)"
   },
   {
     "statement": "Order the following rational numbers from least to greatest: -8, 3/4, -2.5, and 0.",
@@ -523,6 +532,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-309-0",
+    "review_note": "answer was a code; asked for a list with no lists given",
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -584,8 +594,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": "answer was a code; asked for a list with no lists given"
+    "repair_note": null
   },
   {
     "statement": "On a number line, point A is located at -3.5 and point B is located at 1.75. What is the absolute value of the difference between the coordinates of point A and point B? In other words, calculate |A - B|. Round your answer to two decimal places.",
@@ -604,6 +613,7 @@
     "standard": "6.NS.C.7",
     "tag": "socratic original problem",
     "id": "6.NS.C.7-310-0",
+    "review_note": null,
     "standard_full": "6.NS.C.7",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -651,7 +661,6 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 1.75]]\n[[var diff = a - b]]\n[[var abs_diff = abs(diff)]]",
-    "repair_note": "answer variable set to 'abs_diff' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'abs_diff' (source format: directive)"
   }
 ]

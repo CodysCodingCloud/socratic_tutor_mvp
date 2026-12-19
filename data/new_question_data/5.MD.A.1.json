@@ -109,7 +109,7 @@
   [
     {
       "statement": "A recipe for lemonade requires 1/2 cup of sugar. If you want to make 4 batches of this lemonade, how many cups of sugar will you need in total?",
-      "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }",
+      "new_symbolic_struct": "[[var s = 1/2*4]]\n[[question result = ['s']]]",
       "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -122,7 +122,7 @@
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
       "id": "5.MD.A.1-305-0",
-      "review_note": "asked for a mixed number but the answer is whole"
+      "review_note": "asked for a mixed number but the answer is whole; struct written for unchecked problem"
     }
   ],
   [
@@ -173,7 +173,7 @@
   [
     {
       "statement": "A recipe calls for 3 cups of flour to make a batch of cookies. If you want to make 4 batches of cookies, how many cups of flour will you need in total? (Note: 1 cup = 8 fluid ounces, but you can answer in cups.)",
-      "new_symbolic_struct": "None",
+      "new_symbolic_struct": "[[var f = 3*4]]\n[[question result = ['f']]]",
       "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -185,7 +185,8 @@
       "standard_num": "1",
       "standard": "5.MD.A.1",
       "tag": "socratic original problem",
-      "id": "5.MD.A.1-308-0"
+      "id": "5.MD.A.1-308-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

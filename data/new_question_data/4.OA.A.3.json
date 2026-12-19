@@ -100,7 +100,7 @@
   [
     {
       "statement": "A baker has 154 cookies to pack into boxes. If each box can hold 6 cookies, how many boxes will the baker need? (Note: You must use a whole number of boxes, so if there are any leftover cookies, you still need another box.)",
-      "new_symbolic_struct": "[[var total_cookies = 154]]\n[[var cookies_per_box = 6]]\n[[var division_result = total_cookies / cookies_per_box]]\n[[var remainder = total_cookies % cookies_per_box]]\n[[var boxes_needed = (division_result * cookies_per_box) + remainder]]\n[[question boxes_needed = ['total_cookies', 'cookies_per_box']]]",
+      "new_symbolic_struct": "[[var b = floor((154 + 5)/6)]]\n[[question result = ['b']]]",
       "answer": "26",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -112,7 +112,8 @@
       "standard_num": "3",
       "standard": "4.OA.A.3",
       "tag": "socratic original problem",
-      "id": "4.OA.A.3-305-0"
+      "id": "4.OA.A.3-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

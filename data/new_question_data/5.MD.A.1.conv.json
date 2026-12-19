@@ -331,7 +331,7 @@
   },
   {
     "statement": "A recipe for lemonade requires 1/2 cup of sugar. If you want to make 4 batches of this lemonade, how many cups of sugar will you need in total?",
-    "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }",
+    "new_symbolic_struct": "[[var s = 1/2*4]]\n[[question result = ['s']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -353,20 +353,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var s = 1/2*4]]\n[[question result = ['s']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s",
+          "expression": "1/2*4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "s"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"1/2*4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "asked for a mixed number but the answer is whole"
+    "review_note": "asked for a mixed number but the answer is whole; struct written for unchecked problem"
   },
   {
     "statement": "A recipe requires 3/4 cup of flour. You want to make half of this recipe. How many cups of flour do you need? Express your answer as a simplified fraction.",
@@ -496,7 +510,7 @@
   },
   {
     "statement": "A recipe calls for 3 cups of flour to make a batch of cookies. If you want to make 4 batches of cookies, how many cups of flour will you need in total? (Note: 1 cup = 8 fluid ounces, but you can answer in cups.)",
-    "new_symbolic_struct": "None",
+    "new_symbolic_struct": "[[var f = 3*4]]\n[[question result = ['f']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -518,20 +532,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "None",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: 'None'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 3*4]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "3*4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"3*4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A rug is 3 meters long and 2 meters wide. What is the area of the rug in square centimeters? (1 meter = 100 centimeters)",

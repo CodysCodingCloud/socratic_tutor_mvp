@@ -58,11 +58,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has some apples in a basket. Her friend gives her 5 more apples, and now she has 9 apples in total. How many apples did Sarah have at first?",
-    "new_symbolic_struct": "[[var initial_amount = 4]]\n[[var added_amount = 5]]\n[[var total_amount = 9]]\n[[question initial_amount = ['total_amount', 'added_amount']]]",
+    "new_symbolic_struct": "[[var s = 9-5]]\n[[question result = ['s']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -85,42 +86,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_amount = 4]]\n[[var added_amount = 5]]\n[[var total_amount = 9]]\n[[question initial_amount = ['total_amount', 'added_amount']]]",
+    "symbolic_struct_source": "[[var s = 9-5]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_amount",
-          "expression": "4"
-        },
-        {
-          "name": "added_amount",
-          "expression": "5"
-        },
-        {
-          "name": "total_amount",
-          "expression": "9"
+          "name": "s",
+          "expression": "9-5"
         }
       ],
       "equations": [],
       "question": {
-        "target": "initial_amount",
+        "target": "result",
         "depends_on": [
-          "total_amount",
-          "added_amount"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_amount\", \"expression\": \"4\"}, {\"name\": \"added_amount\", \"expression\": \"5\"}, {\"name\": \"total_amount\", \"expression\": \"9\"}], \"equations\": [], \"question\": {\"target\": \"initial_amount\", \"depends_on\": [\"total_amount\", \"added_amount\"]}}",
-    "computed_answer_sympy": "{'total_amount': 9, 'added_amount': 5}",
-    "computed_answer": "{'total_amount': '9', 'added_amount': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"9-5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "You have 8 apples. You want to add some more apples so that you have a total of 12 apples. How many more apples do you need to add?\n\nLet x be the number of additional apples needed.\nEquation: 8 + x = 12",
@@ -180,11 +173,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has some stickers. Her friend gives her 5 more stickers, and now she has 12 stickers in total. How many stickers did Sarah have at first?",
-    "new_symbolic_struct": "[[var initial_stickers = x]]\n[[var added_stickers = 5]]\n[[var total_stickers = 12]]\n[[question initial_stickers = ['added_stickers', 'total_stickers']]]",
+    "new_symbolic_struct": "[[var s = 12-5]]\n[[question result = ['s']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -207,46 +201,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_stickers = x]]\n[[var added_stickers = 5]]\n[[var total_stickers = 12]]\n[[question initial_stickers = ['added_stickers', 'total_stickers']]]",
+    "symbolic_struct_source": "[[var s = 12-5]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_stickers",
-          "expression": "x"
-        },
-        {
-          "name": "added_stickers",
-          "expression": "5"
-        },
-        {
-          "name": "total_stickers",
-          "expression": "12"
+          "name": "s",
+          "expression": "12-5"
         }
       ],
       "equations": [],
       "question": {
-        "target": "initial_stickers",
+        "target": "result",
         "depends_on": [
-          "added_stickers",
-          "total_stickers"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_stickers\", \"expression\": \"x\"}, {\"name\": \"added_stickers\", \"expression\": \"5\"}, {\"name\": \"total_stickers\", \"expression\": \"12\"}], \"equations\": [], \"question\": {\"target\": \"initial_stickers\", \"depends_on\": [\"added_stickers\", \"total_stickers\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"12-5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "You have some blocks and add 6 more to them. Now you have a total of 12 blocks. How many blocks did you have at first?",
-    "new_symbolic_struct": "[[var initial = 6]]\n[[var added = 12]]\n[[question target = 'initial', deps = ['added']]]",
+    "new_symbolic_struct": "[[var s = 12-6]]\n[[question result = ['s']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -269,42 +255,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial = 6]]\n[[var added = 12]]\n[[question target = 'initial', deps = ['added']]]",
+    "symbolic_struct_source": "[[var s = 12-6]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial",
-          "expression": "6"
-        },
-        {
-          "name": "added",
-          "expression": "12"
+          "name": "s",
+          "expression": "12-6"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'initial', deps"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "added"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"6\"}, {\"name\": \"added\", \"expression\": \"12\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'initial', deps\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"added\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"12-6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "You have 8 apples. You want to give some apples to a friend so that you have 3 left. How many apples must you give away?",
@@ -365,11 +343,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sally has some blocks in a box. She puts 8 more blocks in the box, and now there are 14 blocks in total. How many blocks were in the box before she added the new ones?",
-    "new_symbolic_struct": "[[var initial_blocks = ?]]\n[[var added_blocks = 8]]\n[[var total_blocks = 14]]\n[[question initial_blocks = ['added_blocks', 'total_blocks']]]",
+    "new_symbolic_struct": "[[var s = 14-8]]\n[[question result = ['s']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -391,46 +370,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_blocks = ?]]\n[[var added_blocks = 8]]\n[[var total_blocks = 14]]\n[[question initial_blocks = ['added_blocks', 'total_blocks']]]",
+    "symbolic_struct_source": "[[var s = 14-8]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_blocks",
-          "expression": "?"
-        },
-        {
-          "name": "added_blocks",
-          "expression": "8"
-        },
-        {
-          "name": "total_blocks",
-          "expression": "14"
+          "name": "s",
+          "expression": "14-8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "initial_blocks",
+        "target": "result",
         "depends_on": [
-          "added_blocks",
-          "total_blocks"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_blocks\", \"expression\": \"?\"}, {\"name\": \"added_blocks\", \"expression\": \"8\"}, {\"name\": \"total_blocks\", \"expression\": \"14\"}], \"equations\": [], \"question\": {\"target\": \"initial_blocks\", \"depends_on\": [\"added_blocks\", \"total_blocks\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"14-8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sara has 8 apples. She wants to have a total of 12 apples. How many more apples does Sara need?",
-    "new_symbolic_struct": "[[var initial = 8]]",
+    "new_symbolic_struct": "[[var n = 12-8]]\n[[question result = ['n']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -452,19 +423,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial = 8]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 12-8]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "12-8"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"12-8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sam has 12 red blocks. He needs a total of 18 blocks to build a tower. How many more red blocks does Sam need?",
@@ -525,7 +511,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Find the number that makes the equation true: 8 = ? + 3. Write your answer as a number.",
@@ -586,7 +573,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Find the number that makes this equation true: 8 + ? = 14. Write the missing number.",
@@ -647,6 +635,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

@@ -61,7 +61,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A number has 4 hundreds, 5 tens, and 2 ones. What is this number?",
@@ -125,7 +126,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The number 247 is written with three digits. The digit 2 represents 2 hundreds, the digit 4 represents 4 tens, and the digit 7 represents 7 ones. What is the total value of the digit 4 in this number?",
@@ -177,7 +179,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "In the number 543, the digit 5 represents five hundreds. The digit 4 represents four tens. What does the digit 3 represent?",
@@ -244,7 +247,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The number 437 is made up of hundreds, tens, and ones. If you have 4 hundreds, 3 tens, and 7 ones, what is the total value?",
@@ -308,7 +312,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A number has 5 hundreds, 2 tens, and 6 ones. What is this number?",
@@ -372,7 +377,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The number 457 is made up of 4 hundreds, some tens, and some ones. How many tens are in 457?",
@@ -436,7 +442,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Consider the number 472. The digit 4 represents 4 hundreds, which is 400. The digit 7 represents 7 tens, which is 70. The digit 2 represents 2 ones, which is 2. What is the total value of this three-digit number?",
@@ -513,7 +520,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "In the number 472, how many tens are there?",
@@ -577,7 +585,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A number has 4 hundreds, 0 tens, and 9 ones. What is this number?",
@@ -641,11 +650,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The number 345 is composed of 3 hundreds, 4 tens, and 5 ones. If you add 1 hundred to this number, what is the new number?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"h\", \"value\": \"100\"},\n    {\"name\": \"t\", \"value\": \"40\"},\n    {\"name\": \"o\", \"value\": \"5\"},\n    {\"name\": \"original_number\", \"value\": \"345\"},\n    {\"name\": \"added_hundreds\", \"value\": \"1\"},\n    {\"name\": \"new_value\", \"value\": \"400\"}\n  ],\n  \"question_target\": \"new_value\"\n}",
+    "new_symbolic_struct": "[[var n = 345+100]]\n[[question result = ['n']]]",
     "answer": "445",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -667,18 +677,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"h\", \"value\": \"100\"},\n    {\"name\": \"t\", \"value\": \"40\"},\n    {\"name\": \"o\", \"value\": \"5\"},\n    {\"name\": \"original_number\", \"value\": \"345\"},\n    {\"name\": \"added_hundreds\", \"value\": \"1\"},\n    {\"name\": \"new_value\", \"value\": \"400\"}\n  ],\n  \"question_target\": \"new_value\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"h\", \"value\": \"100\"},\\n    {\"name\": \"t\", \"value\": \"40\"},\\n    {\"name\": \"o\", \"value\": \"5\"},\\n    {\"name\": \"original_number\", \"value\": \"345\"},\\n    {\"name\": \"added_hundreds\", \"value\": \"1\"},\\n    {\"name\": \"new_value\", \"value\": \"400\"}\\n  ],\\n  \"question_target\": \"new_value\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 345+100]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "345+100"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"345+100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "445",
+    "computed_answer": "445",
+    "computed_answer_fraction": "445",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   }
 ]

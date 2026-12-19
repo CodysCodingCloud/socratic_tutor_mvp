@@ -41,7 +41,7 @@
   [
     {
       "statement": "Sarah has 34 apples in her left basket and 28 apples in her right basket. Her sister gives her another 15 apples from a third basket, and then she buys 19 more apples from a store. How many apples does Sarah have in total? Show your work by adding the numbers step-by-step.",
-      "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"basket1\",\n      \"expression\": \"34\"\n    },\n    {\n      \"name\": \"basket2\",\n      \"expression\": \"28\"\n    },\n    {\n      \"name\": \"gift\",\n      \"expression\": \"15\"\n    },\n    {\n      \"name\": \"store\",\n      \"expression\": \"19\"\n    },\n    {\n      \"name\": \"step1\",\n      \"expression\": \"basket1 + basket2\"\n    },\n    {\n      \"name\": \"step2\",\n      \"expression\": \"step1 + gift\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"step2 + store\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"total\",\n      \"dependencies\": [\n        \"basket1\",\n        \"basket2\",\n        \"gift\",\n        \"store\"\n      ]\n    }\n  ]\n}",
+      "new_symbolic_struct": "[[var n = 34+28+15+19]]\n[[question result = ['n']]]",
       "answer": "96",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -54,7 +54,8 @@
       "standard_num": "6",
       "standard": "2.NBT.B.6",
       "tag": "socratic original problem",
-      "id": "2.NBT.B.6-302-0"
+      "id": "2.NBT.B.6-302-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

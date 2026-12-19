@@ -2,13 +2,11 @@
   [
     {
       "statement": "Consider the number 4,520. The digit in the hundreds place is 5. What is the value of this digit? Now consider the digit in the tens place. By what factor must you multiply the value of the digit in the hundreds place to get the value of the digit in the tens place?",
-      "new_symbolic_struct": "[[var digit_hundreds = 5]]\n[[var digit_tens = 2]]\n[[var value_hundreds = digit_hundreds * 100]]\n[[var value_tens = digit_tens * 10]]\n[[var factor = value_tens / value_hundreds]]\n[[question factor = ['value_hundreds', 'value_tens']]]",
+      "new_symbolic_struct": "[[var f = 50/500]]\n[[question result = ['f']]]",
       "answer": "1/10",
-      "answer_type": "rational_number",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "-0.1",
-        "-1/10",
-        "rational_number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NBT",
@@ -17,13 +15,13 @@
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
       "id": "5.NBT.A.1-300-0",
-      "review_note": "wrong answer"
+      "review_note": "wrong answer; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Consider the multi-digit number 456.23. The digit 5 is in the tens place. If this same digit (the 5) were moved to the hundredths place, what would be its new value? Explain your answer by comparing the place values.",
-      "new_symbolic_struct": "[[var original_number = 456.23]]\n[[var digit_moved = 5]]\n[[var place_value_tens = 10]]\n[[var place_value_hundredths = 0.01]]\n[[var value_in_tens = digit_moved * place_value_tens]]\n[[var new_value = digit_moved * place_value_hundredths]]\n[[question new_value = ['digit_moved', 'place_value_hundredths']]]",
+      "new_symbolic_struct": "[[var v = 5/100]]\n[[question result = ['v']]]",
       "answer": "0.05",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -37,7 +35,7 @@
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
       "id": "5.NBT.A.1-301-0",
-      "review_note": "wrong answer"
+      "review_note": "wrong answer; struct written for unchecked problem"
     }
   ],
   [
@@ -83,7 +81,7 @@
   [
     {
       "statement": "In the number 4,503, the digit 5 is in the hundreds place. What is the value of this digit if it were moved to the tens place in a new number where all other digits remain in their relative positions (ignoring any necessary zeros for now, just comparing the place values)? Specifically, calculate the numerical difference between the value of the digit 5 in the hundreds place and its value if it were in the tens place.",
-      "new_symbolic_struct": "[[var digit_value = 5]]\n[[var hundreds_place_value = digit_value * 100]]\n[[var tens_place_value = digit_value * 10]]\n[[question difference = ['hundreds_place_value', 'tens_place_value']]]",
+      "new_symbolic_struct": "[[var d = 500-50]]\n[[question result = ['d']]]",
       "answer": "450",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -96,7 +94,8 @@
       "standard_num": "1",
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.1-304-0"
+      "id": "5.NBT.A.1-304-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -123,7 +122,7 @@
   [
     {
       "statement": "Consider the number 4,500. The digit 5 is in the hundreds place. If you were to move this digit 5 one place to the left into the thousands place, it would represent a value that is 10 times as much. What would the new total value of the number be if the digit 5 moves to the thousands place and the digit 4 remains in the hundreds place (with zeros filling any other empty places)?",
-      "new_symbolic_struct": "[[var original_digit = 5]]\n[[var original_place_value = 100]]\n[[var new_place_value = 1000]]\n[[var new_contribution = original_digit * new_place_value]]\n[[var remaining_digit = 4]]\n[[var remaining_place_value = 100]]\n[[var remaining_contribution = remaining_digit * remaining_place_value]]\n[[var final_number = new_contribution + remaining_contribution]]",
+      "new_symbolic_struct": "[[var n = 5000+400]]\n[[question result = ['n']]]",
       "answer": "5400",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -137,13 +136,13 @@
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
       "id": "5.NBT.A.1-306-0",
-      "review_note": "wrong answer"
+      "review_note": "wrong answer; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Consider the number 472. The digit 7 is in the tens place, so its value is 70. If you move the 7 one place to the left into the hundreds place, what is the new value of the digit? Calculate 70 × 10.",
-      "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"digit\", \"value\": \"7\"},\n    {\"name\": \"multiplier\", \"value\": \"10\"},\n    {\"name\": \"result\", \"expression\": \"digit * multiplier\"}\n  ],\n  \"question\": [{\"target\": \"result\", \"dependencies\": [\"digit\", \"multiplier\"]}]\n}",
+      "new_symbolic_struct": "[[var v = 70*10]]\n[[question result = ['v']]]",
       "answer": "700",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -156,7 +155,7 @@
       "standard": "5.NBT.A.1",
       "tag": "socratic original problem",
       "id": "5.NBT.A.1-307-0",
-      "review_note": "wrong answer; LaTeX code"
+      "review_note": "wrong answer; LaTeX code; struct written for unchecked problem"
     }
   ],
   [

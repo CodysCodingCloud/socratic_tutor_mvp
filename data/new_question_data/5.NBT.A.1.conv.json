@@ -1,13 +1,11 @@
 [
   {
     "statement": "Consider the number 4,520. The digit in the hundreds place is 5. What is the value of this digit? Now consider the digit in the tens place. By what factor must you multiply the value of the digit in the hundreds place to get the value of the digit in the tens place?",
-    "new_symbolic_struct": "[[var digit_hundreds = 5]]\n[[var digit_tens = 2]]\n[[var value_hundreds = digit_hundreds * 100]]\n[[var value_tens = digit_tens * 10]]\n[[var factor = value_tens / value_hundreds]]\n[[question factor = ['value_hundreds', 'value_tens']]]",
+    "new_symbolic_struct": "[[var f = 50/500]]\n[[question result = ['f']]]",
     "answer": "1/10",
     "answer_type": "fraction",
     "accepted_answer_types": [
-      "-0.1",
-      "-1/10",
-      "rational_number"
+      "fraction"
     ],
     "grade": "5",
     "domain": "NBT",
@@ -16,54 +14,37 @@
     "standard": "5.NBT.A.1",
     "tag": "socratic original problem",
     "id": "5.NBT.A.1-300-0",
-    "review_note": "wrong answer",
+    "review_note": "wrong answer; struct written for unchecked problem",
     "standard_full": "5.NBT.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var digit_hundreds = 5]]\n[[var digit_tens = 2]]\n[[var value_hundreds = digit_hundreds * 100]]\n[[var value_tens = digit_tens * 10]]\n[[var factor = value_tens / value_hundreds]]\n[[question factor = ['value_hundreds', 'value_tens']]]",
+    "symbolic_struct_source": "[[var f = 50/500]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "digit_hundreds",
-          "expression": "5"
-        },
-        {
-          "name": "digit_tens",
-          "expression": "2"
-        },
-        {
-          "name": "value_hundreds",
-          "expression": "digit_hundreds * 100"
-        },
-        {
-          "name": "value_tens",
-          "expression": "digit_tens * 10"
-        },
-        {
-          "name": "factor",
-          "expression": "value_tens / value_hundreds"
+          "name": "f",
+          "expression": "50/500"
         }
       ],
       "equations": [],
       "question": {
-        "target": "factor",
+        "target": "result",
         "depends_on": [
-          "value_hundreds",
-          "value_tens"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"digit_hundreds\", \"expression\": \"5\"}, {\"name\": \"digit_tens\", \"expression\": \"2\"}, {\"name\": \"value_hundreds\", \"expression\": \"digit_hundreds * 100\"}, {\"name\": \"value_tens\", \"expression\": \"digit_tens * 10\"}, {\"name\": \"factor\", \"expression\": \"value_tens / value_hundreds\"}], \"equations\": [], \"question\": {\"target\": \"factor\", \"depends_on\": [\"value_hundreds\", \"value_tens\"]}}",
-    "computed_answer_sympy": "{'value_hundreds': 500, 'value_tens': 20}",
-    "computed_answer": "{'value_hundreds': '500', 'value_tens': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"50/500\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "1/10",
+    "computed_answer": "1/10",
+    "computed_answer_fraction": "1/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -73,7 +54,7 @@
   },
   {
     "statement": "Consider the multi-digit number 456.23. The digit 5 is in the tens place. If this same digit (the 5) were moved to the hundredths place, what would be its new value? Explain your answer by comparing the place values.",
-    "new_symbolic_struct": "[[var original_number = 456.23]]\n[[var digit_moved = 5]]\n[[var place_value_tens = 10]]\n[[var place_value_hundredths = 0.01]]\n[[var value_in_tens = digit_moved * place_value_tens]]\n[[var new_value = digit_moved * place_value_hundredths]]\n[[question new_value = ['digit_moved', 'place_value_hundredths']]]",
+    "new_symbolic_struct": "[[var v = 5/100]]\n[[question result = ['v']]]",
     "answer": "0.05",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -87,7 +68,7 @@
     "standard": "5.NBT.A.1",
     "tag": "socratic original problem",
     "id": "5.NBT.A.1-301-0",
-    "review_note": "wrong answer",
+    "review_note": "wrong answer; struct written for unchecked problem",
     "standard_full": "5.NBT.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -95,51 +76,30 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 456.23]]\n[[var digit_moved = 5]]\n[[var place_value_tens = 10]]\n[[var place_value_hundredths = 0.01]]\n[[var value_in_tens = digit_moved * place_value_tens]]\n[[var new_value = digit_moved * place_value_hundredths]]\n[[question new_value = ['digit_moved', 'place_value_hundredths']]]",
+    "symbolic_struct_source": "[[var v = 5/100]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original_number",
-          "expression": "456.23"
-        },
-        {
-          "name": "digit_moved",
-          "expression": "5"
-        },
-        {
-          "name": "place_value_tens",
-          "expression": "10"
-        },
-        {
-          "name": "place_value_hundredths",
-          "expression": "0.01"
-        },
-        {
-          "name": "value_in_tens",
-          "expression": "digit_moved * place_value_tens"
-        },
-        {
-          "name": "new_value",
-          "expression": "digit_moved * place_value_hundredths"
+          "name": "v",
+          "expression": "5/100"
         }
       ],
       "equations": [],
       "question": {
-        "target": "new_value",
+        "target": "result",
         "depends_on": [
-          "digit_moved",
-          "place_value_hundredths"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"456.23\"}, {\"name\": \"digit_moved\", \"expression\": \"5\"}, {\"name\": \"place_value_tens\", \"expression\": \"10\"}, {\"name\": \"place_value_hundredths\", \"expression\": \"0.01\"}, {\"name\": \"value_in_tens\", \"expression\": \"digit_moved * place_value_tens\"}, {\"name\": \"new_value\", \"expression\": \"digit_moved * place_value_hundredths\"}], \"equations\": [], \"question\": {\"target\": \"new_value\", \"depends_on\": [\"digit_moved\", \"place_value_hundredths\"]}}",
-    "computed_answer_sympy": "{'digit_moved': 5, 'place_value_hundredths': 1/100}",
-    "computed_answer": "{'digit_moved': '5', 'place_value_hundredths': '1/100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"5/100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1/20",
+    "computed_answer": "0.05",
+    "computed_answer_fraction": "1/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
@@ -284,7 +244,7 @@
   },
   {
     "statement": "In the number 4,503, the digit 5 is in the hundreds place. What is the value of this digit if it were moved to the tens place in a new number where all other digits remain in their relative positions (ignoring any necessary zeros for now, just comparing the place values)? Specifically, calculate the numerical difference between the value of the digit 5 in the hundreds place and its value if it were in the tens place.",
-    "new_symbolic_struct": "[[var digit_value = 5]]\n[[var hundreds_place_value = digit_value * 100]]\n[[var tens_place_value = digit_value * 10]]\n[[question difference = ['hundreds_place_value', 'tens_place_value']]]",
+    "new_symbolic_struct": "[[var d = 500-50]]\n[[question result = ['d']]]",
     "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -298,7 +258,7 @@
     "standard": "5.NBT.A.1",
     "tag": "socratic original problem",
     "id": "5.NBT.A.1-304-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -306,38 +266,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var digit_value = 5]]\n[[var hundreds_place_value = digit_value * 100]]\n[[var tens_place_value = digit_value * 10]]\n[[question difference = ['hundreds_place_value', 'tens_place_value']]]",
+    "symbolic_struct_source": "[[var d = 500-50]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "digit_value",
-          "expression": "5"
-        },
-        {
-          "name": "hundreds_place_value",
-          "expression": "digit_value * 100"
-        },
-        {
-          "name": "tens_place_value",
-          "expression": "digit_value * 10"
+          "name": "d",
+          "expression": "500-50"
         }
       ],
       "equations": [],
       "question": {
-        "target": "difference",
+        "target": "result",
         "depends_on": [
-          "hundreds_place_value",
-          "tens_place_value"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"digit_value\", \"expression\": \"5\"}, {\"name\": \"hundreds_place_value\", \"expression\": \"digit_value * 100\"}, {\"name\": \"tens_place_value\", \"expression\": \"digit_value * 10\"}], \"equations\": [], \"question\": {\"target\": \"difference\", \"depends_on\": [\"hundreds_place_value\", \"tens_place_value\"]}}",
-    "computed_answer_sympy": "{'hundreds_place_value': 500, 'tens_place_value': 50}",
-    "computed_answer": "{'hundreds_place_value': '500', 'tens_place_value': '50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"500-50\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -413,7 +364,7 @@
   },
   {
     "statement": "Consider the number 4,500. The digit 5 is in the hundreds place. If you were to move this digit 5 one place to the left into the thousands place, it would represent a value that is 10 times as much. What would the new total value of the number be if the digit 5 moves to the thousands place and the digit 4 remains in the hundreds place (with zeros filling any other empty places)?",
-    "new_symbolic_struct": "[[var original_digit = 5]]\n[[var original_place_value = 100]]\n[[var new_place_value = 1000]]\n[[var new_contribution = original_digit * new_place_value]]\n[[var remaining_digit = 4]]\n[[var remaining_place_value = 100]]\n[[var remaining_contribution = remaining_digit * remaining_place_value]]\n[[var final_number = new_contribution + remaining_contribution]]",
+    "new_symbolic_struct": "[[var n = 5000+400]]\n[[question result = ['n']]]",
     "answer": "5400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -427,7 +378,7 @@
     "standard": "5.NBT.A.1",
     "tag": "socratic original problem",
     "id": "5.NBT.A.1-306-0",
-    "review_note": "wrong answer",
+    "review_note": "wrong answer; struct written for unchecked problem",
     "standard_full": "5.NBT.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -435,15 +386,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_digit = 5]]\n[[var original_place_value = 100]]\n[[var new_place_value = 1000]]\n[[var new_contribution = original_digit * new_place_value]]\n[[var remaining_digit = 4]]\n[[var remaining_place_value = 100]]\n[[var remaining_contribution = remaining_digit * remaining_place_value]]\n[[var final_number = new_contribution + remaining_contribution]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 5000+400]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "5000+400"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"5000+400\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "5400",
+    "computed_answer": "5400",
+    "computed_answer_fraction": "5400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -453,7 +418,7 @@
   },
   {
     "statement": "Consider the number 472. The digit 7 is in the tens place, so its value is 70. If you move the 7 one place to the left into the hundreds place, what is the new value of the digit? Calculate 70 × 10.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"digit\", \"value\": \"7\"},\n    {\"name\": \"multiplier\", \"value\": \"10\"},\n    {\"name\": \"result\", \"expression\": \"digit * multiplier\"}\n  ],\n  \"question\": [{\"target\": \"result\", \"dependencies\": [\"digit\", \"multiplier\"]}]\n}",
+    "new_symbolic_struct": "[[var v = 70*10]]\n[[question result = ['v']]]",
     "answer": "700",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -466,7 +431,7 @@
     "standard": "5.NBT.A.1",
     "tag": "socratic original problem",
     "id": "5.NBT.A.1-307-0",
-    "review_note": "wrong answer; LaTeX code",
+    "review_note": "wrong answer; LaTeX code; struct written for unchecked problem",
     "standard_full": "5.NBT.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -474,15 +439,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"digit\", \"value\": \"7\"},\n    {\"name\": \"multiplier\", \"value\": \"10\"},\n    {\"name\": \"result\", \"expression\": \"digit * multiplier\"}\n  ],\n  \"question\": [{\"target\": \"result\", \"dependencies\": [\"digit\", \"multiplier\"]}]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"digit\", \"value\": \"7\"},\\n    {\"name\": \"multiplier\", \"value\": \"10\"},\\n    {\"name\": \"result\", \"expression\": \"digit * multiplier\"}\\n  ],\\n  \"question\": [{\"target\": \"result\", \"dependencies\": [\"digit\", \"multiplier\"]}]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 70*10]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "70*10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"70*10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "700",
+    "computed_answer": "700",
+    "computed_answer_fraction": "700",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

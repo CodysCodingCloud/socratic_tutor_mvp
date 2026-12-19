@@ -62,7 +62,7 @@
   },
   {
     "statement": "Two rays share a common endpoint to form an angle. If one ray points directly East and the other ray points directly South, what is the measure of the angle formed between them in degrees?",
-    "new_symbolic_struct": "[[var ray1 = \"East\"]]\n[[var ray2 = \"South\"]]\n[[var angle_degrees = 90]]\n[[question result = ['angle_degrees']]]",
+    "new_symbolic_struct": "[[var a = 360/4]]\n[[question result = ['a']]]",
     "answer": "90",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -78,7 +78,7 @@
     "id": "4.MD.C.5-301-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -86,37 +86,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ray1 = \"East\"]]\n[[var ray2 = \"South\"]]\n[[var angle_degrees = 90]]\n[[question result = ['angle_degrees']]]",
+    "symbolic_struct_source": "[[var a = 360/4]]\n[[question result = ['a']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "ray1",
-          "expression": "\"East\""
-        },
-        {
-          "name": "ray2",
-          "expression": "\"South\""
-        },
-        {
-          "name": "angle_degrees",
-          "expression": "90"
+          "name": "a",
+          "expression": "360/4"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "angle_degrees"
+          "a"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"ray1\", \"expression\": \"\\\"East\\\"\"}, {\"name\": \"ray2\", \"expression\": \"\\\"South\\\"\"}, {\"name\": \"angle_degrees\", \"expression\": \"90\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_degrees\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"360/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -248,7 +240,7 @@
   },
   {
     "statement": "Two rays share a common endpoint to form an angle. If one ray points directly upward (North) and the other ray points directly downward (South), what is the measure of the angle formed between them in degrees?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"ray1_direction\",\n      \"value\": \"North\"\n    },\n    {\n      \"name\": \"ray2_direction\",\n      \"value\": \"South\"\n    }\n  ],\n  \"question_target\": \"angle_measure\",\n  \"calculation_expression\": \"ray1_to_ray2_degrees\",\n  \"dependencies\": [\"ray1_direction\", \"ray2_direction\"]\n}",
+    "new_symbolic_struct": "[[var a = 360/2]]\n[[question result = ['a']]]",
     "answer": "180",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -264,7 +256,7 @@
     "id": "4.MD.C.5-304-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -272,15 +264,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"ray1_direction\",\n      \"value\": \"North\"\n    },\n    {\n      \"name\": \"ray2_direction\",\n      \"value\": \"South\"\n    }\n  ],\n  \"question_target\": \"angle_measure\",\n  \"calculation_expression\": \"ray1_to_ray2_degrees\",\n  \"dependencies\": [\"ray1_direction\", \"ray2_direction\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"ray1_direction\",\\n      \"value\": \"North\"\\n    },\\n    {\\n      \"name\": \"ray2_direction\",\\n      \"value\": \"South\"\\n    }\\n  ],\\n  \"question_target\": \"angle_measure\",\\n  \"calculation_expression\": \"ray1_to_ray2_degrees\",\\n  \"dependencies\": [\"ray1_direction\", \"ray2_direction\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 360/2]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "360/2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"360/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "180",
+    "computed_answer": "180",
+    "computed_answer_fraction": "180",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -288,7 +294,7 @@
   },
   {
     "statement": "Two rays share a common endpoint. One ray points directly up and the other ray points directly right. If you rotate the 'right' ray clockwise by 90 degrees until it points directly down, what is the new measure of the angle formed between the two rays? Explain your reasoning based on the total rotation.",
-    "new_symbolic_struct": "[[var start_angle = 270]]",
+    "new_symbolic_struct": "[[var a = 90+90]]\n[[question result = ['a']]]",
     "answer": "180",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -303,7 +309,7 @@
     "id": "4.MD.C.5-305-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "a counter-clockwise turn would point the ray up, not down",
+    "review_note": "a counter-clockwise turn would point the ray up, not down; struct written for unchecked problem",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -311,15 +317,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_angle = 270]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 90+90]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "90+90"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"90+90\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "180",
+    "computed_answer": "180",
+    "computed_answer_fraction": "180",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -327,14 +347,11 @@
   },
   {
     "statement": "An angle is formed by two rays sharing a common endpoint. If one ray points directly East and the other ray points directly North, what fraction of a full circle (360 degrees) does this angle represent?",
-    "new_symbolic_struct": "[[var full_circle_degrees = 360]]\n[[var right_angle_degrees = 90]]\n[[var fraction_numerator = right_angle_degrees]]\n[[var fraction_denominator = full_circle_degrees]]\n[[var simplified_fraction = \"1/4\"]]\n[[question target = \"simplified_fraction\"]]",
+    "new_symbolic_struct": "[[var f = 90/360]]\n[[question result = ['f']]]",
     "answer": "1/4",
-    "answer_type": "string",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "1/4",
-      "0.25",
-      "25%",
-      "string"
+      "fraction"
     ],
     "grade": "4",
     "domain": "MD",
@@ -345,7 +362,7 @@
     "id": "4.MD.C.5-306-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.MD.C.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -353,15 +370,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var full_circle_degrees = 360]]\n[[var right_angle_degrees = 90]]\n[[var fraction_numerator = right_angle_degrees]]\n[[var fraction_denominator = full_circle_degrees]]\n[[var simplified_fraction = \"1/4\"]]\n[[question target = \"simplified_fraction\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = \"simplified_fraction\"",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 90/360]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "90/360"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"90/360\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

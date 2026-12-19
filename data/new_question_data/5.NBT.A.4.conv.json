@@ -1,12 +1,11 @@
 [
   {
     "statement": "Round the decimal number 38.526 to the nearest hundredth.",
-    "new_symbolic_struct": "[[var original = 38.526]][[var target_place = 2]][[var rounded = 38.53]][[question rounded = ['original', 'target_place']]]",
+    "new_symbolic_struct": "[[var r = floor(38.526*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "answer": "38.53",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "string"
+      "decimal"
     ],
     "grade": "5",
     "domain": "NBT",
@@ -15,54 +14,45 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-300-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 300,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original = 38.526]][[var target_place = 2]][[var rounded = 38.53]][[question rounded = ['original', 'target_place']]]",
+    "symbolic_struct_source": "[[var r = floor(38.526*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original",
-          "expression": "38.526"
-        },
-        {
-          "name": "target_place",
-          "expression": "2"
-        },
-        {
-          "name": "rounded",
-          "expression": "38.53"
+          "name": "r",
+          "expression": "floor(38.526*100 + 1/2)/100"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "original",
-          "target_place"
+          "r"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original\", \"expression\": \"38.526\"}, {\"name\": \"target_place\", \"expression\": \"2\"}, {\"name\": \"rounded\", \"expression\": \"38.53\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"original\", \"target_place\"]}}",
-    "computed_answer_sympy": "{'original': 19263/500, 'target_place': 2}",
-    "computed_answer": "{'original': '19263/500', 'target_place': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(38.526*100 + 1/2)/100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "3853/100",
+    "computed_answer": "38.53",
+    "computed_answer_fraction": "3853/100",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 45.782 to the nearest hundredth. Write your answer as a decimal.",
-    "new_symbolic_struct": "[[var original_number = 45.782]]\n[[var hundredth_digit = 8]]\n[[var next_digit = 2]]\n[[var rounded_value = 45.78]]\n[[question answer = ['original_number', 'hundredth_digit', 'next_digit']]]",
+    "new_symbolic_struct": "[[var r = floor(45.782*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "answer": "45.78",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -75,6 +65,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-301-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -82,48 +73,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 45.782]]\n[[var hundredth_digit = 8]]\n[[var next_digit = 2]]\n[[var rounded_value = 45.78]]\n[[question answer = ['original_number', 'hundredth_digit', 'next_digit']]]",
+    "symbolic_struct_source": "[[var r = floor(45.782*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original_number",
-          "expression": "45.782"
-        },
-        {
-          "name": "hundredth_digit",
-          "expression": "8"
-        },
-        {
-          "name": "next_digit",
-          "expression": "2"
-        },
-        {
-          "name": "rounded_value",
-          "expression": "45.78"
+          "name": "r",
+          "expression": "floor(45.782*100 + 1/2)/100"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "original_number",
-          "hundredth_digit",
-          "next_digit"
+          "r"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"45.782\"}, {\"name\": \"hundredth_digit\", \"expression\": \"8\"}, {\"name\": \"next_digit\", \"expression\": \"2\"}, {\"name\": \"rounded_value\", \"expression\": \"45.78\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"original_number\", \"hundredth_digit\", \"next_digit\"]}}",
-    "computed_answer_sympy": "{'original_number': 22891/500, 'hundredth_digit': 8, 'next_digit': 2}",
-    "computed_answer": "{'original_number': '22891/500', 'hundredth_digit': '8', 'next_digit': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(45.782*100 + 1/2)/100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "2289/50",
+    "computed_answer": "45.78",
+    "computed_answer_fraction": "2289/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 12.345 to the nearest hundredth.",
@@ -141,6 +117,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-302-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -178,8 +155,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 8.456 to the nearest hundredth.",
@@ -196,6 +172,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-303-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -233,8 +210,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 34.672 to the nearest tenth.",
@@ -251,6 +227,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-304-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -288,12 +265,11 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 4.738 to the nearest hundredth.",
-    "new_symbolic_struct": "[[var original_number = 4.738]]\n[[var target_place = 'hundredths']]\n[[var rounding_digit = 3]]\n[[var next_digit = 8]]\n[[question rounded_value = ['original_number', 'rounding_digit', 'next_digit']]]",
+    "new_symbolic_struct": "[[var r = floor(4.738*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "answer": "4.74",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -307,6 +283,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-305-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -314,48 +291,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 4.738]]\n[[var target_place = 'hundredths']]\n[[var rounding_digit = 3]]\n[[var next_digit = 8]]\n[[question rounded_value = ['original_number', 'rounding_digit', 'next_digit']]]",
+    "symbolic_struct_source": "[[var r = floor(4.738*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original_number",
-          "expression": "4.738"
-        },
-        {
-          "name": "target_place",
-          "expression": "'hundredths'"
-        },
-        {
-          "name": "rounding_digit",
-          "expression": "3"
-        },
-        {
-          "name": "next_digit",
-          "expression": "8"
+          "name": "r",
+          "expression": "floor(4.738*100 + 1/2)/100"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded_value",
+        "target": "result",
         "depends_on": [
-          "original_number",
-          "rounding_digit",
-          "next_digit"
+          "r"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"4.738\"}, {\"name\": \"target_place\", \"expression\": \"'hundredths'\"}, {\"name\": \"rounding_digit\", \"expression\": \"3\"}, {\"name\": \"next_digit\", \"expression\": \"8\"}], \"equations\": [], \"question\": {\"target\": \"rounded_value\", \"depends_on\": [\"original_number\", \"rounding_digit\", \"next_digit\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(4.738*100 + 1/2)/100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "237/50",
+    "computed_answer": "4.74",
+    "computed_answer_fraction": "237/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 34.567 to the nearest hundredth.",
@@ -373,6 +335,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-306-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -410,8 +373,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 27.894 to the nearest hundredth place.",
@@ -429,6 +391,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-307-0",
+    "review_note": "duplicate of 5.NBT.A.4-306",
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -466,8 +429,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": "duplicate of 5.NBT.A.4-306"
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 34.562 to the nearest hundredth.",
@@ -484,6 +446,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-308-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -521,8 +484,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 38.462 to the nearest hundredth.",
@@ -540,6 +502,7 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-309-0",
+    "review_note": null,
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -577,16 +540,15 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   },
   {
     "statement": "Round the decimal number 45.826 to the nearest hundredth.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var r = floor(45.826*100 + 1/2)/100]]\n[[question result = ['r']]]",
     "answer": "45.83",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "5",
     "domain": "NBT",
@@ -595,26 +557,40 @@
     "standard": "5.NBT.A.4",
     "tag": "socratic original problem",
     "id": "5.NBT.A.4-310-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.A.4",
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var r = floor(45.826*100 + 1/2)/100]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "floor(45.826*100 + 1/2)/100"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(45.826*100 + 1/2)/100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "4583/100",
+    "computed_answer": "45.83",
+    "computed_answer_fraction": "4583/100",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
-    "review_note": null
+    "equation_count": 0
   }
 ]

@@ -139,7 +139,7 @@
   },
   {
     "statement": "A machine takes an input number, multiplies it by 3, and then adds 5 to get an output. Create a table of values for this function using inputs x = -2, x = 0, and x = 4. Then, determine the output when the input is 10.",
-    "new_symbolic_struct": "[[var rule = '3*x + 5']]",
+    "new_symbolic_struct": "[[var y = 3*10 + 5]]\n[[question result = ['y']]]",
     "answer": "35",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -160,22 +160,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rule = '3*x + 5']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var y = 3*10 + 5]]\n[[question result = ['y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "y",
+          "expression": "3*10 + 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"y\", \"expression\": \"3*10 + 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "35",
+    "computed_answer": "35",
+    "computed_answer_fraction": "35",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "The temperature of a cup of coffee is recorded over time. At t = 0 minutes, the temperature is 180°F. At t = 1 minute, the temperature is 175°F. At t = 2 minutes, the temperature is 170°F. If this pattern continues linearly, what is the output (temperature) when the input (time) is 5 minutes?",
@@ -424,7 +438,7 @@
   },
   {
     "statement": "Consider the function f(x) = 3x - 5. If the input value is x = 4, what is the corresponding output value of the function? Show your work by first calculating 3(4), then subtracting 5.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"x_val\", \"expression\": \"4\"},\n    {\"name\": \"mult_part\", \"expression\": \"3 * x_val\"},\n    {\"name\": \"final_result\", \"expression\": \"mult_part - 5\"}\n  ],\n  \"question\": [\n    {\"target\": \"final_result\", \"dependencies\": [\"x_val\"]}\n  ]\n}",
+    "new_symbolic_struct": "[[var y = 3*4 - 5]]\n[[question result = ['y']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -445,22 +459,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"x_val\", \"expression\": \"4\"},\n    {\"name\": \"mult_part\", \"expression\": \"3 * x_val\"},\n    {\"name\": \"final_result\", \"expression\": \"mult_part - 5\"}\n  ],\n  \"question\": [\n    {\"target\": \"final_result\", \"dependencies\": [\"x_val\"]}\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"x_val\", \"expression\": \"4\"},\\n    {\"name\": \"mult_part\", \"expression\": \"3 * x_val\"},\\n    {\"name\": \"final_result\", \"expression\": \"mult_part - 5\"}\\n  ],\\n  \"question\": [\\n    {\"target\": \"final_result\", \"dependencies\": [\"x_val\"]}\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var y = 3*4 - 5]]\n[[question result = ['y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "y",
+          "expression": "3*4 - 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"y\", \"expression\": \"3*4 - 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A vending machine has a rule that adds exactly 15 cents to every dollar inserted. If you insert $0, the output is $0. If you insert $1, the output is $1.15. Complete the table for an input of $2 and an input of $3. What is the output value when the input is $2?",

@@ -441,7 +441,7 @@
   },
   {
     "statement": "A baker uses 3 eggs to make each batch of cookies. If she needs a total of 12 eggs to make several batches, how many batches can she make? Write an equation that represents this situation using x as the number of batches.",
-    "new_symbolic_struct": "[[var eggs_per_batch = 3]]\n[[var total_eggs = 12]]\n[[var batches = x]]\n[[question batches = ['eggs_per_batch', 'total_eggs']]]",
+    "new_symbolic_struct": "[[var x = 12/3]]\n[[question result = ['x']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -462,43 +462,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var eggs_per_batch = 3]]\n[[var total_eggs = 12]]\n[[var batches = x]]\n[[question batches = ['eggs_per_batch', 'total_eggs']]]",
+    "symbolic_struct_source": "[[var x = 12/3]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "eggs_per_batch",
-          "expression": "3"
-        },
-        {
-          "name": "total_eggs",
-          "expression": "12"
-        },
-        {
-          "name": "batches",
-          "expression": "x"
+          "name": "x",
+          "expression": "12/3"
         }
       ],
       "equations": [],
       "question": {
-        "target": "batches",
+        "target": "result",
         "depends_on": [
-          "eggs_per_batch",
-          "total_eggs"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"eggs_per_batch\", \"expression\": \"3\"}, {\"name\": \"total_eggs\", \"expression\": \"12\"}, {\"name\": \"batches\", \"expression\": \"x\"}], \"equations\": [], \"question\": {\"target\": \"batches\", \"depends_on\": [\"eggs_per_batch\", \"total_eggs\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"12/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },

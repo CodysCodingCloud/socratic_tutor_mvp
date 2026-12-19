@@ -1,7 +1,7 @@
 [
   {
     "statement": "Lines AB and CD intersect at point E. One of the angles formed measures x degrees. The angle adjacent to it measures (3x + 20) degrees. These two angles are supplementary (they add up to 180 degrees). What is the value of x?",
-    "new_symbolic_struct": "[[var x = 'unknown_angle_measure']]",
+    "new_symbolic_struct": "[[var x = (180 - 20)/4]]\n[[question result = ['x']]]",
     "answer": "40",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -16,23 +16,37 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-300-0",
-    "review_note": "called adjacent angles vertical angles; LaTeX code",
+    "review_note": "called adjacent angles vertical angles; LaTeX code; struct written for unchecked problem",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 300,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 'unknown_angle_measure']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x = (180 - 20)/4]]\n[[question result = ['x']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x",
+          "expression": "(180 - 20)/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "x"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"(180 - 20)/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "40",
+    "computed_answer": "40",
+    "computed_answer_fraction": "40",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -42,7 +56,7 @@
   },
   {
     "statement": "In the figure below, two lines intersect to form four angles. Angle 1 and Angle 3 are vertical angles. If the measure of Angle 1 is represented by x and the measure of Angle 3 is 2x - 15, write an equation for x and solve it. What is the measure of Angle 1?",
-    "new_symbolic_struct": "\n[[var angle1 = x]]\n[[var angle3 = 2*x - 15]]\n[[var relationship = angle1 = angle3]]\n[[question x = ['angle1', 'angle3']]]",
+    "new_symbolic_struct": "[[var x = 15/(2 - 1)]]\n[[question result = ['x']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -56,46 +70,37 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-301-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 301,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var angle1 = x]]\n[[var angle3 = 2*x - 15]]\n[[var relationship = angle1 = angle3]]\n[[question x = ['angle1', 'angle3']]]",
+    "symbolic_struct_source": "[[var x = 15/(2 - 1)]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle1",
-          "expression": "x"
-        },
-        {
-          "name": "angle3",
-          "expression": "2*x - 15"
-        },
-        {
-          "name": "relationship",
-          "expression": "angle1 = angle3"
+          "name": "x",
+          "expression": "15/(2 - 1)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "angle3"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"x\"}, {\"name\": \"angle3\", \"expression\": \"2*x - 15\"}, {\"name\": \"relationship\", \"expression\": \"angle1 = angle3\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"angle1\", \"angle3\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"15/(2 - 1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -317,11 +322,11 @@
   },
   {
     "statement": "In a diagram, two lines intersect to form four angles. Two of these adjacent angles are labeled x and 50 degrees. These two angles form a linear pair, meaning they are supplementary (their sum is 180 degrees). Write an equation to solve for the unknown angle measure x, then find the value of x.",
-    "new_symbolic_struct": "{ \"vars\": [\"x\", \"angle_sum\"], \"equations\": [\"x + 50 = 180\"] }",
+    "new_symbolic_struct": "[[var x = 180 - 50]]\n[[question result = ['x']]]",
     "answer": "130",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "7",
     "domain": "G",
@@ -330,23 +335,37 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-306-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"x\", \"angle_sum\"], \"equations\": [\"x + 50 = 180\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"x\", \"angle_sum\"], \"equations\": [\"x + 50 = 180\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var x = 180 - 50]]\n[[question result = ['x']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "x",
+          "expression": "180 - 50"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "x"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"180 - 50\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "130",
+    "computed_answer": "130",
+    "computed_answer_fraction": "130",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -356,7 +375,7 @@
   },
   {
     "statement": "In a diagram, two straight lines intersect to form four angles. The measure of one angle is 120°. Let x represent the measure of an angle adjacent to the 120° angle. Write and solve an equation using the fact that adjacent angles on a straight line are supplementary (add up to 180°). What is the value of x?",
-    "new_symbolic_struct": "[[var angle1 = 120]]\n[[var sum_supplementary = 180]]\n[[var x = angle1]]\n[[question x = ['angle1', 'sum_supplementary']]]",
+    "new_symbolic_struct": "[[var x = 180 - 120]]\n[[question result = ['x']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -370,7 +389,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-307-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -378,38 +397,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 120]]\n[[var sum_supplementary = 180]]\n[[var x = angle1]]\n[[question x = ['angle1', 'sum_supplementary']]]",
+    "symbolic_struct_source": "[[var x = 180 - 120]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle1",
-          "expression": "120"
-        },
-        {
-          "name": "sum_supplementary",
-          "expression": "180"
-        },
-        {
           "name": "x",
-          "expression": "angle1"
+          "expression": "180 - 120"
         }
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "sum_supplementary"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"120\"}, {\"name\": \"sum_supplementary\", \"expression\": \"180\"}, {\"name\": \"x\", \"expression\": \"angle1\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"angle1\", \"sum_supplementary\"]}}",
-    "computed_answer_sympy": "{'angle1': 120, 'sum_supplementary': 180}",
-    "computed_answer": "{'angle1': '120', 'sum_supplementary': '180'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"180 - 120\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -521,7 +531,7 @@
   },
   {
     "statement": "Two adjacent angles form a linear pair, meaning their measures add up to 180 degrees. If one angle measures 42 degrees and the other angle is represented by the variable x, write an equation to solve for x and find its measure.",
-    "new_symbolic_struct": "[[var angle1 = 42]]\n[[var total_sum = 180]]\n[[var x = angle1 + angle2]]\n[[question x = ['angle1', 'angle2']]]",
+    "new_symbolic_struct": "[[var x = 180 - 42]]\n[[question result = ['x']]]",
     "answer": "138",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -535,7 +545,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-310-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -543,42 +553,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 42]]\n[[var total_sum = 180]]\n[[var x = angle1 + angle2]]\n[[question x = ['angle1', 'angle2']]]",
+    "symbolic_struct_source": "[[var x = 180 - 42]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle1",
-          "expression": "42"
-        },
-        {
-          "name": "total_sum",
-          "expression": "180"
-        },
-        {
           "name": "x",
-          "expression": "angle1 + angle2"
+          "expression": "180 - 42"
         }
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "angle1",
-          "angle2"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"42\"}, {\"name\": \"total_sum\", \"expression\": \"180\"}, {\"name\": \"x\", \"expression\": \"angle1 + angle2\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"angle1\", \"angle2\"]}}",
-    "computed_answer_sympy": "{'angle1': 42, 'angle2': x - 42}",
-    "computed_answer": "{'angle1': '42', 'angle2': 'x - 42'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"180 - 42\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "138",
+    "computed_answer": "138",
+    "computed_answer_fraction": "138",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 1,
+    "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

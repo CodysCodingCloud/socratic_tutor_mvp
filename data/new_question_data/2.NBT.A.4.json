@@ -94,11 +94,11 @@
   [
     {
       "statement": "Compare the two three-digit numbers 345 and 289. Which number is greater? Explain your reasoning by comparing the hundreds, tens, and ones digits.",
-      "new_symbolic_struct": "[[var num1 = 345]][[var num2 = 289]][[question target = 'num1 > num2 ? \"345\" : (num2 > num1 ? \"289\" : \"Equal\")']]]",
+      "new_symbolic_struct": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
       "answer": "345",
-      "answer_type": "string",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "string"
+        "integer"
       ],
       "grade": "2",
       "domain": "NBT",
@@ -106,13 +106,14 @@
       "standard_num": "4",
       "standard": "2.NBT.A.4",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.4-305-0"
+      "id": "2.NBT.A.4-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Compare the two three-digit numbers 345 and 289 by looking at the value of each digit in its place. Which number is greater?",
-      "new_symbolic_struct": "[[var n1 = 345]]\n[[var n2 = 289]]\n[[question target = \"greater\"]]",
+      "new_symbolic_struct": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
       "answer": "345",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -126,7 +127,8 @@
       "standard_num": "4",
       "standard": "2.NBT.A.4",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.4-306-0"
+      "id": "2.NBT.A.4-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -190,7 +192,7 @@
   [
     {
       "statement": "Compare the numbers 452 and 389. Which number is greater?",
-      "new_symbolic_struct": "[[var n1 = 452]]\n[[var n2 = 389]]\n[[question TARGET = ['n1', 'n2']]]",
+      "new_symbolic_struct": "[[var n = Max(452, 389)]]\n[[question result = ['n']]]",
       "answer": "452",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -202,7 +204,8 @@
       "standard_num": "4",
       "standard": "2.NBT.A.4",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.4-310-0"
+      "id": "2.NBT.A.4-310-0",
+      "review_note": "struct written for unchecked problem"
     }
   ]
 ]

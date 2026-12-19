@@ -119,11 +119,11 @@
   },
   {
     "statement": "A store sells a video game for $60. The store applies a markup of 25% to the original cost of the game to set this selling price. What was the original cost of the video game before the markup was added?",
-    "new_symbolic_struct": "[[var base_cost = x]]\n[[var markup_percent = 25]]\n[[var selling_price = 60]]\n[[var multiplier = 1 + markup_percent / 100]]\n[[var equation = selling_price = multiplier * base_cost]]\n[[question base_cost = ['selling_price', 'multiplier']]]",
+    "new_symbolic_struct": "[[var c = 60/(1 + 25/100)]]\n[[question result = ['c']]]",
     "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "7",
     "domain": "RP",
@@ -138,54 +138,37 @@
     "question_sub_num_id": 302,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base_cost = x]]\n[[var markup_percent = 25]]\n[[var selling_price = 60]]\n[[var multiplier = 1 + markup_percent / 100]]\n[[var equation = selling_price = multiplier * base_cost]]\n[[question base_cost = ['selling_price', 'multiplier']]]",
+    "symbolic_struct_source": "[[var c = 60/(1 + 25/100)]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base_cost",
-          "expression": "x"
-        },
-        {
-          "name": "markup_percent",
-          "expression": "25"
-        },
-        {
-          "name": "selling_price",
-          "expression": "60"
-        },
-        {
-          "name": "multiplier",
-          "expression": "1 + markup_percent / 100"
-        },
-        {
-          "name": "equation",
-          "expression": "selling_price = multiplier * base_cost"
+          "name": "c",
+          "expression": "60/(1 + 25/100)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "base_cost",
+        "target": "result",
         "depends_on": [
-          "selling_price",
-          "multiplier"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_cost\", \"expression\": \"x\"}, {\"name\": \"markup_percent\", \"expression\": \"25\"}, {\"name\": \"selling_price\", \"expression\": \"60\"}, {\"name\": \"multiplier\", \"expression\": \"1 + markup_percent / 100\"}, {\"name\": \"equation\", \"expression\": \"selling_price = multiplier * base_cost\"}], \"equations\": [], \"question\": {\"target\": \"base_cost\", \"depends_on\": [\"selling_price\", \"multiplier\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"60/(1 + 25/100)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A store sells a backpack for $91. The price includes a markup of 30% over the wholesale cost. What was the wholesale cost of the backpack?",

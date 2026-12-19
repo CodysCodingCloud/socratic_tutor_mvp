@@ -203,7 +203,7 @@
   },
   {
     "statement": "A local bakery sells muffins for $4 each. On Monday, the total revenue from selling muffins was $28. Let x represent the number of muffins sold on Monday. Write and solve an equation to find x. How many muffins were sold?",
-    "new_symbolic_struct": "[[var price = 4]][[var revenue = 28]][[var x = 'price * x']][[var equation = 'revenue = price * x']][[question x = ['price', 'revenue']]]",
+    "new_symbolic_struct": "[[var x = 28/4]]\n[[question result = ['x']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -226,47 +226,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var price = 4]][[var revenue = 28]][[var x = 'price * x']][[var equation = 'revenue = price * x']][[question x = ['price', 'revenue']]]",
+    "symbolic_struct_source": "[[var x = 28/4]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "price",
-          "expression": "4"
-        },
-        {
-          "name": "revenue",
-          "expression": "28"
-        },
-        {
           "name": "x",
-          "expression": "'price * x'"
-        },
-        {
-          "name": "equation",
-          "expression": "'revenue = price * x'"
+          "expression": "28/4"
         }
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "price",
-          "revenue"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"price\", \"expression\": \"4\"}, {\"name\": \"revenue\", \"expression\": \"28\"}, {\"name\": \"x\", \"expression\": \"'price * x'\"}, {\"name\": \"equation\", \"expression\": \"'revenue = price * x'\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"price\", \"revenue\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"28/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A school club sells T-shirts to raise money for a field trip. The cost to make each T-shirt is $8.50. If the club spends a total of $127.50 making T-shirts, use the equation c = 8.50t to find t, the number of T-shirts made. What is the value of t?",
@@ -451,7 +438,7 @@
   },
   {
     "statement": "A school bake sale sold cookies for $0.75 each. The seller collected a total of $12.00 from selling cookies. Let c represent the number of cookies sold. Write and solve an equation to find the value of c.",
-    "new_symbolic_struct": "[[var price = 0.75]]\n[[var total = 12.00]]\n[[var c = 'number of cookies']]",
+    "new_symbolic_struct": "[[var c = 12.00/0.75]]\n[[question result = ['c']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -474,20 +461,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var price = 0.75]]\n[[var total = 12.00]]\n[[var c = 'number of cookies']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var c = 12.00/0.75]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "c",
+          "expression": "12.00/0.75"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"12.00/0.75\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A school club has a budget of $50 for buying notebooks. Each notebook costs $2.50. Let n represent the number of notebooks they can buy if they spend exactly their entire budget. Write and solve an equation to find n.",
@@ -584,7 +585,7 @@
   },
   {
     "statement": "A school fundraiser raised $120 in total. The money was spent on two items: a projector costing $45 and a sound system with an unknown cost represented by s. Write and solve an equation to find the value of s.",
-    "new_symbolic_struct": "[[var total = 120]]\n[[var projector = 45]]\n[[var s = ?]]\n[[question target = ['s', 'total', 'projector']]]",
+    "new_symbolic_struct": "[[var s = 120 - 45]]\n[[question result = ['s']]]",
     "answer": "75",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -607,43 +608,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total = 120]]\n[[var projector = 45]]\n[[var s = ?]]\n[[question target = ['s', 'total', 'projector']]]",
+    "symbolic_struct_source": "[[var s = 120 - 45]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total",
-          "expression": "120"
-        },
-        {
-          "name": "projector",
-          "expression": "45"
-        },
-        {
           "name": "s",
-          "expression": "?"
+          "expression": "120 - 45"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "s",
-          "total",
-          "projector"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"120\"}, {\"name\": \"projector\", \"expression\": \"45\"}, {\"name\": \"s\", \"expression\": \"?\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"s\", \"total\", \"projector\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "SyntaxError: invalid syntax (<string>, line 1)",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"120 - 45\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "75",
+    "computed_answer": "75",
+    "computed_answer_fraction": "75",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

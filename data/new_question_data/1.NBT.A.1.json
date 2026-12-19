@@ -62,7 +62,7 @@
   [
     {
       "statement": "Count by ones starting at the number 45 until you reach the number 60. How many numbers are in this counting sequence, including both the starting number (45) and the ending number (60)?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"start\", \"expr\": \"45\"},\n    {\"name\": \"end\", \"expr\": \"60\"}\n  ],\n  \"question_target\": {\n    \"dep\": [\"start\", \"end\"],\n    \"expr\": \"end - start + 1\"\n  }\n}",
+      "new_symbolic_struct": "[[var n = 60-45+1]]\n[[question result = ['n']]]",
       "answer": "16",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -74,7 +74,8 @@
       "standard_num": "1",
       "standard": "1.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "1.NBT.A.1-303-0"
+      "id": "1.NBT.A.1-303-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

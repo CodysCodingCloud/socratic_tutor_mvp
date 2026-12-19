@@ -1,7 +1,7 @@
 [
   {
     "statement": "Express the fraction 3/10 as a decimal.",
-    "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 10]]\n[[var answer = 0.3]]\n[[question answer = ['numerator', 'denominator']]]",
+    "new_symbolic_struct": "[[var d = 3/10]]\n[[question result = ['d']]]",
     "answer": "0.3",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -15,7 +15,7 @@
     "standard": "4.NF.C.6",
     "tag": "socratic original problem",
     "id": "4.NF.C.6-300-0",
-    "review_note": "LaTeX code in the statement",
+    "review_note": "LaTeX code in the statement; struct written for unchecked problem",
     "standard_full": "4.NF.C.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,39 +23,30 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var numerator = 3]]\n[[var denominator = 10]]\n[[var answer = 0.3]]\n[[question answer = ['numerator', 'denominator']]]",
+    "symbolic_struct_source": "[[var d = 3/10]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "numerator",
-          "expression": "3"
-        },
-        {
-          "name": "denominator",
-          "expression": "10"
-        },
-        {
-          "name": "answer",
-          "expression": "0.3"
+          "name": "d",
+          "expression": "3/10"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "numerator",
-          "denominator"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"denominator\", \"expression\": \"10\"}, {\"name\": \"answer\", \"expression\": \"0.3\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"numerator\", \"denominator\"]}}",
-    "computed_answer_sympy": "{'numerator': 3, 'denominator': 10}",
-    "computed_answer": "{'numerator': '3', 'denominator': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"3/10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "3/10",
+    "computed_answer": "0.3",
+    "computed_answer_fraction": "3/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
@@ -376,11 +367,11 @@
   },
   {
     "statement": "Express the fraction 7/10 as a decimal.",
-    "new_symbolic_struct": "[[var num = 3]][[var den = 10]][[var result = num / den]]",
+    "new_symbolic_struct": "[[var d = 7/10]]\n[[question result = ['d']]]",
     "answer": "0.7",
-    "answer_type": "string",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "string"
+      "decimal"
     ],
     "grade": "4",
     "domain": "NF",
@@ -389,7 +380,7 @@
     "standard": "4.NF.C.6",
     "tag": "socratic original problem",
     "id": "4.NF.C.6-306-0",
-    "review_note": "duplicate rewritten",
+    "review_note": "duplicate rewritten; struct written for unchecked problem",
     "standard_full": "4.NF.C.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -397,17 +388,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 3]][[var den = 10]][[var result = num / den]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "symbolic_struct_source": "[[var d = 7/10]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d",
+          "expression": "7/10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"7/10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "7/10",
+    "computed_answer": "0.7",
+    "computed_answer_fraction": "7/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,

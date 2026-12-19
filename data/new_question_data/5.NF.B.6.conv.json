@@ -181,7 +181,7 @@
   },
   {
     "statement": "A baker has 3 and 1/2 pounds of flour. She wants to make cookies that each require 1/4 pound of flour. How many cookies can she make?",
-    "new_symbolic_struct": "[[var total_flour = 3 + 1/4]]\n[[var flour_per_cookie = 1/4]]\n[[var num_cookies = total_flour / flour_per_cookie]]\n[[question num_cookies = ['total_flour', 'flour_per_cookie']]]",
+    "new_symbolic_struct": "[[var n = (3 + 1/2)/(1/4)]]\n[[question result = ['n']]]",
     "answer": "14",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -197,7 +197,7 @@
     "id": "5.NF.B.6-303-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NF.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -205,38 +205,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_flour = 3 + 1/4]]\n[[var flour_per_cookie = 1/4]]\n[[var num_cookies = total_flour / flour_per_cookie]]\n[[question num_cookies = ['total_flour', 'flour_per_cookie']]]",
+    "symbolic_struct_source": "[[var n = (3 + 1/2)/(1/4)]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_flour",
-          "expression": "3 + 1/4"
-        },
-        {
-          "name": "flour_per_cookie",
-          "expression": "1/4"
-        },
-        {
-          "name": "num_cookies",
-          "expression": "total_flour / flour_per_cookie"
+          "name": "n",
+          "expression": "(3 + 1/2)/(1/4)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "num_cookies",
+        "target": "result",
         "depends_on": [
-          "total_flour",
-          "flour_per_cookie"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_flour\", \"expression\": \"3 + 1/4\"}, {\"name\": \"flour_per_cookie\", \"expression\": \"1/4\"}, {\"name\": \"num_cookies\", \"expression\": \"total_flour / flour_per_cookie\"}], \"equations\": [], \"question\": {\"target\": \"num_cookies\", \"depends_on\": [\"total_flour\", \"flour_per_cookie\"]}}",
-    "computed_answer_sympy": "{'total_flour': 13/4, 'flour_per_cookie': 1/4}",
-    "computed_answer": "{'total_flour': '13/4', 'flour_per_cookie': '1/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"(3 + 1/2)/(1/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "14",
+    "computed_answer": "14",
+    "computed_answer_fraction": "14",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

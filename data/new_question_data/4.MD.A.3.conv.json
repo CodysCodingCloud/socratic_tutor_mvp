@@ -1,7 +1,7 @@
 [
   {
     "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you put a fence along the entire outer edge of the garden, how many meters of fencing do you need to buy?",
-    "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"l\", \"value\": \"8\" }, { \"name\": \"w\", \"value\": \"5\" }, { \"name\": \"P\", \"expr\": \"2 * l + 2 * w\" } ], \"question_target\": \"P\" }",
+    "new_symbolic_struct": "[[var p = 2*(8+5)]]\n[[question result = ['p']]]",
     "answer": "26",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,7 +14,7 @@
     "standard": "4.MD.A.3",
     "tag": "socratic original problem",
     "id": "4.MD.A.3-300-0",
-    "review_note": "mixed seedlings and fencing",
+    "review_note": "mixed seedlings and fencing; struct written for unchecked problem",
     "standard_full": "4.MD.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,15 +22,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [ { \"name\": \"l\", \"value\": \"8\" }, { \"name\": \"w\", \"value\": \"5\" }, { \"name\": \"P\", \"expr\": \"2 * l + 2 * w\" } ], \"question_target\": \"P\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [ { \"name\": \"l\", \"value\": \"8\" }, { \"name\": \"w\", \"value\": \"5\" }, { \"name\": \"P\", \"expr\": \"2 * l + 2 * w\" } ], \"question_target\": \"P\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 2*(8+5)]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "2*(8+5)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"2*(8+5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "26",
+    "computed_answer": "26",
+    "computed_answer_fraction": "26",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

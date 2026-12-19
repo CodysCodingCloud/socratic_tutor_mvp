@@ -219,7 +219,7 @@
   },
   {
     "statement": "Compare the size of the product 3 × 1/4 to the size of the factor 1/4. Since you are multiplying by 3, which is greater than 1, the product must be larger than the original fraction. What is the value of the product?",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"factor\",\n      \"value\": \"1/4\"\n    },\n    {\n      \"name\": \"multiplier\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"product\",\n      \"value\": \"3 * (1/4)\"\n    }\n  ],\n  \"question\": [\n    \"product\"\n  ]\n}",
+    "new_symbolic_struct": "[[var p = 3*(1/4)]]\n[[question result = ['p']]]",
     "answer": "3/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -235,7 +235,7 @@
     "id": "5.NF.B.5-305-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "LaTeX code",
+    "review_note": "LaTeX code; struct written for unchecked problem",
     "standard_full": "5.NF.B.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -243,15 +243,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\n      \"name\": \"factor\",\n      \"value\": \"1/4\"\n    },\n    {\n      \"name\": \"multiplier\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"product\",\n      \"value\": \"3 * (1/4)\"\n    }\n  ],\n  \"question\": [\n    \"product\"\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\\n      \"name\": \"factor\",\\n      \"value\": \"1/4\"\\n    },\\n    {\\n      \"name\": \"multiplier\",\\n      \"value\": \"3\"\\n    },\\n    {\\n      \"name\": \"product\",\\n      \"value\": \"3 * (1/4)\"\\n    }\\n  ],\\n  \"question\": [\\n    \"product\"\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 3*(1/4)]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "3*(1/4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"3*(1/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

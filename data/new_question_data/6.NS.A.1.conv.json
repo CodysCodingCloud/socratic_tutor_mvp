@@ -494,9 +494,9 @@
   },
   {
     "statement": "A recipe calls for 1/2 cup of sugar to make 3 batches of cookies. How many cups of sugar are needed to make exactly 1 batch? Write your answer as a fraction or decimal.",
-    "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"total_batches_needed\"], \"question_target\": \"cups_for_one_batch\" }",
+    "new_symbolic_struct": "[[var s = (1/2)/3]]\n[[question result = ['s']]]",
     "answer": "1/6",
-    "answer_type": "decimal",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
       "decimal"
@@ -517,20 +517,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"cups_per_batch\", \"total_batches_needed\"], \"question_target\": \"cups_for_one_batch\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"cups_per_batch\", \"total_batches_needed\"], \"question_target\": \"cups_for_one_batch\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var s = (1/2)/3]]\n[[question result = ['s']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s",
+          "expression": "(1/2)/3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "s"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"(1/2)/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "1/6",
+    "computed_answer": "1/6",
+    "computed_answer_fraction": "1/6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "answer was a long decimal"
+    "review_note": "answer was a long decimal; struct written for unchecked problem"
   },
   {
     "statement": "A recipe requires 1/2 cup of sugar to make one batch of cookies. How many batches can you make with 3 1/4 cups of sugar? Write your answer as a fraction or a mixed number.",

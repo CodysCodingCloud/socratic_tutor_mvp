@@ -487,7 +487,7 @@
   },
   {
     "statement": "The table below shows the ages (in years) of the students in Mr. Henderson's class: 9, 10, 10, 11, 11, 12, 12, 13.\n\nCalculate the range of this data set. Round your answer to the nearest tenth if necessary.",
-    "new_symbolic_struct": "[[var ages = [9, 10, 10, 11, 11, 12, 12, 13]]]",
+    "new_symbolic_struct": "[[var r = 13 - 9]]\n[[question result = ['r']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -507,23 +507,37 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ages = [9, 10, 10, 11, 11, 12, 12, 13]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = 13 - 9]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "13 - 9"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"13 - 9\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "The number of minutes five students spent reading this week are listed below: 20, 45, 30, 15, and 60.\nCalculate the mean (average) and the range of this data set. Then explain how these two numbers together describe the center and the spread of the data.",

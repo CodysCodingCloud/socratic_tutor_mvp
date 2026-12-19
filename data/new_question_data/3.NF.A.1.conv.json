@@ -185,7 +185,7 @@
   },
   {
     "statement": "Mia has a pizza cut into 8 equal slices. She eats 3 slices. Which fraction represents the amount of pizza Mia ate? Explain your answer using the concepts of partitioning a whole and parts.",
-    "new_symbolic_struct": "[[var total_parts = 8]]",
+    "new_symbolic_struct": "[[var f = 3/8]]\n[[question result = ['f']]]",
     "answer": "3/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -200,23 +200,37 @@
     "standard": "3.NF.A.1",
     "tag": "socratic original problem",
     "id": "3.NF.A.1-303-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.NF.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_parts = 8]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 3/8]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "3/8"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"3/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "3/8",
+    "computed_answer": "3/8",
+    "computed_answer_fraction": "3/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -411,7 +425,7 @@
   },
   {
     "statement": "A circle is divided into 4 equal parts. Each part represents a fraction with a denominator of 4. If you take 3 of these parts, what fraction do you have?",
-    "new_symbolic_struct": "[[var total_parts = 4]]\n[[var taken_parts = 3]]\n[[var fraction_numerator = taken_parts]]\n[[var fraction_denominator = total_parts]]\n[[var result = \"\\frac{",
+    "new_symbolic_struct": "[[var f = 3*(1/4)]]\n[[question result = ['f']]]",
     "answer": "3/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -426,7 +440,7 @@
     "standard": "3.NF.A.1",
     "tag": "socratic original problem",
     "id": "3.NF.A.1-307-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.NF.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -434,15 +448,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_parts = 4]]\n[[var taken_parts = 3]]\n[[var fraction_numerator = taken_parts]]\n[[var fraction_denominator = total_parts]]\n[[var result = \"\\frac{",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '\\n[[var result = \"\\\\frac{'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 3*(1/4)]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "3*(1/4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"3*(1/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

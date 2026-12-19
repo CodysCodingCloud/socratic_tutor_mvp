@@ -412,7 +412,7 @@
   },
   {
     "statement": "Count the apples in the basket. There are 3 red apples, 2 green apples, and 4 yellow apples. Write the numeral that represents the total number of apples.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var n = 3 + 2 + 4]]\n[[question result = ['n']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -434,24 +434,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 3 + 2 + 4]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "3 + 2 + 4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"3 + 2 + 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Count the group of apples shown below: one red apple, two green apples, and three yellow apples. How many apples are there in total? Write the number representing the total count.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var n = 1 + 2 + 3]]\n[[question result = ['n']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -473,20 +487,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 1 + 2 + 3]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "1 + 2 + 3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"1 + 2 + 3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "There are 5 blocks in a box. Count the blocks and write the numeral that shows how many blocks there are.",
@@ -529,7 +557,7 @@
   },
   {
     "statement": "Count the apples shown in the basket: one apple is red and two apples are green. Write the total number of apples as a numeral from 0 to 20.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"red_apples\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"green_apples\",\n      \"expression\": \"2\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"total_apples\",\n    \"dependencies\": [\"red_apples\", \"green_apples\"]\n  }\n}",
+    "new_symbolic_struct": "[[var n = 1 + 2]]\n[[question result = ['n']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -551,19 +579,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"red_apples\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"green_apples\",\n      \"expression\": \"2\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"total_apples\",\n    \"dependencies\": [\"red_apples\", \"green_apples\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"red_apples\",\\n      \"expression\": \"1\"\\n    },\\n    {\\n      \"name\": \"green_apples\",\\n      \"expression\": \"2\"\\n    }\\n  ],\\n  \"question\": {\\n    \"target\": \"total_apples\",\\n    \"dependencies\": [\"red_apples\", \"green_apples\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 1 + 2]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "1 + 2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"1 + 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

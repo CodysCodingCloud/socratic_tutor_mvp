@@ -2,7 +2,7 @@
   [
     {
       "statement": "Compare the decimal 0.45 to the decimal 0.38. Explain which number is greater by reasoning about the size of the digits in each place value.",
-      "new_symbolic_struct": "[[var d1 = 0.45]]\n[[var d2 = 0.38]]\n[[question comparison = ['d1', 'd2']]]",
+      "new_symbolic_struct": "[[var d = Max(0.45, 0.38)]]\n[[question result = ['d']]]",
       "answer": "0.45",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -15,13 +15,14 @@
       "standard_num": "7",
       "standard": "4.NF.C.7",
       "tag": "socratic original problem",
-      "id": "4.NF.C.7-300-0"
+      "id": "4.NF.C.7-300-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Compare the decimal numbers 0.7 and 0.69 by reasoning about their size. Determine which number is greater.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"0.45\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"0.38\"\n    },\n    {\n      \"name\": \"result\",\n      \"expression\": \"a > b ? a : b\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"result\",\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
+      "new_symbolic_struct": "[[var d = Max(0.7, 0.69)]]\n[[question result = ['d']]]",
       "answer": "0.7",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -34,7 +35,7 @@
       "standard": "4.NF.C.7",
       "tag": "socratic original problem",
       "id": "4.NF.C.7-301-0",
-      "review_note": "duplicate of 4.NF.C.7-300"
+      "review_note": "duplicate of 4.NF.C.7-300; struct written for unchecked problem"
     }
   ],
   [
@@ -99,14 +100,11 @@
   [
     {
       "statement": "Compare the decimal numbers 0.56 and 0.29. Which number is greater?",
-      "new_symbolic_struct": "[[var a = 0.56]]\n[[var b = 0.29]]\n[[question target = 'a > b']] answer = ['true'] accepted_answer_types = ['true', 'greater', '0.56 is greater than 0.29']]",
+      "new_symbolic_struct": "[[var d = Max(0.56, 0.29)]]\n[[question result = ['d']]]",
       "answer": "0.56",
-      "answer_type": "boolean",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "true",
-        "greater",
-        "0.56 > 0.29",
-        "boolean"
+        "decimal"
       ],
       "grade": "4",
       "domain": "NF",
@@ -115,18 +113,17 @@
       "standard": "4.NF.C.7",
       "tag": "socratic original problem",
       "id": "4.NF.C.7-305-0",
-      "review_note": "answer was true"
+      "review_note": "answer was true; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Compare the decimals 0.34 and 0.29 to determine which one is greater by reasoning about their size.",
-      "new_symbolic_struct": "[[var a = 0.34]]\n[[var b = 0.29]]\n[[question result_a_greater_b = ['a', 'b']]]",
+      "new_symbolic_struct": "[[var d = Max(0.34, 0.29)]]\n[[question result = ['d']]]",
       "answer": "0.34",
-      "answer_type": "number",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "string",
-        "number"
+        "decimal"
       ],
       "grade": "4",
       "domain": "NF",
@@ -134,18 +131,18 @@
       "standard_num": "7",
       "standard": "4.NF.C.7",
       "tag": "socratic original problem",
-      "id": "4.NF.C.7-306-0"
+      "id": "4.NF.C.7-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Compare the lengths of two ribbon strips. The first strip is 0.4 meters long, and the second strip is 0.6 meters long. Which decimal represents the longer ribbon? Explain your reasoning by comparing the tenths place.",
-      "new_symbolic_struct": "[]",
+      "new_symbolic_struct": "[[var d = Max(0.4, 0.6)]]\n[[question result = ['d']]]",
       "answer": "0.6",
-      "answer_type": "string",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "string",
-        "number"
+        "decimal"
       ],
       "grade": "4",
       "domain": "NF",
@@ -153,7 +150,8 @@
       "standard_num": "7",
       "standard": "4.NF.C.7",
       "tag": "socratic original problem",
-      "id": "4.NF.C.7-307-0"
+      "id": "4.NF.C.7-307-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

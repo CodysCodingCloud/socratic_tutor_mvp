@@ -39,7 +39,7 @@
   },
   {
     "statement": "Compare the size of two fractions: 2/5 and 3/5. Since they have the same denominator, compare their numerators to determine which fraction is larger.",
-    "new_symbolic_struct": "[[var num1 = 2]][[var den = 5]][[var num2 = 3]][[question result = ['num1', 'num2']]]",
+    "new_symbolic_struct": "[[var f = Max(2/5, 3/5)]]\n[[question result = ['f']]]",
     "answer": "3/5",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -60,43 +60,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num1 = 2]][[var den = 5]][[var num2 = 3]][[question result = ['num1', 'num2']]]",
+    "symbolic_struct_source": "[[var f = Max(2/5, 3/5)]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "num1",
-          "expression": "2"
-        },
-        {
-          "name": "den",
-          "expression": "5"
-        },
-        {
-          "name": "num2",
-          "expression": "3"
+          "name": "f",
+          "expression": "Max(2/5, 3/5)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "num1",
-          "num2"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"2\"}, {\"name\": \"den\", \"expression\": \"5\"}, {\"name\": \"num2\", \"expression\": \"3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num1\", \"num2\"]}}",
-    "computed_answer_sympy": "{'num1': 2, 'num2': 3}",
-    "computed_answer": "{'num1': '2', 'num2': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"Max(2/5, 3/5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "3/5",
+    "computed_answer": "3/5",
+    "computed_answer_fraction": "3/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Liam has two pizzas. The first pizza is cut into 4 equal slices, and he eats 1 slice. The second pizza is cut into 8 equal slices, and he eats 2 slices. Did Liam eat the same amount of pizza from both pizzas? Explain your reasoning by comparing the fractions.",
@@ -138,12 +129,11 @@
   },
   {
     "statement": "Compare the fractions 1/2 and 1/3 by finding a common denominator. Which fraction is larger?",
-    "new_symbolic_struct": "[[var num1 = 1]]\n[[var den1 = 2]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var lcm = 6]]\n[[var frac1_eq_num = num1 * (lcm / den1)]]\n[[var frac1_eq_den = lcm]]\n[[var frac2_eq_num = num2 * (lcm / den2)]]\n[[var frac2_eq_den = lcm]]\n[[question target = \"frac1_eq_num > frac2_eq_num\"]]",
+    "new_symbolic_struct": "[[var f = Max(1/2, 1/3)]]\n[[question result = ['f']]]",
     "answer": "1/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
-      "true",
-      "boolean"
+      "fraction"
     ],
     "grade": "3",
     "domain": "NF",
@@ -156,23 +146,37 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num1 = 1]]\n[[var den1 = 2]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var lcm = 6]]\n[[var frac1_eq_num = num1 * (lcm / den1)]]\n[[var frac1_eq_den = lcm]]\n[[var frac2_eq_num = num2 * (lcm / den2)]]\n[[var frac2_eq_den = lcm]]\n[[question target = \"frac1_eq_num > frac2_eq_num\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = \"frac1_eq_num > frac2_eq_num\"",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = Max(1/2, 1/3)]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "Max(1/2, 1/3)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"Max(1/2, 1/3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "1/2",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "answer was true"
+    "review_note": "answer was true; struct written for unchecked problem"
   },
   {
     "statement": "Compare the fractions 2/3 and 1/2 by finding a common denominator. Which fraction is larger?",
@@ -303,11 +307,11 @@
   },
   {
     "statement": "Compare the fractions two-thirds and three-fourths by finding a common denominator. Which fraction is larger, 2/3 or 3/4?",
-    "new_symbolic_struct": "[[var num1 = 2]]\n[[var den1 = 3]]\n[[var num2 = 3]]\n[[var den2 = 4]]\n[[var lcm_val = 12]]\n[[var frac1_num = (num1 * (lcm_val / den1))]]\n[[var frac2_num = (num2 * (lcm_val / den2))]]\n[[question comparison_result = ['frac1_num', 'frac2_num']]]",
+    "new_symbolic_struct": "[[var f = Max(2/3, 3/4)]]\n[[question result = ['f']]]",
     "answer": "3/4",
-    "answer_type": "string",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "string"
+      "fraction"
     ],
     "grade": "3",
     "domain": "NF",
@@ -323,59 +327,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num1 = 2]]\n[[var den1 = 3]]\n[[var num2 = 3]]\n[[var den2 = 4]]\n[[var lcm_val = 12]]\n[[var frac1_num = (num1 * (lcm_val / den1))]]\n[[var frac2_num = (num2 * (lcm_val / den2))]]\n[[question comparison_result = ['frac1_num', 'frac2_num']]]",
+    "symbolic_struct_source": "[[var f = Max(2/3, 3/4)]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "num1",
-          "expression": "2"
-        },
-        {
-          "name": "den1",
-          "expression": "3"
-        },
-        {
-          "name": "num2",
-          "expression": "3"
-        },
-        {
-          "name": "den2",
-          "expression": "4"
-        },
-        {
-          "name": "lcm_val",
-          "expression": "12"
-        },
-        {
-          "name": "frac1_num",
-          "expression": "(num1 * (lcm_val / den1))"
-        },
-        {
-          "name": "frac2_num",
-          "expression": "(num2 * (lcm_val / den2))"
+          "name": "f",
+          "expression": "Max(2/3, 3/4)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "comparison_result",
+        "target": "result",
         "depends_on": [
-          "frac1_num",
-          "frac2_num"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num1\", \"expression\": \"2\"}, {\"name\": \"den1\", \"expression\": \"3\"}, {\"name\": \"num2\", \"expression\": \"3\"}, {\"name\": \"den2\", \"expression\": \"4\"}, {\"name\": \"lcm_val\", \"expression\": \"12\"}, {\"name\": \"frac1_num\", \"expression\": \"(num1 * (lcm_val / den1))\"}, {\"name\": \"frac2_num\", \"expression\": \"(num2 * (lcm_val / den2))\"}], \"equations\": [], \"question\": {\"target\": \"comparison_result\", \"depends_on\": [\"frac1_num\", \"frac2_num\"]}}",
-    "computed_answer_sympy": "{'frac1_num': 8, 'frac2_num': 9}",
-    "computed_answer": "{'frac1_num': '8', 'frac2_num': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"Max(2/3, 3/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Compare the fractions two-thirds and four-sixths. Determine if they are equivalent or if one is larger than the other.",

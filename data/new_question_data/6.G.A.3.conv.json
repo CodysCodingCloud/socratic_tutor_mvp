@@ -441,7 +441,7 @@
   },
   {
     "statement": "A rectangular garden has a top-left corner at coordinates (2, 5) and a bottom-right corner at coordinates (7, 3). If the sides of the rectangle are horizontal and vertical, what is the length of the side connecting the point (2, 5) to the point (2, 3)?",
-    "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 7]]\n[[var y2 = 3]]\n[[var same_x_point_1 = x1]]\n[[var same_x_point_2 = y2]]\n[[var side_length = same_x_point_1 - same_x_point_2]]\n[[question side_length = ['same_x_point_1', 'same_x_point_2']]]",
+    "new_symbolic_struct": "[[var l = 5 - 3]]\n[[question result = ['l']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -463,59 +463,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 7]]\n[[var y2 = 3]]\n[[var same_x_point_1 = x1]]\n[[var same_x_point_2 = y2]]\n[[var side_length = same_x_point_1 - same_x_point_2]]\n[[question side_length = ['same_x_point_1', 'same_x_point_2']]]",
+    "symbolic_struct_source": "[[var l = 5 - 3]]\n[[question result = ['l']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x1",
-          "expression": "2"
-        },
-        {
-          "name": "y1",
-          "expression": "5"
-        },
-        {
-          "name": "x2",
-          "expression": "7"
-        },
-        {
-          "name": "y2",
-          "expression": "3"
-        },
-        {
-          "name": "same_x_point_1",
-          "expression": "x1"
-        },
-        {
-          "name": "same_x_point_2",
-          "expression": "y2"
-        },
-        {
-          "name": "side_length",
-          "expression": "same_x_point_1 - same_x_point_2"
+          "name": "l",
+          "expression": "5 - 3"
         }
       ],
       "equations": [],
       "question": {
-        "target": "side_length",
+        "target": "result",
         "depends_on": [
-          "same_x_point_1",
-          "same_x_point_2"
+          "l"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"2\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"x2\", \"expression\": \"7\"}, {\"name\": \"y2\", \"expression\": \"3\"}, {\"name\": \"same_x_point_1\", \"expression\": \"x1\"}, {\"name\": \"same_x_point_2\", \"expression\": \"y2\"}, {\"name\": \"side_length\", \"expression\": \"same_x_point_1 - same_x_point_2\"}], \"equations\": [], \"question\": {\"target\": \"side_length\", \"depends_on\": [\"same_x_point_1\", \"same_x_point_2\"]}}",
-    "computed_answer_sympy": "{'same_x_point_1': 2, 'same_x_point_2': 3}",
-    "computed_answer": "{'same_x_point_1': '2', 'same_x_point_2': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"5 - 3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"l\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A rectangular garden plot has vertices at coordinates (2, 3), (8, 3), (8, 7), and (2, 7) on a coordinate plane where each unit represents one foot. If you walk along the side of the garden that connects the points (2, 3) and (8, 3), how many feet do you travel?",

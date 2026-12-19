@@ -58,7 +58,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 245 and 37 using the standard algorithm for multiplication. What is the result?",
@@ -118,7 +119,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school library ordered 12 boxes of books. Each box contains 35 books. How many books did the library order in total?",
@@ -179,7 +181,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 342 and 15 using the standard multiplication algorithm.",
@@ -241,7 +244,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 456 and 78 using the standard algorithm.",
@@ -302,7 +306,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school library ordered 45 boxes of books. Each box contains exactly 28 books. Using the standard algorithm, calculate the total number of books the library received.",
@@ -362,7 +367,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 435 and 26 using the standard multiplication algorithm.",
@@ -424,11 +430,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school library purchased 15 boxes of storybooks. Each box contains 24 books. How many total storybooks did the library purchase? Calculate the product using the standard algorithm.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value_expr\": \"15\"\n    },\n    {\n      \"name\": \"books_per_box\",\n      \"value_expr\": \"24\"\n    }\n  ],\n  \"question\": \"total_books = ['boxes', 'books_per_box']\"\n}",
+    "new_symbolic_struct": "[[var n = 15*24]]\n[[question result = ['n']]]",
     "answer": "360",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -450,19 +457,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value_expr\": \"15\"\n    },\n    {\n      \"name\": \"books_per_box\",\n      \"value_expr\": \"24\"\n    }\n  ],\n  \"question\": \"total_books = ['boxes', 'books_per_box']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"boxes\",\\n      \"value_expr\": \"15\"\\n    },\\n    {\\n      \"name\": \"books_per_box\",\\n      \"value_expr\": \"24\"\\n    }\\n  ],\\n  \"question\": \"total_books = [\\'boxes\\', \\'books_per_box\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 15*24]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "15*24"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"15*24\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "360",
+    "computed_answer": "360",
+    "computed_answer_fraction": "360",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Calculate the product of 423 and 56 using the standard algorithm.",
@@ -522,7 +544,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Use the standard algorithm to multiply 243 by 15. What is the product?",
@@ -583,7 +606,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 423 and 15 using the standard multiplication algorithm.",
@@ -643,6 +667,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

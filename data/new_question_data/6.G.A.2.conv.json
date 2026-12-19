@@ -253,7 +253,7 @@
   },
   {
     "statement": "A right rectangular prism-shaped fish tank has a length of 3/4 meter, a width of 2/5 meter, and a height of 1/2 meter. If the tank is filled with water up to its full height, what is the volume of the water in the tank? Use the formula V = l · w · h to find the answer.",
-    "new_symbolic_struct": "[[var l = \"3/4\"]]\n[[var w = \"2/5\"]]\n[[var h = \"1/2\"]]\n[[var V = \"l * w * h\"]]\n[[question V = ['l', 'w', 'h']]]",
+    "new_symbolic_struct": "[[var v = 3/4*2/5*1/2]]\n[[question result = ['v']]]",
     "answer": "3/20",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -274,51 +274,37 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = \"3/4\"]]\n[[var w = \"2/5\"]]\n[[var h = \"1/2\"]]\n[[var V = \"l * w * h\"]]\n[[question V = ['l', 'w', 'h']]]",
+    "symbolic_struct_source": "[[var v = 3/4*2/5*1/2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "l",
-          "expression": "\"3/4\""
-        },
-        {
-          "name": "w",
-          "expression": "\"2/5\""
-        },
-        {
-          "name": "h",
-          "expression": "\"1/2\""
-        },
-        {
-          "name": "V",
-          "expression": "\"l * w * h\""
+          "name": "v",
+          "expression": "3/4*2/5*1/2"
         }
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "l",
-          "w",
-          "h"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"\\\"3/4\\\"\"}, {\"name\": \"w\", \"expression\": \"\\\"2/5\\\"\"}, {\"name\": \"h\", \"expression\": \"\\\"1/2\\\"\"}, {\"name\": \"V\", \"expression\": \"\\\"l * w * h\\\"\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"l\", \"w\", \"h\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3/4*2/5*1/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "3/20",
+    "computed_answer": "3/20",
+    "computed_answer_fraction": "3/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A right rectangular prism has a length of 1/2 foot, a width of 3/4 foot, and a height of 2/3 foot. Find the volume of this prism in cubic feet by multiplying its edge lengths.",

@@ -446,7 +446,7 @@
   },
   {
     "statement": "A triangular garden plot has a base of 8 meters and a height of 5 meters. What is the area of this garden in square meters?",
-    "new_symbolic_struct": "{ \"var\": [{ \"name\": \"base\", \"expression\": \"8\" }, { \"name\": \"height\", \"expression\": \"5\" }], \"question\": { \"target\": [\"area\"], \"dependencies\": [\"base\", \"height\"] } }",
+    "new_symbolic_struct": "[[var a = 1/2*8*5]]\n[[question result = ['a']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -459,7 +459,7 @@
     "standard": "6.G.A.1",
     "tag": "socratic original problem",
     "id": "6.G.A.1-307-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "6.G.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -467,15 +467,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"var\": [{ \"name\": \"base\", \"expression\": \"8\" }, { \"name\": \"height\", \"expression\": \"5\" }], \"question\": { \"target\": [\"area\"], \"dependencies\": [\"base\", \"height\"] } }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"var\": [{ \"name\": \"base\", \"expression\": \"8\" }, { \"name\": \"height\", \"expression\": \"5\" }], \"question\": { \"target\": [\"area\"], \"dependencies\": [\"base\", \"height\"] } }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 1/2*8*5]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "1/2*8*5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"1/2*8*5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

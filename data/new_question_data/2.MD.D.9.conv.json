@@ -64,11 +64,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "Three students measured the lengths of their pencils to the nearest whole unit. The lengths were 3 inches, 4 inches, and 5 inches. Make a line plot to represent this data using a number line from 0 to 6. How many X marks should be placed above the number 4 on the number line?",
+    "statement": "Three students measured the lengths of their pencils to the nearest whole unit. The lengths were 3 inches, 4 inches, and 5 inches. Suppose you make a line plot of this data on a number line from 0 to 6. How many X marks should be placed above the number 4?",
     "new_symbolic_struct": "[[var length1 = 3]]\n[[var length2 = 4]]\n[[var length3 = 5]]\n[[var count_at_4 = 1]]\n[[question count_at_4 = ['length1', 'length2', 'length3']]]",
     "answer": "1",
     "answer_type": "integer",
@@ -130,6 +131,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked the student to draw",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -198,6 +200,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var leaf1 = 3]]\n[[var leaf2 = 3]]\n[[var leaf3 = 4]]\n[[var leaf4 = 4]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
     "repair_note": "answer variable set to 'total_length' (source format: directive)"
   },
@@ -263,6 +266,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var p1 = 3]][[var p2 = 5]][[var p3 = 4]][[var total = p1 + p2 + p3]][[question total = ['p1', 'p2', 'p3']]]",
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
@@ -327,6 +331,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var p1 = 5]]\n[[var p2 = 7]]\n[[var p3 = 6]]\n[[var total = p1 + p2 + p3]]\n[[question total = ['p1', 'p2', 'p3']]]",
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
@@ -411,6 +416,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var length1 = 2]]\n[[var count1 = 1]]\n[[var length2 = 3]]\n[[var count2 = 1]]\n[[var length3 = 4]]\n[[var count3 = 1]]\n[[var length4 = 5]]\n[[var count4 = 1]]\n[[var diff = count3 - count1]]\n[[question diff = ['count3', 'count1']]]",
     "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
@@ -484,12 +490,13 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var length1 = 4]]\n[[var length2 = 6]]\n[[var length3 = 7]]\n[[var longest = length3]]\n[[var shortest = length1]]\n[[var difference = longest - shortest]]",
     "repair_note": "answer variable set to 'difference' (source format: directive)"
   },
   {
     "statement": "Lina measured the lengths of three pencils in centimeters. She found that one pencil is 4 cm long, a second pencil is 6 cm long, and a third pencil is 5 cm long. What is the total length of these three pencils combined?",
-    "new_symbolic_struct": "var p1 = 4\nvar p2 = 6\nvar p3 = 5\nvar total = p1 + p2 + p3\nquestion total = ['p1', 'p2', 'p3']",
+    "new_symbolic_struct": "[[var t = 4+6+5]]\n[[question result = ['t']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -507,22 +514,37 @@
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "var p1 = 4\nvar p2 = 6\nvar p3 = 5\nvar total = p1 + p2 + p3\nquestion total = ['p1', 'p2', 'p3']",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: \"var p1 = 4\\nvar p2 = 6\\nvar p3 = 5\\nvar total = p1 + p2 + p3\\nquestion total = ['p1', 'p2', 'p3']\"",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var t = 4+6+5]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t",
+          "expression": "4+6+5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t\", \"expression\": \"4+6+5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "struct written for unchecked problem",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -591,6 +613,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var p1 = 3]][[var p2 = 4]][[var p3 = 3]][[var p4 = 5]][[var total = p1 + p2 + p3 + p4]][[question total = ['p1', 'p2', 'p3', 'p4']]]",
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
@@ -659,6 +682,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var leaf1 = 3]][[var leaf2 = 5]][[var leaf3 = 4]][[var leaf4 = 6]][[var total = leaf1 + leaf2 + leaf3 + leaf4]][[question total = ['leaf1', 'leaf2', 'leaf3', 'leaf4']]]",
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
@@ -697,6 +721,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

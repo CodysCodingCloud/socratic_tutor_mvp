@@ -119,11 +119,11 @@
   [
     {
       "statement": "A school collected data on the number of minutes each student spent studying last week. The data set is: {15, 20, 25, 25, 30, 35, 40, 45, 50, 55}. What is the median number of minutes studied?",
-      "new_symbolic_struct": "[[var data = [15, 20, 25, 25, 30, 35, 40, 45, 50, 55]]]",
+      "new_symbolic_struct": "[[var m = (30 + 35)/2]]\n[[question result = ['m']]]",
       "answer": "32.5",
-      "answer_type": "decimal_number",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "decimal_number"
+        "decimal"
       ],
       "grade": "6",
       "domain": "SP",
@@ -131,7 +131,8 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-306-0"
+      "id": "6.SP.A.2-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -197,9 +198,9 @@
   [
     {
       "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 30 minutes\nStudent B: 45 minutes\nStudent C: 45 minutes\nStudent D: 60 minutes\nStudent E: 75 minutes\n\nWhat is the mean (average) amount of time, in minutes, that the students spent reading?",
-      "new_symbolic_struct": "[[var times = [30, 45, 45, 60, 75]]]\n[[var sum_times = times.reduce((a, b) => a + b)]]\n[[var count_students = times.length]]\n[[var mean_time = sum_times / count_students]]\n[[question mean_time]]",
+      "new_symbolic_struct": "[[var m = (30 + 45 + 45 + 60 + 75)/5]]\n[[question result = ['m']]]",
       "answer": "51",
-      "answer_type": "number",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "number"
@@ -210,7 +211,8 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-310-0"
+      "id": "6.SP.A.2-310-0",
+      "review_note": "struct written for unchecked problem"
     }
   ]
 ]

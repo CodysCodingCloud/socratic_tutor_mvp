@@ -316,7 +316,7 @@
   },
   {
     "statement": "Consider a line that passes through the origin (0,0) and the point (4, 5). A student draws two similar right triangles on this line to verify the slope is constant. The first triangle has a horizontal leg of length 4 and a vertical leg of length 5. A second, larger similar triangle is formed by extending from the origin to x = 8 along the same line. If the vertical leg of this second triangle corresponds to y, what is the value of y? Then, using the pattern observed with these similar triangles, write the equation that relates y to x for any point on this specific line.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"x1\", \"value\": \"4\"},\n    {\"name\": \"y1\", \"value\": \"5\"},\n    {\"name\": \"x2\", \"value\": \"8\"},\n    {\"name\": \"slope\", \"value\": \"1.25\"},\n    {\"name\": \"y_target\", \"value\": \"10\"}\n  ],\n  \"question\": \"y_target = ['slope', 'x2']\"\n}",
+    "new_symbolic_struct": "[[var y = 5/4*8]]\n[[question result = ['y']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -337,22 +337,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"x1\", \"value\": \"4\"},\n    {\"name\": \"y1\", \"value\": \"5\"},\n    {\"name\": \"x2\", \"value\": \"8\"},\n    {\"name\": \"slope\", \"value\": \"1.25\"},\n    {\"name\": \"y_target\", \"value\": \"10\"}\n  ],\n  \"question\": \"y_target = ['slope', 'x2']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"x1\", \"value\": \"4\"},\\n    {\"name\": \"y1\", \"value\": \"5\"},\\n    {\"name\": \"x2\", \"value\": \"8\"},\\n    {\"name\": \"slope\", \"value\": \"1.25\"},\\n    {\"name\": \"y_target\", \"value\": \"10\"}\\n  ],\\n  \"question\": \"y_target = [\\'slope\\', \\'x2\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var y = 5/4*8]]\n[[question result = ['y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "y",
+          "expression": "5/4*8"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"y\", \"expression\": \"5/4*8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"y\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A line passes through the origin (0,0) and the point (4, -6). Using the concept of similar triangles formed by these points on the coordinate plane, determine the slope m of this line and write its equation in the form y = mx.",

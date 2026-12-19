@@ -177,11 +177,11 @@
   },
   {
     "statement": "A number line from 0 to 1 is divided into two equal parts. What fraction is at the tick mark between 0 and 1?",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var f = 1/2]]\n[[question result = ['f']]]",
     "answer": "1/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
-      "instruction"
+      "fraction"
     ],
     "grade": "3",
     "domain": "NF",
@@ -190,23 +190,37 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-303-0",
-    "review_note": "answer was a drawing",
+    "review_note": "answer was a drawing; struct written for unchecked problem",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 1/2]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "1/2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"1/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "1/2",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -449,7 +463,7 @@
   },
   {
     "statement": "On a number line from 0 to 1, each tick mark represents an interval of 1/4. Point A is at the second tick mark after 0 (representing 2/4) and point B is at the third tick mark after 0 (representing 3/4). What is the distance between point A and point B?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"point_A_value\",\n      \"expression\": \"1/2\"\n    },\n    {\n      \"name\": \"point_B_value\",\n      \"expression\": \"3/4\"\n    }\n  ],\n  \"question_target\": [\n    \"point_A_value\",\n    \"point_B_value\"\n  ]\n}",
+    "new_symbolic_struct": "[[var d = 3/4-2/4]]\n[[question result = ['d']]]",
     "answer": "1/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -463,7 +477,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-308-0",
-    "review_note": "the first tick mark cannot represent 1/2",
+    "review_note": "the first tick mark cannot represent 1/2; struct written for unchecked problem",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -471,15 +485,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"point_A_value\",\n      \"expression\": \"1/2\"\n    },\n    {\n      \"name\": \"point_B_value\",\n      \"expression\": \"3/4\"\n    }\n  ],\n  \"question_target\": [\n    \"point_A_value\",\n    \"point_B_value\"\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"point_A_value\",\\n      \"expression\": \"1/2\"\\n    },\\n    {\\n      \"name\": \"point_B_value\",\\n      \"expression\": \"3/4\"\\n    }\\n  ],\\n  \"question_target\": [\\n    \"point_A_value\",\\n    \"point_B_value\"\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var d = 3/4-2/4]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d",
+          "expression": "3/4-2/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"3/4-2/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -489,7 +517,7 @@
   },
   {
     "statement": "Divide the space between 0 and 1 on a number line into 4 equal parts so each part represents 1/4. Then, find the point that is 3 of those parts away from 0. What fraction is at that point?",
-    "new_symbolic_struct": "null",
+    "new_symbolic_struct": "[[var f = 3*(1/4)]]\n[[question result = ['f']]]",
     "answer": "3/4",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -503,7 +531,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-309-0",
-    "review_note": "answer was a drawing",
+    "review_note": "answer was a drawing; struct written for unchecked problem",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -511,15 +539,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "null",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: 'null'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 3*(1/4)]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "3*(1/4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"3*(1/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

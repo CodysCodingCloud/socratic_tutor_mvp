@@ -123,7 +123,7 @@
   },
   {
     "statement": "A baker has 54 cookies to pack into boxes. Each box holds exactly 6 cookies. How many boxes does the baker need to hold all the cookies?",
-    "new_symbolic_struct": "Let var total_cookies = 54; Let var cookies_per_box = 6; Let var num_boxes = total_cookies / cookies_per_box; Question asks for num_boxes.",
+    "new_symbolic_struct": "[[var n = 54/6]]\n[[question result = ['n']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -146,20 +146,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "Let var total_cookies = 54; Let var cookies_per_box = 6; Let var num_boxes = total_cookies / cookies_per_box; Question asks for num_boxes.",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: 'Let var total_cookies = 54; Let var cookies_per_box = 6; Let var num_boxes = total_cookies / cookies_per_box; Question asks for num_boxes.'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 54/6]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "54/6"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"54/6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "'empty boxes' was confusing"
+    "review_note": "'empty boxes' was confusing; struct written for unchecked problem"
   },
   {
     "statement": "Sara has 56 stickers. She wants to put them into equal groups of 7. How many groups can she make?",
@@ -598,7 +612,7 @@
   },
   {
     "statement": "Use multiplication to find the missing factor in the equation: 5 × ? = 40.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var n = 40/5]]\n[[question result = ['n']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -620,19 +634,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 40/5]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "40/5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"40/5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

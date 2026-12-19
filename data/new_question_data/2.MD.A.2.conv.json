@@ -63,7 +63,7 @@
   },
   {
     "statement": "A snake has a length of 12 inches. A worm has a length of 3 inches. How many times longer is the snake than the worm?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"snake_length\", \"value\": \"12\"},\n    {\"name\": \"worm_length\", \"value\": \"3\"}\n  ],\n  \"question_target\": \"times_longer\"\n}",
+    "new_symbolic_struct": "[[var r = 12/3]]\n[[question result = ['r']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -86,20 +86,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"snake_length\", \"value\": \"12\"},\n    {\"name\": \"worm_length\", \"value\": \"3\"}\n  ],\n  \"question_target\": \"times_longer\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"snake_length\", \"value\": \"12\"},\\n    {\"name\": \"worm_length\", \"value\": \"3\"}\\n  ],\\n  \"question_target\": \"times_longer\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = 12/3]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "12/3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"12/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah measures a pencil and finds it is 12 centimeters long. Then she measures the same pencil with an inch ruler and finds it is about 5 inches long. Why is the number of centimeters larger than the number of inches?",

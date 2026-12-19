@@ -304,7 +304,7 @@
   },
   {
     "statement": "Round the number 462 to the nearest hundred.",
-    "new_symbolic_struct": "[[var n = 462]][[question answer = 'n_rounded']]",
+    "new_symbolic_struct": "[[var r = floor(462/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "answer": "500",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -324,26 +324,40 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n = 462]][[question answer = 'n_rounded']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: answer = 'n_rounded'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = floor(462/100 + 1/2)*100]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "floor(462/100 + 1/2)*100"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(462/100 + 1/2)*100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "500",
+    "computed_answer": "500",
+    "computed_answer_fraction": "500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Round the number 437 to the nearest hundred.",
-    "new_symbolic_struct": "[[var original_number = 437]]\n[[var rounded_value = 400]]\n[[question target = 'rounded_value', dependencies = ['original_number']]]",
+    "new_symbolic_struct": "[[var r = floor(437/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "answer": "400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -363,45 +377,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_number = 437]]\n[[var rounded_value = 400]]\n[[question target = 'rounded_value', dependencies = ['original_number']]]",
+    "symbolic_struct_source": "[[var r = floor(437/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original_number",
-          "expression": "437"
-        },
-        {
-          "name": "rounded_value",
-          "expression": "400"
+          "name": "r",
+          "expression": "floor(437/100 + 1/2)*100"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'rounded_value', dependencies"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "original_number"
+          "r"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_number\", \"expression\": \"437\"}, {\"name\": \"rounded_value\", \"expression\": \"400\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'rounded_value', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"original_number\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(437/100 + 1/2)*100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "400",
+    "computed_answer": "400",
+    "computed_answer_fraction": "400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Round the number 436 to the nearest hundred.",
@@ -467,7 +472,7 @@
   },
   {
     "statement": "Round the whole number 856 to the nearest hundred.",
-    "new_symbolic_struct": "[[var number = 846]]",
+    "new_symbolic_struct": "[[var r = floor(856/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "answer": "900",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -487,26 +492,40 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var number = 846]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = floor(856/100 + 1/2)*100]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "floor(856/100 + 1/2)*100"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(856/100 + 1/2)*100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "900",
+    "computed_answer": "900",
+    "computed_answer_fraction": "900",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "wrong answer for 846; changed number to keep answer 900"
+    "review_note": "wrong answer for 846; changed number to keep answer 900; struct written for unchecked problem"
   },
   {
     "statement": "Round the number 347 to the nearest hundred.",
-    "new_symbolic_struct": "[[var num = 347]]\n[[var target = 100]]\n[[question result = ['num', 'target']]]",
+    "new_symbolic_struct": "[[var r = floor(347/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "answer": "300",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -526,45 +545,40 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 347]]\n[[var target = 100]]\n[[question result = ['num', 'target']]]",
+    "symbolic_struct_source": "[[var r = floor(347/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "num",
-          "expression": "347"
-        },
-        {
-          "name": "target",
-          "expression": "100"
+          "name": "r",
+          "expression": "floor(347/100 + 1/2)*100"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "num",
-          "target"
+          "r"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"347\"}, {\"name\": \"target\", \"expression\": \"100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num\", \"target\"]}}",
-    "computed_answer_sympy": "{'num': 347, 'target': 100}",
-    "computed_answer": "{'num': '347', 'target': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(347/100 + 1/2)*100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "300",
+    "computed_answer": "300",
+    "computed_answer_fraction": "300",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Round the number 428 to the nearest hundred.",
-    "new_symbolic_struct": "[[var target_number = 428]][[var rounded_value = 400]]",
+    "new_symbolic_struct": "[[var r = floor(428/100 + 1/2)*100]]\n[[question result = ['r']]]",
     "answer": "400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -584,21 +598,35 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target_number = 428]][[var rounded_value = 400]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var r = floor(428/100 + 1/2)*100]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "floor(428/100 + 1/2)*100"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"floor(428/100 + 1/2)*100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "400",
+    "computed_answer": "400",
+    "computed_answer_fraction": "400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

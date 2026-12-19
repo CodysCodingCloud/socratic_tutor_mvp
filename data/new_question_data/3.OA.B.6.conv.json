@@ -62,7 +62,7 @@
   },
   {
     "statement": "Mia knows that 4 × 5 = 20. Use this fact to solve for the missing number in the equation: ? ÷ 5 = 4.",
-    "new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 5]]\n[[var product = 20]]\n[[var dividend = product]]\n[[var divisor = factor2]]\n[[var quotient = factor1]]\n[[question target = ['dividend', 'divisor']]]",
+    "new_symbolic_struct": "[[var n = 4*5]]\n[[question result = ['n']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -78,7 +78,7 @@
     "id": "3.OA.B.6-301-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "LaTeX code in the statement",
+    "review_note": "LaTeX code in the statement; struct written for unchecked problem",
     "standard_full": "3.OA.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -86,50 +86,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var factor1 = 4]]\n[[var factor2 = 5]]\n[[var product = 20]]\n[[var dividend = product]]\n[[var divisor = factor2]]\n[[var quotient = factor1]]\n[[question target = ['dividend', 'divisor']]]",
+    "symbolic_struct_source": "[[var n = 4*5]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "factor1",
-          "expression": "4"
-        },
-        {
-          "name": "factor2",
-          "expression": "5"
-        },
-        {
-          "name": "product",
-          "expression": "20"
-        },
-        {
-          "name": "dividend",
-          "expression": "product"
-        },
-        {
-          "name": "divisor",
-          "expression": "factor2"
-        },
-        {
-          "name": "quotient",
-          "expression": "factor1"
+          "name": "n",
+          "expression": "4*5"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "dividend",
-          "divisor"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"factor1\", \"expression\": \"4\"}, {\"name\": \"factor2\", \"expression\": \"5\"}, {\"name\": \"product\", \"expression\": \"20\"}, {\"name\": \"dividend\", \"expression\": \"product\"}, {\"name\": \"divisor\", \"expression\": \"factor2\"}, {\"name\": \"quotient\", \"expression\": \"factor1\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"dividend\", \"divisor\"]}}",
-    "computed_answer_sympy": "{'dividend': 20, 'divisor': 5}",
-    "computed_answer": "{'dividend': '20', 'divisor': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"4*5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -203,7 +182,7 @@
   },
   {
     "statement": "You are buying packs of trading cards. Each pack costs $4. You want to buy a total of $28 worth of cards. How many packs can you buy? Write your answer as an equation using multiplication, like this: 4 x ? = 28.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"cost_per_pack\", \"value\": 4},\n    {\"name\": \"total_cost\", \"value\": 28}\n  ],\n  \"question_target\": {\n    \"variable\": \"num_packs\",\n    \"dependencies\": [\"cost_per_pack\", \"total_cost\"]\n  }\n}",
+    "new_symbolic_struct": "[[var n = 28/4]]\n[[question result = ['n']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -219,7 +198,7 @@
     "id": "3.OA.B.6-303-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.OA.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -227,15 +206,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"cost_per_pack\", \"value\": 4},\n    {\"name\": \"total_cost\", \"value\": 28}\n  ],\n  \"question_target\": {\n    \"variable\": \"num_packs\",\n    \"dependencies\": [\"cost_per_pack\", \"total_cost\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"cost_per_pack\", \"value\": 4},\\n    {\"name\": \"total_cost\", \"value\": 28}\\n  ],\\n  \"question_target\": {\\n    \"variable\": \"num_packs\",\\n    \"dependencies\": [\"cost_per_pack\", \"total_cost\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 28/4]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "28/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"28/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -305,7 +298,7 @@
   },
   {
     "statement": "Which multiplication fact shows that 24 is divisible by 8? In other words, what number multiplied by 8 equals 24?",
-    "new_symbolic_struct": "[[var divisor = 8]]\n[[var dividend = 24]]\n[[var factor = 3]]\n[[question target = 'factor', dependencies = ['divisor', 'dividend']]]",
+    "new_symbolic_struct": "[[var n = 24/8]]\n[[question result = ['n']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -321,7 +314,7 @@
     "id": "3.OA.B.6-305-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.OA.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -329,43 +322,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var divisor = 8]]\n[[var dividend = 24]]\n[[var factor = 3]]\n[[question target = 'factor', dependencies = ['divisor', 'dividend']]]",
+    "symbolic_struct_source": "[[var n = 24/8]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "divisor",
-          "expression": "8"
-        },
-        {
-          "name": "dividend",
-          "expression": "24"
-        },
-        {
-          "name": "factor",
-          "expression": "3"
+          "name": "n",
+          "expression": "24/8"
         }
       ],
-      "equations": [
-        {
-          "lhs": "target",
-          "rhs": "'factor', dependencies"
-        }
-      ],
+      "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "divisor",
-          "dividend"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"divisor\", \"expression\": \"8\"}, {\"name\": \"dividend\", \"expression\": \"24\"}, {\"name\": \"factor\", \"expression\": \"3\"}], \"equations\": [{\"lhs\": \"target\", \"rhs\": \"'factor', dependencies\"}], \"question\": {\"target\": \"target\", \"depends_on\": [\"divisor\", \"dividend\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Equation question has no unknown symbols",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"24/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -373,7 +352,7 @@
   },
   {
     "statement": "Find the number that makes this equation true: 8 × ? = 56.",
-    "new_symbolic_struct": "[[var dividend = 56]]\n[[var divisor = 8]]\n[[var unknown = 7]]\n[[question unknown = ['dividend', 'divisor']]]",
+    "new_symbolic_struct": "[[var n = 56/8]]\n[[question result = ['n']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -388,7 +367,7 @@
     "id": "3.OA.B.6-306-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.OA.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -396,38 +375,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var dividend = 56]]\n[[var divisor = 8]]\n[[var unknown = 7]]\n[[question unknown = ['dividend', 'divisor']]]",
+    "symbolic_struct_source": "[[var n = 56/8]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "dividend",
-          "expression": "56"
-        },
-        {
-          "name": "divisor",
-          "expression": "8"
-        },
-        {
-          "name": "unknown",
-          "expression": "7"
+          "name": "n",
+          "expression": "56/8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "unknown",
+        "target": "result",
         "depends_on": [
-          "dividend",
-          "divisor"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dividend\", \"expression\": \"56\"}, {\"name\": \"divisor\", \"expression\": \"8\"}, {\"name\": \"unknown\", \"expression\": \"7\"}], \"equations\": [], \"question\": {\"target\": \"unknown\", \"depends_on\": [\"dividend\", \"divisor\"]}}",
-    "computed_answer_sympy": "{'dividend': 56, 'divisor': 8}",
-    "computed_answer": "{'dividend': '56', 'divisor': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"56/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -619,7 +589,7 @@
   },
   {
     "statement": "Solve the equation: 8 x ? = 40. What number goes in the box?",
-    "new_symbolic_struct": "[[var dividend = 40]]\n[[var divisor = 8]]\n[[var product = 40]]\n[[question TARGET = ['product', 'divisor']]]",
+    "new_symbolic_struct": "[[var n = 40/8]]\n[[question result = ['n']]]",
     "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -637,46 +607,37 @@
     "id": "3.OA.B.6-310-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.OA.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var dividend = 40]]\n[[var divisor = 8]]\n[[var product = 40]]\n[[question TARGET = ['product', 'divisor']]]",
+    "symbolic_struct_source": "[[var n = 40/8]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "dividend",
-          "expression": "40"
-        },
-        {
-          "name": "divisor",
-          "expression": "8"
-        },
-        {
-          "name": "product",
-          "expression": "40"
+          "name": "n",
+          "expression": "40/8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "TARGET",
+        "target": "result",
         "depends_on": [
-          "product",
-          "divisor"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dividend\", \"expression\": \"40\"}, {\"name\": \"divisor\", \"expression\": \"8\"}, {\"name\": \"product\", \"expression\": \"40\"}], \"equations\": [], \"question\": {\"target\": \"TARGET\", \"depends_on\": [\"product\", \"divisor\"]}}",
-    "computed_answer_sympy": "{'product': 40, 'divisor': 8}",
-    "computed_answer": "{'product': '40', 'divisor': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"40/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

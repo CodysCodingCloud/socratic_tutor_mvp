@@ -535,7 +535,7 @@
   },
   {
     "statement": "Two classes measured the heights of their students in centimeters. Class A has a mean height of 150 cm and a mean absolute deviation (MAD) of 5 cm. Class B has a mean height of 162 cm and a MAD of 5 cm. Find the difference between the mean heights of the two classes, expressed as a multiple of their MAD. How many MADs is the difference equal to?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mean_A\", \"value\": 150},\n    {\"name\": \"std_dev\", \"value\": 5},\n    {\"name\": \"mean_B\", \"value\": 162},\n    {\"name\": \"diff\", \"expr\": \"mean_B - mean_A\"},\n    {\"name\": \"ratio\", \"expr\": \"diff / std_dev\"}\n  ],\n  \"question_target\": \"ratio\",\n  \"accepted_types\": [\"ratio\"]\n}",
+    "new_symbolic_struct": "[[var r = (162 - 150)/5]]\n[[question result = ['r']]]",
     "answer": "2.4",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -558,20 +558,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"mean_A\", \"value\": 150},\n    {\"name\": \"std_dev\", \"value\": 5},\n    {\"name\": \"mean_B\", \"value\": 162},\n    {\"name\": \"diff\", \"expr\": \"mean_B - mean_A\"},\n    {\"name\": \"ratio\", \"expr\": \"diff / std_dev\"}\n  ],\n  \"question_target\": \"ratio\",\n  \"accepted_types\": [\"ratio\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"mean_A\", \"value\": 150},\\n    {\"name\": \"std_dev\", \"value\": 5},\\n    {\"name\": \"mean_B\", \"value\": 162},\\n    {\"name\": \"diff\", \"expr\": \"mean_B - mean_A\"},\\n    {\"name\": \"ratio\", \"expr\": \"diff / std_dev\"}\\n  ],\\n  \"question_target\": \"ratio\",\\n  \"accepted_types\": [\"ratio\"]\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var r = (162 - 150)/5]]\n[[question result = ['r']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "r",
+          "expression": "(162 - 150)/5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "r"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"(162 - 150)/5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"r\"]}}",
+    "computed_answer_sympy": "12/5",
+    "computed_answer": "2.4",
+    "computed_answer_fraction": "12/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "standard deviation is not grade 7; use MAD"
+    "review_note": "standard deviation is not grade 7; use MAD; struct written for unchecked problem"
   },
   {
     "statement": "Two classes measured their test scores. Class A has a mean score of 85 with a mean absolute deviation (MAD) of 4. Class B has a mean score of 79 with a MAD of 4. How many MADs is the difference between the two means?",

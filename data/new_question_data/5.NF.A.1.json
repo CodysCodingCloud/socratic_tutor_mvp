@@ -22,13 +22,11 @@
   [
     {
       "statement": "Add the fractions 2/5 and 3/10 by finding equivalent fractions with like denominators. What is the sum of 2/5 and 3/10?",
-      "new_symbolic_struct": "[[var a = 2]]\n[[var b = 5]]\n[[var c = 3]]\n[[var d = 10]]\n[[var lcm = 10]]\n[[var num1 = (a * (lcm / b))]]\n[[var num2 = c]]\n[[var total_num = num1 + num2]]\n[[var total_den = lcm]]\n[[question total = ['total_num', 'total_den']]]",
+      "new_symbolic_struct": "[[var s = 2/5 + 3/10]]\n[[question result = ['s']]]",
       "answer": "7/10",
-      "answer_type": "proper_fraction",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "improper_fraction",
-        "mixed_number",
-        "proper_fraction"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -36,7 +34,8 @@
       "standard_num": "1",
       "standard": "5.NF.A.1",
       "tag": "socratic original problem",
-      "id": "5.NF.A.1-301-0"
+      "id": "5.NF.A.1-301-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -102,7 +101,7 @@
   [
     {
       "statement": "Add the fractions 2/3 and 5/6 by first finding equivalent fractions with a common denominator. What is the sum of 2/3 and 5/6 written as an improper fraction in simplest form?",
-      "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 6]]\n[[var e = 1]]\n[[var common_denom = (a * d) / gcd(a, d) : integer]]\n[[var term1_num = a * (common_denom / b)]]\n[[var term2_num = c * (common_denom / d)]]\n[[var sum_num = term1_num + term2_num]]\n[[var sum_denom = common_denom]]\n[[question sum_num / sum_denom = ['a', 'b', 'c', 'd']]]",
+      "new_symbolic_struct": "[[var s = 2/3 + 5/6]]\n[[question result = ['s']]]",
       "answer": "3/2",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -116,17 +115,18 @@
       "standard_num": "1",
       "standard": "5.NF.A.1",
       "tag": "socratic original problem",
-      "id": "5.NF.A.1-305-0"
+      "id": "5.NF.A.1-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Find the sum of 3/8 and 1/6 by rewriting each fraction with an equivalent denominator of 24, then simplify your answer to lowest terms.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 8]]\n[[var c = 1]]\n[[var d = 6]]\n[[var common_denominator = 24]]\n[[var num1 = (a * (common_denominator / b))]]\n[[var num2 = (c * (common_denominator / d))]]\n[[var sum_raw = (num1 + num2)]]\n[[var answer = (sum_raw / 3)]]",
+      "new_symbolic_struct": "[[var s = 3/8 + 1/6]]\n[[question result = ['s']]]",
       "answer": "13/24",
-      "answer_type": "string",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "string"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -134,13 +134,14 @@
       "standard_num": "1",
       "standard": "5.NF.A.1",
       "tag": "socratic original problem",
-      "id": "5.NF.A.1-306-0"
+      "id": "5.NF.A.1-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Add the fractions 3/8 and 5/6 by replacing them with equivalent fractions that have like denominators. What is the resulting sum written in simplest form?",
-      "new_symbolic_struct": "{\n  \"var1\": {\"NAME\": \"denom_a\", \"EXPRESSION\": \"8\"},\n  \"var2\": {\"NAME\": \"denom_b\", \"EXPRESSION\": \"6\"},\n  \"var3\": {\"NAME\": \"lcm\", \"EXPRESSION\": \"24\"},\n  \"var4\": {\"NAME\": \"equiv_a\", \"EXPRESSION\": \"9/24\"},\n  \"var5\": {\"NAME\": \"equiv_b\", \"EXPRESSION\": \"20/24\"},\n  \"var6\": {\"NAME\": \"sum_numerator\", \"EXPRESSION\": \"29\"},\n  \"var7\": {\"NAME\": \"sum_denominator\", \"EXPRESSION\": \"24\"},\n  \"question\": {\"TARGET\": [\"sum_fraction\"], \"DEPENDENCY\": [\"equiv_a\", \"equiv_b\"]}\n}",
+      "new_symbolic_struct": "[[var s = 3/8 + 5/6]]\n[[question result = ['s']]]",
       "answer": "29/24",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -153,7 +154,8 @@
       "standard_num": "1",
       "standard": "5.NF.A.1",
       "tag": "socratic original problem",
-      "id": "5.NF.A.1-307-0"
+      "id": "5.NF.A.1-307-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -180,7 +182,7 @@
   [
     {
       "statement": "Calculate the difference between the fraction representing three-fourths of a pizza and the fraction representing one-third of the same pizza. Express your final answer as an irreducible fraction with a positive denominator.",
-      "new_symbolic_struct": "[[var num1 = 3]]\n[[var den1 = 4]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var common_den = 12]]\n[[var equiv_num1 = 9]]\n[[var equiv_num2 = 4]]\n[[var result = 5]]\n[[question result = ['common_den', 'equiv_num1', 'equiv_num2']]]",
+      "new_symbolic_struct": "[[var d = 3/4 - 1/3]]\n[[question result = ['d']]]",
       "answer": "5/12",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -193,7 +195,8 @@
       "standard_num": "1",
       "standard": "5.NF.A.1",
       "tag": "socratic original problem",
-      "id": "5.NF.A.1-309-0"
+      "id": "5.NF.A.1-309-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

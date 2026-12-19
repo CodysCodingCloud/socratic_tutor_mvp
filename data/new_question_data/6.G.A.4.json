@@ -81,9 +81,9 @@
   [
     {
       "statement": "An open storage box (with no lid) is made from a net of five rectangles: two rectangles measuring 4 inches by 6 inches, two rectangles measuring 4 inches by 3 inches, and one rectangle measuring 6 inches by 3 inches. What is the total surface area of the open box in square inches?",
-      "new_symbolic_struct": "[[var l = 6]][[var w = 4]][[var h = 3]][[var rect1 = l * w]][[var rect2 = l * h]][[var rect3 = w * h]][[var total_area = (rect1 + rect1) + (rect2 + rect2) + rect3]]",
+      "new_symbolic_struct": "[[var a = 2*4*6 + 2*4*3 + 6*3]]\n[[question result = ['a']]]",
       "answer": "90",
-      "answer_type": "number",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "decimal",
@@ -96,7 +96,7 @@
       "standard": "6.G.A.4",
       "tag": "socratic original problem",
       "id": "6.G.A.4-304-0",
-      "review_note": "did not say the box has no lid"
+      "review_note": "did not say the box has no lid; struct written for unchecked problem"
     }
   ],
   [
@@ -143,8 +143,8 @@
   [
     {
       "statement": "A rectangular prism-shaped shipping box has a length of 10 inches, a width of 6 inches, and a height of 4 inches. If you were to unfold this box into a net made of rectangles, what is the total surface area of the box in square inches?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"l\",\n      \"expression\": \"10\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"h\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"SA\",\n      \"expression\": \"2 * (l * w + l * h + w * h)\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"SA\",\n    \"dependencies\": [\"l\", \"w\", \"h\"]\n  }\n}",
-      "answer": "184",
+      "new_symbolic_struct": "[[var a = 2*(10*6 + 10*4 + 6*4)]]\n[[question result = ['a']]]",
+      "answer": "248",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -155,7 +155,8 @@
       "standard_num": "4",
       "standard": "6.G.A.4",
       "tag": "socratic original problem",
-      "id": "6.G.A.4-307-0"
+      "id": "6.G.A.4-307-0",
+      "review_note": "wrong answer (2(60 + 40 + 24) = 248); struct written for unchecked problem"
     }
   ],
   [

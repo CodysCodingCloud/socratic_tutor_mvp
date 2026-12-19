@@ -58,7 +58,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular garden has a length of 6 meters and a width of 4 meters. If you cover the entire garden with square tiles that are exactly 1 meter by 1 meter, how many tiles will you need?",
@@ -119,7 +120,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular garden has a width of 4 meters. The length is equal to the width plus 3 meters. If you cover the entire garden with square tiles that are each 1 meter by 1 meter, how many tiles will you need to cover the whole area?",
@@ -180,7 +182,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle is drawn on a grid where each square represents one square centimeter. The rectangle covers exactly 12 unit squares. What is the area of the rectangle in square centimeters?",
@@ -242,7 +245,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle is made up of a grid of unit squares. The length of the rectangle is 4 unit squares wide and the width is 3 unit squares tall. What is the total area of the rectangle in square units? Count the number of unit squares to find the answer.",
@@ -303,7 +307,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle is drawn on a grid where each small square represents 1 square centimeter. The rectangle has a length of 6 unit squares and a width of 4 unit squares. Count the total number of unit squares inside the rectangle to find its area in square centimeters.",
@@ -363,7 +368,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle is made up of a grid where each small square represents 1 square centimeter. The rectangle has a length of 4 unit squares and a width of 3 unit squares. What is the total area of the rectangle in square centimeters?",
@@ -426,7 +432,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular garden has a length of 4 meters and a width of 3 meters. If you cover the entire garden with square tiles that are each 1 meter by 1 meter, how many tiles do you need to cover the whole area?",
@@ -487,11 +494,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle has a length of 4 units and a width of 3 units. If you count the unit squares inside this rectangle, how many square units is the area?",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"length\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"width\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"12\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"area\",\n      \"dependencies\": [\n        \"length\",\n        \"width\"\n      ]\n    }\n  ]\n}",
+    "new_symbolic_struct": "[[var a = 4*3]]\n[[question result = ['a']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -513,19 +521,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\n      \"name\": \"length\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"width\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"12\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"area\",\n      \"dependencies\": [\n        \"length\",\n        \"width\"\n      ]\n    }\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\\n      \"name\": \"length\",\\n      \"expression\": \"4\"\\n    },\\n    {\\n      \"name\": \"width\",\\n      \"expression\": \"3\"\\n    },\\n    {\\n      \"name\": \"area\",\\n      \"expression\": \"12\"\\n    }\\n  ],\\n  \"question\": [\\n    {\\n      \"target\": \"area\",\\n      \"dependencies\": [\\n        \"length\",\\n        \"width\"\\n      ]\\n    }\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 4*3]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "4*3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"4*3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the area of a rectangle that is 4 squares wide and 3 squares high. Count the total number of unit squares needed to cover the rectangle to find its area.",
@@ -586,7 +609,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle on a grid has a length of 4 units and a width of 3 units. If each square on the grid represents 1 square cm, what is the total area of the rectangle in square cm?",
@@ -647,6 +671,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

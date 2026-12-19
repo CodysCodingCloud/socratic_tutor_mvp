@@ -496,7 +496,7 @@
   },
   {
     "statement": "Sarah has 48 apples. She wants to put them into bags so that each bag has exactly 6 apples. If she puts an equal number of apples in every bag, how many bags will Sarah need? Show your work using division.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var b = 48/6]]\n[[question result = ['b']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -518,20 +518,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var b = 48/6]]\n[[question result = ['b']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "b",
+          "expression": "48/6"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "b"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"b\", \"expression\": \"48/6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"b\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah has 63 stickers to share equally among her 7 friends. She wants to put the same number of stickers in each friend's envelope so that all 63 stickers are used. How many stickers will be in each envelope?",

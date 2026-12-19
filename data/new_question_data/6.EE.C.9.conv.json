@@ -456,11 +456,11 @@
   },
   {
     "statement": "The cost c (in dollars) to rent a bike is given by the equation c = 5 + 2t, where t is the number of hours rented. If the total cost for renting the bike is 17 dollars, how many hours was the bike rented?",
-    "new_symbolic_struct": "[[var t_target = 6]]",
+    "new_symbolic_struct": "[[var t = (17 - 5)/2]]\n[[question result = ['t']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "6",
     "domain": "EE",
@@ -473,23 +473,37 @@
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var t_target = 6]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var t = (17 - 5)/2]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t",
+          "expression": "(17 - 5)/2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t\", \"expression\": \"(17 - 5)/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },

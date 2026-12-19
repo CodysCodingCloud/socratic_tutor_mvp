@@ -624,7 +624,7 @@
   },
   {
     "statement": "Sarah has 4,850 stickers in her collection. Her brother gives her 2,340 more stickers. How many stickers does Sarah have now? Solve using the standard algorithm for addition.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"sarah_initial\", \"value\": \"4850\"},\n    {\"name\": \"brother_gift\", \"value\": \"2340\"}\n  ],\n  \"question\": {\n    \"target\": \"total_stickers\",\n    \"dependencies\": [\"sarah_initial\", \"brother_gift\"]\n  }\n}",
+    "new_symbolic_struct": "[[var n = 4850+2340]]\n[[question result = ['n']]]",
     "answer": "7190",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -647,19 +647,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"sarah_initial\", \"value\": \"4850\"},\n    {\"name\": \"brother_gift\", \"value\": \"2340\"}\n  ],\n  \"question\": {\n    \"target\": \"total_stickers\",\n    \"dependencies\": [\"sarah_initial\", \"brother_gift\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"sarah_initial\", \"value\": \"4850\"},\\n    {\"name\": \"brother_gift\", \"value\": \"2340\"}\\n  ],\\n  \"question\": {\\n    \"target\": \"total_stickers\",\\n    \"dependencies\": [\"sarah_initial\", \"brother_gift\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 4850+2340]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "4850+2340"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"4850+2340\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "7190",
+    "computed_answer": "7190",
+    "computed_answer_fraction": "7190",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

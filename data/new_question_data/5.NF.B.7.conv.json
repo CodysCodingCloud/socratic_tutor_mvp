@@ -118,7 +118,7 @@
   },
   {
     "statement": "Sarah has 1/3 of a pizza left over. She wants to share this amount equally among her 4 friends. How much pizza will each friend receive?",
-    "new_symbolic_struct": "[[var whole = 4]]\n[[var unit_fraction = \"1/3\"]]\n[[var operation = \"divide\"]]\n[[question result = ['whole', 'unit_fraction']]]",
+    "new_symbolic_struct": "[[var e = (1/3)/4]]\n[[question result = ['e']]]",
     "answer": "1/12",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -143,43 +143,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole = 4]]\n[[var unit_fraction = \"1/3\"]]\n[[var operation = \"divide\"]]\n[[question result = ['whole', 'unit_fraction']]]",
+    "symbolic_struct_source": "[[var e = (1/3)/4]]\n[[question result = ['e']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "whole",
-          "expression": "4"
-        },
-        {
-          "name": "unit_fraction",
-          "expression": "\"1/3\""
-        },
-        {
-          "name": "operation",
-          "expression": "\"divide\""
+          "name": "e",
+          "expression": "(1/3)/4"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "whole",
-          "unit_fraction"
+          "e"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"4\"}, {\"name\": \"unit_fraction\", \"expression\": \"\\\"1/3\\\"\"}, {\"name\": \"operation\", \"expression\": \"\\\"divide\\\"\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"whole\", \"unit_fraction\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"e\", \"expression\": \"(1/3)/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"e\"]}}",
+    "computed_answer_sympy": "1/12",
+    "computed_answer": "1/12",
+    "computed_answer_fraction": "1/12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "You have 2 cups of sugar. Each batch of cookies needs 1/4 cup of sugar. How many batches can you make?",

@@ -120,7 +120,7 @@
   },
   {
     "statement": "Sarah has 24 stickers. She gives 7 stickers to her friend and then buys a pack of 15 more stickers. How many stickers does Sarah have now? Represent this problem using an equation with a letter, s, standing for the unknown quantity.",
-    "new_symbolic_struct": "[[var initial = 24]]\n[[var given_away = 7]]\n[[var bought = 15]]\n[[question s = ['initial', 'given_away', 'bought']]]",
+    "new_symbolic_struct": "[[var s = 24-7+15]]\n[[question result = ['s']]]",
     "answer": "32",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -142,44 +142,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial = 24]]\n[[var given_away = 7]]\n[[var bought = 15]]\n[[question s = ['initial', 'given_away', 'bought']]]",
+    "symbolic_struct_source": "[[var s = 24-7+15]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial",
-          "expression": "24"
-        },
-        {
-          "name": "given_away",
-          "expression": "7"
-        },
-        {
-          "name": "bought",
-          "expression": "15"
+          "name": "s",
+          "expression": "24-7+15"
         }
       ],
       "equations": [],
       "question": {
-        "target": "s",
+        "target": "result",
         "depends_on": [
-          "initial",
-          "given_away",
-          "bought"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"24\"}, {\"name\": \"given_away\", \"expression\": \"7\"}, {\"name\": \"bought\", \"expression\": \"15\"}], \"equations\": [], \"question\": {\"target\": \"s\", \"depends_on\": [\"initial\", \"given_away\", \"bought\"]}}",
-    "computed_answer_sympy": "{'initial': 24, 'given_away': 7, 'bought': 15}",
-    "computed_answer": "{'initial': '24', 'given_away': '7', 'bought': '15'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"24-7+15\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "32",
+    "computed_answer": "32",
+    "computed_answer_fraction": "32",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "LaTeX code in the statement"
+    "review_note": "LaTeX code in the statement; struct written for unchecked problem"
   },
   {
     "statement": "Sarah has 15 stickers. Her friend gives her a pack of 8 more stickers, and then she trades 4 of them to another student. How many stickers does Sarah have now? Represent this problem using an equation with a letter standing for the unknown quantity.",
@@ -640,7 +630,7 @@
   },
   {
     "statement": "Sarah has some stickers. Her friend gives her 15 more stickers, and then she trades away 8 of them. In the end, Sarah has 27 stickers. How many stickers did Sarah have at first? Let s represent the number of stickers Sarah had at first.",
-    "new_symbolic_struct": "\n[[var initial = s]]\n[[var gained = 15]]\n[[var lost = 8]]\n[[var final = 27]]\n[[var equation_expr = (s + gained) - lost]]\n[[var target_value = final]]\n[[question target_value = ['equation_expr', 's', 'gained', 'lost']]]",
+    "new_symbolic_struct": "[[var s = 27+8-15]]\n[[question result = ['s']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -662,56 +652,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "\n[[var initial = s]]\n[[var gained = 15]]\n[[var lost = 8]]\n[[var final = 27]]\n[[var equation_expr = (s + gained) - lost]]\n[[var target_value = final]]\n[[question target_value = ['equation_expr', 's', 'gained', 'lost']]]",
+    "symbolic_struct_source": "[[var s = 27+8-15]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial",
-          "expression": "s"
-        },
-        {
-          "name": "gained",
-          "expression": "15"
-        },
-        {
-          "name": "lost",
-          "expression": "8"
-        },
-        {
-          "name": "final",
-          "expression": "27"
-        },
-        {
-          "name": "equation_expr",
-          "expression": "(s + gained) - lost"
-        },
-        {
-          "name": "target_value",
-          "expression": "final"
+          "name": "s",
+          "expression": "27+8-15"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target_value",
+        "target": "result",
         "depends_on": [
-          "equation_expr",
-          "s",
-          "gained",
-          "lost"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial\", \"expression\": \"s\"}, {\"name\": \"gained\", \"expression\": \"15\"}, {\"name\": \"lost\", \"expression\": \"8\"}, {\"name\": \"final\", \"expression\": \"27\"}, {\"name\": \"equation_expr\", \"expression\": \"(s + gained) - lost\"}, {\"name\": \"target_value\", \"expression\": \"final\"}], \"equations\": [], \"question\": {\"target\": \"target_value\", \"depends_on\": [\"equation_expr\", \"s\", \"gained\", \"lost\"]}}",
-    "computed_answer_sympy": "{'equation_expr': initial + 7, 's': initial, 'gained': 15, 'lost': 8}",
-    "computed_answer": "{'equation_expr': 'initial + 7', 's': 'initial', 'gained': '15', 'lost': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"27+8-15\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 2,
-    "review_note": null
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   }
 ]

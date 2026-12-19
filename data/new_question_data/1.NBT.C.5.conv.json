@@ -243,7 +243,7 @@
   },
   {
     "statement": "Mia has the number 13. If she mentally finds 10 more than her number, what is the new number? Explain your reasoning by describing how the digits change.",
-    "new_symbolic_struct": "{\n    \"vars\": [\n        {\"name\": \"original_tens\", \"value\": \"2\"},\n        {\"name\": \"original_ones\", \"value\": \"3\"},\n        {\"name\": \"original_number\", \"expression\": \"original_tens * 10 + original_ones\"},\n        {\"name\": \"new_ones\", \"value\": \"original_ones\"},\n        {\"name\": \"new_tens\", \"value\": \"original_tens + 1\"},\n        {\"name\": \"new_number\", \"expression\": \"new_tens * 10 + new_ones\"}\n    ],\n    \"question\": \"new_number\"\n}",
+    "new_symbolic_struct": "[[var n = 13+10]]\n[[question result = ['n']]]",
     "answer": "23",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -265,20 +265,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n    \"vars\": [\n        {\"name\": \"original_tens\", \"value\": \"2\"},\n        {\"name\": \"original_ones\", \"value\": \"3\"},\n        {\"name\": \"original_number\", \"expression\": \"original_tens * 10 + original_ones\"},\n        {\"name\": \"new_ones\", \"value\": \"original_ones\"},\n        {\"name\": \"new_tens\", \"value\": \"original_tens + 1\"},\n        {\"name\": \"new_number\", \"expression\": \"new_tens * 10 + new_ones\"}\n    ],\n    \"question\": \"new_number\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n    \"vars\": [\\n        {\"name\": \"original_tens\", \"value\": \"2\"},\\n        {\"name\": \"original_ones\", \"value\": \"3\"},\\n        {\"name\": \"original_number\", \"expression\": \"original_tens * 10 + original_ones\"},\\n        {\"name\": \"new_ones\", \"value\": \"original_ones\"},\\n        {\"name\": \"new_tens\", \"value\": \"original_tens + 1\"},\\n        {\"name\": \"new_number\", \"expression\": \"new_tens * 10 + new_ones\"}\\n    ],\\n    \"question\": \"new_number\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 13+10]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "13+10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"13+10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "23",
+    "computed_answer": "23",
+    "computed_answer_fraction": "23",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "number not given"
+    "review_note": "number not given; struct written for unchecked problem"
   },
   {
     "statement": "Mia has 47 stickers. She gives 10 stickers to her friend. How many stickers will Mia have after giving them away? Explain how you found your answer without counting.",

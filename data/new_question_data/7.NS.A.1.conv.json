@@ -316,7 +316,7 @@
   },
   {
     "statement": "A spelunker starts at an elevation of 10 meters below sea level. She descends 4 meters, then ascends 6 meters, and finally descends another 3 meters. What is her final elevation relative to sea level? Represent this sequence of movements on a number line where sea level is 0, negative numbers represent below sea level, and positive numbers represent above sea level.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"start\",\n      \"value\": \"-10\"\n    },\n    {\n      \"name\": \"move1\",\n      \"value\": \"-4\"\n    },\n    {\n      \"name\": \"move2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"move3\",\n      \"value\": \"-3\"\n    }\n  ],\n  \"question\": \"final_elevation = ['start', 'move1', 'move2', 'move3']\"\n}",
+    "new_symbolic_struct": "[[var e = -10 - 4 + 6 - 3]]\n[[question result = ['e']]]",
     "answer": "-11",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -338,20 +338,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"start\",\n      \"value\": \"-10\"\n    },\n    {\n      \"name\": \"move1\",\n      \"value\": \"-4\"\n    },\n    {\n      \"name\": \"move2\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"move3\",\n      \"value\": \"-3\"\n    }\n  ],\n  \"question\": \"final_elevation = ['start', 'move1', 'move2', 'move3']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"start\",\\n      \"value\": \"-10\"\\n    },\\n    {\\n      \"name\": \"move1\",\\n      \"value\": \"-4\"\\n    },\\n    {\\n      \"name\": \"move2\",\\n      \"value\": \"6\"\\n    },\\n    {\\n      \"name\": \"move3\",\\n      \"value\": \"-3\"\\n    }\\n  ],\\n  \"question\": \"final_elevation = [\\'start\\', \\'move1\\', \\'move2\\', \\'move3\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var e = -10 - 4 + 6 - 3]]\n[[question result = ['e']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "e",
+          "expression": "-10 - 4 + 6 - 3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "e"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"e\", \"expression\": \"-10 - 4 + 6 - 3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"e\"]}}",
+    "computed_answer_sympy": "-11",
+    "computed_answer": "-11",
+    "computed_answer_fraction": "-11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A scuba diver starts at a depth of -12 meters below sea level. The diver then ascends 5 meters. What is the diver's new position? Calculate (-12) + 5.",

@@ -124,7 +124,7 @@
   },
   {
     "statement": "Which number makes 10 when added to 6? Record your answer with an equation.",
-    "new_symbolic_struct": "[[var target = 6]]\n[[var missing = 4]]\n[[question result = ['target', 'missing']]]",
+    "new_symbolic_struct": "[[var n = 10 - 6]]\n[[question result = ['n']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -147,43 +147,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target = 6]]\n[[var missing = 4]]\n[[question result = ['target', 'missing']]]",
+    "symbolic_struct_source": "[[var n = 10 - 6]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "target",
-          "expression": "6"
-        },
-        {
-          "name": "missing",
-          "expression": "4"
+          "name": "n",
+          "expression": "10 - 6"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "target",
-          "missing"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target\", \"expression\": \"6\"}, {\"name\": \"missing\", \"expression\": \"4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target\", \"missing\"]}}",
-    "computed_answer_sympy": "{'target': 6, 'missing': 4}",
-    "computed_answer": "{'target': '6', 'missing': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"10 - 6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the number that makes 10 when added to 6. Write an equation to show your answer.",
-    "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"a\", \"expression\": \"6\" } ], \"question_target\": \"b\", \"question_dependencies\": [ \"a\" ], \"equation_template\": \"{a} + {b} = 10\" }",
+    "new_symbolic_struct": "[[var n = 10 - 6]]\n[[question result = ['n']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -206,24 +201,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [ { \"name\": \"a\", \"expression\": \"6\" } ], \"question_target\": \"b\", \"question_dependencies\": [ \"a\" ], \"equation_template\": \"{a} + {b} = 10\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [ { \"name\": \"a\", \"expression\": \"6\" } ], \"question_target\": \"b\", \"question_dependencies\": [ \"a\" ], \"equation_template\": \"{a} + {b} = 10\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 10 - 6]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "10 - 6"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"10 - 6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the number that makes 10 when added to 3. Write your answer as an equation using the box shown: 3 + [ ] = 10.",
-    "new_symbolic_struct": "[[var target_sum = 10]][[var given_number = 3]][[var missing_addend = 7]][[question result = ['target_sum', 'given_number']]]",
+    "new_symbolic_struct": "[[var n = 10 - 3]]\n[[question result = ['n']]]",
     "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -246,43 +255,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target_sum = 10]][[var given_number = 3]][[var missing_addend = 7]][[question result = ['target_sum', 'given_number']]]",
+    "symbolic_struct_source": "[[var n = 10 - 3]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "target_sum",
-          "expression": "10"
-        },
-        {
-          "name": "given_number",
-          "expression": "3"
-        },
-        {
-          "name": "missing_addend",
-          "expression": "7"
+          "name": "n",
+          "expression": "10 - 3"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "target_sum",
-          "given_number"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target_sum\", \"expression\": \"10\"}, {\"name\": \"given_number\", \"expression\": \"3\"}, {\"name\": \"missing_addend\", \"expression\": \"7\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_sum\", \"given_number\"]}}",
-    "computed_answer_sympy": "{'target_sum': 10, 'given_number': 3}",
-    "computed_answer": "{'target_sum': '10', 'given_number': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"10 - 3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the number that makes 10 when added to 6. If you use a drawing, show how many more blocks you need to add to 6 blocks to make a total of 10 blocks.",
@@ -348,7 +348,7 @@
   },
   {
     "statement": "Find the number that makes 10 when added to 7. Record your answer with an equation.",
-    "new_symbolic_struct": "[[var target = 10]]\n[[var given = 7]]\n[[var unknown = 3]]\n[[question unknown = ['given', 'target']]]",
+    "new_symbolic_struct": "[[var n = 10 - 7]]\n[[question result = ['n']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -371,43 +371,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var target = 10]]\n[[var given = 7]]\n[[var unknown = 3]]\n[[question unknown = ['given', 'target']]]",
+    "symbolic_struct_source": "[[var n = 10 - 7]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "target",
-          "expression": "10"
-        },
-        {
-          "name": "given",
-          "expression": "7"
-        },
-        {
-          "name": "unknown",
-          "expression": "3"
+          "name": "n",
+          "expression": "10 - 7"
         }
       ],
       "equations": [],
       "question": {
-        "target": "unknown",
+        "target": "result",
         "depends_on": [
-          "given",
-          "target"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"target\", \"expression\": \"10\"}, {\"name\": \"given\", \"expression\": \"7\"}, {\"name\": \"unknown\", \"expression\": \"3\"}], \"equations\": [], \"question\": {\"target\": \"unknown\", \"depends_on\": [\"given\", \"target\"]}}",
-    "computed_answer_sympy": "{'given': 7, 'target': 10}",
-    "computed_answer": "{'given': '7', 'target': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"10 - 7\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the number that makes 10 when added to 6. Record your answer with an equation.",

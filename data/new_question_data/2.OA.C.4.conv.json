@@ -62,7 +62,7 @@
   },
   {
     "statement": "There are 4 rows of apples on a table. Each row has 3 apples. How many apples are there in total? Show your work by using addition.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"rows\",\n      \"value\": 4\n    },\n    {\n      \"name\": \"cols\",\n      \"value\": 3\n    }\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"rows\", \"cols\"]\n}",
+    "new_symbolic_struct": "[[var n = 3+3+3+3]]\n[[question result = ['n']]]",
     "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -85,24 +85,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"rows\",\n      \"value\": 4\n    },\n    {\n      \"name\": \"cols\",\n      \"value\": 3\n    }\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"rows\", \"cols\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"rows\",\\n      \"value\": 4\\n    },\\n    {\\n      \"name\": \"cols\",\\n      \"value\": 3\\n    }\\n  ],\\n  \"question_target\": \"total_apples\",\\n  \"dependencies\": [\"rows\", \"cols\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 3+3+3+3]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "3+3+3+3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"3+3+3+3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah arranges her toy blocks in a rectangular array with 4 rows and 3 columns. She then adds another row of 3 blocks to make it 5 rows. How many blocks does she have in total now?",
-    "new_symbolic_struct": "[[var rows_initial = 4]]\n[[var cols = 3]]\n[[var row_added = cols]]\n[[var rows_final = rows_initial + row_added]]\n[[question total = ['rows_final', 'cols']]]",
+    "new_symbolic_struct": "[[var n = 4*3+3]]\n[[question result = ['n']]]",
     "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -124,47 +138,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rows_initial = 4]]\n[[var cols = 3]]\n[[var row_added = cols]]\n[[var rows_final = rows_initial + row_added]]\n[[question total = ['rows_final', 'cols']]]",
+    "symbolic_struct_source": "[[var n = 4*3+3]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "rows_initial",
-          "expression": "4"
-        },
-        {
-          "name": "cols",
-          "expression": "3"
-        },
-        {
-          "name": "row_added",
-          "expression": "cols"
-        },
-        {
-          "name": "rows_final",
-          "expression": "rows_initial + row_added"
+          "name": "n",
+          "expression": "4*3+3"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "rows_final",
-          "cols"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rows_initial\", \"expression\": \"4\"}, {\"name\": \"cols\", \"expression\": \"3\"}, {\"name\": \"row_added\", \"expression\": \"cols\"}, {\"name\": \"rows_final\", \"expression\": \"rows_initial + row_added\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"rows_final\", \"cols\"]}}",
-    "computed_answer_sympy": "{'rows_final': 7, 'cols': 3}",
-    "computed_answer": "{'rows_final': '7', 'cols': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"4*3+3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "There are 3 rows of apples in a basket. Each row has 3 apples. How many apples are there in total?",

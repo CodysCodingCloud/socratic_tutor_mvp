@@ -308,7 +308,7 @@
   },
   {
     "statement": "Sarah has 48 stickers. She wants to share them equally among her friends so that each friend gets exactly 6 stickers. How many friends can receive stickers?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"total_stickers\", \"value\": 48},\n    {\"name\": \"stickers_per_friend\", \"value\": 6}\n  ],\n  \"question_target\": \"num_friends\",\n  \"dependencies\": [\"total_stickers\", \"stickers_per_friend\"]\n}",
+    "new_symbolic_struct": "[[var n = 48/6]]\n[[question result = ['n']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -330,20 +330,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"total_stickers\", \"value\": 48},\n    {\"name\": \"stickers_per_friend\", \"value\": 6}\n  ],\n  \"question_target\": \"num_friends\",\n  \"dependencies\": [\"total_stickers\", \"stickers_per_friend\"]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"total_stickers\", \"value\": 48},\\n    {\"name\": \"stickers_per_friend\", \"value\": 6}\\n  ],\\n  \"question_target\": \"num_friends\",\\n  \"dependencies\": [\"total_stickers\", \"stickers_per_friend\"]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 48/6]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "48/6"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"48/6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "There are 24 apples in a basket. If you want to put exactly 4 apples in each bag, how many bags do you need?",

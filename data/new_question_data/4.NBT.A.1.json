@@ -2,7 +2,7 @@
   [
     {
       "statement": "In the number 5,500, how many times greater is the value of the 5 in the thousands place than the value of the 5 in the hundreds place?",
-      "new_symbolic_struct": "[[var d1 = 5]]\n[[var d2 = 4]]\n[[var n1 = 5000]]\n[[var n2 = 400]]\n[[var answer = n1 / n2]]\n[[question answer = ['d1', 'd2']]]",
+      "new_symbolic_struct": "[[var r = 5000/500]]\n[[question result = ['r']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,7 @@
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
       "id": "4.NBT.A.1-300-0",
-      "review_note": "wrong answer (5,000 is 12.5 times 400)"
+      "review_note": "wrong answer (5,000 is 12.5 times 400); struct written for unchecked problem"
     }
   ],
   [
@@ -57,7 +57,7 @@
   [
     {
       "statement": "Consider the number 5,400. The digit 5 is in the thousands place. If you were to move this digit one place to the right (to the hundreds place), the new number would be 540.\n\nNotice that the value represented by the digit 5 in 5,400 is 10 times the value it represents in 540.\n\nNow, take the number 3,280. The digit 3 is in the thousands place.\nIf you move this digit one place to the right to the hundreds place, the new number becomes 328.\n\nCompare the value of the digit 3 in the number 3,280 to the value of the digit 3 in the number 328. How many times greater is the value of the 3 in 3,280 compared to the value of the 3 in 328?",
-      "new_symbolic_struct": "",
+      "new_symbolic_struct": "[[var r = 3000/300]]\n[[question result = ['r']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -70,7 +70,8 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-303-0"
+      "id": "4.NBT.A.1-303-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -135,12 +136,11 @@
   [
     {
       "statement": "In the number 550, the first 5 is in the hundreds place and the second 5 is in the tens place. The value of the first 5 is how many times the value of the second 5?",
-      "new_symbolic_struct": "[[var hundred_digit = 5]][[var tens_digit = 4]][[var hundreds_value = 500]][[var tens_value = 40]]",
+      "new_symbolic_struct": "[[var r = 500/50]]\n[[question result = ['r']]]",
       "answer": "10",
-      "answer_type": "choice",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "choice",
-        "4.NBT.A.1"
+        "integer"
       ],
       "grade": "4",
       "domain": "NBT",
@@ -149,7 +149,7 @@
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
       "id": "4.NBT.A.1-307-0",
-      "review_note": "wrong answer (500 is not 10 times 40)"
+      "review_note": "wrong answer (500 is not 10 times 40); struct written for unchecked problem"
     }
   ],
   [
@@ -174,7 +174,7 @@
   [
     {
       "statement": "In the number 345, the digit 3 is in the hundreds place. In the number 34, the digit 3 is in the tens place. How many times greater is the value of the 3 in 345 than the value of the 3 in 34?",
-      "new_symbolic_struct": "[[var digit1 = 3]]\n[[var place_value_1 = digit1 * 100]]\n[[var digit2 = 3]]\n[[var place_value_2 = digit2 * 0.1]]\n[[var ratio = place_value_1 / place_value_2]]\n[[question round(ratio) = ['digit1', 'place_value_1', 'digit2', 'place_value_2']]]",
+      "new_symbolic_struct": "[[var r = 300/30]]\n[[question result = ['r']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -188,13 +188,13 @@
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
       "id": "4.NBT.A.1-309-0",
-      "review_note": "wrong answer and wrong statement about the tenths digit"
+      "review_note": "wrong answer and wrong statement about the tenths digit; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "In the number 4,400, the value of the 4 in the thousands place is how many times the value of the 4 in the hundreds place?",
-      "new_symbolic_struct": "var thousands = 4; var hundreds = 5; var ratio = thousands / (hundreds / 10);",
+      "new_symbolic_struct": "[[var r = 4000/400]]\n[[question result = ['r']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -208,7 +208,7 @@
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
       "id": "4.NBT.A.1-310-0",
-      "review_note": "wrong answer (4,000 is 8 times 500)"
+      "review_note": "wrong answer (4,000 is 8 times 500); struct written for unchecked problem"
     }
   ]
 ]

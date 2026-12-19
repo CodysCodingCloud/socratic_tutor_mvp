@@ -1,7 +1,7 @@
 [
   {
     "statement": "A scientist is measuring the rate of seafloor spreading and records it as 0.00005 meters per year. Another geologist measures the thickness of a specific rock layer found in the ocean floor at 0.0003 meters. Express both measurements in scientific notation, then calculate the total amount of time (in years) required for one meter of new seafloor to form if the spreading continues at that rate.",
-    "new_symbolic_struct": "[[var rate_decimal = 0.00005]][[var layer_thickness = 0.0003]][[var rate_sci = rate_decimal * 10]][[var thickness_sci = layer_thickness * 10]][[var target_distance = 1.0]][[var time_needed = target_distance / (rate_decimal * 10)]]",
+    "new_symbolic_struct": "[[var t = 1/0.00005]]\n[[question result = ['t']]]",
     "answer": "20000",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-300-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,20 +23,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rate_decimal = 0.00005]][[var layer_thickness = 0.0003]][[var rate_sci = rate_decimal * 10]][[var thickness_sci = layer_thickness * 10]][[var target_distance = 1.0]][[var time_needed = target_distance / (rate_decimal * 10)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var t = 1/0.00005]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t",
+          "expression": "1/0.00005"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t\", \"expression\": \"1/0.00005\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "20000",
+    "computed_answer": "20000",
+    "computed_answer_fraction": "20000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -58,6 +72,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-301-0",
+    "review_note": null,
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -96,7 +111,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -116,6 +130,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-302-0",
+    "review_note": null,
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -175,7 +190,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -194,6 +208,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-303-0",
+    "review_note": "wrong answer",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -214,7 +229,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "wrong answer",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -234,6 +248,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-304-0",
+    "review_note": null,
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -276,7 +291,6 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": "[[var rate1 = 4.5e-2]][[var rate2 = 3.2e-2]][[var total_distance = rate1 + rate2]][[question total_distance = ['rate1', 'rate2']]]",
     "repair_note": "answer variable set to 'total_distance' (source format: directive)"
   },
@@ -297,6 +311,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-305-0",
+    "review_note": null,
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -339,7 +354,6 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -358,6 +372,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-306-0",
+    "review_note": "unclear wording",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -392,7 +407,6 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "unclear wording",
     "original_new_symbolic_struct": "[[var large_dist = 3.84 * (10 ** 8)]][[var small_dist = 1 * (10 ** -4)]][[var sum = large_dist + small_dist]][[question sum = ['large_dist', 'small_dist']]]",
     "repair_note": "answer variable set to 'sum' (source format: directive)"
   },
@@ -413,6 +427,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-307-0",
+    "review_note": "said an atom is larger than a molecule",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -447,7 +462,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "said an atom is larger than a molecule",
     "original_new_symbolic_struct": "[[var atom_diameter = 9 * (10^-3)]][[var molecule_diameter = 2.5 * (10^-6)]][[var ratio = atom_diameter / molecule_diameter]][[question ratio = ['atom_diameter', 'molecule_diameter']]]",
     "repair_note": "answer variable set to 'ratio' (source format: directive)"
   },
@@ -466,6 +480,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-308-0",
+    "review_note": "size was not realistic",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -486,7 +501,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "size was not realistic",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -505,6 +519,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-309-0",
+    "review_note": "wrong answer",
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -525,7 +540,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "wrong answer",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -546,6 +560,7 @@
     "standard": "8.EE.A.4",
     "tag": "socratic original problem",
     "id": "8.EE.A.4-310-0",
+    "review_note": null,
     "standard_full": "8.EE.A.4",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -566,7 +581,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

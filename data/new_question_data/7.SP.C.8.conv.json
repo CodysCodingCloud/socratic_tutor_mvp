@@ -384,7 +384,7 @@
   },
   {
     "statement": "A spinner has four equal sectors labeled 1, 2, 3, and 4. You spin the spinner twice. What is the probability that the sum of the two numbers obtained is exactly 5?",
-    "new_symbolic_struct": "[[var n_outcomes = 4]]\n[[var target_sum = 5]]\n[[var total_combinations = n_outcomes * n_outcomes]]\n[[var favorable_pairs = [[2, 3], [3, 2]]]]\n[[var count_favorable = len(favorable_pairs)]]\n[[var probability = count_favorable / total_combinations]]\n[[question probability = ['total_combinations', 'count_favorable']]]",
+    "new_symbolic_struct": "[[var p = 4/16]]\n[[question result = ['p']]]",
     "answer": "0.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -408,55 +408,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n_outcomes = 4]]\n[[var target_sum = 5]]\n[[var total_combinations = n_outcomes * n_outcomes]]\n[[var favorable_pairs = [[2, 3], [3, 2]]]]\n[[var count_favorable = len(favorable_pairs)]]\n[[var probability = count_favorable / total_combinations]]\n[[question probability = ['total_combinations', 'count_favorable']]]",
+    "symbolic_struct_source": "[[var p = 4/16]]\n[[question result = ['p']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "n_outcomes",
-          "expression": "4"
-        },
-        {
-          "name": "target_sum",
-          "expression": "5"
-        },
-        {
-          "name": "total_combinations",
-          "expression": "n_outcomes * n_outcomes"
-        },
-        {
-          "name": "favorable_pairs",
-          "expression": "[[2, 3], [3, 2]]"
-        },
-        {
-          "name": "count_favorable",
-          "expression": "len(favorable_pairs)"
-        },
-        {
-          "name": "probability",
-          "expression": "count_favorable / total_combinations"
+          "name": "p",
+          "expression": "4/16"
         }
       ],
       "equations": [],
       "question": {
-        "target": "probability",
+        "target": "result",
         "depends_on": [
-          "total_combinations",
-          "count_favorable"
+          "p"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n_outcomes\", \"expression\": \"4\"}, {\"name\": \"target_sum\", \"expression\": \"5\"}, {\"name\": \"total_combinations\", \"expression\": \"n_outcomes * n_outcomes\"}, {\"name\": \"favorable_pairs\", \"expression\": \"[[2, 3], [3, 2]]\"}, {\"name\": \"count_favorable\", \"expression\": \"len(favorable_pairs)\"}, {\"name\": \"probability\", \"expression\": \"count_favorable / total_combinations\"}], \"equations\": [], \"question\": {\"target\": \"probability\", \"depends_on\": [\"total_combinations\", \"count_favorable\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"4/16\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "0.25",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A bag contains 4 red marbles and 6 blue marbles. Two marbles are drawn one after another without replacement. What is the probability that both marbles drawn are red?",
@@ -514,7 +493,7 @@
   },
   {
     "statement": "A fair six-sided die has faces numbered 1 through 6. You roll the die once. What is the probability that the number shown is an even number (2, 4, or 6) OR a multiple of 3 (3 or 6)? Express your answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var total_outcomes = 6]][[var even_numbers = [2, 4, 6]]][[var multiples_of_3 = [3, 6]]][[var union_set_size = 4]][[var prob = '4/6']]",
+    "new_symbolic_struct": "[[var p = 4/6]]\n[[question result = ['p']]]",
     "answer": "2/3",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -538,20 +517,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_outcomes = 6]][[var even_numbers = [2, 4, 6]]][[var multiples_of_3 = [3, 6]]][[var union_set_size = 4]][[var prob = '4/6']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 4/6]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "4/6"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"4/6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "2/3",
+    "computed_answer": "2/3",
+    "computed_answer_fraction": "2/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A bag contains 3 red marbles and 2 blue marbles. You draw one marble, record its color, and then put it back in the bag before drawing a second marble. What is the probability that both marbles drawn are blue? Express your answer as a simplified fraction.",

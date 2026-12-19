@@ -251,7 +251,7 @@
   },
   {
     "statement": "A store sells apples for $3 each and oranges for $4 each. Write an expression to represent the total cost of buying a apples and o oranges. Then, if a customer buys 5 apples and 2 oranges, evaluate your expression to find the total cost.",
-    "new_symbolic_struct": "[[var price_apple = 3]][[var price_orange = 4]][[var count_apples = 5]][[var count_oranges = 2]][[var expression = price_apple * a + price_orange * o]][[var total_cost = expression.replace('a', count_apples).replace('o', count_oranges)]]",
+    "new_symbolic_struct": "[[var t = 3*5 + 4*2]]\n[[question result = ['t']]]",
     "answer": "23",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -272,22 +272,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var price_apple = 3]][[var price_orange = 4]][[var count_apples = 5]][[var count_oranges = 2]][[var expression = price_apple * a + price_orange * o]][[var total_cost = expression.replace('a', count_apples).replace('o', count_oranges)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var t = 3*5 + 4*2]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "t",
+          "expression": "3*5 + 4*2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"t\", \"expression\": \"3*5 + 4*2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "23",
+    "computed_answer": "23",
+    "computed_answer_fraction": "23",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Write and evaluate a numerical expression for: subtract -5 from the sum of 12 and -8.",

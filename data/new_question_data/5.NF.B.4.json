@@ -46,7 +46,7 @@
   [
     {
       "statement": "Find the product of 2/3 and 5/8. Write your answer in simplest form.",
-      "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 8]]\n[[var numerator_product = a * c]]\n[[var denominator_product = b * d]]\n[[var gcd_val = [[gcd(numerator_product, denominator_product)]]]]\n[[var simplified_numerator = numerator_product / gcd_val]]\n[[var simplified_denominator = denominator_product / gcd_val]]\n[[question answer = ['simplified_numerator', 'simplified_denominator']]]",
+      "new_symbolic_struct": "[[var p = 2/3*5/8]]\n[[question result = ['p']]]",
       "answer": "5/12",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -61,13 +61,13 @@
       "standard": "5.NF.B.4",
       "tag": "socratic original problem",
       "id": "5.NF.B.4-302-0",
-      "review_note": "LaTeX code"
+      "review_note": "LaTeX code; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A recipe for chocolate chip cookies calls for 2/3 of a cup of sugar. If you want to make twice as many cookies, how many cups of sugar will you need? Write your answer as a simplified fraction or whole number.",
-      "new_symbolic_struct": "[[var original_fraction = \"2/3\"]][[var multiplier = 2]][[var target_expression = \"original_fraction * multiplier\"]][[question target_expression = ['original_fraction', 'multiplier']]]",
+      "new_symbolic_struct": "[[var s = 2*(2/3)]]\n[[question result = ['s']]]",
       "answer": "4/3",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -80,19 +80,18 @@
       "standard_num": "4",
       "standard": "5.NF.B.4",
       "tag": "socratic original problem",
-      "id": "5.NF.B.4-303-0"
+      "id": "5.NF.B.4-303-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A recipe calls for 3/4 of a cup of sugar. If you want to make half of the recipe, how many cups of sugar do you need? Express your answer as a fraction in simplest form.",
-      "new_symbolic_struct": "var f = 3/4; var multiplier = 1/2; var result = f * multiplier;",
+      "new_symbolic_struct": "[[var s = 1/2*(3/4)]]\n[[question result = ['s']]]",
       "answer": "3/8",
-      "answer_type": "rational_number",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "fraction_simplified",
-        "decimal_0.375",
-        "rational_number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -101,7 +100,7 @@
       "standard": "5.NF.B.4",
       "tag": "socratic original problem",
       "id": "5.NF.B.4-304-0",
-      "review_note": "LaTeX code"
+      "review_note": "LaTeX code; struct written for unchecked problem"
     }
   ],
   [

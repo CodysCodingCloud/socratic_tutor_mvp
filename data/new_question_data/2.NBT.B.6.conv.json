@@ -65,7 +65,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 24 stickers. Her friend gives her another 18 stickers. Then, a third friend gives her 35 more stickers. Finally, she receives 12 more stickers from a fourth friend. How many stickers does Sarah have in total?",
@@ -134,11 +135,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 34 apples in her left basket and 28 apples in her right basket. Her sister gives her another 15 apples from a third basket, and then she buys 19 more apples from a store. How many apples does Sarah have in total? Show your work by adding the numbers step-by-step.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"basket1\",\n      \"expression\": \"34\"\n    },\n    {\n      \"name\": \"basket2\",\n      \"expression\": \"28\"\n    },\n    {\n      \"name\": \"gift\",\n      \"expression\": \"15\"\n    },\n    {\n      \"name\": \"store\",\n      \"expression\": \"19\"\n    },\n    {\n      \"name\": \"step1\",\n      \"expression\": \"basket1 + basket2\"\n    },\n    {\n      \"name\": \"step2\",\n      \"expression\": \"step1 + gift\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"step2 + store\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"total\",\n      \"dependencies\": [\n        \"basket1\",\n        \"basket2\",\n        \"gift\",\n        \"store\"\n      ]\n    }\n  ]\n}",
+    "new_symbolic_struct": "[[var n = 34+28+15+19]]\n[[question result = ['n']]]",
     "answer": "96",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -161,19 +163,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\n      \"name\": \"basket1\",\n      \"expression\": \"34\"\n    },\n    {\n      \"name\": \"basket2\",\n      \"expression\": \"28\"\n    },\n    {\n      \"name\": \"gift\",\n      \"expression\": \"15\"\n    },\n    {\n      \"name\": \"store\",\n      \"expression\": \"19\"\n    },\n    {\n      \"name\": \"step1\",\n      \"expression\": \"basket1 + basket2\"\n    },\n    {\n      \"name\": \"step2\",\n      \"expression\": \"step1 + gift\"\n    },\n    {\n      \"name\": \"total\",\n      \"expression\": \"step2 + store\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"total\",\n      \"dependencies\": [\n        \"basket1\",\n        \"basket2\",\n        \"gift\",\n        \"store\"\n      ]\n    }\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\\n      \"name\": \"basket1\",\\n      \"expression\": \"34\"\\n    },\\n    {\\n      \"name\": \"basket2\",\\n      \"expression\": \"28\"\\n    },\\n    {\\n      \"name\": \"gift\",\\n      \"expression\": \"15\"\\n    },\\n    {\\n      \"name\": \"store\",\\n      \"expression\": \"19\"\\n    },\\n    {\\n      \"name\": \"step1\",\\n      \"expression\": \"basket1 + basket2\"\\n    },\\n    {\\n      \"name\": \"step2\",\\n      \"expression\": \"step1 + gift\"\\n    },\\n    {\\n      \"name\": \"total\",\\n      \"expression\": \"step2 + store\"\\n    }\\n  ],\\n  \"question\": [\\n    {\\n      \"target\": \"total\",\\n      \"dependencies\": [\\n        \"basket1\",\\n        \"basket2\",\\n        \"gift\",\\n        \"store\"\\n      ]\\n    }\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 34+28+15+19]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "34+28+15+19"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"34+28+15+19\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "96",
+    "computed_answer": "96",
+    "computed_answer_fraction": "96",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Add the four two-digit numbers: 24, 35, 18, and 27. What is their sum?",
@@ -242,7 +259,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school store sold 24 pencils on Monday, 36 pencils on Tuesday, 18 pencils on Wednesday, and 42 pencils on Thursday. How many pencils were sold in total during these four days?",
@@ -311,7 +329,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A classroom has three groups of students playing a game. The first group has 24 students, the second group has 35 students, and the third group has 18 students. If you add these numbers together (24 + 35 + 18), how many students are there in total? Show your work by breaking the addition into steps based on place value.",
@@ -379,7 +398,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 24 stamps. Her brother gives her 18 more stamps, and then she buys a set of 35 stamps. How many stamps does Sarah have in total?",
@@ -444,7 +464,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Find the total number of stickers by adding together four groups: one group with 24 stickers, a second group with 35 stickers, a third group with 18 stickers, and a fourth group with 22 stickers.",
@@ -517,7 +538,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Maria has 24 stickers, her brother has 32 stickers, her sister has 15 stickers, and her friend has 18 stickers. How many stickers do they have in total?",
@@ -586,7 +608,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Samantha wants to buy a toy that costs $48. She has saved $23 in her piggy bank, her brother gave her $15, and her sister gave her $12. How much money does Samantha have in total?",
@@ -651,7 +674,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 24 stamps. Her brother gives her 18 more stamps, and then her sister gives her 35 more stamps. Finally, a friend gives her 22 stamps. How many stamps does Sarah have in total?",
@@ -719,6 +743,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

@@ -21,7 +21,7 @@
   [
     {
       "statement": "The number 47 has two digits. The digit 4 is in the tens place, and the digit 7 is in the ones place. If you take away 30 from 47, how many tens are left?",
-      "new_symbolic_struct": "[[var original_number = 47]]\n[[var removed_tens = 30]]\n[[var remaining_value = original_number - removed_tens]]\n[[var tens_left = remaining_value / 10]]\n[[question tens_left = ['original_number', 'removed_tens']]]",
+      "new_symbolic_struct": "[[var t = floor((47-30)/10)]]\n[[question result = ['t']]]",
       "answer": "1",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -33,7 +33,8 @@
       "standard_num": "2",
       "standard": "1.NBT.B.2",
       "tag": "socratic original problem",
-      "id": "1.NBT.B.2-301-0"
+      "id": "1.NBT.B.2-301-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -80,7 +81,7 @@
   [
     {
       "statement": "Consider the number 47. The digit in the tens place is 4, which represents 40. What single-digit number must you add to 40 to get back to 47?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"tens_digit\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"ones_digit\",\n      \"expression\": \"7\"\n    },\n    {\n      \"name\": \"tens_value\",\n      \"expression\": \"tens_digit * 10\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"missing_addend\",\n    \"dependencies\": [\"tens_value\", \"ones_digit\"]\n  }\n}",
+      "new_symbolic_struct": "[[var o = 47-40]]\n[[question result = ['o']]]",
       "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -92,7 +93,8 @@
       "standard_num": "2",
       "standard": "1.NBT.B.2",
       "tag": "socratic original problem",
-      "id": "1.NBT.B.2-304-0"
+      "id": "1.NBT.B.2-304-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -196,7 +198,7 @@
   [
     {
       "statement": "In the number 47, what is the value of the digit 4? Express your answer as a multiple of ten (e.g., 10, 20, 30...).",
-      "new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 7]]\n[[var number_value = 40]]\n[[question answer = ['tens_digit', 'number_value']]]",
+      "new_symbolic_struct": "[[var v = 4*10]]\n[[question result = ['v']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -209,7 +211,8 @@
       "standard_num": "2",
       "standard": "1.NBT.B.2",
       "tag": "socratic original problem",
-      "id": "1.NBT.B.2-310-0"
+      "id": "1.NBT.B.2-310-0",
+      "review_note": "struct written for unchecked problem"
     }
   ]
 ]

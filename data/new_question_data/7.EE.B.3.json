@@ -2,7 +2,7 @@
   [
     {
       "statement": "A submarine is initially at a depth of -350 feet below sea level. It then ascends (goes up) by 82.5 feet, descends (goes down) by 14.25 feet, and finally ascends again by 67.5 feet. What is the submarine's final position relative to sea level? Express your answer as a decimal.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"initial_depth\", \"value\": -350},\n    {\"name\": \"change1\", \"value\": 82.5},\n    {\"name\": \"change2\", \"value\": -14.25},\n    {\"name\": \"change3\", \"value\": 67.5}\n  ],\n  \"question_target\": \"final_position\",\n  \"question_logic\": \"final_position = initial_depth + change1 + change2 + change3\"\n}",
+      "new_symbolic_struct": "[[var p = -350 + 82.5 - 14.25 + 67.5]]\n[[question result = ['p']]]",
       "answer": "-214.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -16,7 +16,8 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-300-0"
+      "id": "7.EE.B.3-300-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -63,7 +64,7 @@
   [
     {
       "statement": "A submarine is at an elevation of -120 meters below sea level. It descends another 45 meters and then ascends 65 meters. What is the submarine's final elevation in meters?",
-      "new_symbolic_struct": "[[var start_elevation = -120]]\n[[var descent = 45]]\n[[var ascent = 65]]\n[[var total_change = -descent + ascent]]\n[[question final_elevation = ['start_elevation', 'total_change']]]",
+      "new_symbolic_struct": "[[var p = -120 - 45 + 65]]\n[[question result = ['p']]]",
       "answer": "-100",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -76,7 +77,8 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-303-0"
+      "id": "7.EE.B.3-303-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -148,7 +150,7 @@
   [
     {
       "statement": "A scuba diver starts at a depth of -12 feet below sea level. The diver then descends 4.5 feet and subsequently ascends 3.75 feet. What is the diver's final position relative to sea level?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"start\", \"expr\": \"-12.0\"},\n    {\"name\": \"descend\", \"expr\": \"4.5\"},\n    {\"name\": \"ascend\", \"expr\": \"3.75\"}\n  ],\n  \"question_target\": \"final_position\",\n  \"dependencies\": [\"start\", \"descend\", \"ascend\"]\n}",
+      "new_symbolic_struct": "[[var p = -12 - 4.5 + 3.75]]\n[[question result = ['p']]]",
       "answer": "-12.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -163,13 +165,14 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-307-0"
+      "id": "7.EE.B.3-307-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 4 more meters to reach the surface. What is her final position relative to sea level?",
-      "new_symbolic_struct": "[[var start = -15]]\n[[var step1 = -8]]\n[[var intermediate1 = start + step1]]\n[[var step2 = -4]]\n[[var intermediate2 = intermediate1 - step2]]\n[[var step3 = 20]]\n[[var final_pos = intermediate2 + step3]]\n[[question final_pos = ['start', 'step1', 'step2', 'step3']]]",
+      "new_symbolic_struct": "[[var p = -4 + 4]]\n[[question result = ['p']]]",
       "answer": "0",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -183,7 +186,7 @@
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
       "id": "7.EE.B.3-308-0",
-      "review_note": "the final position contradicted 'reach the surface'"
+      "review_note": "the final position contradicted 'reach the surface'; struct written for unchecked problem"
     }
   ],
   [
@@ -209,7 +212,7 @@
   [
     {
       "statement": "A scuba diver is currently at an elevation of -180 feet relative to sea level. The diver then descends another 25 feet and subsequently ascends 42 feet. What is the diver's final elevation relative to sea level?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"start\", \"expression\": \"-180\"},\n    {\"name\": \"descend\", \"expression\": \"25\"},\n    {\"name\": \"ascend\", \"expression\": \"42\"}\n  ],\n  \"question_target\": {\n    \"var\": \"final_elevation\",\n    \"dependencies\": [\"start\", \"descend\", \"ascend\"]\n  }\n}",
+      "new_symbolic_struct": "[[var p = -180 - 25 + 42]]\n[[question result = ['p']]]",
       "answer": "-163",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -222,7 +225,8 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-310-0"
+      "id": "7.EE.B.3-310-0",
+      "review_note": "struct written for unchecked problem"
     }
   ]
 ]

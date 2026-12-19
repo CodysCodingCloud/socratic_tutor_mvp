@@ -2,9 +2,9 @@
   [
     {
       "statement": "A rectangle has an area of 12 square units. If you divide this rectangle into 4 equal parts, what unit fraction represents the area of one part?",
-      "new_symbolic_struct": "[[var total_area = 12]]\n[[var num_parts = 4]]\n[[var question_target = 'total_area / num_parts']]",
+      "new_symbolic_struct": "[[var part = 12/4]]\n[[var f = part/12]]\n[[question result = ['f']]]",
       "answer": "1/4",
-      "answer_type": "integer",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "decimal",
@@ -17,13 +17,13 @@
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
       "id": "3.G.A.2-300-0",
-      "review_note": "asked for a unit fraction, answer was square units"
+      "review_note": "asked for a unit fraction, answer was square units; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A square shape has a total area of 12 square units. If you divide this shape into 4 equal parts, what unit fraction represents the area of one part? Express your answer as a unit fraction.",
-      "new_symbolic_struct": "[[var whole_area = 12]]\n[[var num_parts = 4]]\n[[var unit_fraction_num = 1]]\n[[var unit_fraction_denom = num_parts]]\n[[question target = \"unit_fraction\" = [\"unit_fraction_num\", \"unit_fraction_denom\"]]]",
+      "new_symbolic_struct": "[[var part = 12/4]]\n[[var f = part/12]]\n[[question result = ['f']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -37,19 +37,18 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-301-0"
+      "id": "3.G.A.2-301-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A rectangle is divided into two equal parts by a line down the middle. If the area of the whole rectangle is 1 square unit, what unit fraction represents the area of one of the parts?",
-      "new_symbolic_struct": "[[var whole_area = 1]]\n[[var parts_count = 2]]\n[[var part_fraction = '1/' + str(parts_count)]]\n[[question part_fraction = ['whole_area', 'parts_count']]]",
+      "new_symbolic_struct": "[[var f = 1/2]]\n[[question result = ['f']]]",
       "answer": "1/2",
-      "answer_type": "rational_number",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "1/2",
-        "0.5",
-        "rational_number"
+        "fraction"
       ],
       "grade": "3",
       "domain": "G",
@@ -57,13 +56,14 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-302-0"
+      "id": "3.G.A.2-302-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A rectangle is divided into 8 equal parts. If one part represents a unit fraction of the whole area, what fraction of the whole area is represented by 3 of these parts? Express your answer as a unit fraction if possible, or as a simplified fraction.",
-      "new_symbolic_struct": "[[var total_parts = 8]]\n[[var selected_parts = 3]]\n[[var fraction_numerator = selected_parts]]\n[[var fraction_denominator = total_parts]]",
+      "new_symbolic_struct": "[[var f = 3*(1/8)]]\n[[question result = ['f']]]",
       "answer": "3/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -77,17 +77,18 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-303-0"
+      "id": "3.G.A.2-303-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A rectangle is divided into 4 equal parts. If the area of the whole rectangle is 1, what unit fraction represents the area of one part?",
-      "new_symbolic_struct": "\n[[var total_parts = 4]]\n[[var whole_area = 1]]\n[[var fraction_numerator = 1]]\n[[var fraction_denominator = total_parts]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
+      "new_symbolic_struct": "[[var f = 1/4]]\n[[question result = ['f']]]",
       "answer": "1/4",
-      "answer_type": "string",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "string"
+        "fraction"
       ],
       "grade": "3",
       "domain": "G",
@@ -95,13 +96,14 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-304-0"
+      "id": "3.G.A.2-304-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A square piece of paper has an area of 120 square inches. If you cut the paper into 4 equal parts, what unit fraction of the whole paper does each part represent? Express your answer as a fraction.",
-      "new_symbolic_struct": "[[var total_area = 120]]\n[[var num_parts = 4]]\n[[var fraction_numerator = 1]]\n[[var question_target = \"fraction_numerator / num_parts\"]]",
+      "new_symbolic_struct": "[[var part = 120/4]]\n[[var f = part/120]]\n[[question result = ['f']]]",
       "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -115,19 +117,18 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-305-0"
+      "id": "3.G.A.2-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A square tile has an area of 1 whole unit. If you divide this square tile into 4 equal smaller squares, what fraction of the whole tile does one small square represent? Express your answer as a unit fraction.",
-      "new_symbolic_struct": "",
+      "new_symbolic_struct": "[[var f = 1/4]]\n[[question result = ['f']]]",
       "answer": "1/4",
-      "answer_type": "unit_fraction",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "1/4",
-        "one-fourth",
-        "unit_fraction"
+        "fraction"
       ],
       "grade": "3",
       "domain": "G",
@@ -135,13 +136,14 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-306-0"
+      "id": "3.G.A.2-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A rectangle is divided into 8 equal smaller rectangles. One of these smaller rectangles is shaded. If the area of the entire large rectangle is considered to be the whole (1), what unit fraction represents the area of the shaded part?",
-      "new_symbolic_struct": "var parts = 8, var shaded_part = 1, var unit_fraction = \"1/\" + parts, [[question unit_fraction = ['parts']]]",
+      "new_symbolic_struct": "[[var f = 1/8]]\n[[question result = ['f']]]",
       "answer": "1/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
@@ -155,19 +157,18 @@
       "standard_num": "2",
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
-      "id": "3.G.A.2-307-0"
+      "id": "3.G.A.2-307-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "A square tile has an area of 12 square inches. If you divide this tile into two equal parts, what unit fraction of the whole tile is the area of one part?",
-      "new_symbolic_struct": "[[var whole = 1]]\n[[var part_value = 0.5]]\n[[question target = \"part_value\"]]",
+      "new_symbolic_struct": "[[var part = 12/2]]\n[[var f = part/12]]\n[[question result = ['f']]]",
       "answer": "1/2",
-      "answer_type": "unit_fraction",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "1/2",
-        "one half",
-        "unit_fraction"
+        "fraction"
       ],
       "grade": "3",
       "domain": "G",
@@ -176,7 +177,7 @@
       "standard": "3.G.A.2",
       "tag": "socratic original problem",
       "id": "3.G.A.2-308-0",
-      "review_note": "unclosed parenthesis"
+      "review_note": "unclosed parenthesis; struct written for unchecked problem"
     }
   ],
   [

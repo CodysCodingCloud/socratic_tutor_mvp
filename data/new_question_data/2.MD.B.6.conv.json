@@ -637,7 +637,7 @@
   },
   {
     "statement": "A number line has marks at 0, 5, 10, 15, and 20. What is the length of the segment from 0 to 10?",
-    "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"start\", \"expression\": \"0\" }, { \"name\": \"end\", \"expression\": \"10\" } ], \"question_target\": \"length\", \"accepted_answer_types\": [ \"integer\" ] }",
+    "new_symbolic_struct": "[[var l = 10-0]]\n[[question result = ['l']]]",
     "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -657,21 +657,35 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [ { \"name\": \"start\", \"expression\": \"0\" }, { \"name\": \"end\", \"expression\": \"10\" } ], \"question_target\": \"length\", \"accepted_answer_types\": [ \"integer\" ] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [ { \"name\": \"start\", \"expression\": \"0\" }, { \"name\": \"end\", \"expression\": \"10\" } ], \"question_target\": \"length\", \"accepted_answer_types\": [ \"integer\" ] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 10-0]]\n[[question result = ['l']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "10-0"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "l"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"10-0\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"l\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

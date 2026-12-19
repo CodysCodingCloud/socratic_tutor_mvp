@@ -310,7 +310,7 @@
   },
   {
     "statement": "A survey was conducted asking students whether they prefer Math or Science. The results are summarized in a two-way table where the total number of students who prefer Math is 45 and the total number of students who prefer Science is 35. If there are 100 students surveyed in total, how many students do not state a preference for either subject? Express your answer as a whole number.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"total_students\", \"value\": \"100\"},\n    {\"name\": \"math_prefers\", \"value\": \"45\"},\n    {\"name\": \"science_prefers\", \"value\": \"35\"}\n  ],\n  \"question\": {\"target\": \"no_preference\", \"dependencies\": [\"total_students\", \"math_prefers\", \"science_prefers\"], \"expression\": \"total_students - math_prefers - science_prefers\"}\n}",
+    "new_symbolic_struct": "[[var n = 100 - 45 - 35]]\n[[question result = ['n']]]",
     "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -325,7 +325,7 @@
     "id": "8.SP.A.4-305-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "8.SP.A.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -333,15 +333,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"total_students\", \"value\": \"100\"},\n    {\"name\": \"math_prefers\", \"value\": \"45\"},\n    {\"name\": \"science_prefers\", \"value\": \"35\"}\n  ],\n  \"question\": {\"target\": \"no_preference\", \"dependencies\": [\"total_students\", \"math_prefers\", \"science_prefers\"], \"expression\": \"total_students - math_prefers - science_prefers\"}\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"total_students\", \"value\": \"100\"},\\n    {\"name\": \"math_prefers\", \"value\": \"45\"},\\n    {\"name\": \"science_prefers\", \"value\": \"35\"}\\n  ],\\n  \"question\": {\"target\": \"no_preference\", \"dependencies\": [\"total_students\", \"math_prefers\", \"science_prefers\"], \"expression\": \"total_students - math_prefers - science_prefers\"}\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 100 - 45 - 35]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "100 - 45 - 35"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"100 - 45 - 35\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -512,7 +526,7 @@
   },
   {
     "statement": "A survey was conducted to determine students' favorite fruit (Apple or Banana) and their preferred drink (Juice or Soda). The results are summarized in a two-way table below.\n\n| | Prefer Juice | Prefer Soda |\n| :--- | :---: | :---: |\n| **Prefer Apple** | 15 | 10 |\n| **Prefer Banana** | 20 | 5 |\n\nCalculate the total number of students who prefer Banana.",
-    "new_symbolic_struct": "Question: [Total_Banana = Prefer_Banana_Juice + Prefer_Banana_Soda] where [Prefer_Banana_Juice = 20] and [Prefer_Banana_Soda = 5]",
+    "new_symbolic_struct": "[[var n = 20 + 5]]\n[[question result = ['n']]]",
     "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -528,7 +542,7 @@
     "id": "8.SP.A.4-309-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "8.SP.A.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -536,15 +550,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "Question: [Total_Banana = Prefer_Banana_Juice + Prefer_Banana_Soda] where [Prefer_Banana_Juice = 20] and [Prefer_Banana_Soda = 5]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: 'Question: [Total_Banana = Prefer_Banana_Juice + Prefer_Banana_Soda] where [Prefer_Banana_Juice = 20] and [Prefer_Banana_Soda = 5]'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 20 + 5]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "20 + 5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"20 + 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

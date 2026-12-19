@@ -104,7 +104,7 @@
   [
     {
       "statement": "Sarah has 5 red apples. Her brother gives her 6 green apples, and then she buys 4 yellow apples. How many apples does Sarah have in total?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"red_apples\", \"value\": 5},\n    {\"name\": \"green_apples\", \"value\": 6},\n    {\"name\": \"yellow_apples\", \"value\": 4}\n  ],\n  \"question_target\": {\n    \"var_name\": \"total_apples\",\n    \"dependencies\": [\"red_apples\", \"green_apples\", \"yellow_apples\"],\n    \"operation\": \"addition\"\n  }\n}",
+      "new_symbolic_struct": "[[var t = 5+6+4]]\n[[question result = ['t']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -116,7 +116,8 @@
       "standard_num": "2",
       "standard": "1.OA.A.2",
       "tag": "socratic original problem",
-      "id": "1.OA.A.2-305-0"
+      "id": "1.OA.A.2-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

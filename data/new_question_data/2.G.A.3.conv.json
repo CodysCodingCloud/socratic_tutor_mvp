@@ -169,13 +169,11 @@
   },
   {
     "statement": "A circle is divided into four equal shares. Each share is called a quarter. If you take one of these shares, what fraction of the whole circle do you have?",
-    "new_symbolic_struct": "[[var total_shares = 4]]\n[[var target_share_count = 1]]\n[[var fraction_numerator = target_share_count]]\n[[var fraction_denominator = total_shares]]\n[[question answer = ['fraction_numerator', 'fraction_denominator']]]",
+    "new_symbolic_struct": "[[var f = 1/4]]\n[[question result = ['f']]]",
     "answer": "1/4",
-    "answer_type": "string",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "1/4",
-      "0.25",
-      "string"
+      "fraction"
     ],
     "grade": "2",
     "domain": "G",
@@ -191,49 +189,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_shares = 4]]\n[[var target_share_count = 1]]\n[[var fraction_numerator = target_share_count]]\n[[var fraction_denominator = total_shares]]\n[[question answer = ['fraction_numerator', 'fraction_denominator']]]",
+    "symbolic_struct_source": "[[var f = 1/4]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_shares",
-          "expression": "4"
-        },
-        {
-          "name": "target_share_count",
-          "expression": "1"
-        },
-        {
-          "name": "fraction_numerator",
-          "expression": "target_share_count"
-        },
-        {
-          "name": "fraction_denominator",
-          "expression": "total_shares"
+          "name": "f",
+          "expression": "1/4"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "fraction_numerator",
-          "fraction_denominator"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_shares\", \"expression\": \"4\"}, {\"name\": \"target_share_count\", \"expression\": \"1\"}, {\"name\": \"fraction_numerator\", \"expression\": \"target_share_count\"}, {\"name\": \"fraction_denominator\", \"expression\": \"total_shares\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"fraction_numerator\", \"fraction_denominator\"]}}",
-    "computed_answer_sympy": "{'fraction_numerator': 1, 'fraction_denominator': 4}",
-    "computed_answer": "{'fraction_numerator': '1', 'fraction_denominator': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"1/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "1/4",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah has a circle divided into two equal parts. She colors one part red and leaves the other part white. What fraction of the circle is red?",

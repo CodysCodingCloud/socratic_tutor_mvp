@@ -1,7 +1,7 @@
 [
   {
     "statement": "Find the product of 3/5 and 4.",
-    "new_symbolic_struct": "[[var fraction_num = 3]]\n[[var fraction_denom = 5]]\n[[var whole_number = 4]]\n[[var numerator_result = fraction_num * whole_number]]\n[[var denominator_result = fraction_denom]]\n[[question answer = ['numerator_result', 'denominator_result']]]",
+    "new_symbolic_struct": "[[var p = 3/5*4]]\n[[question result = ['p']]]",
     "answer": "12/5",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -15,7 +15,7 @@
     "standard": "4.NF.B.4",
     "tag": "socratic original problem",
     "id": "4.NF.B.4-300-0",
-    "review_note": "LaTeX code in the statement",
+    "review_note": "LaTeX code in the statement; struct written for unchecked problem",
     "standard_full": "4.NF.B.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -23,46 +23,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fraction_num = 3]]\n[[var fraction_denom = 5]]\n[[var whole_number = 4]]\n[[var numerator_result = fraction_num * whole_number]]\n[[var denominator_result = fraction_denom]]\n[[question answer = ['numerator_result', 'denominator_result']]]",
+    "symbolic_struct_source": "[[var p = 3/5*4]]\n[[question result = ['p']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "fraction_num",
-          "expression": "3"
-        },
-        {
-          "name": "fraction_denom",
-          "expression": "5"
-        },
-        {
-          "name": "whole_number",
-          "expression": "4"
-        },
-        {
-          "name": "numerator_result",
-          "expression": "fraction_num * whole_number"
-        },
-        {
-          "name": "denominator_result",
-          "expression": "fraction_denom"
+          "name": "p",
+          "expression": "3/5*4"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "numerator_result",
-          "denominator_result"
+          "p"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fraction_num\", \"expression\": \"3\"}, {\"name\": \"fraction_denom\", \"expression\": \"5\"}, {\"name\": \"whole_number\", \"expression\": \"4\"}, {\"name\": \"numerator_result\", \"expression\": \"fraction_num * whole_number\"}, {\"name\": \"denominator_result\", \"expression\": \"fraction_denom\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"numerator_result\", \"denominator_result\"]}}",
-    "computed_answer_sympy": "{'numerator_result': 12, 'denominator_result': 5}",
-    "computed_answer": "{'numerator_result': '12', 'denominator_result': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"3/5*4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "12/5",
+    "computed_answer": "12/5",
+    "computed_answer_fraction": "12/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

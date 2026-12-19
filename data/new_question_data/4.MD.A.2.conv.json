@@ -381,7 +381,7 @@
   },
   {
     "statement": "A recipe calls for 2 cups of milk. If you want to make half of the recipe, how many cups of milk will you need?",
-    "new_symbolic_struct": "{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }",
+    "new_symbolic_struct": "[[var n = 2/2]]\n[[question result = ['n']]]",
     "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -396,7 +396,7 @@
     "standard": "4.MD.A.2",
     "tag": "socratic original problem",
     "id": "4.MD.A.2-306-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.MD.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -404,15 +404,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"var\": [\"amount\", \"half\"], \"question_target\": \"result\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 2/2]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "2/2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"2/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

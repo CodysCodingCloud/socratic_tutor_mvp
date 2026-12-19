@@ -1,7 +1,7 @@
 [
   {
     "statement": "Find the product of 8 and 50 using place value strategies.\n\nWrite your answer as a whole number.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"a\", \"expression\": \"8\"},\n    {\"name\": \"b\", \"expression\": \"50\"}\n  ],\n  \"question\": {\n    \"target\": \"c\",\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
+    "new_symbolic_struct": "[[var p = 8*50]]\n[[question result = ['p']]]",
     "answer": "400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-300-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,26 +22,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"a\", \"expression\": \"8\"},\n    {\"name\": \"b\", \"expression\": \"50\"}\n  ],\n  \"question\": {\n    \"target\": \"c\",\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"a\", \"expression\": \"8\"},\\n    {\"name\": \"b\", \"expression\": \"50\"}\\n  ],\\n  \"question\": {\\n    \"target\": \"c\",\\n    \"dependencies\": [\"a\", \"b\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 8*50]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "8*50"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"8*50\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "400",
+    "computed_answer": "400",
+    "computed_answer_fraction": "400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Find the product of 8 and 40 by first writing 40 as 4 times 10, then multiplying 8 by 4, and finally attaching a zero to the result.",
-    "new_symbolic_struct": "[[var x = 8]]\n[[var y = 40]]\n[[var z = (x * 4) + (z * 10)]]",
+    "new_symbolic_struct": "[[var p = 8*4*10]]\n[[question result = ['p']]]",
     "answer": "320",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -54,29 +68,43 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-301-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 8]]\n[[var y = 40]]\n[[var z = (x * 4) + (z * 10)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 8*4*10]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "8*4*10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"8*4*10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "320",
+    "computed_answer": "320",
+    "computed_answer_fraction": "320",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": null
+    "repair_note": null
   },
   {
     "statement": "Multiply 6 by 40. What is the product?",
@@ -93,6 +121,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-302-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -136,8 +165,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 6]][[var b = 40]][[var c = a * b]][[question c]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'c' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4 and 60 by thinking about place value.",
@@ -155,6 +183,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-303-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -198,8 +227,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 8 and 60. Show your thinking by using a multiplication strategy based on place value.",
@@ -216,6 +244,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-304-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -259,8 +288,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
-    "repair_note": "answer variable set to 'product' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "Find the product of 4 and 50 using place value strategies.",
@@ -277,6 +305,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-305-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -320,8 +349,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 7 and 80. Show your work by breaking 80 into groups of ten.",
@@ -339,6 +367,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-306-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -386,8 +415,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]",
-    "repair_note": "answer variable set to 'product' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'product' (source format: directive)"
   },
   {
     "statement": "Calculate the product of 4 and 30. Show that you understand place value by thinking about 30 as 3 tens.",
@@ -404,6 +432,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-307-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -447,8 +476,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['factor1', 'factor2']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'result' (source format: directive)"
   },
   {
     "statement": "Each batch of cookies needs 50 grams of flour. A baker makes 9 batches. How many grams of flour does she need in total?",
@@ -466,6 +494,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-308-0",
+    "review_note": "confusing statement; duplicate of 3.NBT.A.3-300",
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -509,8 +538,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
-    "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)",
-    "review_note": "confusing statement; duplicate of 3.NBT.A.3-300"
+    "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)"
   },
   {
     "statement": "Multiply 9 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens, and 9 times 3 equals 27.)",
@@ -529,6 +557,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-309-0",
+    "review_note": "duplicate of 3.NBT.A.3-307",
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -572,8 +601,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "review_note": "duplicate of 3.NBT.A.3-307"
+    "repair_note": null
   },
   {
     "statement": "A baker has 4 boxes of cookies. Each box contains 30 cookies. How many cookies does the baker have in total? Show your multiplication strategy using place value (e.g., thinking about 3 tens times 4).",
@@ -591,6 +619,7 @@
     "standard": "3.NBT.A.3",
     "tag": "socratic original problem",
     "id": "3.NBT.A.3-310-0",
+    "review_note": null,
     "standard_full": "3.NBT.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -634,7 +663,6 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question total_cookies = ['multiplier', 'multiple_of_10']]]",
-    "repair_note": "answer variable set to 'total_cookies' (source format: directive)",
-    "review_note": null
+    "repair_note": "answer variable set to 'total_cookies' (source format: directive)"
   }
 ]

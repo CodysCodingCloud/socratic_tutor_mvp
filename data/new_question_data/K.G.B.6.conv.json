@@ -507,7 +507,7 @@
   },
   {
     "statement": "A student has two square tiles, each with a side length of 1 unit. If the student places the tiles side-by-side to form one larger rectangle, what is the area of that new rectangle in square units?",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"side_length\", \"expression\": \"1\"},\n    {\"name\": \"num_tiles\", \"expression\": \"2\"}\n  ],\n  \"question\": {\n    \"target\": [\"area\"],\n    \"dependencies\": [\"side_length\", \"num_tiles\"]\n  }\n}",
+    "new_symbolic_struct": "[[var a = 1*1 + 1*1]]\n[[question result = ['a']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -528,23 +528,37 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\"name\": \"side_length\", \"expression\": \"1\"},\n    {\"name\": \"num_tiles\", \"expression\": \"2\"}\n  ],\n  \"question\": {\n    \"target\": [\"area\"],\n    \"dependencies\": [\"side_length\", \"num_tiles\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\"name\": \"side_length\", \"expression\": \"1\"},\\n    {\"name\": \"num_tiles\", \"expression\": \"2\"}\\n  ],\\n  \"question\": {\\n    \"target\": [\"area\"],\\n    \"dependencies\": [\"side_length\", \"num_tiles\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 1*1 + 1*1]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "1*1 + 1*1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"1*1 + 1*1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah wants to make a large rectangle using small square tiles. She places 3 rows of squares, and each row has 4 squares. How many squares does she use in total?",

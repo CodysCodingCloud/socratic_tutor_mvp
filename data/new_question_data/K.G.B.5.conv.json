@@ -525,7 +525,7 @@
   },
   {
     "statement": "You are building a triangle using 3 straight sticks and 2 clay balls for corners. If each stick is 10 centimeters long, what is the total length of all the sticks combined?",
-    "new_symbolic_struct": "{ \"vars\": [\"stick_length\", \"number_of_sticks\", \"total_length\"], \"question_target\": \"total_length\" }",
+    "new_symbolic_struct": "[[var l = 3*10]]\n[[question result = ['l']]]",
     "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -546,22 +546,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"stick_length\", \"number_of_sticks\", \"total_length\"], \"question_target\": \"total_length\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"stick_length\", \"number_of_sticks\", \"total_length\"], \"question_target\": \"total_length\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 3*10]]\n[[question result = ['l']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "3*10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "l"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"3*10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"l\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A student builds a shape using exactly 3 straight sticks and connects them at their ends to form a closed figure. What is the name of this shape?",

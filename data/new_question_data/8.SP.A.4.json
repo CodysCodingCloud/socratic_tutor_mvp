@@ -107,7 +107,7 @@
   [
     {
       "statement": "A survey was conducted asking students whether they prefer Math or Science. The results are summarized in a two-way table where the total number of students who prefer Math is 45 and the total number of students who prefer Science is 35. If there are 100 students surveyed in total, how many students do not state a preference for either subject? Express your answer as a whole number.",
-      "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"total_students\", \"value\": \"100\"},\n    {\"name\": \"math_prefers\", \"value\": \"45\"},\n    {\"name\": \"science_prefers\", \"value\": \"35\"}\n  ],\n  \"question\": {\"target\": \"no_preference\", \"dependencies\": [\"total_students\", \"math_prefers\", \"science_prefers\"], \"expression\": \"total_students - math_prefers - science_prefers\"}\n}",
+      "new_symbolic_struct": "[[var n = 100 - 45 - 35]]\n[[question result = ['n']]]",
       "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -119,7 +119,8 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-305-0"
+      "id": "8.SP.A.4-305-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -186,7 +187,7 @@
   [
     {
       "statement": "A survey was conducted to determine students' favorite fruit (Apple or Banana) and their preferred drink (Juice or Soda). The results are summarized in a two-way table below.\n\n| | Prefer Juice | Prefer Soda |\n| :--- | :---: | :---: |\n| **Prefer Apple** | 15 | 10 |\n| **Prefer Banana** | 20 | 5 |\n\nCalculate the total number of students who prefer Banana.",
-      "new_symbolic_struct": "Question: [Total_Banana = Prefer_Banana_Juice + Prefer_Banana_Soda] where [Prefer_Banana_Juice = 20] and [Prefer_Banana_Soda = 5]",
+      "new_symbolic_struct": "[[var n = 20 + 5]]\n[[question result = ['n']]]",
       "answer": "25",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -199,7 +200,8 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-309-0"
+      "id": "8.SP.A.4-309-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

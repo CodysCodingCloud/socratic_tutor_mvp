@@ -313,12 +313,11 @@
   },
   {
     "statement": "Sarah wants to measure the length of her pencil. She uses a paperclip as her measuring unit. She lays 3 paperclips end-to-end along the pencil, with no gaps or overlaps. There is still a gap that is exactly the length of 1 more paperclip. How many paperclips long is the pencil?",
-    "new_symbolic_struct": "[[var unit = 1]], [[var partial_unit = 0.5]], [[var extra_unit = 1]], [[var initial_count = 3]], [[var final_count = initial_count + partial_unit + extra_unit]]",
+    "new_symbolic_struct": "[[var p = 3+1]]\n[[question result = ['p']]]",
     "answer": "4",
-    "answer_type": "decimal",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "decimal",
-      "fraction"
+      "integer"
     ],
     "grade": "1",
     "domain": "MD",
@@ -336,20 +335,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var unit = 1]], [[var partial_unit = 0.5]], [[var extra_unit = 1]], [[var initial_count = 3]], [[var final_count = initial_count + partial_unit + extra_unit]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var p = 3+1]]\n[[question result = ['p']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "p",
+          "expression": "3+1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "p"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"3+1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "half paperclip with answer 4.5 did not match the statement"
+    "review_note": "half paperclip with answer 4.5 did not match the statement; struct written for unchecked problem"
   },
   {
     "statement": "A pencil is 3 paper clips long. A crayon is 2 paper clips long. How many paper clips longer is the pencil than the crayon?",

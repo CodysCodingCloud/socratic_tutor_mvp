@@ -43,11 +43,11 @@
   [
     {
       "statement": "A store sells a video game for $60. The store applies a markup of 25% to the original cost of the game to set this selling price. What was the original cost of the video game before the markup was added?",
-      "new_symbolic_struct": "[[var base_cost = x]]\n[[var markup_percent = 25]]\n[[var selling_price = 60]]\n[[var multiplier = 1 + markup_percent / 100]]\n[[var equation = selling_price = multiplier * base_cost]]\n[[question base_cost = ['selling_price', 'multiplier']]]",
+      "new_symbolic_struct": "[[var c = 60/(1 + 25/100)]]\n[[question result = ['c']]]",
       "answer": "48",
-      "answer_type": "number",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "7",
       "domain": "RP",
@@ -55,7 +55,8 @@
       "standard_num": "3",
       "standard": "7.RP.A.3",
       "tag": "socratic original problem",
-      "id": "7.RP.A.3-302-0"
+      "id": "7.RP.A.3-302-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

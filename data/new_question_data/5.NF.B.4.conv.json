@@ -119,7 +119,7 @@
   },
   {
     "statement": "Find the product of 2/3 and 5/8. Write your answer in simplest form.",
-    "new_symbolic_struct": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 8]]\n[[var numerator_product = a * c]]\n[[var denominator_product = b * d]]\n[[var gcd_val = [[gcd(numerator_product, denominator_product)]]]]\n[[var simplified_numerator = numerator_product / gcd_val]]\n[[var simplified_denominator = denominator_product / gcd_val]]\n[[question answer = ['simplified_numerator', 'simplified_denominator']]]",
+    "new_symbolic_struct": "[[var p = 2/3*5/8]]\n[[question result = ['p']]]",
     "answer": "5/12",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -136,7 +136,7 @@
     "id": "5.NF.B.4-302-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "LaTeX code",
+    "review_note": "LaTeX code; struct written for unchecked problem",
     "standard_full": "5.NF.B.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -144,62 +144,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 2]]\n[[var b = 3]]\n[[var c = 5]]\n[[var d = 8]]\n[[var numerator_product = a * c]]\n[[var denominator_product = b * d]]\n[[var gcd_val = [[gcd(numerator_product, denominator_product)]]]]\n[[var simplified_numerator = numerator_product / gcd_val]]\n[[var simplified_denominator = denominator_product / gcd_val]]\n[[question answer = ['simplified_numerator', 'simplified_denominator']]]",
+    "symbolic_struct_source": "[[var p = 2/3*5/8]]\n[[question result = ['p']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "2"
-        },
-        {
-          "name": "b",
-          "expression": "3"
-        },
-        {
-          "name": "c",
-          "expression": "5"
-        },
-        {
-          "name": "d",
-          "expression": "8"
-        },
-        {
-          "name": "numerator_product",
-          "expression": "a * c"
-        },
-        {
-          "name": "denominator_product",
-          "expression": "b * d"
-        },
-        {
-          "name": "gcd_val",
-          "expression": "[[gcd(numerator_product, denominator_product)]]"
-        },
-        {
-          "name": "simplified_numerator",
-          "expression": "numerator_product / gcd_val"
-        },
-        {
-          "name": "simplified_denominator",
-          "expression": "denominator_product / gcd_val"
+          "name": "p",
+          "expression": "2/3*5/8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "simplified_numerator",
-          "simplified_denominator"
+          "p"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2\"}, {\"name\": \"b\", \"expression\": \"3\"}, {\"name\": \"c\", \"expression\": \"5\"}, {\"name\": \"d\", \"expression\": \"8\"}, {\"name\": \"numerator_product\", \"expression\": \"a * c\"}, {\"name\": \"denominator_product\", \"expression\": \"b * d\"}, {\"name\": \"gcd_val\", \"expression\": \"[[gcd(numerator_product, denominator_product)]]\"}, {\"name\": \"simplified_numerator\", \"expression\": \"numerator_product / gcd_val\"}, {\"name\": \"simplified_denominator\", \"expression\": \"denominator_product / gcd_val\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"simplified_numerator\", \"simplified_denominator\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"2/3*5/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "5/12",
+    "computed_answer": "5/12",
+    "computed_answer_fraction": "5/12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -207,7 +174,7 @@
   },
   {
     "statement": "A recipe for chocolate chip cookies calls for 2/3 of a cup of sugar. If you want to make twice as many cookies, how many cups of sugar will you need? Write your answer as a simplified fraction or whole number.",
-    "new_symbolic_struct": "[[var original_fraction = \"2/3\"]][[var multiplier = 2]][[var target_expression = \"original_fraction * multiplier\"]][[question target_expression = ['original_fraction', 'multiplier']]]",
+    "new_symbolic_struct": "[[var s = 2*(2/3)]]\n[[question result = ['s']]]",
     "answer": "4/3",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -223,7 +190,7 @@
     "id": "5.NF.B.4-303-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NF.B.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -231,38 +198,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original_fraction = \"2/3\"]][[var multiplier = 2]][[var target_expression = \"original_fraction * multiplier\"]][[question target_expression = ['original_fraction', 'multiplier']]]",
+    "symbolic_struct_source": "[[var s = 2*(2/3)]]\n[[question result = ['s']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "original_fraction",
-          "expression": "\"2/3\""
-        },
-        {
-          "name": "multiplier",
-          "expression": "2"
-        },
-        {
-          "name": "target_expression",
-          "expression": "\"original_fraction * multiplier\""
+          "name": "s",
+          "expression": "2*(2/3)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target_expression",
+        "target": "result",
         "depends_on": [
-          "original_fraction",
-          "multiplier"
+          "s"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original_fraction\", \"expression\": \"\\\"2/3\\\"\"}, {\"name\": \"multiplier\", \"expression\": \"2\"}, {\"name\": \"target_expression\", \"expression\": \"\\\"original_fraction * multiplier\\\"\"}], \"equations\": [], \"question\": {\"target\": \"target_expression\", \"depends_on\": [\"original_fraction\", \"multiplier\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"2*(2/3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "4/3",
+    "computed_answer": "4/3",
+    "computed_answer_fraction": "4/3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -270,13 +228,11 @@
   },
   {
     "statement": "A recipe calls for 3/4 of a cup of sugar. If you want to make half of the recipe, how many cups of sugar do you need? Express your answer as a fraction in simplest form.",
-    "new_symbolic_struct": "var f = 3/4; var multiplier = 1/2; var result = f * multiplier;",
+    "new_symbolic_struct": "[[var s = 1/2*(3/4)]]\n[[question result = ['s']]]",
     "answer": "3/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
-      "fraction_simplified",
-      "decimal_0.375",
-      "rational_number"
+      "fraction"
     ],
     "grade": "5",
     "domain": "NF",
@@ -287,23 +243,37 @@
     "id": "5.NF.B.4-304-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "LaTeX code",
+    "review_note": "LaTeX code; struct written for unchecked problem",
     "standard_full": "5.NF.B.4",
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "var f = 3/4; var multiplier = 1/2; var result = f * multiplier;",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: 'var f = 3/4; var multiplier = 1/2; var result = f * multiplier;'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var s = 1/2*(3/4)]]\n[[question result = ['s']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "s",
+          "expression": "1/2*(3/4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "s"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s\", \"expression\": \"1/2*(3/4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"s\"]}}",
+    "computed_answer_sympy": "3/8",
+    "computed_answer": "3/8",
+    "computed_answer_fraction": "3/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

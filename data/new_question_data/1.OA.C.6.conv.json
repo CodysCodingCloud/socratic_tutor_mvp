@@ -66,7 +66,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sara has 12 red buttons and 5 blue buttons. She puts all of them together in a pile. How many buttons are there in total?",
@@ -126,7 +127,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sara has 12 apples in a basket. She eats 5 of them. How many apples are left in the basket?",
@@ -187,7 +189,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sara has 12 red stickers and she gives 5 of them to her friend. How many red stickers does Sara have left?",
@@ -248,7 +251,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Solve for x: If you have 9 apples and your friend gives you 4 more, how many apples do you have in total? Let x represent the total number of apples.",
@@ -308,7 +312,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sara has 8 red marbles and 7 blue marbles. If she puts all her marbles into one big bag, how many marbles are in the bag in total?",
@@ -368,7 +373,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sasha has 12 red marbles and 5 blue marbles. How many marbles does she have in total?",
@@ -429,7 +435,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "You have 12 red blocks and 5 blue blocks. If you put all the blocks together, how many blocks do you have in total? Write your answer as a number.",
@@ -489,7 +496,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Find the sum of 8 and 9.",
@@ -549,11 +557,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 14 apples. She gives 5 apples to her friend. How many apples does Sarah have left?",
-    "new_symbolic_struct": "{ \"var\": [\"apples_initial\", \"apples_given\"], \"question\": \"[\"apples_remaining\"] = [\"apples_initial\", \"apples_given\"]\" }",
+    "new_symbolic_struct": "[[var n = 14-5]]\n[[question result = ['n']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -575,19 +584,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"var\": [\"apples_initial\", \"apples_given\"], \"question\": \"[\"apples_remaining\"] = [\"apples_initial\", \"apples_given\"]\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"var\": [\"apples_initial\", \"apples_given\"], \"question\": \"[\"apples_remaining\"] = [\"apples_initial\", \"apples_given\"]\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 14-5]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "14-5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"14-5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sara has 12 red blocks and 5 blue blocks. How many blocks does Sara have in total?",
@@ -647,6 +671,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

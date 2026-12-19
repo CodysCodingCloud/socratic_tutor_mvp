@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward by ones starting from the number 45. What is the number you say after 62?",
@@ -117,7 +118,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by ones starting at 47 until you reach the number 56. How many numbers are in this counting sequence, including both 47 and 56?",
@@ -177,11 +179,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by ones starting at the number 45 until you reach the number 60. How many numbers are in this counting sequence, including both the starting number (45) and the ending number (60)?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"start\", \"expr\": \"45\"},\n    {\"name\": \"end\", \"expr\": \"60\"}\n  ],\n  \"question_target\": {\n    \"dep\": [\"start\", \"end\"],\n    \"expr\": \"end - start + 1\"\n  }\n}",
+    "new_symbolic_struct": "[[var n = 60-45+1]]\n[[question result = ['n']]]",
     "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -203,19 +206,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"start\", \"expr\": \"45\"},\n    {\"name\": \"end\", \"expr\": \"60\"}\n  ],\n  \"question_target\": {\n    \"dep\": [\"start\", \"end\"],\n    \"expr\": \"end - start + 1\"\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"start\", \"expr\": \"45\"},\\n    {\"name\": \"end\", \"expr\": \"60\"}\\n  ],\\n  \"question_target\": {\\n    \"dep\": [\"start\", \"end\"],\\n    \"expr\": \"end - start + 1\"\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 60-45+1]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "60-45+1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"60-45+1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Count forward by ones starting at the number 45 until you reach 62. How many numbers did you count, including the starting number and the ending number?",
@@ -275,7 +293,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward from the number 45. What is the number that comes immediately after 68?",
@@ -336,7 +355,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Start at the number 45. Count forward by one for each step until you have taken exactly 10 steps. What is the number you land on?",
@@ -396,7 +416,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward by ones starting from the number 78 until you reach 90. How many numbers did you count, including 78 and 90?",
@@ -457,7 +478,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward starting at 45 until you reach 100. Write the number that comes immediately after 67 in this sequence.",
@@ -521,7 +543,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward starting at 47 and add 30 to it. Write the numeral for the number you get.",
@@ -581,7 +604,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward by 1s starting from 45 until you reach 62. How many numbers are in this counting sequence, including the starting number 45 and the ending number 62?",
@@ -641,6 +665,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

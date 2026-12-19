@@ -287,7 +287,7 @@
   },
   {
     "statement": "A company has 8,450 employees. They want to distribute these employees equally among 34 different departments. Find the whole-number quotient of 8,450 divided by 34.",
-    "new_symbolic_struct": "[[var dividend = 8450]]\n[[var divisor = 34]]\n[[var answer = dividend / divisor]]\n[[question answer = ['dividend', 'divisor']]]",
+    "new_symbolic_struct": "[[var q = floor(8450/34)]]\n[[question result = ['q']]]",
     "answer": "248",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -309,43 +309,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var dividend = 8450]]\n[[var divisor = 34]]\n[[var answer = dividend / divisor]]\n[[question answer = ['dividend', 'divisor']]]",
+    "symbolic_struct_source": "[[var q = floor(8450/34)]]\n[[question result = ['q']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "dividend",
-          "expression": "8450"
-        },
-        {
-          "name": "divisor",
-          "expression": "34"
-        },
-        {
-          "name": "answer",
-          "expression": "dividend / divisor"
+          "name": "q",
+          "expression": "floor(8450/34)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "dividend",
-          "divisor"
+          "q"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dividend\", \"expression\": \"8450\"}, {\"name\": \"divisor\", \"expression\": \"34\"}, {\"name\": \"answer\", \"expression\": \"dividend / divisor\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"dividend\", \"divisor\"]}}",
-    "computed_answer_sympy": "{'dividend': 8450, 'divisor': 34}",
-    "computed_answer": "{'dividend': '8450', 'divisor': '34'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"q\", \"expression\": \"floor(8450/34)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"q\"]}}",
+    "computed_answer_sympy": "248",
+    "computed_answer": "248",
+    "computed_answer_fraction": "248",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the quotient of 840 divided by 12.",
@@ -411,7 +402,7 @@
   },
   {
     "statement": "Find the whole-number quotient of 4,862 divided by 37. Use strategies based on place value to solve.",
-    "new_symbolic_struct": "{ \"vars\": [\"dividend\", \"divisor\", \"quotient\"], \"expressions\": [\"dividend = 4862\", \"divisor = 37\", \"quotient = dividend / divisor\"] }",
+    "new_symbolic_struct": "[[var q = floor(4862/37)]]\n[[question result = ['q']]]",
     "answer": "131",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -433,20 +424,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"dividend\", \"divisor\", \"quotient\"], \"expressions\": [\"dividend = 4862\", \"divisor = 37\", \"quotient = dividend / divisor\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"dividend\", \"divisor\", \"quotient\"], \"expressions\": [\"dividend = 4862\", \"divisor = 37\", \"quotient = dividend / divisor\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var q = floor(4862/37)]]\n[[question result = ['q']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "q",
+          "expression": "floor(4862/37)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "q"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"q\", \"expression\": \"floor(4862/37)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"q\"]}}",
+    "computed_answer_sympy": "131",
+    "computed_answer": "131",
+    "computed_answer_fraction": "131",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Find the whole-number quotient of 4,572 divided by 36.",

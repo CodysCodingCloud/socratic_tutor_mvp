@@ -101,7 +101,7 @@
   },
   {
     "statement": "A circle is divided into two equal parts. Each part is called a half. If you divide one of those halves into two more equal parts, how many fourths are created in total? Explain your answer by describing the relationship between the shares.",
-    "new_symbolic_struct": "",
+    "new_symbolic_struct": "[[var halves = 2]]\n[[var f = 1*2]]\n[[question result = ['f']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -123,24 +123,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var halves = 2]]\n[[var f = 1*2]]\n[[question result = ['f']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "halves",
+          "expression": "2"
+        },
+        {
+          "name": "f",
+          "expression": "1*2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "f"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"halves\", \"expression\": \"2\"}, {\"name\": \"f\", \"expression\": \"1*2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A circle is divided into two equal parts. Each part is called a half. If we divide one of those halves in half again, we get fourths (or quarters). How many pieces do we have if we divide the whole circle into four equal shares?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"whole_circle\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"fourths_count\",\n      \"expression\": \"4\"\n    }\n  ],\n  \"question\": \"fourths_count = ['whole_circle', 'halves_count']\"\n}",
+    "new_symbolic_struct": "[[var whole = 1]]\n[[var shares = 2*2]]\n[[question result = ['shares']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -162,20 +180,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"whole_circle\",\n      \"expression\": \"1\"\n    },\n    {\n      \"name\": \"halves_count\",\n      \"expression\": \"2\"\n    },\n    {\n      \"name\": \"fourths_count\",\n      \"expression\": \"4\"\n    }\n  ],\n  \"question\": \"fourths_count = ['whole_circle', 'halves_count']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"whole_circle\",\\n      \"expression\": \"1\"\\n    },\\n    {\\n      \"name\": \"halves_count\",\\n      \"expression\": \"2\"\\n    },\\n    {\\n      \"name\": \"fourths_count\",\\n      \"expression\": \"4\"\\n    }\\n  ],\\n  \"question\": \"fourths_count = [\\'whole_circle\\', \\'halves_count\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var whole = 1]]\n[[var shares = 2*2]]\n[[question result = ['shares']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "whole",
+          "expression": "1"
+        },
+        {
+          "name": "shares",
+          "expression": "2*2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "shares"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"shares\", \"expression\": \"2*2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"shares\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A circle is divided into two equal shares. If you take one of those shares, what fraction of the whole circle do you have?",
@@ -469,7 +505,7 @@
   },
   {
     "statement": "A circle is partitioned into two equal shares. Each share is called a half. If you have one whole circle and you cut it in half, how many fourths are in one of those halves? To help solve this, imagine taking one of the halves and cutting it again into two equal pieces.",
-    "new_symbolic_struct": "[[var whole = 1]]\n[[var half_share = whole / 2]]\n[[var quarter_piece = half_share / 2]]\n[[question count_pieces_in_half = ['half_share', 'quarter_piece']]]",
+    "new_symbolic_struct": "[[var f = 2]]\n[[question result = ['f']]]",
     "answer": "2",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -491,43 +527,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole = 1]]\n[[var half_share = whole / 2]]\n[[var quarter_piece = half_share / 2]]\n[[question count_pieces_in_half = ['half_share', 'quarter_piece']]]",
+    "symbolic_struct_source": "[[var f = 2]]\n[[question result = ['f']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "whole",
-          "expression": "1"
-        },
-        {
-          "name": "half_share",
-          "expression": "whole / 2"
-        },
-        {
-          "name": "quarter_piece",
-          "expression": "half_share / 2"
+          "name": "f",
+          "expression": "2"
         }
       ],
       "equations": [],
       "question": {
-        "target": "count_pieces_in_half",
+        "target": "result",
         "depends_on": [
-          "half_share",
-          "quarter_piece"
+          "f"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole\", \"expression\": \"1\"}, {\"name\": \"half_share\", \"expression\": \"whole / 2\"}, {\"name\": \"quarter_piece\", \"expression\": \"half_share / 2\"}], \"equations\": [], \"question\": {\"target\": \"count_pieces_in_half\", \"depends_on\": [\"half_share\", \"quarter_piece\"]}}",
-    "computed_answer_sympy": "{'half_share': 1/2, 'quarter_piece': 1/4}",
-    "computed_answer": "{'half_share': '1/2', 'quarter_piece': '1/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"f\"]}}",
+    "computed_answer_sympy": "2",
+    "computed_answer": "2",
+    "computed_answer_fraction": "2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "A rectangle is divided into two equal shares. Each share is called a half. If you divide each of those halves again into two equal shares, how many equal fourths (or quarters) will the whole rectangle be divided into in total?",

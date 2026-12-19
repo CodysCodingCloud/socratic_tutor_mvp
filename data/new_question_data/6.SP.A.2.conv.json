@@ -316,11 +316,11 @@
   },
   {
     "statement": "A school collected data on the number of minutes each student spent studying last week. The data set is: {15, 20, 25, 25, 30, 35, 40, 45, 50, 55}. What is the median number of minutes studied?",
-    "new_symbolic_struct": "[[var data = [15, 20, 25, 25, 30, 35, 40, 45, 50, 55]]]",
+    "new_symbolic_struct": "[[var m = (30 + 35)/2]]\n[[question result = ['m']]]",
     "answer": "32.5",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "decimal_number"
+      "decimal"
     ],
     "grade": "6",
     "domain": "SP",
@@ -329,24 +329,38 @@
     "standard": "6.SP.A.2",
     "tag": "socratic original problem",
     "id": "6.SP.A.2-306-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "6.SP.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var data = [15, 20, 25, 25, 30, 35, 40, 45, 50, 55]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var m = (30 + 35)/2]]\n[[question result = ['m']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "m",
+          "expression": "(30 + 35)/2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "m"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"(30 + 35)/2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "65/2",
+    "computed_answer": "32.5",
+    "computed_answer_fraction": "65/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
@@ -567,7 +581,7 @@
   },
   {
     "statement": "The table below shows the number of minutes five students spent reading last night.\n\nStudent A: 30 minutes\nStudent B: 45 minutes\nStudent C: 45 minutes\nStudent D: 60 minutes\nStudent E: 75 minutes\n\nWhat is the mean (average) amount of time, in minutes, that the students spent reading?",
-    "new_symbolic_struct": "[[var times = [30, 45, 45, 60, 75]]]\n[[var sum_times = times.reduce((a, b) => a + b)]]\n[[var count_students = times.length]]\n[[var mean_time = sum_times / count_students]]\n[[question mean_time]]",
+    "new_symbolic_struct": "[[var m = (30 + 45 + 45 + 60 + 75)/5]]\n[[question result = ['m']]]",
     "answer": "51",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -581,23 +595,37 @@
     "standard": "6.SP.A.2",
     "tag": "socratic original problem",
     "id": "6.SP.A.2-310-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "6.SP.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var times = [30, 45, 45, 60, 75]]]\n[[var sum_times = times.reduce((a, b) => a + b)]]\n[[var count_students = times.length]]\n[[var mean_time = sum_times / count_students]]\n[[question mean_time]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: mean_time",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var m = (30 + 45 + 45 + 60 + 75)/5]]\n[[question result = ['m']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "m",
+          "expression": "(30 + 45 + 45 + 60 + 75)/5"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "m"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"(30 + 45 + 45 + 60 + 75)/5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "51",
+    "computed_answer": "51",
+    "computed_answer_fraction": "51",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

@@ -1,7 +1,7 @@
 [
   {
     "statement": "Compare the decimal 0.45 to the decimal 0.38. Explain which number is greater by reasoning about the size of the digits in each place value.",
-    "new_symbolic_struct": "[[var d1 = 0.45]]\n[[var d2 = 0.38]]\n[[question comparison = ['d1', 'd2']]]",
+    "new_symbolic_struct": "[[var d = Max(0.45, 0.38)]]\n[[question result = ['d']]]",
     "answer": "0.45",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -15,6 +15,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-300-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,45 +23,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var d1 = 0.45]]\n[[var d2 = 0.38]]\n[[question comparison = ['d1', 'd2']]]",
+    "symbolic_struct_source": "[[var d = Max(0.45, 0.38)]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "d1",
-          "expression": "0.45"
-        },
-        {
-          "name": "d2",
-          "expression": "0.38"
+          "name": "d",
+          "expression": "Max(0.45, 0.38)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "comparison",
+        "target": "result",
         "depends_on": [
-          "d1",
-          "d2"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d1\", \"expression\": \"0.45\"}, {\"name\": \"d2\", \"expression\": \"0.38\"}], \"equations\": [], \"question\": {\"target\": \"comparison\", \"depends_on\": [\"d1\", \"d2\"]}}",
-    "computed_answer_sympy": "{'d1': 9/20, 'd2': 19/50}",
-    "computed_answer": "{'d1': '9/20', 'd2': '19/50'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"Max(0.45, 0.38)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "9/20",
+    "computed_answer": "0.45",
+    "computed_answer_fraction": "9/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
     "statement": "Compare the decimal numbers 0.7 and 0.69 by reasoning about their size. Determine which number is greater.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"0.45\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"0.38\"\n    },\n    {\n      \"name\": \"result\",\n      \"expression\": \"a > b ? a : b\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"result\",\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
+    "new_symbolic_struct": "[[var d = Max(0.7, 0.69)]]\n[[question result = ['d']]]",
     "answer": "0.7",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -73,6 +68,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-301-0",
+    "review_note": "duplicate of 4.NF.C.7-300; struct written for unchecked problem",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -80,20 +76,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"0.45\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"0.38\"\n    },\n    {\n      \"name\": \"result\",\n      \"expression\": \"a > b ? a : b\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"result\",\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"a\",\\n      \"expression\": \"0.45\"\\n    },\\n    {\\n      \"name\": \"b\",\\n      \"expression\": \"0.38\"\\n    },\\n    {\\n      \"name\": \"result\",\\n      \"expression\": \"a > b ? a : b\"\\n    }\\n  ],\\n  \"question\": {\\n    \"target\": \"result\",\\n    \"dependencies\": [\"a\", \"b\"]\\n  }\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var d = Max(0.7, 0.69)]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d",
+          "expression": "Max(0.7, 0.69)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"Max(0.7, 0.69)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "7/10",
+    "computed_answer": "0.7",
+    "computed_answer_fraction": "7/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "duplicate of 4.NF.C.7-300",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -115,6 +124,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-302-0",
+    "review_note": null,
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -135,7 +145,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -154,6 +163,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-303-0",
+    "review_note": null,
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -202,7 +212,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -221,6 +230,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-304-0",
+    "review_note": null,
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -263,20 +273,16 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": "[[var len_a = 0.6]][[var len_b = 0.49]][[var difference = len_a - len_b]][[question difference = ['len_a', 'len_b']]]",
     "repair_note": "answer variable set to 'difference' (source format: directive)"
   },
   {
     "statement": "Compare the decimal numbers 0.56 and 0.29. Which number is greater?",
-    "new_symbolic_struct": "[[var a = 0.56]]\n[[var b = 0.29]]\n[[question target = 'a > b']] answer = ['true'] accepted_answer_types = ['true', 'greater', '0.56 is greater than 0.29']]",
+    "new_symbolic_struct": "[[var d = Max(0.56, 0.29)]]\n[[question result = ['d']]]",
     "answer": "0.56",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "true",
-      "greater",
-      "0.56 > 0.29",
-      "boolean"
+      "decimal"
     ],
     "grade": "4",
     "domain": "NF",
@@ -285,38 +291,51 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-305-0",
+    "review_note": "answer was true; struct written for unchecked problem",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 0.56]]\n[[var b = 0.29]]\n[[question target = 'a > b']] answer = ['true'] accepted_answer_types = ['true', 'greater', '0.56 is greater than 0.29']]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: \" answer = ['true'] accepted_answer_types = ['true', 'greater', '0.56 is greater than 0.29']]\"",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var d = Max(0.56, 0.29)]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d",
+          "expression": "Max(0.56, 0.29)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"Max(0.56, 0.29)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "14/25",
+    "computed_answer": "0.56",
+    "computed_answer_fraction": "14/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "answer was true",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
     "statement": "Compare the decimals 0.34 and 0.29 to determine which one is greater by reasoning about their size.",
-    "new_symbolic_struct": "[[var a = 0.34]]\n[[var b = 0.29]]\n[[question result_a_greater_b = ['a', 'b']]]",
+    "new_symbolic_struct": "[[var d = Max(0.34, 0.29)]]\n[[question result = ['d']]]",
     "answer": "0.34",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "string",
-      "number"
+      "decimal"
     ],
     "grade": "4",
     "domain": "NF",
@@ -325,57 +344,51 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-306-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 0.34]]\n[[var b = 0.29]]\n[[question result_a_greater_b = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var d = Max(0.34, 0.29)]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "0.34"
-        },
-        {
-          "name": "b",
-          "expression": "0.29"
+          "name": "d",
+          "expression": "Max(0.34, 0.29)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "result_a_greater_b",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"0.34\"}, {\"name\": \"b\", \"expression\": \"0.29\"}], \"equations\": [], \"question\": {\"target\": \"result_a_greater_b\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 17/50, 'b': 29/100}",
-    "computed_answer": "{'a': '17/50', 'b': '29/100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"Max(0.34, 0.29)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "17/50",
+    "computed_answer": "0.34",
+    "computed_answer_fraction": "17/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
     "statement": "Compare the lengths of two ribbon strips. The first strip is 0.4 meters long, and the second strip is 0.6 meters long. Which decimal represents the longer ribbon? Explain your reasoning by comparing the tenths place.",
-    "new_symbolic_struct": "[]",
+    "new_symbolic_struct": "[[var d = Max(0.4, 0.6)]]\n[[question result = ['d']]]",
     "answer": "0.6",
-    "answer_type": "string",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "string",
-      "number"
+      "decimal"
     ],
     "grade": "4",
     "domain": "NF",
@@ -384,6 +397,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-307-0",
+    "review_note": "struct written for unchecked problem",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -391,20 +405,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '[]'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "symbolic_struct_source": "[[var d = Max(0.4, 0.6)]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "d",
+          "expression": "Max(0.4, 0.6)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"Max(0.4, 0.6)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "3/5",
+    "computed_answer": "0.6",
+    "computed_answer_fraction": "3/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -423,6 +450,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-308-0",
+    "review_note": "wrong symbol",
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -466,7 +494,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": "wrong symbol",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -485,6 +512,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-309-0",
+    "review_note": null,
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -505,7 +533,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -524,6 +551,7 @@
     "standard": "4.NF.C.7",
     "tag": "socratic original problem",
     "id": "4.NF.C.7-310-0",
+    "review_note": null,
     "standard_full": "4.NF.C.7",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -544,7 +572,6 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

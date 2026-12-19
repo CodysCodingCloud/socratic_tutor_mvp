@@ -23,7 +23,7 @@
   [
     {
       "statement": "Two rays share a common endpoint to form an angle. If one ray points directly East and the other ray points directly South, what is the measure of the angle formed between them in degrees?",
-      "new_symbolic_struct": "[[var ray1 = \"East\"]]\n[[var ray2 = \"South\"]]\n[[var angle_degrees = 90]]\n[[question result = ['angle_degrees']]]",
+      "new_symbolic_struct": "[[var a = 360/4]]\n[[question result = ['a']]]",
       "answer": "90",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -36,7 +36,8 @@
       "standard_num": "5",
       "standard": "4.MD.C.5",
       "tag": "socratic original problem",
-      "id": "4.MD.C.5-301-0"
+      "id": "4.MD.C.5-301-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -84,7 +85,7 @@
   [
     {
       "statement": "Two rays share a common endpoint to form an angle. If one ray points directly upward (North) and the other ray points directly downward (South), what is the measure of the angle formed between them in degrees?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"ray1_direction\",\n      \"value\": \"North\"\n    },\n    {\n      \"name\": \"ray2_direction\",\n      \"value\": \"South\"\n    }\n  ],\n  \"question_target\": \"angle_measure\",\n  \"calculation_expression\": \"ray1_to_ray2_degrees\",\n  \"dependencies\": [\"ray1_direction\", \"ray2_direction\"]\n}",
+      "new_symbolic_struct": "[[var a = 360/2]]\n[[question result = ['a']]]",
       "answer": "180",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -97,13 +98,14 @@
       "standard_num": "5",
       "standard": "4.MD.C.5",
       "tag": "socratic original problem",
-      "id": "4.MD.C.5-304-0"
+      "id": "4.MD.C.5-304-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "Two rays share a common endpoint. One ray points directly up and the other ray points directly right. If you rotate the 'right' ray clockwise by 90 degrees until it points directly down, what is the new measure of the angle formed between the two rays? Explain your reasoning based on the total rotation.",
-      "new_symbolic_struct": "[[var start_angle = 270]]",
+      "new_symbolic_struct": "[[var a = 90+90]]\n[[question result = ['a']]]",
       "answer": "180",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -116,20 +118,17 @@
       "standard": "4.MD.C.5",
       "tag": "socratic original problem",
       "id": "4.MD.C.5-305-0",
-      "review_note": "a counter-clockwise turn would point the ray up, not down"
+      "review_note": "a counter-clockwise turn would point the ray up, not down; struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "An angle is formed by two rays sharing a common endpoint. If one ray points directly East and the other ray points directly North, what fraction of a full circle (360 degrees) does this angle represent?",
-      "new_symbolic_struct": "[[var full_circle_degrees = 360]]\n[[var right_angle_degrees = 90]]\n[[var fraction_numerator = right_angle_degrees]]\n[[var fraction_denominator = full_circle_degrees]]\n[[var simplified_fraction = \"1/4\"]]\n[[question target = \"simplified_fraction\"]]",
+      "new_symbolic_struct": "[[var f = 90/360]]\n[[question result = ['f']]]",
       "answer": "1/4",
-      "answer_type": "string",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "1/4",
-        "0.25",
-        "25%",
-        "string"
+        "fraction"
       ],
       "grade": "4",
       "domain": "MD",
@@ -137,7 +136,8 @@
       "standard_num": "5",
       "standard": "4.MD.C.5",
       "tag": "socratic original problem",
-      "id": "4.MD.C.5-306-0"
+      "id": "4.MD.C.5-306-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

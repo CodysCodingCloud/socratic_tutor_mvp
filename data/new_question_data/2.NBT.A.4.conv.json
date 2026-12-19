@@ -206,11 +206,11 @@
   },
   {
     "statement": "Compare the two three-digit numbers 345 and 289. Which number is greater? Explain your reasoning by comparing the hundreds, tens, and ones digits.",
-    "new_symbolic_struct": "[[var num1 = 345]][[var num2 = 289]][[question target = 'num1 > num2 ? \"345\" : (num2 > num1 ? \"289\" : \"Equal\")']]]",
+    "new_symbolic_struct": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
     "answer": "345",
-    "answer_type": "string",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "string"
+      "integer"
     ],
     "grade": "2",
     "domain": "NBT",
@@ -226,24 +226,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num1 = 345]][[var num2 = 289]][[question target = 'num1 > num2 ? \"345\" : (num2 > num1 ? \"289\" : \"Equal\")']]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = 'num1 > num2 ? \"345\" : (num2 > num1 ? \"289\" : \"Equal\")']",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "Max(345, 289)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"Max(345, 289)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "345",
+    "computed_answer": "345",
+    "computed_answer_fraction": "345",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Compare the two three-digit numbers 345 and 289 by looking at the value of each digit in its place. Which number is greater?",
-    "new_symbolic_struct": "[[var n1 = 345]]\n[[var n2 = 289]]\n[[question target = \"greater\"]]",
+    "new_symbolic_struct": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
     "answer": "345",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -265,20 +279,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n1 = 345]]\n[[var n2 = 289]]\n[[question target = \"greater\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: target = \"greater\"",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = Max(345, 289)]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "Max(345, 289)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"Max(345, 289)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "345",
+    "computed_answer": "345",
+    "computed_answer_fraction": "345",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Compare the number of marbles in two jars. Jar A has 345 marbles, and Jar B has 298 marbles. Which jar has more marbles? Show your work by comparing the digits in the hundreds place first.",
@@ -415,7 +443,7 @@
   },
   {
     "statement": "Compare the numbers 452 and 389. Which number is greater?",
-    "new_symbolic_struct": "[[var n1 = 452]]\n[[var n2 = 389]]\n[[question TARGET = ['n1', 'n2']]]",
+    "new_symbolic_struct": "[[var n = Max(452, 389)]]\n[[question result = ['n']]]",
     "answer": "452",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -435,38 +463,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n1 = 452]]\n[[var n2 = 389]]\n[[question TARGET = ['n1', 'n2']]]",
+    "symbolic_struct_source": "[[var n = Max(452, 389)]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "n1",
-          "expression": "452"
-        },
-        {
-          "name": "n2",
-          "expression": "389"
+          "name": "n",
+          "expression": "Max(452, 389)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "TARGET",
+        "target": "result",
         "depends_on": [
-          "n1",
-          "n2"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n1\", \"expression\": \"452\"}, {\"name\": \"n2\", \"expression\": \"389\"}], \"equations\": [], \"question\": {\"target\": \"TARGET\", \"depends_on\": [\"n1\", \"n2\"]}}",
-    "computed_answer_sympy": "{'n1': 452, 'n2': 389}",
-    "computed_answer": "{'n1': '452', 'n2': '389'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"Max(452, 389)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "452",
+    "computed_answer": "452",
+    "computed_answer_fraction": "452",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   }
 ]

@@ -2,7 +2,7 @@
   [
     {
       "statement": "Estimate how many times greater the population of City A is than the population of City B. The population of City A is approximately 4 × 10^6 and the population of City B is approximately 8 × 10^5. Express your answer as a simple integer.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"pop_A\",\n      \"expression\": \"4 * (10 ** 6)\"\n    },\n    {\n      \"name\": \"pop_B\",\n      \"expression\": \"8 * (10 ** 5)\"\n    }\n  ],\n  \"question\": \"ratio = ['pop_A', 'pop_B']\"\n}",
+      "new_symbolic_struct": "[[var r = 4*10**6/(8*10**5)]]\n[[question result = ['r']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -14,7 +14,8 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-300-0"
+      "id": "8.EE.A.3-300-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -161,7 +162,7 @@
   [
     {
       "statement": "The mass of a dust particle is approximately 4 × 10^(-6) grams, and the mass of a grain of sand is approximately 2 × 10^(-3) grams. Estimate how many times heavier a grain of sand is than a dust particle by first rewriting both numbers so they have the same power of 10, then dividing the larger value by the smaller value.",
-      "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"dust_mass\",\n      \"expression\": \"4 * (10 ** -6)\"\n    },\n    {\n      \"name\": \"sand_mass\",\n      \"expression\": \"2 * (10 ** -3)\"\n    },\n    {\n      \"name\": \"exponent_diff\",\n      \"expression\": \"-3 - (-6)\"\n    },\n    {\n      \"name\": \"scaled_dust\",\n      \"expression\": \"4 * 10 ** 3\"\n    },\n    {\n      \"name\": \"scaled_sand\",\n      \"expression\": \"2 * (10 ** -3) / (10 ** -6)\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"dust_mass\",\n      \"dependencies\": []\n    },\n    {\n      \"target\": \"sand_mass\",\n      \"dependencies\": []\n    },\n    {\n      \"target\": \"ratio\",\n      \"dependencies\": [\"scaled_dust\", \"scaled_sand\"]\n    }\n  ],\n  \"answer\": 500\n}",
+      "new_symbolic_struct": "[[var r = 2*10**(-3)/(4*10**(-6))]]\n[[question result = ['r']]]",
       "answer": "500",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -174,15 +175,16 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-308-0"
+      "id": "8.EE.A.3-308-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
     {
       "statement": "The average distance from Earth to the Sun is approximately 9.3 × 10^7 kilometers. The average distance from the Moon to Earth is approximately 3.8 × 10^5 kilometers. Estimate how many times farther the Sun is from Earth than the Moon is from Earth by comparing these numbers in scientific notation.",
-      "new_symbolic_struct": "[[var d_sun = 9.3]]\n[[var exp_sun = 7]]\n[[var d_moon = 3.8]]\n[[var exp_moon = 5]]\n[[var ratio_main = d_sun / d_moon]]\n[[var ratio_exponent = exp_sun - exp_moon]]\n[[question target = \"ratio_main * 10^(ratio_exponent)\", dependencies = [\"ratio_main\", \"ratio_exponent\"]]]",
-      "answer": "244.73684210526315",
-      "answer_type": "rational_number",
+      "new_symbolic_struct": "[[var r = 9.3*10**7/(3.8*10**5)]]\n[[question result = ['r']]]",
+      "answer": "244.74",
+      "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
         "fraction",
@@ -194,7 +196,8 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-309-0"
+      "id": "8.EE.A.3-309-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [

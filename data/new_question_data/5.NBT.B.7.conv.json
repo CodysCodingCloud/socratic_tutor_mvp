@@ -512,7 +512,7 @@
   },
   {
     "statement": "Sarah bought a notebook for $1.25 and a pen for $0.75. She paid with a $5.00 bill. How much change should she receive? Round your answer to the nearest hundredth if necessary.",
-    "new_symbolic_struct": "[[var cost_notebook = 1.25]], [[var cost_pen = 0.75]], [[var total_cost = cost_notebook + cost_pen]], [[var payment = 5.00]], [[var change = payment - total_cost]]",
+    "new_symbolic_struct": "[[var c = 5.00 - 1.25 - 0.75]]\n[[question result = ['c']]]",
     "answer": "3.00",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -526,7 +526,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-308-0",
-    "review_note": null,
+    "review_note": "struct written for unchecked problem",
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -534,16 +534,30 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_notebook = 1.25]], [[var cost_pen = 0.75]], [[var total_cost = cost_notebook + cost_pen]], [[var payment = 5.00]], [[var change = payment - total_cost]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var c = 5.00 - 1.25 - 0.75]]\n[[question result = ['c']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "c",
+          "expression": "5.00 - 1.25 - 0.75"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "c"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"5.00 - 1.25 - 0.75\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,

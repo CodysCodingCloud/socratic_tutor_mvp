@@ -2,7 +2,7 @@
   [
     {
       "statement": "Solve the linear equation: 3x + 5 = 20. What is the value of x?",
-      "new_symbolic_struct": "[[var constant1 = 5]]\n[[var constant2 = 20]]\n[[var coefficient = 3]]\n[[var target_eq = \"3*x + 5 = 20\"]]\n[[var solution_x = 5]]\n[[question solution_x = ['coefficient', 'constant1', 'constant2']]]",
+      "new_symbolic_struct": "[[var x = (20 - 5)/3]]\n[[question result = ['x']]]",
       "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,8 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-300-0"
+      "id": "8.EE.C.7-300-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -43,7 +44,7 @@
   [
     {
       "statement": "Solve for x in the equation: 3x - 12 = 6 + 2x.",
-      "new_symbolic_struct": "[[var term1 = 3 * 'x']]\n[[var term2 = 12]]\n[[var rhs_const = 6]]\n[[var rhs_var = 2 * 'x']]\n[[var equation_lhs = term1 - term2]]\n[[var equation_rhs = rhs_const + rhs_var]]\n[[var target_eq = equation_lhs = equation_rhs]]\n[[question x = ['target_eq']]]",
+      "new_symbolic_struct": "[[var x = (6 + 12)/(3 - 2)]]\n[[question result = ['x']]]",
       "answer": "18",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -56,7 +57,8 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-302-0"
+      "id": "8.EE.C.7-302-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -83,12 +85,11 @@
   [
     {
       "statement": "Solve the equation for x: -3x + 12 = 30.",
-      "new_symbolic_struct": "",
+      "new_symbolic_struct": "[[var x = (30 - 12)/(-3)]]\n[[question result = ['x']]]",
       "answer": "-6",
-      "answer_type": "number",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "-6",
-        "number"
+        "integer"
       ],
       "grade": "8",
       "domain": "EE",
@@ -96,7 +97,8 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-304-0"
+      "id": "8.EE.C.7-304-0",
+      "review_note": "struct written for unchecked problem"
     }
   ],
   [
@@ -203,7 +205,7 @@
   [
     {
       "statement": "Solve for x: -3x + 12 = 0.",
-      "new_symbolic_struct": "[[var coeff = -3]][[var const_term = 12]][[var target_eq = coeff * 'x' + const_term]][[question target_eq = ['coeff', 'const_term']]]",
+      "new_symbolic_struct": "[[var x = 12/3]]\n[[question result = ['x']]]",
       "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -215,7 +217,8 @@
       "standard_num": "7",
       "standard": "8.EE.C.7",
       "tag": "socratic original problem",
-      "id": "8.EE.C.7-310-0"
+      "id": "8.EE.C.7-310-0",
+      "review_note": "struct written for unchecked problem"
     }
   ]
 ]

@@ -351,7 +351,7 @@
   },
   {
     "statement": "Simplify the expression ∛(8x^6) × ∛(27x^12) ÷ ∛(x^9). Write the result as a number times a single power of x. What is the exponent of x in the final answer?",
-    "new_symbolic_struct": "{ \"vars\": [\"base\", \"exp1\", \"exp2\", \"divisor_exp\", \"final_exp\"], \"question\": \"final_exp\" }",
+    "new_symbolic_struct": "[[var e = (6 + 12 - 9)/3]]\n[[question result = ['e']]]",
     "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -372,22 +372,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"base\", \"exp1\", \"exp2\", \"divisor_exp\", \"final_exp\"], \"question\": \"final_exp\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"base\", \"exp1\", \"exp2\", \"divisor_exp\", \"final_exp\"], \"question\": \"final_exp\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var e = (6 + 12 - 9)/3]]\n[[question result = ['e']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "e",
+          "expression": "(6 + 12 - 9)/3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "e"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"e\", \"expression\": \"(6 + 12 - 9)/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"e\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null,
-    "review_note": "statement had broken LaTeX"
+    "review_note": "statement had broken LaTeX; struct written for unchecked problem"
   },
   {
     "statement": "Rewrite the expression ∜(x^5) · ∛(x^10) using a rational exponent. Express your final answer as a single term with a rational exponent in the form x^(a/b).",

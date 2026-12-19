@@ -255,7 +255,7 @@
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. How many marbles does Sarah have in total? Represent the problem with an equation using a symbol for the unknown number.",
-    "new_symbolic_struct": "[[var bags = 5]]\n[[var per_bag = 12]]\n[[var x]]\n[[question x = ['bags', 'per_bag']]]",
+    "new_symbolic_struct": "[[var n = 5*12]]\n[[question result = ['n']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -277,20 +277,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bags = 5]]\n[[var per_bag = 12]]\n[[var x]]\n[[question x = ['bags', 'per_bag']]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid var directive: x",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 5*12]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "5*12"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"5*12\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah has 6 boxes of crayons. Each box contains 8 crayons. How many total crayons does Sarah have? Represent the problem using an equation with a symbol for the unknown number.",
@@ -540,7 +554,7 @@
   },
   {
     "statement": "Sarah has 3 times as many stickers as her brother Mike. If Mike has 12 stickers, how many stickers does Sarah have?",
-    "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"multiplier\", \"value\": 3 }, { \"name\": \"base_value\", \"value\": 12 } ], \"question_target\": \"result\" }",
+    "new_symbolic_struct": "[[var n = 3*12]]\n[[question result = ['n']]]",
     "answer": "36",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -563,20 +577,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [ { \"name\": \"multiplier\", \"value\": 3 }, { \"name\": \"base_value\", \"value\": 12 } ], \"question_target\": \"result\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [ { \"name\": \"multiplier\", \"value\": 3 }, { \"name\": \"base_value\", \"value\": 12 } ], \"question_target\": \"result\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var n = 3*12]]\n[[question result = ['n']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "n",
+          "expression": "3*12"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "n"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"3*12\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "36",
+    "computed_answer": "36",
+    "computed_answer_fraction": "36",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "review_note": null
+    "review_note": "struct written for unchecked problem"
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. If she wants to divide these marbles into smaller groups where each group has exactly 4 marbles, how many total groups can she make?",
