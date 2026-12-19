@@ -333,11 +333,11 @@
   },
   {
     "statement": "A scale drawing of a rectangular garden shows a length of 12 centimeters and a width of 8 centimeters. The scale of the drawing is 1 centimeter = 5 meters. Find the actual area of the garden in square meters.",
-    "new_symbolic_struct": "[[var scale_cm_to_m = 5]]\n[[var drawing_length_cm = 12]]\n[[var drawing_width_cm = 8]]\n[[var actual_length_m = drawing_length_cm * scale_cm_to_m]]\n[[var actual_width_m = drawing_width_cm * scale_cm_to_m]]\n[[var actual_area_sq_m = actual_length_m * actual_width_m]]\n[[question target = actual_area_sq_m]]",
-    "answer": "300",
+    "new_symbolic_struct": "[[var scale = 5]]\n[[var length_m = 12 * scale]]\n[[var width_m = 8 * scale]]\n[[var area = length_m * width_m]]\n[[question result = ['area']]]",
+    "answer": "2400",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "7",
     "domain": "G",
@@ -350,51 +350,43 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var scale_cm_to_m = 5]]\n[[var drawing_length_cm = 12]]\n[[var drawing_width_cm = 8]]\n[[var actual_length_m = drawing_length_cm * scale_cm_to_m]]\n[[var actual_width_m = drawing_width_cm * scale_cm_to_m]]\n[[var actual_area_sq_m = actual_length_m * actual_width_m]]\n[[question target = actual_area_sq_m]]",
+    "symbolic_struct_source": "[[var scale = 5]]\n[[var length_m = 12 * scale]]\n[[var width_m = 8 * scale]]\n[[var area = length_m * width_m]]\n[[question result = ['area']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "scale_cm_to_m",
+          "name": "scale",
           "expression": "5"
         },
         {
-          "name": "drawing_length_cm",
-          "expression": "12"
+          "name": "length_m",
+          "expression": "12 * scale"
         },
         {
-          "name": "drawing_width_cm",
-          "expression": "8"
+          "name": "width_m",
+          "expression": "8 * scale"
         },
         {
-          "name": "actual_length_m",
-          "expression": "drawing_length_cm * scale_cm_to_m"
-        },
-        {
-          "name": "actual_width_m",
-          "expression": "drawing_width_cm * scale_cm_to_m"
-        },
-        {
-          "name": "actual_area_sq_m",
-          "expression": "actual_length_m * actual_width_m"
+          "name": "area",
+          "expression": "length_m * width_m"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "actual_area_sq_m"
+          "area"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"scale_cm_to_m\", \"expression\": \"5\"}, {\"name\": \"drawing_length_cm\", \"expression\": \"12\"}, {\"name\": \"drawing_width_cm\", \"expression\": \"8\"}, {\"name\": \"actual_length_m\", \"expression\": \"drawing_length_cm * scale_cm_to_m\"}, {\"name\": \"actual_width_m\", \"expression\": \"drawing_width_cm * scale_cm_to_m\"}, {\"name\": \"actual_area_sq_m\", \"expression\": \"actual_length_m * actual_width_m\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"actual_area_sq_m\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"scale\", \"expression\": \"5\"}, {\"name\": \"length_m\", \"expression\": \"12 * scale\"}, {\"name\": \"width_m\", \"expression\": \"8 * scale\"}, {\"name\": \"area\", \"expression\": \"length_m * width_m\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"area\"]}}",
     "computed_answer_sympy": "2400",
     "computed_answer": "2400",
     "computed_answer_fraction": "2400",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 300, computed 2400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

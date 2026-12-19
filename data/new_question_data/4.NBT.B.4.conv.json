@@ -242,8 +242,8 @@
   },
   {
     "statement": "Calculate the total cost of purchasing 3 boxes of pencils at $24 each and 5 boxes of erasers at $18 each. Round your final answer to the nearest dollar if it is not a whole number.",
-    "new_symbolic_struct": "[[var pencils = 3]]\n[[var erasers = 5]]\n[[var cost_pencil = 24]]\n[[var cost_eraser = 18]]\n[[var total_cost = (pencils * cost_pencil) + (erasers * cost_eraser)]]\n[[question target = ['total_cost']]]",
-    "answer": "150",
+    "new_symbolic_struct": "[[var pencils = 3]]\n[[var erasers = 5]]\n[[var cost_pencil = 24]]\n[[var cost_eraser = 18]]\n[[var total_cost = pencils * cost_pencil + erasers * cost_eraser]]\n[[question result = ['total_cost']]]",
+    "answer": "162",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -264,7 +264,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pencils = 3]]\n[[var erasers = 5]]\n[[var cost_pencil = 24]]\n[[var cost_eraser = 18]]\n[[var total_cost = (pencils * cost_pencil) + (erasers * cost_eraser)]]\n[[question target = ['total_cost']]]",
+    "symbolic_struct_source": "[[var pencils = 3]]\n[[var erasers = 5]]\n[[var cost_pencil = 24]]\n[[var cost_eraser = 18]]\n[[var total_cost = pencils * cost_pencil + erasers * cost_eraser]]\n[[question result = ['total_cost']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -285,23 +285,23 @@
         },
         {
           "name": "total_cost",
-          "expression": "(pencils * cost_pencil) + (erasers * cost_eraser)"
+          "expression": "pencils * cost_pencil + erasers * cost_eraser"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
           "total_cost"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencils\", \"expression\": \"3\"}, {\"name\": \"erasers\", \"expression\": \"5\"}, {\"name\": \"cost_pencil\", \"expression\": \"24\"}, {\"name\": \"cost_eraser\", \"expression\": \"18\"}, {\"name\": \"total_cost\", \"expression\": \"(pencils * cost_pencil) + (erasers * cost_eraser)\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"total_cost\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"pencils\", \"expression\": \"3\"}, {\"name\": \"erasers\", \"expression\": \"5\"}, {\"name\": \"cost_pencil\", \"expression\": \"24\"}, {\"name\": \"cost_eraser\", \"expression\": \"18\"}, {\"name\": \"total_cost\", \"expression\": \"pencils * cost_pencil + erasers * cost_eraser\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_cost\"]}}",
     "computed_answer_sympy": "162",
     "computed_answer": "162",
     "computed_answer_fraction": "162",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 150, computed 162",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

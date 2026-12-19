@@ -174,13 +174,11 @@
   },
   {
     "statement": "Find the solution (x, y) to the pair of simultaneous linear equations: x + 2y = 10 and 3x - y = 5.",
-    "new_symbolic_struct": "[[var eq1 = \"x + 2y = 10\"]]",
-    "answer": "(3, 3.5)",
+    "new_symbolic_struct": "[[var x + 2*y = 10]]\n[[var 3*x - y = 5]]\n[[question result = ['x', 'y']]]",
+    "answer": "{x: 20/7, y: 25/7}",
     "answer_type": "string",
     "accepted_answer_types": [
-      "(3, 3.5)",
-      "3, 3.5",
-      "tuple"
+      "string"
     ],
     "grade": "8",
     "domain": "EE",
@@ -193,22 +191,41 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var eq1 = \"x + 2y = 10\"]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
+    "symbolic_struct_source": "[[var x + 2*y = 10]]\n[[var 3*x - y = 5]]\n[[question result = ['x', 'y']]]",
+    "parsed_symbolic_struct": {
+      "variables": [],
+      "equations": [
+        {
+          "lhs": "x + 2*y",
+          "rhs": "10"
+        },
+        {
+          "lhs": "3*x - y",
+          "rhs": "5"
+        }
+      ],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [], \"equations\": [{\"lhs\": \"x + 2*y\", \"rhs\": \"10\"}, {\"lhs\": \"3*x - y\", \"rhs\": \"5\"}], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\", \"y\"]}}",
+    "computed_answer_sympy": "{'x': 20/7, 'y': 25/7}",
+    "computed_answer": "{'x': '20/7', 'y': '25/7'}",
     "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "System comparison: expected {'x': 20/7, 'y': 25/7}; computed {'x': 20/7, 'y': 25/7}",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0,
+    "equation_count": 2,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -332,12 +349,11 @@
   },
   {
     "statement": "A gym club charges a $50 membership fee plus $12 per month for access. A local fitness studio charges no membership fee but costs $20 per month. Find the number of months after which the total cost to join and maintain membership at both places is exactly the same.",
-    "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = (fee1) / (rate2 - rate1)]]\n[[question answer = ['months']]]",
-    "answer": "2.5",
+    "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = fee1 / (rate2 - rate1)]]\n[[question result = ['months']]]",
+    "answer": "6.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "decimal",
-      "fraction"
+      "decimal"
     ],
     "grade": "8",
     "domain": "EE",
@@ -353,7 +369,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = (fee1) / (rate2 - rate1)]]\n[[question answer = ['months']]]",
+    "symbolic_struct_source": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = fee1 / (rate2 - rate1)]]\n[[question result = ['months']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -370,24 +386,24 @@
         },
         {
           "name": "months",
-          "expression": "(fee1) / (rate2 - rate1)"
+          "expression": "fee1 / (rate2 - rate1)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
           "months"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fee1\", \"expression\": \"50\"}, {\"name\": \"rate1\", \"expression\": \"12\"}, {\"name\": \"rate2\", \"expression\": \"20\"}, {\"name\": \"months\", \"expression\": \"(fee1) / (rate2 - rate1)\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"months\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"fee1\", \"expression\": \"50\"}, {\"name\": \"rate1\", \"expression\": \"12\"}, {\"name\": \"rate2\", \"expression\": \"20\"}, {\"name\": \"months\", \"expression\": \"fee1 / (rate2 - rate1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"months\"]}}",
     "computed_answer_sympy": "25/4",
     "computed_answer": "6.25",
     "computed_answer_fraction": "25/4",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Decimal mismatch: source 5/2, computed 25/4, difference 15/4 > tolerance 1/2",
-    "answer_verification_method": "decimal_precision",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],

@@ -121,11 +121,11 @@
   [
     {
       "statement": "A scale drawing of a rectangular garden shows a length of 12 centimeters and a width of 8 centimeters. The scale of the drawing is 1 centimeter = 5 meters. Find the actual area of the garden in square meters.",
-      "new_symbolic_struct": "[[var scale_cm_to_m = 5]]\n[[var drawing_length_cm = 12]]\n[[var drawing_width_cm = 8]]\n[[var actual_length_m = drawing_length_cm * scale_cm_to_m]]\n[[var actual_width_m = drawing_width_cm * scale_cm_to_m]]\n[[var actual_area_sq_m = actual_length_m * actual_width_m]]\n[[question target = actual_area_sq_m]]",
-      "answer": "300",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var scale = 5]]\n[[var length_m = 12 * scale]]\n[[var width_m = 8 * scale]]\n[[var area = length_m * width_m]]\n[[question result = ['area']]]",
+      "answer": "2400",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "7",
       "domain": "G",

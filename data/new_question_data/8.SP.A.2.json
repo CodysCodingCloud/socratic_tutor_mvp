@@ -81,12 +81,11 @@
   [
     {
       "statement": "The table below shows the number of hours spent studying (h) and the test scores (s) for five students in a class.\n\nStudent | Hours Studied (h) | Test Score (s)\n---|---|---\nA | 1 | 60\nB | 2 | 75\nC | 3 | 85\nD | 4 | 90\nE | 5 | 100\n\nImagine you want to draw a straight line on a scatter plot of these points to model the relationship between study time and test scores. If you draw a line that passes exactly through Student A's point (1, 60) and Student E's point (5, 100), calculate the 'error' for Student C. The error is defined as the difference between the actual score of Student C and the score predicted by this straight line at 3 hours of study.",
-      "new_symbolic_struct": "[[var h_A = 1]]\n[[var s_A = 60]]\n[[var h_E = 5]]\n[[var s_E = 100]]\n[[var h_C = 3]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var actual_s_C = 85]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question answer = ['error']]]",
-      "answer": "-10",
+      "new_symbolic_struct": "[[var s_A = 60]]\n[[var s_E = 100]]\n[[var h_A = 1]]\n[[var h_E = 5]]\n[[var h_C = 3]]\n[[var actual_s_C = 85]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question result = ['error']]]",
+      "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
-        "integer",
-        "-10"
+        "integer"
       ],
       "grade": "8",
       "domain": "SP",

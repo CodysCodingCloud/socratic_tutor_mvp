@@ -353,8 +353,8 @@
   },
   {
     "statement": "Evaluate the expression: 3 \\times (y + 4) - 5, when y = 2.",
-    "new_symbolic_struct": "[[var y = 2]]\n[[var term1 = 3 * (y + 4)]]\n[[var final_result = term1 - 5]]\n[[question final_result = ['y']]]",
-    "answer": "7",
+    "new_symbolic_struct": "[[var y = 2]]\n[[var final_result = 3 * (y + 4) - 5]]\n[[question result = ['final_result']]]",
+    "answer": "13",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -373,7 +373,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var y = 2]]\n[[var term1 = 3 * (y + 4)]]\n[[var final_result = term1 - 5]]\n[[question final_result = ['y']]]",
+    "symbolic_struct_source": "[[var y = 2]]\n[[var final_result = 3 * (y + 4) - 5]]\n[[question result = ['final_result']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -381,28 +381,24 @@
           "expression": "2"
         },
         {
-          "name": "term1",
-          "expression": "3 * (y + 4)"
-        },
-        {
           "name": "final_result",
-          "expression": "term1 - 5"
+          "expression": "3 * (y + 4) - 5"
         }
       ],
       "equations": [],
       "question": {
-        "target": "final_result",
+        "target": "result",
         "depends_on": [
-          "y"
+          "final_result"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"y\", \"expression\": \"2\"}, {\"name\": \"term1\", \"expression\": \"3 * (y + 4)\"}, {\"name\": \"final_result\", \"expression\": \"term1 - 5\"}], \"equations\": [], \"question\": {\"target\": \"final_result\", \"depends_on\": [\"y\"]}}",
-    "computed_answer_sympy": "2",
-    "computed_answer": "2",
-    "computed_answer_fraction": "2",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 7, computed 2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"y\", \"expression\": \"2\"}, {\"name\": \"final_result\", \"expression\": \"3 * (y + 4) - 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_result\"]}}",
+    "computed_answer_sympy": "13",
+    "computed_answer": "13",
+    "computed_answer_fraction": "13",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

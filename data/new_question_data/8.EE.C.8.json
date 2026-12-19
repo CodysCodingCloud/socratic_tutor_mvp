@@ -61,13 +61,11 @@
   [
     {
       "statement": "Find the solution (x, y) to the pair of simultaneous linear equations: x + 2y = 10 and 3x - y = 5.",
-      "new_symbolic_struct": "[[var eq1 = \"x + 2y = 10\"]]",
-      "answer": "(3, 3.5)",
-      "answer_type": "tuple",
+      "new_symbolic_struct": "[[var x + 2*y = 10]]\n[[var 3*x - y = 5]]\n[[question result = ['x', 'y']]]",
+      "answer": "{x: 20/7, y: 25/7}",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "(3, 3.5)",
-        "3, 3.5",
-        "tuple"
+        "string"
       ],
       "grade": "8",
       "domain": "EE",
@@ -118,12 +116,11 @@
   [
     {
       "statement": "A gym club charges a $50 membership fee plus $12 per month for access. A local fitness studio charges no membership fee but costs $20 per month. Find the number of months after which the total cost to join and maintain membership at both places is exactly the same.",
-      "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = (fee1) / (rate2 - rate1)]]\n[[question answer = ['months']]]",
-      "answer": "2.5",
+      "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 12]]\n[[var rate2 = 20]]\n[[var months = fee1 / (rate2 - rate1)]]\n[[question result = ['months']]]",
+      "answer": "6.25",
       "answer_type": "decimal",
       "accepted_answer_types": [
-        "decimal",
-        "fraction"
+        "decimal"
       ],
       "grade": "8",
       "domain": "EE",

@@ -174,12 +174,12 @@
     "repair_note": "answer variable set to 'spread' (source format: directive)"
   },
   {
-    "statement": "A school collected data on the number of minutes students spent reading during their free time each day for one week. The daily reading times (in minutes) recorded were: 15, 20, 25, 30, 30, 25, and 20. Calculate the average (mean) amount of time the students spent reading per day based on this data set.",
-    "new_symbolic_struct": "[[var times = [15, 20, 25, 30, 30, 25, 20]]]",
-    "answer": "24.29",
+    "statement": "A school collected data on the number of minutes students spent reading during their free time each day for one week. The daily reading times (in minutes) recorded were: 15, 20, 25, 30, 30, 25, and 20. Calculate the average (mean) amount of time the students spent reading per day based on this data set. Round your answer to the nearest hundredth.",
+    "new_symbolic_struct": "[[var total = 15 + 20 + 25 + 30 + 30 + 25 + 20]]\n[[var count = 7]]\n[[var mean = total / count]]\n[[question result = ['mean']]]",
+    "answer": "23.57",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "6",
     "domain": "SP",
@@ -192,19 +192,41 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var times = [15, 20, 25, 30, 30, 25, 20]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var total = 15 + 20 + 25 + 30 + 30 + 25 + 20]]\n[[var count = 7]]\n[[var mean = total / count]]\n[[question result = ['mean']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "15 + 20 + 25 + 30 + 30 + 25 + 20"
+        },
+        {
+          "name": "count",
+          "expression": "7"
+        },
+        {
+          "name": "mean",
+          "expression": "total / count"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "mean"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"15 + 20 + 25 + 30 + 30 + 25 + 20\"}, {\"name\": \"count\", \"expression\": \"7\"}, {\"name\": \"mean\", \"expression\": \"total / count\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"mean\"]}}",
+    "computed_answer_sympy": "165/7",
+    "computed_answer": "23.5714",
+    "computed_answer_fraction": "165/7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/700",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,

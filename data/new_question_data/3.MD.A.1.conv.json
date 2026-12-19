@@ -529,11 +529,11 @@
   },
   {
     "statement": "A student starts a timer at 2:15. The timer runs for exactly 40 minutes. What time will the timer show when it stops?",
-    "new_symbolic_struct": "[[var start_time = 2*60 + 15]]\n[[var duration = 40]]\n[[var end_time_minutes = start_time + duration]]\n[[var end_hours = floor(end_time_minutes / 60)]]\n[[var end_mins = end_time_minutes % 60]]\n[[question answer = end_mins]]",
-    "answer": "35",
-    "answer_type": "integer",
+    "new_symbolic_struct": "",
+    "answer": "2:55",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "integer"
+      "string"
     ],
     "grade": "3",
     "domain": "MD",
@@ -551,45 +551,15 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_time = 2*60 + 15]]\n[[var duration = 40]]\n[[var end_time_minutes = start_time + duration]]\n[[var end_hours = floor(end_time_minutes / 60)]]\n[[var end_mins = end_time_minutes % 60]]\n[[question answer = end_mins]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "start_time",
-          "expression": "2*60 + 15"
-        },
-        {
-          "name": "duration",
-          "expression": "40"
-        },
-        {
-          "name": "end_time_minutes",
-          "expression": "start_time + duration"
-        },
-        {
-          "name": "end_hours",
-          "expression": "floor(end_time_minutes / 60)"
-        },
-        {
-          "name": "end_mins",
-          "expression": "end_time_minutes % 60"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "answer",
-        "depends_on": [
-          "end_mins"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_time\", \"expression\": \"2*60 + 15\"}, {\"name\": \"duration\", \"expression\": \"40\"}, {\"name\": \"end_time_minutes\", \"expression\": \"start_time + duration\"}, {\"name\": \"end_hours\", \"expression\": \"floor(end_time_minutes / 60)\"}, {\"name\": \"end_mins\", \"expression\": \"end_time_minutes % 60\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"end_mins\"]}}",
-    "computed_answer_sympy": "55",
-    "computed_answer": "55",
-    "computed_answer_fraction": "55",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 35, computed 55",
-    "answer_verification_method": "exact",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],

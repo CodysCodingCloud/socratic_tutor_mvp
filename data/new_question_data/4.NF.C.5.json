@@ -58,7 +58,7 @@
   [
     {
       "statement": "Express the fraction \\(\\frac{3}{10}\\) as an equivalent fraction with a denominator of 100. Then, use this result to add \\(\\frac{3}{10}\\) and \\(\\frac{45}{100}\\). What is the sum written as a single fraction with a denominator of 100?",
-      "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_denom = 10]]\n[[var f2_num = 45]]\n[[var f2_denom = 100]]\n[[var equiv_num = f1_num * 10]]\n[[var equiv_denom = f1_denom * 10]]\n[[var sum_num = equiv_num + f2_num]]\n[[var sum_denom = equiv_denom]]\n[[question sum_num = ['sum_denom']]]",
+      "new_symbolic_struct": "[[var equiv_num = 3 * 10]]\n[[var sum_num = equiv_num + 45]]\n[[var sum = sum_num / 100]]\n[[question result = ['sum']]]",
       "answer": "75/100",
       "answer_type": "fraction",
       "accepted_answer_types": [

@@ -407,7 +407,7 @@
   },
   {
     "statement": "Sarah has a pizza cut into 8 equal slices. She eats 3 slices, and her brother eats 2 slices. How many slices did they eat in total? Express your answer as a fraction with a denominator of 8.",
-    "new_symbolic_struct": "[[var whole_slices = 8]][[var sarah_eats = 3]][[var brother_eats = 2]][[var total_eaten = sarah_eats + brother_eats]][[question total_eaten = ['whole_slices']]]",
+    "new_symbolic_struct": "[[var whole_slices = 8]]\n[[var sarah_eats = 3]]\n[[var brother_eats = 2]]\n[[var fraction_eaten = (sarah_eats + brother_eats) / whole_slices]]\n[[question result = ['fraction_eaten']]]",
     "answer": "5/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -428,7 +428,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var whole_slices = 8]][[var sarah_eats = 3]][[var brother_eats = 2]][[var total_eaten = sarah_eats + brother_eats]][[question total_eaten = ['whole_slices']]]",
+    "symbolic_struct_source": "[[var whole_slices = 8]]\n[[var sarah_eats = 3]]\n[[var brother_eats = 2]]\n[[var fraction_eaten = (sarah_eats + brother_eats) / whole_slices]]\n[[question result = ['fraction_eaten']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -444,24 +444,24 @@
           "expression": "2"
         },
         {
-          "name": "total_eaten",
-          "expression": "sarah_eats + brother_eats"
+          "name": "fraction_eaten",
+          "expression": "(sarah_eats + brother_eats) / whole_slices"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total_eaten",
+        "target": "result",
         "depends_on": [
-          "whole_slices"
+          "fraction_eaten"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_slices\", \"expression\": \"8\"}, {\"name\": \"sarah_eats\", \"expression\": \"3\"}, {\"name\": \"brother_eats\", \"expression\": \"2\"}, {\"name\": \"total_eaten\", \"expression\": \"sarah_eats + brother_eats\"}], \"equations\": [], \"question\": {\"target\": \"total_eaten\", \"depends_on\": [\"whole_slices\"]}}",
-    "computed_answer_sympy": "8",
-    "computed_answer": "8",
-    "computed_answer_fraction": "8",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 5/8, computed 8",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"whole_slices\", \"expression\": \"8\"}, {\"name\": \"sarah_eats\", \"expression\": \"3\"}, {\"name\": \"brother_eats\", \"expression\": \"2\"}, {\"name\": \"fraction_eaten\", \"expression\": \"(sarah_eats + brother_eats) / whole_slices\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"fraction_eaten\"]}}",
+    "computed_answer_sympy": "5/8",
+    "computed_answer": "5/8",
+    "computed_answer_fraction": "5/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

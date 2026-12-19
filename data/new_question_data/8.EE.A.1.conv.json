@@ -503,7 +503,7 @@
   },
   {
     "statement": "Calculate the value of the expression: $2^3 \\times 2^{-4}$. Express your final answer as a simplified fraction.",
-    "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 3]]\n[[var exp2 = -4]]\n[[var total_exp = exp1 + exp2]]\n[[var denominator = base ** (-total_exp)]]\n[[question result = ['denominator']]]",
+    "new_symbolic_struct": "[[var value = 2**3 * 2**(-4)]]\n[[question result = ['value']]]",
     "answer": "1/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -525,44 +525,28 @@
     "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 2]]\n[[var exp1 = 3]]\n[[var exp2 = -4]]\n[[var total_exp = exp1 + exp2]]\n[[var denominator = base ** (-total_exp)]]\n[[question result = ['denominator']]]",
+    "symbolic_struct_source": "[[var value = 2**3 * 2**(-4)]]\n[[question result = ['value']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "2"
-        },
-        {
-          "name": "exp1",
-          "expression": "3"
-        },
-        {
-          "name": "exp2",
-          "expression": "-4"
-        },
-        {
-          "name": "total_exp",
-          "expression": "exp1 + exp2"
-        },
-        {
-          "name": "denominator",
-          "expression": "base ** (-total_exp)"
+          "name": "value",
+          "expression": "2**3 * 2**(-4)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "denominator"
+          "value"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"2\"}, {\"name\": \"exp1\", \"expression\": \"3\"}, {\"name\": \"exp2\", \"expression\": \"-4\"}, {\"name\": \"total_exp\", \"expression\": \"exp1 + exp2\"}, {\"name\": \"denominator\", \"expression\": \"base ** (-total_exp)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"denominator\"]}}",
-    "computed_answer_sympy": "2",
-    "computed_answer": "2",
-    "computed_answer_fraction": "2",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 1/2, computed 2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"value\", \"expression\": \"2**3 * 2**(-4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"value\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "1/2",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

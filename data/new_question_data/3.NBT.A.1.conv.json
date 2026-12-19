@@ -1,7 +1,7 @@
 [
   {
     "statement": "Round the number 468 to the nearest hundred.",
-    "new_symbolic_struct": "[[var num = 468]]\n[[var rounded_val = 500]]\n[[question rounded_val = ['num']]]",
+    "new_symbolic_struct": "[[var num = 468]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "answer": "500",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -22,7 +22,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 468]]\n[[var rounded_val = 500]]\n[[question rounded_val = ['num']]]",
+    "symbolic_struct_source": "[[var num = 468]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -30,24 +30,28 @@
           "expression": "468"
         },
         {
-          "name": "rounded_val",
-          "expression": "500"
+          "name": "unit",
+          "expression": "100"
+        },
+        {
+          "name": "rounded",
+          "expression": "floor((num + unit / 2) / unit) * unit"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded_val",
+        "target": "result",
         "depends_on": [
-          "num"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"468\"}, {\"name\": \"rounded_val\", \"expression\": \"500\"}], \"equations\": [], \"question\": {\"target\": \"rounded_val\", \"depends_on\": [\"num\"]}}",
-    "computed_answer_sympy": "468",
-    "computed_answer": "468",
-    "computed_answer_fraction": "468",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 500, computed 468",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"468\"}, {\"name\": \"unit\", \"expression\": \"100\"}, {\"name\": \"rounded\", \"expression\": \"floor((num + unit / 2) / unit) * unit\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "500",
+    "computed_answer": "500",
+    "computed_answer_fraction": "500",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -58,7 +62,7 @@
   },
   {
     "statement": "Round the number 84 to the nearest ten.",
-    "new_symbolic_struct": "[[var num = 84]][[var rounded = 80]][[question rounded = ['num']]]",
+    "new_symbolic_struct": "[[var num = 84]]\n[[var unit = 10]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "answer": "80",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -78,7 +82,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 84]][[var rounded = 80]][[question rounded = ['num']]]",
+    "symbolic_struct_source": "[[var num = 84]]\n[[var unit = 10]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -86,24 +90,28 @@
           "expression": "84"
         },
         {
+          "name": "unit",
+          "expression": "10"
+        },
+        {
           "name": "rounded",
-          "expression": "80"
+          "expression": "floor((num + unit / 2) / unit) * unit"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "num"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"84\"}, {\"name\": \"rounded\", \"expression\": \"80\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"num\"]}}",
-    "computed_answer_sympy": "84",
-    "computed_answer": "84",
-    "computed_answer_fraction": "84",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 80, computed 84",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"84\"}, {\"name\": \"unit\", \"expression\": \"10\"}, {\"name\": \"rounded\", \"expression\": \"floor((num + unit / 2) / unit) * unit\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "80",
+    "computed_answer": "80",
+    "computed_answer_fraction": "80",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -114,7 +122,7 @@
   },
   {
     "statement": "Round the number 847 to the nearest hundred.",
-    "new_symbolic_struct": "[[var n = 847]][[var lower = 800]][[var upper = 900]][[var diff_lower = 47]][[var diff_upper = 153]][[var rounded = 800]][[question rounded = ['n']]]",
+    "new_symbolic_struct": "[[var num = 847]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "answer": "800",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -134,48 +142,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n = 847]][[var lower = 800]][[var upper = 900]][[var diff_lower = 47]][[var diff_upper = 153]][[var rounded = 800]][[question rounded = ['n']]]",
+    "symbolic_struct_source": "[[var num = 847]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "n",
+          "name": "num",
           "expression": "847"
         },
         {
-          "name": "lower",
-          "expression": "800"
-        },
-        {
-          "name": "upper",
-          "expression": "900"
-        },
-        {
-          "name": "diff_lower",
-          "expression": "47"
-        },
-        {
-          "name": "diff_upper",
-          "expression": "153"
+          "name": "unit",
+          "expression": "100"
         },
         {
           "name": "rounded",
-          "expression": "800"
+          "expression": "floor((num + unit / 2) / unit) * unit"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "n"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"847\"}, {\"name\": \"lower\", \"expression\": \"800\"}, {\"name\": \"upper\", \"expression\": \"900\"}, {\"name\": \"diff_lower\", \"expression\": \"47\"}, {\"name\": \"diff_upper\", \"expression\": \"153\"}, {\"name\": \"rounded\", \"expression\": \"800\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"n\"]}}",
-    "computed_answer_sympy": "847",
-    "computed_answer": "847",
-    "computed_answer_fraction": "847",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 800, computed 847",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"847\"}, {\"name\": \"unit\", \"expression\": \"100\"}, {\"name\": \"rounded\", \"expression\": \"floor((num + unit / 2) / unit) * unit\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "800",
+    "computed_answer": "800",
+    "computed_answer_fraction": "800",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -186,7 +182,7 @@
   },
   {
     "statement": "Round the number 348 to the nearest hundred.",
-    "new_symbolic_struct": "[[var n = 348]][[var rounded = 300]][[question rounded = ['n']]]",
+    "new_symbolic_struct": "[[var num = 348]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "answer": "300",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -207,32 +203,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n = 348]][[var rounded = 300]][[question rounded = ['n']]]",
+    "symbolic_struct_source": "[[var num = 348]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "n",
+          "name": "num",
           "expression": "348"
         },
         {
+          "name": "unit",
+          "expression": "100"
+        },
+        {
           "name": "rounded",
-          "expression": "300"
+          "expression": "floor((num + unit / 2) / unit) * unit"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "n"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"348\"}, {\"name\": \"rounded\", \"expression\": \"300\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"n\"]}}",
-    "computed_answer_sympy": "348",
-    "computed_answer": "348",
-    "computed_answer_fraction": "348",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 300, computed 348",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"348\"}, {\"name\": \"unit\", \"expression\": \"100\"}, {\"name\": \"rounded\", \"expression\": \"floor((num + unit / 2) / unit) * unit\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "300",
+    "computed_answer": "300",
+    "computed_answer_fraction": "300",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -398,7 +398,7 @@
   },
   {
     "statement": "Round the number 436 to the nearest hundred.",
-    "new_symbolic_struct": "[[var num = 436]][[var rounded = 400]][[question rounded = ['num']]]",
+    "new_symbolic_struct": "[[var num = 436]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "answer": "400",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -419,7 +419,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 436]][[var rounded = 400]][[question rounded = ['num']]]",
+    "symbolic_struct_source": "[[var num = 436]]\n[[var unit = 100]]\n[[var rounded = floor((num + unit / 2) / unit) * unit]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -427,24 +427,28 @@
           "expression": "436"
         },
         {
+          "name": "unit",
+          "expression": "100"
+        },
+        {
           "name": "rounded",
-          "expression": "400"
+          "expression": "floor((num + unit / 2) / unit) * unit"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "num"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"436\"}, {\"name\": \"rounded\", \"expression\": \"400\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"num\"]}}",
-    "computed_answer_sympy": "436",
-    "computed_answer": "436",
-    "computed_answer_fraction": "436",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 400, computed 436",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"436\"}, {\"name\": \"unit\", \"expression\": \"100\"}, {\"name\": \"rounded\", \"expression\": \"floor((num + unit / 2) / unit) * unit\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "400",
+    "computed_answer": "400",
+    "computed_answer_fraction": "400",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

@@ -55,7 +55,7 @@
     "answer_verification_detail": "Source answer is not a readable variable-value mapping",
     "answer_verification_method": "unparsed_mapping",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -119,7 +119,7 @@
     "answer_verification_detail": "Source answer is not a readable variable-value mapping",
     "answer_verification_method": "unparsed_mapping",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -174,7 +174,7 @@
     "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/200",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -228,18 +228,17 @@
     "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/250",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "Round the decimal number 34.672 to the nearest tenth.",
-    "new_symbolic_struct": "[[var original = 34.672]][[var rounded = 35]]\n[[question rounded = ['original']]]",
-    "answer": "35",
-    "answer_type": "integer",
+    "new_symbolic_struct": "[[var original = 34.672]]\n[[var rounded = floor(original * 10 + 1/2) / 10]]\n[[question result = ['rounded']]]",
+    "answer": "34.7",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "integer",
-      "number"
+      "decimal"
     ],
     "grade": "5",
     "domain": "NBT",
@@ -252,10 +251,10 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var original = 34.672]][[var rounded = 35]]\n[[question rounded = ['original']]]",
+    "symbolic_struct_source": "[[var original = 34.672]]\n[[var rounded = floor(original * 10 + 1/2) / 10]]\n[[question result = ['rounded']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -264,26 +263,26 @@
         },
         {
           "name": "rounded",
-          "expression": "35"
+          "expression": "floor(original * 10 + 1/2) / 10"
         }
       ],
       "equations": [],
       "question": {
-        "target": "rounded",
+        "target": "result",
         "depends_on": [
-          "original"
+          "rounded"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original\", \"expression\": \"34.672\"}, {\"name\": \"rounded\", \"expression\": \"35\"}], \"equations\": [], \"question\": {\"target\": \"rounded\", \"depends_on\": [\"original\"]}}",
-    "computed_answer_sympy": "4334/125",
-    "computed_answer": "4334/125",
-    "computed_answer_fraction": "4334/125",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 35, computed 4334/125",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"original\", \"expression\": \"34.672\"}, {\"name\": \"rounded\", \"expression\": \"floor(original * 10 + 1/2) / 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rounded\"]}}",
+    "computed_answer_sympy": "347/10",
+    "computed_answer": "34.7",
+    "computed_answer_fraction": "347/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -348,7 +347,7 @@
     "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -403,7 +402,7 @@
     "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 3/1000",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -458,7 +457,7 @@
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -512,7 +511,7 @@
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -567,7 +566,7 @@
     "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/500",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
@@ -603,7 +602,7 @@
     "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": 6,
     "normalized_decimal_literals": [],
     "equation_count": 0
   }

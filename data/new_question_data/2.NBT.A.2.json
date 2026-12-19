@@ -97,11 +97,11 @@
   [
     {
       "statement": "Start at the number 300. Skip-count by 10s until you reach a number greater than 400. What is that number?",
-      "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var target_low = 400]]\n[[var count_1 = start + step]]\n[[var count_2 = count_1 + step]]\n[[var count_3 = count_2 + step]]\n[[question answer = ['count_3']]]",
-      "answer": "430",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var limit = 400]]\n[[var first_greater = limit + step]]\n[[question result = ['first_greater']]]",
+      "answer": "410",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "2",
       "domain": "NBT",

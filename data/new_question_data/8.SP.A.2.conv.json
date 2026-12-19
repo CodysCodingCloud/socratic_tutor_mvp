@@ -344,12 +344,11 @@
   },
   {
     "statement": "The table below shows the number of hours spent studying (h) and the test scores (s) for five students in a class.\n\nStudent | Hours Studied (h) | Test Score (s)\n---|---|---\nA | 1 | 60\nB | 2 | 75\nC | 3 | 85\nD | 4 | 90\nE | 5 | 100\n\nImagine you want to draw a straight line on a scatter plot of these points to model the relationship between study time and test scores. If you draw a line that passes exactly through Student A's point (1, 60) and Student E's point (5, 100), calculate the 'error' for Student C. The error is defined as the difference between the actual score of Student C and the score predicted by this straight line at 3 hours of study.",
-    "new_symbolic_struct": "[[var h_A = 1]]\n[[var s_A = 60]]\n[[var h_E = 5]]\n[[var s_E = 100]]\n[[var h_C = 3]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var actual_s_C = 85]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question answer = ['error']]]",
-    "answer": "-10",
+    "new_symbolic_struct": "[[var s_A = 60]]\n[[var s_E = 100]]\n[[var h_A = 1]]\n[[var h_E = 5]]\n[[var h_C = 3]]\n[[var actual_s_C = 85]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question result = ['error']]]",
+    "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "integer",
-      "-10"
+      "integer"
     ],
     "grade": "8",
     "domain": "SP",
@@ -367,28 +366,32 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h_A = 1]]\n[[var s_A = 60]]\n[[var h_E = 5]]\n[[var s_E = 100]]\n[[var h_C = 3]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var actual_s_C = 85]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question answer = ['error']]]",
+    "symbolic_struct_source": "[[var s_A = 60]]\n[[var s_E = 100]]\n[[var h_A = 1]]\n[[var h_E = 5]]\n[[var h_C = 3]]\n[[var actual_s_C = 85]]\n[[var slope = (s_E - s_A) / (h_E - h_A)]]\n[[var predicted_s_C = s_A + slope * (h_C - h_A)]]\n[[var error = actual_s_C - predicted_s_C]]\n[[question result = ['error']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "h_A",
-          "expression": "1"
-        },
-        {
           "name": "s_A",
           "expression": "60"
-        },
-        {
-          "name": "h_E",
-          "expression": "5"
         },
         {
           "name": "s_E",
           "expression": "100"
         },
         {
+          "name": "h_A",
+          "expression": "1"
+        },
+        {
+          "name": "h_E",
+          "expression": "5"
+        },
+        {
           "name": "h_C",
           "expression": "3"
+        },
+        {
+          "name": "actual_s_C",
+          "expression": "85"
         },
         {
           "name": "slope",
@@ -399,28 +402,24 @@
           "expression": "s_A + slope * (h_C - h_A)"
         },
         {
-          "name": "actual_s_C",
-          "expression": "85"
-        },
-        {
           "name": "error",
           "expression": "actual_s_C - predicted_s_C"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
           "error"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h_A\", \"expression\": \"1\"}, {\"name\": \"s_A\", \"expression\": \"60\"}, {\"name\": \"h_E\", \"expression\": \"5\"}, {\"name\": \"s_E\", \"expression\": \"100\"}, {\"name\": \"h_C\", \"expression\": \"3\"}, {\"name\": \"slope\", \"expression\": \"(s_E - s_A) / (h_E - h_A)\"}, {\"name\": \"predicted_s_C\", \"expression\": \"s_A + slope * (h_C - h_A)\"}, {\"name\": \"actual_s_C\", \"expression\": \"85\"}, {\"name\": \"error\", \"expression\": \"actual_s_C - predicted_s_C\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"error\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s_A\", \"expression\": \"60\"}, {\"name\": \"s_E\", \"expression\": \"100\"}, {\"name\": \"h_A\", \"expression\": \"1\"}, {\"name\": \"h_E\", \"expression\": \"5\"}, {\"name\": \"h_C\", \"expression\": \"3\"}, {\"name\": \"actual_s_C\", \"expression\": \"85\"}, {\"name\": \"slope\", \"expression\": \"(s_E - s_A) / (h_E - h_A)\"}, {\"name\": \"predicted_s_C\", \"expression\": \"s_A + slope * (h_C - h_A)\"}, {\"name\": \"error\", \"expression\": \"actual_s_C - predicted_s_C\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"error\"]}}",
     "computed_answer_sympy": "5",
     "computed_answer": "5",
     "computed_answer_fraction": "5",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source -10, computed 5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

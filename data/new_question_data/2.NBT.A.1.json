@@ -118,8 +118,8 @@
   [
     {
       "statement": "The number 457 is made up of 4 hundreds, some tens, and some ones. How many tens are in 457?",
-      "new_symbolic_struct": "[[var num = 457]]\n[[var h = 400]]\n[[var t = 50]]\n[[var o = 7]]\n[[question t = ['num']]]",
-      "answer": "50",
+      "new_symbolic_struct": "[[var num = 457]]\n[[var hundreds = 4]]\n[[var ones = 7]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
+      "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -157,8 +157,8 @@
   [
     {
       "statement": "In the number 472, how many tens are there?",
-      "new_symbolic_struct": "[[var hundred = 4]][[var ten = 7]][[var one = 2]][[question count_of_tens = ['ten']]]",
-      "answer": "70",
+      "new_symbolic_struct": "[[var num = 472]]\n[[var hundreds = 4]]\n[[var ones = 2]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
+      "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"

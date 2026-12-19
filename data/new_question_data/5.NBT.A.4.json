@@ -76,12 +76,11 @@
   [
     {
       "statement": "Round the decimal number 34.672 to the nearest tenth.",
-      "new_symbolic_struct": "[[var original = 34.672]][[var rounded = 35]]\n[[question rounded = ['original']]]",
-      "answer": "35",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var original = 34.672]]\n[[var rounded = floor(original * 10 + 1/2) / 10]]\n[[question result = ['rounded']]]",
+      "answer": "34.7",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "integer",
-        "number"
+        "decimal"
       ],
       "grade": "5",
       "domain": "NBT",

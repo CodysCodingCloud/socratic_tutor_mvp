@@ -245,13 +245,12 @@
     "equation_count": 0
   },
   {
-    "statement": "Liam has a jar of coins containing 3 dimes and 2 nickels. His sister gives him another 4 dimes and 1 nickel. How much money does Liam have now in total? Use the $ symbol for dollars.",
+    "statement": "Liam has a jar of coins containing 3 dimes and 2 nickels. His sister gives him another 4 dimes and 1 nickel. How much money does Liam have now in total? Give your answer in dollars.",
     "new_symbolic_struct": "[[var dimes_initial = 3]]\n[[var nickels_initial = 2]]\n[[var dimes_added = 4]]\n[[var nickels_added = 1]]\n[[var dimes_total = dimes_initial + dimes_added]]\n[[var nickels_total = nickels_initial + nickels_added]]\n[[var amount_dimes = dimes_total * 0.10]]\n[[var amount_nickels = nickels_total * 0.05]]\n[[var total_cents = amount_dimes + amount_nickels]]\n[[question total_dollars = ['total_cents']]]",
-    "answer": "85",
-    "answer_type": "integer",
+    "answer": "0.85",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "integer"
+      "decimal"
     ],
     "grade": "2",
     "domain": "MD",
@@ -266,7 +265,7 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
     "symbolic_struct_source": "[[var dimes_initial = 3]]\n[[var nickels_initial = 2]]\n[[var dimes_added = 4]]\n[[var nickels_added = 1]]\n[[var dimes_total = dimes_initial + dimes_added]]\n[[var nickels_total = nickels_initial + nickels_added]]\n[[var amount_dimes = dimes_total * 0.10]]\n[[var amount_nickels = nickels_total * 0.05]]\n[[var total_cents = amount_dimes + amount_nickels]]\n[[question total_dollars = ['total_cents']]]",
@@ -319,13 +318,13 @@
     },
     "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dimes_initial\", \"expression\": \"3\"}, {\"name\": \"nickels_initial\", \"expression\": \"2\"}, {\"name\": \"dimes_added\", \"expression\": \"4\"}, {\"name\": \"nickels_added\", \"expression\": \"1\"}, {\"name\": \"dimes_total\", \"expression\": \"dimes_initial + dimes_added\"}, {\"name\": \"nickels_total\", \"expression\": \"nickels_initial + nickels_added\"}, {\"name\": \"amount_dimes\", \"expression\": \"dimes_total * 0.10\"}, {\"name\": \"amount_nickels\", \"expression\": \"nickels_total * 0.05\"}, {\"name\": \"total_cents\", \"expression\": \"amount_dimes + amount_nickels\"}], \"equations\": [], \"question\": {\"target\": \"total_dollars\", \"depends_on\": [\"total_cents\"]}}",
     "computed_answer_sympy": "17/20",
-    "computed_answer": "17/20",
+    "computed_answer": "0.85",
     "computed_answer_fraction": "17/20",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 85, computed 17/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },

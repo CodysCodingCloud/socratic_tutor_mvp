@@ -376,8 +376,8 @@
   },
   {
     "statement": "The number 457 is made up of 4 hundreds, some tens, and some ones. How many tens are in 457?",
-    "new_symbolic_struct": "[[var num = 457]]\n[[var h = 400]]\n[[var t = 50]]\n[[var o = 7]]\n[[question t = ['num']]]",
-    "answer": "50",
+    "new_symbolic_struct": "[[var num = 457]]\n[[var hundreds = 4]]\n[[var ones = 7]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
+    "answer": "5",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -398,7 +398,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num = 457]]\n[[var h = 400]]\n[[var t = 50]]\n[[var o = 7]]\n[[question t = ['num']]]",
+    "symbolic_struct_source": "[[var num = 457]]\n[[var hundreds = 4]]\n[[var ones = 7]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -406,32 +406,32 @@
           "expression": "457"
         },
         {
-          "name": "h",
-          "expression": "400"
+          "name": "hundreds",
+          "expression": "4"
         },
         {
-          "name": "t",
-          "expression": "50"
-        },
-        {
-          "name": "o",
+          "name": "ones",
           "expression": "7"
+        },
+        {
+          "name": "tens",
+          "expression": "(num - hundreds * 100 - ones) / 10"
         }
       ],
       "equations": [],
       "question": {
-        "target": "t",
+        "target": "result",
         "depends_on": [
-          "num"
+          "tens"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"457\"}, {\"name\": \"h\", \"expression\": \"400\"}, {\"name\": \"t\", \"expression\": \"50\"}, {\"name\": \"o\", \"expression\": \"7\"}], \"equations\": [], \"question\": {\"target\": \"t\", \"depends_on\": [\"num\"]}}",
-    "computed_answer_sympy": "457",
-    "computed_answer": "457",
-    "computed_answer_fraction": "457",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 50, computed 457",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"457\"}, {\"name\": \"hundreds\", \"expression\": \"4\"}, {\"name\": \"ones\", \"expression\": \"7\"}, {\"name\": \"tens\", \"expression\": \"(num - hundreds * 100 - ones) / 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"tens\"]}}",
+    "computed_answer_sympy": "5",
+    "computed_answer": "5",
+    "computed_answer_fraction": "5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -517,8 +517,8 @@
   },
   {
     "statement": "In the number 472, how many tens are there?",
-    "new_symbolic_struct": "[[var hundred = 4]][[var ten = 7]][[var one = 2]][[question count_of_tens = ['ten']]]",
-    "answer": "70",
+    "new_symbolic_struct": "[[var num = 472]]\n[[var hundreds = 4]]\n[[var ones = 2]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
+    "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -539,36 +539,40 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var hundred = 4]][[var ten = 7]][[var one = 2]][[question count_of_tens = ['ten']]]",
+    "symbolic_struct_source": "[[var num = 472]]\n[[var hundreds = 4]]\n[[var ones = 2]]\n[[var tens = (num - hundreds * 100 - ones) / 10]]\n[[question result = ['tens']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "hundred",
+          "name": "num",
+          "expression": "472"
+        },
+        {
+          "name": "hundreds",
           "expression": "4"
         },
         {
-          "name": "ten",
-          "expression": "7"
+          "name": "ones",
+          "expression": "2"
         },
         {
-          "name": "one",
-          "expression": "2"
+          "name": "tens",
+          "expression": "(num - hundreds * 100 - ones) / 10"
         }
       ],
       "equations": [],
       "question": {
-        "target": "count_of_tens",
+        "target": "result",
         "depends_on": [
-          "ten"
+          "tens"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"hundred\", \"expression\": \"4\"}, {\"name\": \"ten\", \"expression\": \"7\"}, {\"name\": \"one\", \"expression\": \"2\"}], \"equations\": [], \"question\": {\"target\": \"count_of_tens\", \"depends_on\": [\"ten\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num\", \"expression\": \"472\"}, {\"name\": \"hundreds\", \"expression\": \"4\"}, {\"name\": \"ones\", \"expression\": \"2\"}, {\"name\": \"tens\", \"expression\": \"(num - hundreds * 100 - ones) / 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"tens\"]}}",
     "computed_answer_sympy": "7",
     "computed_answer": "7",
     "computed_answer_fraction": "7",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 70, computed 7",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

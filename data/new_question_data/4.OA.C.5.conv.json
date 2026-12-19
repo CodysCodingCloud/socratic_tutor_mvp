@@ -448,12 +448,11 @@
   },
   {
     "statement": "Start with the number 5. Apply the rule: 'Add 3 to the previous number.' Generate the first 6 terms of this pattern. The first term is 5. What is the value of the 6th term?",
-    "new_symbolic_struct": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term1 = start]]\n[[var term2 = term1 + step]]\n[[var term3 = term2 + step]]\n[[var term4 = term3 + step]]\n[[var term5 = term4 + step]]\n[[var term6 = term5 + step]]\n[[question answer = ['term6']]]",
-    "answer": "22",
+    "new_symbolic_struct": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term6 = start + (count - 1) * step]]\n[[question result = ['term6']]]",
+    "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "integer",
-      "whole number"
+      "integer"
     ],
     "grade": "4",
     "domain": "OA",
@@ -471,7 +470,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term1 = start]]\n[[var term2 = term1 + step]]\n[[var term3 = term2 + step]]\n[[var term4 = term3 + step]]\n[[var term5 = term4 + step]]\n[[var term6 = term5 + step]]\n[[question answer = ['term6']]]",
+    "symbolic_struct_source": "[[var start = 5]]\n[[var step = 3]]\n[[var count = 6]]\n[[var term6 = start + (count - 1) * step]]\n[[question result = ['term6']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -487,44 +486,24 @@
           "expression": "6"
         },
         {
-          "name": "term1",
-          "expression": "start"
-        },
-        {
-          "name": "term2",
-          "expression": "term1 + step"
-        },
-        {
-          "name": "term3",
-          "expression": "term2 + step"
-        },
-        {
-          "name": "term4",
-          "expression": "term3 + step"
-        },
-        {
-          "name": "term5",
-          "expression": "term4 + step"
-        },
-        {
           "name": "term6",
-          "expression": "term5 + step"
+          "expression": "start + (count - 1) * step"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
           "term6"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"3\"}, {\"name\": \"count\", \"expression\": \"6\"}, {\"name\": \"term1\", \"expression\": \"start\"}, {\"name\": \"term2\", \"expression\": \"term1 + step\"}, {\"name\": \"term3\", \"expression\": \"term2 + step\"}, {\"name\": \"term4\", \"expression\": \"term3 + step\"}, {\"name\": \"term5\", \"expression\": \"term4 + step\"}, {\"name\": \"term6\", \"expression\": \"term5 + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"term6\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"5\"}, {\"name\": \"step\", \"expression\": \"3\"}, {\"name\": \"count\", \"expression\": \"6\"}, {\"name\": \"term6\", \"expression\": \"start + (count - 1) * step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"term6\"]}}",
     "computed_answer_sympy": "20",
     "computed_answer": "20",
     "computed_answer_fraction": "20",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 22, computed 20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

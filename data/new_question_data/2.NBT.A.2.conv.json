@@ -283,11 +283,11 @@
   },
   {
     "statement": "Start at the number 300. Skip-count by 10s until you reach a number greater than 400. What is that number?",
-    "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var target_low = 400]]\n[[var count_1 = start + step]]\n[[var count_2 = count_1 + step]]\n[[var count_3 = count_2 + step]]\n[[question answer = ['count_3']]]",
-    "answer": "430",
+    "new_symbolic_struct": "[[var start = 300]]\n[[var step = 10]]\n[[var limit = 400]]\n[[var first_greater = limit + step]]\n[[question result = ['first_greater']]]",
+    "answer": "410",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "2",
     "domain": "NBT",
@@ -300,10 +300,10 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 300]]\n[[var step = 10]]\n[[var target_low = 400]]\n[[var count_1 = start + step]]\n[[var count_2 = count_1 + step]]\n[[var count_3 = count_2 + step]]\n[[question answer = ['count_3']]]",
+    "symbolic_struct_source": "[[var start = 300]]\n[[var step = 10]]\n[[var limit = 400]]\n[[var first_greater = limit + step]]\n[[question result = ['first_greater']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -315,36 +315,28 @@
           "expression": "10"
         },
         {
-          "name": "target_low",
+          "name": "limit",
           "expression": "400"
         },
         {
-          "name": "count_1",
-          "expression": "start + step"
-        },
-        {
-          "name": "count_2",
-          "expression": "count_1 + step"
-        },
-        {
-          "name": "count_3",
-          "expression": "count_2 + step"
+          "name": "first_greater",
+          "expression": "limit + step"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "count_3"
+          "first_greater"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"300\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"target_low\", \"expression\": \"400\"}, {\"name\": \"count_1\", \"expression\": \"start + step\"}, {\"name\": \"count_2\", \"expression\": \"count_1 + step\"}, {\"name\": \"count_3\", \"expression\": \"count_2 + step\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"count_3\"]}}",
-    "computed_answer_sympy": "330",
-    "computed_answer": "330",
-    "computed_answer_fraction": "330",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 430, computed 330",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"300\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"limit\", \"expression\": \"400\"}, {\"name\": \"first_greater\", \"expression\": \"limit + step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"first_greater\"]}}",
+    "computed_answer_sympy": "410",
+    "computed_answer": "410",
+    "computed_answer_fraction": "410",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,

@@ -188,7 +188,7 @@
   },
   {
     "statement": "Express the fraction \\(\\frac{3}{10}\\) as an equivalent fraction with a denominator of 100. Then, use this result to add \\(\\frac{3}{10}\\) and \\(\\frac{45}{100}\\). What is the sum written as a single fraction with a denominator of 100?",
-    "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_denom = 10]]\n[[var f2_num = 45]]\n[[var f2_denom = 100]]\n[[var equiv_num = f1_num * 10]]\n[[var equiv_denom = f1_denom * 10]]\n[[var sum_num = equiv_num + f2_num]]\n[[var sum_denom = equiv_denom]]\n[[question sum_num = ['sum_denom']]]",
+    "new_symbolic_struct": "[[var equiv_num = 3 * 10]]\n[[var sum_num = equiv_num + 45]]\n[[var sum = sum_num / 100]]\n[[question result = ['sum']]]",
     "answer": "75/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
@@ -210,56 +210,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]]\n[[var f1_denom = 10]]\n[[var f2_num = 45]]\n[[var f2_denom = 100]]\n[[var equiv_num = f1_num * 10]]\n[[var equiv_denom = f1_denom * 10]]\n[[var sum_num = equiv_num + f2_num]]\n[[var sum_denom = equiv_denom]]\n[[question sum_num = ['sum_denom']]]",
+    "symbolic_struct_source": "[[var equiv_num = 3 * 10]]\n[[var sum_num = equiv_num + 45]]\n[[var sum = sum_num / 100]]\n[[question result = ['sum']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1_num",
-          "expression": "3"
-        },
-        {
-          "name": "f1_denom",
-          "expression": "10"
-        },
-        {
-          "name": "f2_num",
-          "expression": "45"
-        },
-        {
-          "name": "f2_denom",
-          "expression": "100"
-        },
-        {
           "name": "equiv_num",
-          "expression": "f1_num * 10"
-        },
-        {
-          "name": "equiv_denom",
-          "expression": "f1_denom * 10"
+          "expression": "3 * 10"
         },
         {
           "name": "sum_num",
-          "expression": "equiv_num + f2_num"
+          "expression": "equiv_num + 45"
         },
         {
-          "name": "sum_denom",
-          "expression": "equiv_denom"
+          "name": "sum",
+          "expression": "sum_num / 100"
         }
       ],
       "equations": [],
       "question": {
-        "target": "sum_num",
+        "target": "result",
         "depends_on": [
-          "sum_denom"
+          "sum"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1_num\", \"expression\": \"3\"}, {\"name\": \"f1_denom\", \"expression\": \"10\"}, {\"name\": \"f2_num\", \"expression\": \"45\"}, {\"name\": \"f2_denom\", \"expression\": \"100\"}, {\"name\": \"equiv_num\", \"expression\": \"f1_num * 10\"}, {\"name\": \"equiv_denom\", \"expression\": \"f1_denom * 10\"}, {\"name\": \"sum_num\", \"expression\": \"equiv_num + f2_num\"}, {\"name\": \"sum_denom\", \"expression\": \"equiv_denom\"}], \"equations\": [], \"question\": {\"target\": \"sum_num\", \"depends_on\": [\"sum_denom\"]}}",
-    "computed_answer_sympy": "100",
-    "computed_answer": "100",
-    "computed_answer_fraction": "100",
-    "answer_verification_status": "fail",
-    "answer_verification_detail": "Exact mismatch: source 3/4, computed 100",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"equiv_num\", \"expression\": \"3 * 10\"}, {\"name\": \"sum_num\", \"expression\": \"equiv_num + 45\"}, {\"name\": \"sum\", \"expression\": \"sum_num / 100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
