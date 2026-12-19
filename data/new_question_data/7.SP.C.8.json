@@ -45,8 +45,8 @@
   [
     {
       "statement": "A spinner has four equal sections labeled A, B, C, and D. Another coin has two sides, Heads (H) and Tails (T). If you spin the spinner once and flip the coin once, list all possible outcomes. How many of these outcomes result in landing on section C and getting Heads?",
-      "new_symbolic_struct": "[[var total_outcomes = 4 * 2]]",
-      "answer": "2",
+      "new_symbolic_struct": "[[var n = 1]]\n[[question result = ['n']]]",
+      "answer": "1",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -57,7 +57,8 @@
       "standard_num": "8",
       "standard": "7.SP.C.8",
       "tag": "socratic original problem",
-      "id": "7.SP.C.8-302-0"
+      "id": "7.SP.C.8-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -145,9 +146,9 @@
   [
     {
       "statement": "A bag contains 4 red marbles and 6 blue marbles. Two marbles are drawn one after another without replacement. What is the probability that both marbles drawn are red?",
-      "new_symbolic_struct": "[[var red_count = 4]]\n[[var blue_count = 6]]\n[[var total_marbles = red_count + blue_count]]\n[[var P_first_red = red_count / total_marbles]]\n[[var P_second_red_given_first_red = (red_count - 1) / (total_marbles - 1)]]\n[[var P_both_red = P_first_red * P_second_red_given_first_red]]",
-      "answer": "0.16",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var p = 4/10*3/9]]\n[[question result = ['p']]]",
+      "answer": "2/15",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "decimal",
         "fraction"
@@ -158,7 +159,8 @@
       "standard_num": "8",
       "standard": "7.SP.C.8",
       "tag": "socratic original problem",
-      "id": "7.SP.C.8-307-0"
+      "id": "7.SP.C.8-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [

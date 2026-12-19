@@ -2,7 +2,7 @@
   {
     "statement": "Triangle PQR has vertices at P(2, 3), Q(4, 5), and R(6, 3). If Triangle PQR is reflected across the y-axis, what are the coordinates of the image of point Q?",
     "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"Px\", \"value\": \"2\"},\n    {\"name\": \"Py\", \"value\": \"3\"},\n    {\"name\": \"Qx\", \"value\": \"4\"},\n    {\"name\": \"Qy\", \"value\": \"5\"},\n    {\"name\": \"Rx\", \"value\": \"6\"},\n    {\"name\": \"Ry\", \"value\": \"3\"},\n    {\"name\": \"Qx_prime\", \"expression\": \"-Qx\"},\n    {\"name\": \"Qy_prime\", \"expression\": \"Qy\"}\n  ],\n  \"question\": [{\"target\": \"Qx_prime\", \"dependencies\": [\"Qx\"]}, {\"target\": \"Qy_prime\", \"dependencies\": [\"Qy\"]}] \n}",
-    "answer": "-4, 5",
+    "answer": "(-4, 5)",
     "answer_type": "string",
     "accepted_answer_types": [
       "tuple"
@@ -14,6 +14,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-300-0",
+    "review_note": "answer format",
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -53,6 +54,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-301-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -125,6 +127,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-302-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -181,13 +184,11 @@
   },
   {
     "statement": "Triangle PQR has vertices at P(1, 3), Q(4, 3), and R(2, 6). Describe the effect of a dilation with a scale factor of 0.5 centered at the origin (0, 0) on Triangle PQR. Specifically, calculate the coordinates of the image vertices P', Q', and R' after the transformation.",
-    "new_symbolic_struct": "[[var p_x = 1]][[var p_y = 3]][[var q_x = 4]][[var q_y = 3]][[var r_x = 2]][[var r_y = 6]][[var scale = 0.5]][[var pp_x = var p_x * var scale]][[var pp_y = var p_y * var scale]][[var pq_x = var q_x * var scale]][[var pq_y = var q_y * var scale]][[var pr_x = var r_x * var scale]][[var pr_y = var r_y * var scale]]",
-    "answer": "P'(-1.25, -1.5), Q'(0.75, 0.75), R'(-1.25, -1.5) is incorrect calculation. Let's re-calculate.\nP(1,3) -> P'(0.5, 1.5)\nQ(4,3) -> Q'(2, 1.5)\nR(2,6) -> R'(1, 3)\nWait, the symbolic structure needs to reflect the question asking for coordinates. The answer should be the tuple of coordinates.",
+    "new_symbolic_struct": "",
+    "answer": "P'(0.5, 1.5), Q'(2, 1.5), R'(1, 3)",
     "answer_type": "string",
     "accepted_answer_types": [
-      "list of tuples",
-      "ordered list of coordinate pairs",
-      "tuple"
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -196,21 +197,22 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-303-0",
+    "review_note": "answer was unfinished draft text",
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p_x = 1]][[var p_y = 3]][[var q_x = 4]][[var q_y = 3]][[var r_x = 2]][[var r_y = 6]][[var scale = 0.5]][[var pp_x = var p_x * var scale]][[var pp_y = var p_y * var scale]][[var pq_x = var q_x * var scale]][[var pq_y = var q_y * var scale]][[var pr_x = var r_x * var scale]][[var pr_y = var r_y * var scale]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -235,6 +237,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-304-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -275,6 +278,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-305-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -331,12 +335,11 @@
   },
   {
     "statement": "Triangle XYZ has vertices at X(2, 3), Y(5, 3), and Z(2, 7). The triangle is dilated by a scale factor of 2 with the center of dilation at the origin (0, 0) to create Triangle X'Y'Z'. What are the coordinates of the image vertices X', Y', and Z'?",
-    "new_symbolic_struct": "[[var x = 2]]\n[[var y = 3]]\n[[var z_x = 5]]\n[[var z_y = 7]]\n[[var scale = 2]]\n[[var x_prime = x * scale]]\n[[var y_prime = y * scale]]\n[[var z_prime_x = z_x * scale]]\n[[var z_prime_y = z_y * scale]]\n[[question result = [x_prime, y_prime, z_prime_x, z_prime_y] / scale]]",
-    "answer": "[4, 6, 10, 14]",
+    "new_symbolic_struct": "",
+    "answer": "X'(4, 6), Y'(10, 6), Z'(4, 14)",
     "answer_type": "string",
     "accepted_answer_types": [
-      "integer_list",
-      "list_of_integers"
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -345,21 +348,22 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-306-0",
+    "review_note": "answer format",
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 2]]\n[[var y = 3]]\n[[var z_x = 5]]\n[[var z_y = 7]]\n[[var scale = 2]]\n[[var x_prime = x * scale]]\n[[var y_prime = y * scale]]\n[[var z_prime_x = z_x * scale]]\n[[var z_prime_y = z_y * scale]]\n[[question result = [x_prime, y_prime, z_prime_x, z_prime_y] / scale]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: result = [x_prime, y_prime, z_prime_x, z_prime_y] / scale",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -369,14 +373,12 @@
     "repair_note": null
   },
   {
-    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(4, 5). If you apply a dilation centered at the origin with a scale factor of -3 to Triangle ABC, what are the coordinates of the image vertex corresponding to point C?",
-    "new_symbolic_struct": "[[var x_original = 4]]\n[[var y_original = 5]]\n[[var scale_factor = -3]]\n[[var x_new = x_original * scale_factor]]\n[[var y_new = y_original * scale_factor]]\n[[question target_point = ['x_new', 'y_new']]]",
-    "answer": "-12, -15",
+    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(4, 5). If you apply a dilation centered at the origin with a scale factor of 3 to Triangle ABC, what are the coordinates of the image vertex corresponding to point C?",
+    "new_symbolic_struct": "",
+    "answer": "(12, 15)",
     "answer_type": "string",
     "accepted_answer_types": [
-      "-12, -15",
-      "(-12, -15)",
-      "coordinate_pair"
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -385,53 +387,23 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-307-0",
+    "review_note": "negative scale factor is not grade 8",
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_original = 4]]\n[[var y_original = 5]]\n[[var scale_factor = -3]]\n[[var x_new = x_original * scale_factor]]\n[[var y_new = y_original * scale_factor]]\n[[question target_point = ['x_new', 'y_new']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "x_original",
-          "expression": "4"
-        },
-        {
-          "name": "y_original",
-          "expression": "5"
-        },
-        {
-          "name": "scale_factor",
-          "expression": "-3"
-        },
-        {
-          "name": "x_new",
-          "expression": "x_original * scale_factor"
-        },
-        {
-          "name": "y_new",
-          "expression": "y_original * scale_factor"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "target_point",
-        "depends_on": [
-          "x_new",
-          "y_new"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_original\", \"expression\": \"4\"}, {\"name\": \"y_original\", \"expression\": \"5\"}, {\"name\": \"scale_factor\", \"expression\": \"-3\"}, {\"name\": \"x_new\", \"expression\": \"x_original * scale_factor\"}, {\"name\": \"y_new\", \"expression\": \"y_original * scale_factor\"}], \"equations\": [], \"question\": {\"target\": \"target_point\", \"depends_on\": [\"x_new\", \"y_new\"]}}",
-    "computed_answer_sympy": "{'x_new': -12, 'y_new': -15}",
-    "computed_answer": "{'x_new': '-12', 'y_new': '-15'}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
     "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -441,12 +413,11 @@
   },
   {
     "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(3, 5). If Triangle ABC is dilated by a scale factor of 0.5 with the center of dilation at the origin (0, 0), what are the coordinates of the image point corresponding to vertex B?",
-    "new_symbolic_struct": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 2]]\n[[var C_x = 3]]\n[[var C_y = 5]]\n[[var scale = 0.5]]\n[[var B_new_x = B_x * scale]]\n[[var B_new_y = B_y * scale]]\n[[question result = ['B_new_x']]]",
-    "answer": "2.0",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "",
+    "answer": "(2, 1)",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "number",
-      "\"2\""
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -455,70 +426,25 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-308-0",
+    "review_note": "answer was one number, not a point",
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 2]]\n[[var C_x = 3]]\n[[var C_y = 5]]\n[[var scale = 0.5]]\n[[var B_new_x = B_x * scale]]\n[[var B_new_y = B_y * scale]]\n[[question result = ['B_new_x']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "A_x",
-          "expression": "1"
-        },
-        {
-          "name": "A_y",
-          "expression": "2"
-        },
-        {
-          "name": "B_x",
-          "expression": "4"
-        },
-        {
-          "name": "B_y",
-          "expression": "2"
-        },
-        {
-          "name": "C_x",
-          "expression": "3"
-        },
-        {
-          "name": "C_y",
-          "expression": "5"
-        },
-        {
-          "name": "scale",
-          "expression": "0.5"
-        },
-        {
-          "name": "B_new_x",
-          "expression": "B_x * scale"
-        },
-        {
-          "name": "B_new_y",
-          "expression": "B_y * scale"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "B_new_x"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"A_x\", \"expression\": \"1\"}, {\"name\": \"A_y\", \"expression\": \"2\"}, {\"name\": \"B_x\", \"expression\": \"4\"}, {\"name\": \"B_y\", \"expression\": \"2\"}, {\"name\": \"C_x\", \"expression\": \"3\"}, {\"name\": \"C_y\", \"expression\": \"5\"}, {\"name\": \"scale\", \"expression\": \"0.5\"}, {\"name\": \"B_new_x\", \"expression\": \"B_x * scale\"}, {\"name\": \"B_new_y\", \"expression\": \"B_y * scale\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"B_new_x\"]}}",
-    "computed_answer_sympy": "2",
-    "computed_answer": "2",
-    "computed_answer_fraction": "2",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 2]]\n[[var C_x = 3]]\n[[var C_y = 5]]\n[[var scale = 0.5]]\n[[var B_new_x = B_x * scale]]\n[[var B_new_y = B_y * scale]]\n[[question B_new_x = ['B_x', 'scale']]]",
@@ -540,6 +466,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-309-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -615,6 +542,7 @@
     "standard": "8.G.A.3",
     "tag": "socratic original problem",
     "id": "8.G.A.3-310-0",
+    "review_note": null,
     "standard_full": "8.G.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,

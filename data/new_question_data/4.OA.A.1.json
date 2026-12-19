@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "A library has 48 books on a shelf. Another shelf has 6 fewer books than the first shelf. If we have 3 such pairs of shelves, each with the same number of books as described, how many total books are there? First, determine the relationship between the number of books on the two shelves in one pair by interpreting the difference as a comparison.",
-      "new_symbolic_struct": "[[var shelf1 = 48]][[var shelf2 = shelf1 - 6]][[var diff = shelf1 - shelf2]][[var total_per_pair = shelf1 + shelf2]][[var num_pairs = 3]][[var total_books = num_pairs * total_per_pair]][[question total_books = ['shelf1', 'shelf2']]]",
-      "answer": "198",
+      "statement": "A shelf has 8 books. Another shelf has 6 times as many books as the first shelf. How many books are on the second shelf? Write an equation for this comparison.",
+      "new_symbolic_struct": "[[var first = 8]]\n[[var second = 6 * first]]\n[[question result = ['second']]]",
+      "answer": "48",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -14,13 +14,14 @@
       "standard_num": "1",
       "standard": "4.OA.A.1",
       "tag": "socratic original problem",
-      "id": "4.OA.A.1-300-0"
+      "id": "4.OA.A.1-300-0",
+      "review_note": "wrong answer and confusing statement"
     }
   ],
   [
     {
-      "statement": "A jar contains 48 marbles. The number of marbles in a smaller bag is 6 times the number of marbles in the jar divided by 2. How many marbles are in the bag?",
-      "new_symbolic_struct": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question result = ['bag_count']]]",
+      "statement": "A jar contains 48 marbles. A box contains 3 times as many marbles as the jar. How many marbles are in the box?",
+      "new_symbolic_struct": "[[var jar = 48]]\n[[var box = 3 * jar]]\n[[question result = ['box']]]",
       "answer": "144",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -34,7 +35,8 @@
       "tag": "socratic original problem",
       "id": "4.OA.A.1-301-0",
       "original_new_symbolic_struct": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question bag_count = ['jar_count', 'divisor', 'multiplier']]]",
-      "repair_note": "answer variable set to 'bag_count' (source format: directive)"
+      "repair_note": "answer variable set to 'bag_count' (source format: directive)",
+      "review_note": "confusing statement ('smaller bag' with more marbles)"
     }
   ],
   [
@@ -164,7 +166,7 @@
     {
       "statement": "Sarah has 3 boxes of crayons. Each box contains 4 crayons. If she puts all the crayons into one long row, how many times as many crayons does she have in 3 boxes compared to just 1 box? Write your answer as a multiplication equation.",
       "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"crayons_per_box\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"total_crayons\",\n      \"expression\": \"boxes * crayons_per_box\"\n    }\n  ],\n  \"question\": [\n    \"total_crayons / crayons_per_box = ?\",\n    \"? = boxes times as many as 1 box\"\n  ]\n}",
-      "answer": "35 = 5 x 7",
+      "answer": "12 = 3 × 4; she has 3 times as many crayons",
       "answer_type": "equation",
       "accepted_answer_types": [
         "equation",
@@ -176,7 +178,8 @@
       "standard_num": "1",
       "standard": "4.OA.A.1",
       "tag": "socratic original problem",
-      "id": "4.OA.A.1-308-0"
+      "id": "4.OA.A.1-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [

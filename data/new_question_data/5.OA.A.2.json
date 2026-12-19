@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Write a numerical expression to record the calculation of adding 12, subtracting 5, and then multiplying the result by 3. Do not evaluate the expression.",
+      "statement": "Write a numerical expression to record the calculation of adding 12 and 5, and then multiplying the sum by 3. Do not evaluate the expression.",
       "new_symbolic_struct": "[[var part1 = 12 + 5]]\n[[var target_expr = (part1 - 5) * 3]]\n[[question target_expr = ['part1']]]",
       "answer": "(12 + 5) * 3",
       "answer_type": "expression",
@@ -16,14 +16,15 @@
       "standard_num": "2",
       "standard": "5.OA.A.2",
       "tag": "socratic original problem",
-      "id": "5.OA.A.2-300-0"
+      "id": "5.OA.A.2-300-0",
+      "review_note": "statement said subtract 5, answer added 5"
     }
   ],
   [
     {
       "statement": "Evaluate the expression: 3 × (4 + 2) - 5.",
-      "new_symbolic_struct": "[[var a = 4]]\n[[var b = 2]]\n[[var c = a + b]]\n[[var d = 3 * c]]\n[[var e = d - 5]]\n[[question e = ['a', 'b']]]",
-      "answer": "17",
+      "new_symbolic_struct": "[[var v = 3 * (4 + 2) - 5]]\n[[question result = ['v']]]",
+      "answer": "13",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -34,7 +35,8 @@
       "standard_num": "2",
       "standard": "5.OA.A.2",
       "tag": "socratic original problem",
-      "id": "5.OA.A.2-301-0"
+      "id": "5.OA.A.2-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -80,7 +82,7 @@
     {
       "statement": "Write a numerical expression to show the total cost of buying 4 tickets at $8 each and then adding a $5 service fee. Next, write an equivalent expression that uses parentheses to group the ticket cost first.",
       "new_symbolic_struct": "[[var tickets = 4]][[var price_per_ticket = 8]][[var fee = 5]][[var total_cost_expression_1 = (tickets * price_per_ticket) + fee]][[var total_cost_expression_2 = tickets * (price_per_ticket + fee)]]",
-      "answer": "37",
+      "answer": "4 × 8 + 5, or (4 × 8) + 5; both equal 37",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -92,7 +94,8 @@
       "standard_num": "2",
       "standard": "5.OA.A.2",
       "tag": "socratic original problem",
-      "id": "5.OA.A.2-304-0"
+      "id": "5.OA.A.2-304-0",
+      "review_note": "asked for expressions, answer was only the value"
     }
   ],
   [
@@ -136,11 +139,11 @@
   [
     {
       "statement": "Write a numerical expression to record the calculation: subtract 3.8 from 12.5, then multiply the result by 4.",
-      "new_symbolic_struct": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question result = ['final_expr']]]",
-      "answer": "36.0",
-      "answer_type": "number",
+      "new_symbolic_struct": "",
+      "answer": "(12.5 - 3.8) × 4",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number"
+        "string"
       ],
       "grade": "5",
       "domain": "OA",
@@ -150,7 +153,8 @@
       "tag": "socratic original problem",
       "id": "5.OA.A.2-307-0",
       "original_new_symbolic_struct": "[[var part1 = 12.5 - 3.8]]\n[[var final_expr = part1 * 4]]\n[[question final_expr = ['part1']]]",
-      "repair_note": "answer variable set to 'final_expr' (source format: directive)"
+      "repair_note": "answer variable set to 'final_expr' (source format: directive)",
+      "review_note": "answer was a wrong value; the question asked for the expression"
     }
   ],
   [
@@ -175,9 +179,9 @@
   ],
   [
     {
-      "statement": "Write a numerical expression to record the calculation: add -45 to the result of multiplying 2.5 by 10.\n\nWhat is the value of this expression without evaluating it fully?",
+      "statement": "Write a numerical expression to record the calculation: multiply 2.5 by 10, then add 45. Do not evaluate the expression.",
       "new_symbolic_struct": "[[var part1 = 2.5 * 10]]\n[[var part2 = -45]]\n[[var total = part1 + part2]]\n[[question total = ['part1', 'part2']]]",
-      "answer": "-10",
+      "answer": "(2.5 × 10) + 45",
       "answer_type": "rational_number",
       "accepted_answer_types": [
         "integer",
@@ -190,14 +194,15 @@
       "standard_num": "2",
       "standard": "5.OA.A.2",
       "tag": "socratic original problem",
-      "id": "5.OA.A.2-309-0"
+      "id": "5.OA.A.2-309-0",
+      "review_note": "negative numbers and a contradictory question"
     }
   ],
   [
     {
       "statement": "Write a numerical expression that records the calculation: add 14 to the product of 8 and 2, then subtract 5 from the result. Next, interpret this expression by describing exactly what calculation it represents without evaluating it.",
       "new_symbolic_struct": "[[var term1 = 8 * 2]]\n[[var sum_temp = term1 + 14]]\n[[var final_expr = sum_temp - 5]]\n[[question target_expr = ['sum_temp', 'final_expr']]]",
-      "answer": "(8 * 2) + 14 - 5",
+      "answer": "(8 × 2) + 14 - 5. It means: multiply 8 by 2, add 14, then subtract 5.",
       "answer_type": "expression",
       "accepted_answer_types": [
         "(8 * 2) + 14 - 5",
@@ -210,7 +215,8 @@
       "standard_num": "2",
       "standard": "5.OA.A.2",
       "tag": "socratic original problem",
-      "id": "5.OA.A.2-310-0"
+      "id": "5.OA.A.2-310-0",
+      "review_note": "answer did not interpret the expression"
     }
   ]
 ]

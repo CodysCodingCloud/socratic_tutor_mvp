@@ -3,7 +3,7 @@
     {
       "statement": "A gardener measured the lengths of 8 bean sprouts in inches. The measurements are: 1/2, 1/2, 3/4, 3/4, 3/4, 1, 1, and 5/4. If the gardener adds one more sprout that is 7/8 inch long, what is the new total number of sprouts that are shorter than 1 inch?",
       "new_symbolic_struct": "[[var original_list = [\"1/2\", \"1/2\", \"3/4\", \"3/4\", \"3/4\", \"1\", \"1\", \"5/4\"]]]\n[[var new_measurement = \"7/8\"]]\n[[var count_shorter_before = 3]]\n[[var total_count = 9]]\n[[question answer = ['count_shorter_before']]]",
-      "answer": "4",
+      "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -14,7 +14,8 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-300-0"
+      "id": "5.MD.B.2-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -40,9 +41,9 @@
   ],
   [
     {
-      "statement": "Five students measured the length of their pencils in inches. The lengths were: \\(1\\frac{1}{2}\\) inches, \\(2\\frac{1}{4}\\) inches, \\(1\\frac{3}{4}\\) inches, \\(2\\frac{1}{2}\\) inches, and \\(1\\frac{1}{4}\\) inches. What is the average (mean) length of the pencils in inches?",
-      "new_symbolic_struct": "[[var l1 = '1 + 1/2']][[var l2 = '2 + 1/4']][[var l3 = '1 + 3/4']][[var l4 = '2 + 1/2']][[var l5 = '1 + 1/4']][[var sum = l1 + l2 + l3 + l4 + l5]][[var count = 5]][[var mean = sum / count]][[question mean = ['l1', 'l2', 'l3', 'l4', 'l5']]]",
-      "answer": "1.75",
+      "statement": "Five students measured the length of their pencils in inches. The lengths were: 1 1/2 inches, 2 1/4 inches, 1 3/4 inches, 2 1/2 inches, and 1 1/4 inches. What is the average (mean) length of the pencils in inches?",
+      "new_symbolic_struct": "[[var total = 3/2 + 9/4 + 7/4 + 5/2 + 5/4]]\n[[var mean = total / 5]]\n[[question result = ['mean']]]",
+      "answer": "1.85",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -54,7 +55,8 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-302-0"
+      "id": "5.MD.B.2-302-0",
+      "review_note": "wrong answer; LaTeX code"
     }
   ],
   [
@@ -82,12 +84,11 @@
   [
     {
       "statement": "A science student measured the lengths of five leaves in inches. The measurements were: 1/2, 1/4, 3/8, 1/2, and 5/8. Make a line plot to represent this data. What is the total length of these five leaves?",
-      "new_symbolic_struct": "[[var m1 = '1/2']][[var m2 = '1/4']][[var m3 = '3/8']][[var m4 = '1/2']][[var m5 = '5/8']][[var total_length = m1 + m2 + m3 + m4 + m5]][:question total_length = ['m1', 'm2', 'm3', 'm4', 'm5']]",
-      "answer": "10/8",
-      "answer_type": "Rational Number",
+      "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 3/8 + 1/2 + 5/8]]\n[[question result = ['total']]]",
+      "answer": "9/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "Rational Number",
-        "Fraction"
+        "fraction"
       ],
       "grade": "5",
       "domain": "MD",
@@ -95,14 +96,15 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-304-0"
+      "id": "5.MD.B.2-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "The following line plot shows the number of pages read by each student in a class during reading week. The x-axis represents the number of pages, marked at intervals of 1/4 (0, 1/4, 1/2, 3/4, 1, etc.). There are no students who read less than 1 page.\n\n- At 1 1/4 pages: 2 students\n- At 1 1/2 pages: 3 students\n- At 2 pages: 5 students\n- At 2 1/4 pages: 4 students\n\nIf each student who read 1 1/2 pages or fewer receives a special bookmark, how many bookmarks are needed in total?",
       "new_symbolic_struct": "[[var count_1_2_or_less = 3]]",
-      "answer": "3",
+      "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -113,7 +115,8 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-305-0"
+      "id": "5.MD.B.2-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -156,13 +159,11 @@
   [
     {
       "statement": "A gardener measured the lengths of four bean stalks in inches. The measurements were 1/2, 1/4, 3/4, and 5/8. The gardener wants to find the total length of these four stalks combined. What is the sum of these four fractions?",
-      "new_symbolic_struct": "[[var f1 = 1/2]][[var f2 = 1/4]][[var f3 = 3/4]][[var f4 = 5/8]][[var total = f1 + f2 + f3 + f4]][[question total = ['f1', 'f2', 'f3', 'f4']]]",
-      "answer": "2.75",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 3/4 + 5/8]]\n[[question result = ['total']]]",
+      "answer": "17/8",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "fraction",
-        "mixed_number",
-        "decimal"
+        "fraction"
       ],
       "grade": "5",
       "domain": "MD",
@@ -170,15 +171,16 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-308-0"
+      "id": "5.MD.B.2-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A scientist recorded the lengths of five small fish in inches. The measurements were recorded as fractions: 3/4, 1/2, 5/8, 1/2, and 3/4. First, create a line plot to display this data set on a number line where the unit is 1 inch, with tick marks for 1/8-inch increments. Then, determine how much longer the longest fish is compared to the shortest fish.",
-      "new_symbolic_struct": "[[var fish1 = 3/4]][[var fish2 = 1/2]][[var fish3 = 5/8]][[var fish4 = 1/2]][[var fish5 = 3/4]][[var longest = fish1]][[var shortest = fish2]][[var difference = longest - shortest]]",
-      "answer": "0.125",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var diff = 3/4 - 1/2]]\n[[question result = ['diff']]]",
+      "answer": "1/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "decimal"
@@ -189,18 +191,18 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-309-0"
+      "id": "5.MD.B.2-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "The table below shows the lengths in inches of 12 bean stalks measured by a student. The lengths are recorded as fractions: one stalk is 3/4 inch, one is 7/8 inch, two are 1/2 inch, three are 5/8 inch, two are 3/4 inch, and the remaining four are 1/4 inch. What is the total length of all 12 bean stalks combined? Show your work by adding the fractions.",
-      "new_symbolic_struct": "[[var l1 = 3/8]]\n[[var l2 = 7/8]]\n[[var count_1_2 = 2]]\n[[var val_1_2 = 1/2]]\n[[var count_5_8 = 3]]\n[[var val_5_8 = 5/8]]\n[[var count_3_4_a = 1]]\n[[var val_3_4 = 3/4]]\n[[var count_3_4_b = 2]]\n[[var count_1_4 = 4]]\n[[var val_1_4 = 1/4]]\n[[var total_length = (l1 + l2) + (count_1_2 * val_1_2) + (count_5_8 * val_5_8) + ((count_3_4_a + count_3_4_b) * val_3_4) + (count_1_4 * val_1_4)]]",
-      "answer": "9",
-      "answer_type": "integer",
+      "statement": "A student measured the lengths in inches of 12 bean stalks: one stalk is 3/4 inch, one is 7/8 inch, two are 1/2 inch, three are 5/8 inch, two are 3/4 inch, and the remaining three are 1/4 inch. What is the total length of all 12 bean stalks combined? Show your work by adding the fractions.",
+      "new_symbolic_struct": "[[var total = 3/4 + 7/8 + 2 * 1/2 + 3 * 5/8 + 2 * 3/4 + 3 * 1/4]]\n[[question result = ['total']]]",
+      "answer": "27/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "decimal"
+        "fraction"
       ],
       "grade": "5",
       "domain": "MD",
@@ -208,7 +210,8 @@
       "standard_num": "2",
       "standard": "5.MD.B.2",
       "tag": "socratic original problem",
-      "id": "5.MD.B.2-310-0"
+      "id": "5.MD.B.2-310-0",
+      "review_note": "wrong answer; the counts added to 13, not 12"
     }
   ]
 ]

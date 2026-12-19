@@ -105,9 +105,9 @@
   ],
   [
     {
-      "statement": "Calculate the sum of 458 and 326.",
-      "new_symbolic_struct": "[[var a = 458]]\n[[var b = 326]]\n[[var c = a + b]]\n[[question result = ['c']]]",
-      "answer": "784",
+      "statement": "Calculate the sum of 467 and 285.",
+      "new_symbolic_struct": "[[var a = 467]]\n[[var b = 285]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+      "answer": "752",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -120,7 +120,8 @@
       "tag": "socratic original problem",
       "id": "3.NBT.A.2-305-0",
       "original_new_symbolic_struct": "[[var a = 458]]\n[[var b = 326]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
-      "repair_note": "answer variable set to 'c' (source format: directive)"
+      "repair_note": "answer variable set to 'c' (source format: directive)",
+      "review_note": "duplicate of 3.NBT.A.2-300"
     }
   ],
   [
@@ -187,8 +188,8 @@
   [
     {
       "statement": "Sarah has 450 stickers. She buys a box of 325 more stickers and then gives away 178 stickers to her friends. How many stickers does Sarah have left?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"initial\", \"value\": \"450\"},\n    {\"name\": \"added\", \"value\": \"325\"},\n    {\"name\": \"given_away\", \"value\": \"178\"}\n  ],\n  \"questions\": [\n    {\n      \"target\": \"final\",\n      \"dependencies\": [\"initial\", \"added\", \"given_away\"]\n    }\n  ]\n}",
-      "answer": "607",
+      "new_symbolic_struct": "[[var a = 450]]\n[[var b = 325]]\n[[var c = 178]]\n[[var left = a + b - c]]\n[[question result = ['left']]]",
+      "answer": "597",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -199,7 +200,8 @@
       "standard_num": "2",
       "standard": "3.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "3.NBT.A.2-309-0"
+      "id": "3.NBT.A.2-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

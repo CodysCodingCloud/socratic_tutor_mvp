@@ -37,7 +37,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A student builds a shape by connecting 3 straight sticks to form a closed figure. Which geometric shape has been modeled?",
@@ -99,7 +100,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A student builds a square shape using 4 identical sticks for its sides. If each stick has a length of 3 centimeters, what is the total perimeter of the square in centimeters?",
@@ -160,12 +162,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var perimeter = side_length * number_of_sides]][[question perimeter = ['side_length', 'number_of_sides']]]",
-    "repair_note": "answer variable set to 'perimeter' (source format: directive)"
+    "repair_note": "answer variable set to 'perimeter' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "You have 5 sticks. Each stick is a straight line segment. If you connect the ends of two sticks to form a closed shape with exactly three sides, that shape is called a triangle. If you connect the ends of three sticks to form a closed shape with exactly four sides, that shape is called a square. How many different triangles can you make using exactly 3 sticks from your set of 5?",
-    "new_symbolic_struct": "[[var total_sticks = 5]]\n[[var sticks_needed_triangle = 3]]\n[[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]\n[[question result = ['max_triangles']]]",
-    "answer": "1",
+    "statement": "You have 3 straight sticks. You connect their ends to make a closed shape. How many sides does the shape have?",
+    "new_symbolic_struct": "[[var sticks = 3]]\n[[var sides = sticks]]\n[[question result = ['sides']]]",
+    "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -184,34 +187,30 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_sticks = 5]]\n[[var sticks_needed_triangle = 3]]\n[[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]\n[[question result = ['max_triangles']]]",
+    "symbolic_struct_source": "[[var sticks = 3]]\n[[var sides = sticks]]\n[[question result = ['sides']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_sticks",
-          "expression": "5"
-        },
-        {
-          "name": "sticks_needed_triangle",
+          "name": "sticks",
           "expression": "3"
         },
         {
-          "name": "max_triangles",
-          "expression": "floor(total_sticks / sticks_needed_triangle)"
+          "name": "sides",
+          "expression": "sticks"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "max_triangles"
+          "sides"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_sticks\", \"expression\": \"5\"}, {\"name\": \"sticks_needed_triangle\", \"expression\": \"3\"}, {\"name\": \"max_triangles\", \"expression\": \"floor(total_sticks / sticks_needed_triangle)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"max_triangles\"]}}",
-    "computed_answer_sympy": "1",
-    "computed_answer": "1",
-    "computed_answer_fraction": "1",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"sticks\", \"expression\": \"3\"}, {\"name\": \"sides\", \"expression\": \"sticks\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sides\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -220,10 +219,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
-    "repair_note": "answer variable set to 'max_triangles' (source format: directive)"
+    "repair_note": "answer variable set to 'max_triangles' (source format: directive)",
+    "review_note": "wrong answer and wrong statement (3 sticks do not make a square)"
   },
   {
-    "statement": "Maria builds a shape by connecting two straight sticks to form an 'L' shape and then adds a third stick perpendicular to both ends of the 'L'. How many distinct straight sides does her final shape have?",
+    "statement": "Maria connects two straight sticks to make an 'L' shape. Then she adds a third straight stick to the end of the 'L'. How many straight sides does her shape have?",
     "new_symbolic_struct": "[[var sides = 3]]\n[[question result = ['sides']]]",
     "answer": "3",
     "answer_type": "integer",
@@ -273,7 +273,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "impossible construction (a stick perpendicular to both ends)"
   },
   {
     "statement": "You are building a square shape using sticks for the sides. If each side of the square is made of exactly 3 sticks, how many sticks do you need in total to build one complete square?",
@@ -333,7 +334,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var side_length = 3]][[var number_of_sides = 4]][[var total_sticks = side_length * number_of_sides]][[question total_sticks = ['side_length', 'number_of_sides']]]",
-    "repair_note": "answer variable set to 'total_sticks' (source format: directive)"
+    "repair_note": "answer variable set to 'total_sticks' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "You build a square shape using four sticks of equal length. Each stick has a length of 5 units. How many total units of length are needed for all four sticks to form the square?",
@@ -394,7 +396,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var side_length = 5]]\n[[var number_of_sides = 4]]\n[[var total_length = side_length * number_of_sides]]\n[[question total_length = ['side_length', 'number_of_sides']]]",
-    "repair_note": "answer variable set to 'total_length' (source format: directive)"
+    "repair_note": "answer variable set to 'total_length' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Mia builds a square shape using exactly 4 sticks, where each stick is 1 unit long. She then builds a triangle shape using exactly 3 sticks, where each stick is 1 unit long. How many total sticks did Mia use to build both shapes?",
@@ -455,10 +458,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var sticks_square = 4]][[var sticks_triangle = 3]][[var total_sticks = sticks_square + sticks_triangle]][[question total_sticks = ['sticks_square', 'sticks_triangle']]]",
-    "repair_note": "answer variable set to 'total_sticks' (source format: directive)"
+    "repair_note": "answer variable set to 'total_sticks' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Maria draws a shape made of two triangles joined at one side to form a larger four-sided figure (a rectangle). She labels the top side with 4 units and the bottom side with 4 units. If she wants the left and right sides to also be equal in length, forming a rectangle, what whole number should she label on the left side? Assume the right side will have the same number.",
+    "statement": "Maria draws a square. She labels the top side with 4 units and the bottom side with 4 units. All sides of a square have the same length. What number should she label on the left side?",
     "new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question result = ['target']]]",
     "answer": "4",
     "answer_type": "integer",
@@ -516,7 +520,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
-    "repair_note": "answer variable set to 'target' (source format: directive)"
+    "repair_note": "answer variable set to 'target' (source format: directive)",
+    "review_note": "answer not determined: a rectangle's sides need not be 4"
   },
   {
     "statement": "You are building a triangle using 3 straight sticks and 2 clay balls for corners. If each stick is 10 centimeters long, what is the total length of all the sticks combined?",
@@ -555,7 +560,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A student builds a shape using exactly 3 straight sticks and connects them at their ends to form a closed figure. What is the name of this shape?",
@@ -593,6 +599,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   }
 ]

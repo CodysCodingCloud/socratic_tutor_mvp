@@ -183,7 +183,7 @@
   ],
   [
     {
-      "statement": "Count the apples in the basket: -4, -3, -2, -1, 0, 1, 2, 3, 4. How many numbers are there in total?",
+      "statement": "Count the apples in the basket: 1, 2, 3, 4, 5, 6, 7, 8, 9. How many apples are there in total?",
       "new_symbolic_struct": "[[var start = -4]]\n[[var end = 4]]\n[[var count = (end - start) + 1]]\n[[question result = ['count']]]",
       "answer": "9",
       "answer_type": "integer",
@@ -199,14 +199,15 @@
       "tag": "socratic original problem",
       "id": "K.CC.B.4-309-0",
       "original_new_symbolic_struct": "[[var start = -4]]\n[[var end = 4]]\n[[var count = (end - start) + 1]]\n[[question count = ['start', 'end']]]",
-      "repair_note": "answer variable set to 'count' (source format: directive)"
+      "repair_note": "answer variable set to 'count' (source format: directive)",
+      "review_note": "negative numbers in a Kindergarten counting problem"
     }
   ],
   [
     {
-      "statement": "Count the number of apples in the basket. There are three red apples, two green apples, and one yellow apple. How many apples are there in total?",
-      "new_symbolic_struct": "[[var red = 3]]\n[[var green = 2]]\n[[var yellow = 1]]\n[[var total = red + green + yellow]]\n[[question result = ['total']]]",
-      "answer": "6",
+      "statement": "Count the apples in the basket. There are four red apples, one green apple, and two yellow apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var red = 4]]\n[[var green = 1]]\n[[var yellow = 2]]\n[[var total = red + green + yellow]]\n[[question result = ['total']]]",
+      "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -221,8 +222,7 @@
       "id": "K.CC.B.4-310-0",
       "original_new_symbolic_struct": "[[var red = 3]]\n[[var green = 2]]\n[[var yellow = 1]]\n[[var total = red + green + yellow]]\n[[question total = ['red', 'green', 'yellow']]]",
       "repair_note": "answer variable set to 'total' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of K.CC.B.4-302-0"
+      "review_note": "duplicate rewritten"
     }
   ]
 ]

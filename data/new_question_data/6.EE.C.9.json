@@ -66,7 +66,7 @@
     {
       "statement": "The temperature at a ski resort drops by 5 degrees Fahrenheit for every hour that passes after 9:00 AM. Let h represent the number of hours passed since 9:00 AM, and let T represent the temperature in degrees Fahrenheit. Write an equation to express T in terms of h, assuming the temperature was 28°F at 9:00 AM.",
       "new_symbolic_struct": "[[var initial_temp = 28]]\n[[var rate_of_change = -5]]\n[[var T = initial_temp + (rate_of_change * h)]]\n[[question T = ['initial_temp', 'rate_of_change']]]",
-      "answer": "-5*h+28",
+      "answer": "T = 28 - 5h",
       "answer_type": "linear_equation",
       "accepted_answer_types": [
         "-5*h+28",
@@ -81,7 +81,8 @@
       "standard_num": "9",
       "standard": "6.EE.C.9",
       "tag": "socratic original problem",
-      "id": "6.EE.C.9-303-0"
+      "id": "6.EE.C.9-303-0",
+      "review_note": "answer did not include T"
     }
   ],
   [
@@ -108,7 +109,7 @@
     {
       "statement": "The number of hours spent studying (s) is directly related to the number of practice problems solved (p). If a student studies for 2 hours and solves 10 problems, and for every additional hour studied they solve 5 more problems, write an equation that expresses the number of practice problems solved (p) in terms of the number of hours spent studying (s). Use s as the independent variable and p as the dependent variable.",
       "new_symbolic_struct": "[[var base_problems = 0]]\n[[var rate_per_hour = 5]]\n[[var intercept = 10]]\n[[var slope = rate_per_hour]]\n[[question p = ['s', 'slope', 'intercept']]]",
-      "answer": "p = 5s + 10",
+      "answer": "p = 5s",
       "answer_type": "expression",
       "accepted_answer_types": [
         "p = 5s + 10",
@@ -122,7 +123,8 @@
       "standard_num": "9",
       "standard": "6.EE.C.9",
       "tag": "socratic original problem",
-      "id": "6.EE.C.9-305-0"
+      "id": "6.EE.C.9-305-0",
+      "review_note": "wrong answer (p = 10 when s = 2)"
     }
   ],
   [
@@ -149,7 +151,7 @@
   ],
   [
     {
-      "statement": "The cost $c$ (in dollars) to rent a bike is given by the equation $c = 5 + 2t$, where $t$ is the number of hours rented. If the total cost for renting the bike is $17$ dollars, how many hours was the bike rented?",
+      "statement": "The cost c (in dollars) to rent a bike is given by the equation c = 5 + 2t, where t is the number of hours rented. If the total cost for renting the bike is 17 dollars, how many hours was the bike rented?",
       "new_symbolic_struct": "[[var t_target = 6]]",
       "answer": "6",
       "answer_type": "number",
@@ -188,9 +190,9 @@
   ],
   [
     {
-      "statement": "The cost to rent a bike is $15 per hour plus a $5 deposit fee. Let h represent the number of hours rented and C represent the total cost in dollars.\n\na) Write an equation for the relationship between h and C.\nb) Complete the table below to show the total cost for renting the bike for 1, 2, 3, and 4 hours.\n\n| Hours (h) | Total Cost (C) |\n| :---: | :---: |\n| 1 | |\n| 2 | |\n| 3 | |\n| 4 | |\nc) If the total cost is $55, how many hours was the bike rented?",
+      "statement": "The cost to rent a bike is $15 per hour plus a $5 deposit fee. Let h represent the number of hours rented and C represent the total cost in dollars. a) Write an equation for the relationship between h and C. b) Find the total cost for renting the bike for 1, 2, 3, and 4 hours. c) If the total cost is $50, how many hours was the bike rented?",
       "new_symbolic_struct": "[[var base_fee = 5]]\n[[var hourly_rate = 15]]\n[[var h1 = 1]]\n[[var C1 = base_fee + (hourly_rate * h1)]]\n[[var h2 = 2]]\n[[var C2 = base_fee + (hourly_rate * h2)]]\n[[var h3 = 3]]\n[[var C3 = base_fee + (hourly_rate * h3)]]\n[[var h4 = 4]]\n[[var C4 = base_fee + (hourly_rate * h4)]]\n[[var target_cost = 55]]\n[[var solve_h = (target_cost - base_fee) / hourly_rate]]\n[[question solve_h = ['base_fee', 'hourly_rate', 'target_cost']]]",
-      "answer": "3",
+      "answer": "a) C = 15h + 5; b) $20, $35, $50, $65; c) 3 hours",
       "answer_type": "number",
       "accepted_answer_types": [
         "number"
@@ -201,7 +203,8 @@
       "standard_num": "9",
       "standard": "6.EE.C.9",
       "tag": "socratic original problem",
-      "id": "6.EE.C.9-309-0"
+      "id": "6.EE.C.9-309-0",
+      "review_note": "$55 did not give a whole number of hours; answer did not answer parts a and b"
     }
   ],
   [

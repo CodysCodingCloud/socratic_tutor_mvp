@@ -1,6 +1,6 @@
 [
   {
-    "statement": "A runner can travel $\\frac{3}{4}$ of a mile in $\\frac{1}{20}$ of an hour. At this constant speed, how many miles will the runner travel in one full hour?",
+    "statement": "A runner can travel 3/4 of a mile in 1/20 of an hour. At this constant speed, how many miles will the runner travel in one full hour?",
     "new_symbolic_struct": "[[var distance_per_fraction_hour = 3/4]]\n[[var time_fraction_hour = 1/20]]\n[[var rate = distance_per_fraction_hour / time_fraction_hour]]\n[[question result = ['rate']]]",
     "answer": "15",
     "answer_type": "integer",
@@ -60,10 +60,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner completed a distance of $\\frac{3}{4}$ mile in $\\frac{1}{2}$ hour. At this constant rate, how many miles could the runner travel in 1 full hour? Express your answer as a simplified fraction or decimal.",
+    "statement": "A runner completed a distance of 3/4 mile in 1/2 hour. At this constant rate, how many miles could the runner travel in 1 full hour? Express your answer as a simplified fraction or decimal.",
     "new_symbolic_struct": "[[var time_given = 0.5]]\n[[var distance_given = 0.75]]\n[[var target_time = 1]]\n[[var speed = distance_given / time_given]]\n[[var answer = speed * target_time]]\n[[question result = ['answer']]]",
     "answer": "1.5",
     "answer_type": "decimal",
@@ -129,10 +130,11 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner travels a distance of \\frac{3}{4} of a mile in \\frac{1}{8} of an hour. What is the unit rate of the runner's speed in miles per hour?",
+    "statement": "A runner travels a distance of 3/4 of a mile in 1/8 of an hour. What is the unit rate of the runner's speed in miles per hour?",
     "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/8]]\n[[var speed = distance / time]]\n[[question result = ['speed']]]",
     "answer": "6",
     "answer_type": "integer",
@@ -190,13 +192,14 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner travels a distance of $\\frac{3}{4}$ mile in $\\frac{1}{8}$ hour. At this constant rate, how many miles will the runner travel in 1 hour?",
-    "new_symbolic_struct": "[[var d = 0.75]]\n[[var t = 0.125]]\n[[var r = d / t]]\n[[question target = ['r']]]",
-    "answer": "6",
-    "answer_type": "integer",
+    "statement": "A runner travels a distance of 5/8 mile in 1/10 hour. At this constant rate, how many miles will the runner travel in 1 hour?",
+    "new_symbolic_struct": "[[var v = (5/8) / (1/10)]]\n[[question result = ['v']]]",
+    "answer": "6.25",
+    "answer_type": "decimal",
     "accepted_answer_types": [
       "integer",
       "decimal"
@@ -217,46 +220,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var d = 0.75]]\n[[var t = 0.125]]\n[[var r = d / t]]\n[[question target = ['r']]]",
+    "symbolic_struct_source": "[[var v = (5/8) / (1/10)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "d",
-          "expression": "0.75"
-        },
-        {
-          "name": "t",
-          "expression": "0.125"
-        },
-        {
-          "name": "r",
-          "expression": "d / t"
+          "name": "v",
+          "expression": "(5/8) / (1/10)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "r"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"0.75\"}, {\"name\": \"t\", \"expression\": \"0.125\"}, {\"name\": \"r\", \"expression\": \"d / t\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"r\"]}}",
-    "computed_answer_sympy": "6",
-    "computed_answer": "6",
-    "computed_answer_fraction": "6",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(5/8) / (1/10)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "25/4",
+    "computed_answer": "6.25",
+    "computed_answer_fraction": "25/4",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.RP.A.1-302"
   },
   {
-    "statement": "A runner travels a distance of $\\frac{3}{4}$ of a mile in $\\frac{1}{20}$ of an hour. At this constant rate, how many miles can the runner travel in one full hour?",
-    "new_symbolic_struct": "[[var distance_fraction = 3/4]]\n[[var time_fraction = 1/20]]\n[[var rate = distance_fraction / time_fraction]]\n[[question result = ['rate']]]",
-    "answer": "15",
+    "statement": "A runner travels a distance of 2/3 of a mile in 1/12 of an hour. At this constant rate, how many miles can the runner travel in one full hour?",
+    "new_symbolic_struct": "[[var v = (2/3) / (1/12)]]\n[[question result = ['v']]]",
+    "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -277,41 +273,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var distance_fraction = 3/4]]\n[[var time_fraction = 1/20]]\n[[var rate = distance_fraction / time_fraction]]\n[[question result = ['rate']]]",
+    "symbolic_struct_source": "[[var v = (2/3) / (1/12)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "distance_fraction",
-          "expression": "3/4"
-        },
-        {
-          "name": "time_fraction",
-          "expression": "1/20"
-        },
-        {
-          "name": "rate",
-          "expression": "distance_fraction / time_fraction"
+          "name": "v",
+          "expression": "(2/3) / (1/12)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "rate"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"distance_fraction\", \"expression\": \"3/4\"}, {\"name\": \"time_fraction\", \"expression\": \"1/20\"}, {\"name\": \"rate\", \"expression\": \"distance_fraction / time_fraction\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"rate\"]}}",
-    "computed_answer_sympy": "15",
-    "computed_answer": "15",
-    "computed_answer_fraction": "15",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(2/3) / (1/12)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.RP.A.1-300"
   },
   {
     "statement": "A recipe calls for 3/4 cup of flour to make 2 cakes. If you want to make 5 cakes, how many cups of flour are needed? Express your answer as a simplified fraction.",
@@ -380,12 +369,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner travels a distance of $\\frac{3}{4}$ mile in $\\frac{1}{20}$ hour. What is the unit rate of speed in miles per hour? Express your answer as a whole number.",
-    "new_symbolic_struct": "[[var distance = 3/4]]\n[[var time = 1/20]]\n[[var speed = distance / time]]\n[[question result = ['speed']]]",
-    "answer": "15",
+    "statement": "A runner travels a distance of 1/2 mile in 1/24 hour. What is the unit rate of speed in miles per hour?",
+    "new_symbolic_struct": "[[var v = (1/2) / (1/24)]]\n[[question result = ['v']]]",
+    "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -407,41 +397,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var distance = 3/4]]\n[[var time = 1/20]]\n[[var speed = distance / time]]\n[[question result = ['speed']]]",
+    "symbolic_struct_source": "[[var v = (1/2) / (1/24)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "distance",
-          "expression": "3/4"
-        },
-        {
-          "name": "time",
-          "expression": "1/20"
-        },
-        {
-          "name": "speed",
-          "expression": "distance / time"
+          "name": "v",
+          "expression": "(1/2) / (1/24)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "speed"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"distance\", \"expression\": \"3/4\"}, {\"name\": \"time\", \"expression\": \"1/20\"}, {\"name\": \"speed\", \"expression\": \"distance / time\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"speed\"]}}",
-    "computed_answer_sympy": "15",
-    "computed_answer": "15",
-    "computed_answer_fraction": "15",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(1/2) / (1/24)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.RP.A.1-300"
   },
   {
     "statement": "A runner travels a distance of 3/4 mile in 15 minutes. What is the unit rate of distance per minute? Express your answer as a simplified fraction.",
@@ -506,7 +489,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe for chocolate chip cookies requires 3/4 cup of flour to make 6 cookies. If you want to make 9 cookies, how many cups of flour will you need? Express your answer as a fraction.",
@@ -575,10 +559,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner covers a distance of $\\frac{3}{4}$ mile in $\\frac{1}{2}$ hour. At this same constant rate, how many miles will the runner cover in 2 hours?",
+    "statement": "A runner covers a distance of 3/4 mile in 1/2 hour. At this same constant rate, how many miles will the runner cover in 2 hours?",
     "new_symbolic_struct": "[[var d_rate = 0.75 / 0.5]]\n[[var t_target = 2]]\n[[var d_total = d_rate * t_target]]\n[[question result = ['d_total']]]",
     "answer": "3",
     "answer_type": "integer",
@@ -637,17 +622,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A runner covers a distance of 3/4 of a mile in 15 minutes. At this constant rate, how many miles can the runner cover in 1 hour? First, determine the unit rate in miles per minute, then use it to find the total distance for 60 minutes.",
-    "new_symbolic_struct": "[[var distance_fraction = 3/4]]\n[[var time_minutes = 15]]\n[[var unit_rate = distance_fraction / time_minutes]]\n[[var target_time = 60]]\n[[var total_distance = unit_rate * target_time]]",
-    "answer": "2.0",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "[[var v = (3/4) / 15 * 60]]\n[[question result = ['v']]]",
+    "answer": "3",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "decimal",
-      "fraction",
-      "rational_number"
+      "integer"
     ],
     "grade": "7",
     "domain": "RP",
@@ -662,21 +646,36 @@
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var distance_fraction = 3/4]]\n[[var time_minutes = 15]]\n[[var unit_rate = distance_fraction / time_minutes]]\n[[var target_time = 60]]\n[[var total_distance = unit_rate * target_time]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = (3/4) / 15 * 60]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(3/4) / 15 * 60"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(3/4) / 15 * 60\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   }
 ]

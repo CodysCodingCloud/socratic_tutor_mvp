@@ -124,7 +124,7 @@
     {
       "statement": "Mia has 452 blocks. She adds 130 more blocks to her collection. Then, she gives away 90 blocks. To find her total, she calculates (452 + 130) - 90. Explain why adding 130 and subtracting 90 works by looking at the hundreds, tens, and ones separately. Specifically, explain why you can change the order of adding 130 and subtracting 90 to get the same result.",
       "new_symbolic_struct": "",
-      "answer": "Because addition is commutative and subtraction is equivalent to adding a negative number, changing the order (452 - 90 + 130) does not change the final sum because the value contributed by the tens and ones places of 130 (+100 + 30) is independent of the value subtracted (-90). Specifically, 130 has 1 hundred, 3 tens, and 0 ones. Subtracting 90 removes 9 tens. Since addition and subtraction are performed on place values independently, rearranging them keeps the net change to the total constant.",
+      "answer": "(452 + 130) - 90 = 492. Adding 130 adds 1 hundred and 3 tens. Subtracting 90 takes away 9 tens. Each step only adds or takes away hundreds and tens, so the order does not change the total change: 130 - 90 = 40, and 452 + 40 = 492.",
       "answer_type": "explanation",
       "accepted_answer_types": [
         "explanation"
@@ -135,12 +135,13 @@
       "standard_num": "9",
       "standard": "2.NBT.B.9",
       "tag": "socratic original problem",
-      "id": "2.NBT.B.9-306-0"
+      "id": "2.NBT.B.9-306-0",
+      "review_note": "answer used ideas above grade 2 and did not give the total"
     }
   ],
   [
     {
-      "statement": "A student has 47 blocks. They add 35 more blocks to their pile. Then, they take away 18 blocks. Using place value understanding (grouping tens and ones), explain why adding 35 and then subtracting 18 results in the same total change as adding a different number of blocks directly. Calculate the final number of blocks the student has.",
+      "statement": "A student has 47 blocks. They add 35 more blocks to their pile. Then, they take away 18 blocks. How many blocks does the student have now? Explain how you grouped the tens and ones.",
       "new_symbolic_struct": "[[var start = 47]]\n[[var add1 = 35]]\n[[var sub1 = 18]]\n[[var step1 = start + add1]]\n[[var result = step1 - sub1]]\n[[question result = ['result']]]",
       "answer": "64",
       "answer_type": "integer",
@@ -155,7 +156,8 @@
       "tag": "socratic original problem",
       "id": "2.NBT.B.9-307-0",
       "original_new_symbolic_struct": "[[var start = 47]][[var add1 = 35]][[var sub1 = 18]][[var step1 = start + add1]][[var result = step1 - sub1]]",
-      "repair_note": "answer variable set to 'result' (source format: directive)"
+      "repair_note": "answer variable set to 'result' (source format: directive)",
+      "review_note": "confusing statement"
     }
   ],
   [
@@ -196,7 +198,7 @@
   ],
   [
     {
-      "statement": "Sarah has 45 apples. She eats 12 apples. Which of these number sentences correctly shows how to find the number of apples she has left? Explain your choice using place value (ones and tens).",
+      "statement": "Sarah has 45 apples. She eats 12 apples. How many apples does she have left? Explain your answer using tens and ones.",
       "new_symbolic_struct": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question result = ['remaining_apples']]]",
       "answer": "33",
       "answer_type": "integer",
@@ -211,7 +213,8 @@
       "tag": "socratic original problem",
       "id": "2.NBT.B.9-310-0",
       "original_new_symbolic_struct": "[[var initial_apples = 45]]\n[[var eaten_apples = 12]]\n[[var remaining_apples = initial_apples - eaten_apples]]\n[[question target = 'remaining_apples', explanation = 'subtract_ones_then_tens']]",
-      "repair_note": "answer variable set to 'remaining_apples' (source format: directive)"
+      "repair_note": "answer variable set to 'remaining_apples' (source format: directive)",
+      "review_note": "asked for a choice with no options"
     }
   ]
 ]

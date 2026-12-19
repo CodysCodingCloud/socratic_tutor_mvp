@@ -62,7 +62,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Point A is at coordinates (3, 4) and Point B is at coordinates (3, -2). Since both points have the same first coordinate (x-coordinate), the distance between them is the absolute value of the difference of their second coordinates. Calculate the distance between Point A and Point B.",
@@ -135,7 +136,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A robot starts at point A with coordinates (2, 4) on a coordinate plane. It moves horizontally to point B so that both points have the same y-coordinate of 4. If the distance between point A and point B is 5 units, what are the possible coordinates for point B?",
@@ -176,12 +178,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Point A is located at coordinates (3, 4) on a coordinate plane. Point B is located directly below Point A at coordinates (3, -2). What is the distance between Point A and Point B?",
-    "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 3]]\n[[var y2 = -2]]\n[[var dist = abs(y1 - y2)]]\n[[question result = ['dist']]]",
-    "answer": "6",
+    "statement": "Point A is located at coordinates (5, -3) on a coordinate plane. Point B is located at coordinates (-7, -3). What is the distance between Point A and Point B?",
+    "new_symbolic_struct": "[[var v = 5 - (-7)]]\n[[question result = ['v']]]",
+    "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -199,45 +202,29 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 3]]\n[[var y2 = -2]]\n[[var dist = abs(y1 - y2)]]\n[[question result = ['dist']]]",
+    "symbolic_struct_source": "[[var v = 5 - (-7)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x1",
-          "expression": "3"
-        },
-        {
-          "name": "y1",
-          "expression": "4"
-        },
-        {
-          "name": "x2",
-          "expression": "3"
-        },
-        {
-          "name": "y2",
-          "expression": "-2"
-        },
-        {
-          "name": "dist",
-          "expression": "abs(y1 - y2)"
+          "name": "v",
+          "expression": "5 - (-7)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "dist"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x1\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"4\"}, {\"name\": \"x2\", \"expression\": \"3\"}, {\"name\": \"y2\", \"expression\": \"-2\"}, {\"name\": \"dist\", \"expression\": \"abs(y1 - y2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"dist\"]}}",
-    "computed_answer_sympy": "6",
-    "computed_answer": "6",
-    "computed_answer_fraction": "6",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"5 - (-7)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -246,7 +233,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 3]]\n[[var y2 = -2]]\n[[var dist = abs(y1 - y2)]]\n[[question dist = ['y1', 'y2']]]",
-    "repair_note": "answer variable set to 'dist' (source format: directive)"
+    "repair_note": "answer variable set to 'dist' (source format: directive)",
+    "review_note": "duplicate of 6.NS.C.8-301"
   },
   {
     "statement": "A point is located at coordinates (3, -5). Another point is located at coordinates (3, 2). Find the distance between these two points.",
@@ -315,12 +303,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = -5]]\n[[var x2 = 3]]\n[[var y2 = 2]]\n[[var distance = Math.abs(y2 - y1)]]\n[[question distance = ['y1', 'y2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Point A is located at (3, 5) on a coordinate plane. Point B is located at (3, -2). Since both points have the same first coordinate, the distance between them is found by counting the units on the vertical line connecting them. What is the distance between Point A and Point B?",
-    "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"x\", \"expr\": \"3\" }, { \"name\": \"y1\", \"expr\": \"5\" }, { \"name\": \"y2\", \"expr\": \"-2\" } ], \"question_target\": { \"target_expr\": \"abs(y1 - y2)\", \"dependencies\": [ \"y1\", \"y2\" ] } }",
-    "answer": "7",
+    "statement": "Point A is located at (3, 5) on a coordinate plane. Point B is located at (3, -6). Since both points have the same first coordinate, the distance between them is found by counting the units on the vertical line connecting them. What is the distance between Point A and Point B?",
+    "new_symbolic_struct": "[[var v = 5 - (-6)]]\n[[question result = ['v']]]",
+    "answer": "11",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -339,21 +328,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [ { \"name\": \"x\", \"expr\": \"3\" }, { \"name\": \"y1\", \"expr\": \"5\" }, { \"name\": \"y2\", \"expr\": \"-2\" } ], \"question_target\": { \"target_expr\": \"abs(y1 - y2)\", \"dependencies\": [ \"y1\", \"y2\" ] } }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [ { \"name\": \"x\", \"expr\": \"3\" }, { \"name\": \"y1\", \"expr\": \"5\" }, { \"name\": \"y2\", \"expr\": \"-2\" } ], \"question_target\": { \"target_expr\": \"abs(y1 - y2)\", \"dependencies\": [ \"y1\", \"y2\" ] } }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 5 - (-6)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "5 - (-6)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"5 - (-6)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "11",
+    "computed_answer": "11",
+    "computed_answer_fraction": "11",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "6 problems used the same distance of 7"
   },
   {
     "statement": "Point A is located at coordinates (-3, 5) on a coordinate plane. Point B is located at coordinates (-3, -2). If both points lie on the same vertical line, what is the distance between Point A and Point B?",
@@ -417,12 +421,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = -3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var distance = abs(y1 - y2)]]\n[[question distance = ['y1', 'y2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "On a coordinate plane, point A is located at (3, 5) and point B is located at (3, -2). Both points lie on the same vertical line. What is the distance between point A and point B?",
-    "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[question answer = ['diff']]]",
-    "answer": "7",
+    "statement": "On a coordinate plane, point A is located at (-4, 2) and point B is located at (5, 2). Both points lie on the same horizontal line. What is the distance between point A and point B?",
+    "new_symbolic_struct": "[[var v = 5 - (-4)]]\n[[question result = ['v']]]",
+    "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -442,38 +447,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[question answer = ['diff']]]",
+    "symbolic_struct_source": "[[var v = 5 - (-4)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x",
-          "expression": "3"
-        },
-        {
-          "name": "y1",
-          "expression": "5"
-        },
-        {
-          "name": "y2",
-          "expression": "-2"
-        },
-        {
-          "name": "diff",
-          "expression": "y1 - y2"
+          "name": "v",
+          "expression": "5 - (-4)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "diff"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"-2\"}, {\"name\": \"diff\", \"expression\": \"y1 - y2\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"diff\"]}}",
-    "computed_answer_sympy": "7",
-    "computed_answer": "7",
-    "computed_answer_fraction": "7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"5 - (-4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -482,12 +475,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "duplicate numbers"
   },
   {
-    "statement": "Two points on a coordinate plane are A(3, -5) and B(3, 2). What is the distance between point A and point B?",
-    "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = -5]]\n[[var y2 = 2]]\n[[var distance = y2 - y1]]\n[[question result = ['distance']]]",
-    "answer": "7",
+    "statement": "Two points on a coordinate plane are A(-6, -1) and B(-6, 9). What is the distance between point A and point B?",
+    "new_symbolic_struct": "[[var v = 9 - (-1)]]\n[[question result = ['v']]]",
+    "answer": "10",
     "answer_type": "integer",
     "accepted_answer_types": [
       "fraction",
@@ -508,38 +502,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 3]]\n[[var y1 = -5]]\n[[var y2 = 2]]\n[[var distance = y2 - y1]]\n[[question result = ['distance']]]",
+    "symbolic_struct_source": "[[var v = 9 - (-1)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x",
-          "expression": "3"
-        },
-        {
-          "name": "y1",
-          "expression": "-5"
-        },
-        {
-          "name": "y2",
-          "expression": "2"
-        },
-        {
-          "name": "distance",
-          "expression": "y2 - y1"
+          "name": "v",
+          "expression": "9 - (-1)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "distance"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"-5\"}, {\"name\": \"y2\", \"expression\": \"2\"}, {\"name\": \"distance\", \"expression\": \"y2 - y1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
-    "computed_answer_sympy": "7",
-    "computed_answer": "7",
-    "computed_answer_fraction": "7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"9 - (-1)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "10",
+    "computed_answer": "10",
+    "computed_answer_fraction": "10",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -548,7 +530,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = 3]]\n[[var y1 = -5]]\n[[var y2 = 2]]\n[[var distance = y2 - y1]]\n[[question distance = ['y1', 'y2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "Point A is located at coordinates (-3, 4) and Point B is located at coordinates (-3, -2). Both points lie on a vertical line because they have the same x-coordinate. Find the distance between Point A and Point B by calculating the absolute value of the difference between their y-coordinates.",
@@ -620,12 +603,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = -3]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question distance = ['y1', 'y2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "In a coordinate plane, point A is located at (3, 5) and point B is located at (3, -2). Since both points have the same x-coordinate (3), the distance between them can be found by calculating the absolute value of the difference in their y-coordinates. What is the distance between point A and point B?",
-    "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question result = ['distance']]]",
-    "answer": "7",
+    "statement": "In a coordinate plane, point A is located at (2, -7) and point B is located at (2, 1). Since both points have the same x-coordinate, the distance between them is the absolute value of the difference in their y-coordinates. What is the distance between point A and point B?",
+    "new_symbolic_struct": "[[var v = 1 - (-7)]]\n[[question result = ['v']]]",
+    "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -645,42 +629,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question result = ['distance']]]",
+    "symbolic_struct_source": "[[var v = 1 - (-7)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x",
-          "expression": "3"
-        },
-        {
-          "name": "y1",
-          "expression": "5"
-        },
-        {
-          "name": "y2",
-          "expression": "-2"
-        },
-        {
-          "name": "diff",
-          "expression": "y1 - y2"
-        },
-        {
-          "name": "distance",
-          "expression": "abs(diff)"
+          "name": "v",
+          "expression": "1 - (-7)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "distance"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"3\"}, {\"name\": \"y1\", \"expression\": \"5\"}, {\"name\": \"y2\", \"expression\": \"-2\"}, {\"name\": \"diff\", \"expression\": \"y1 - y2\"}, {\"name\": \"distance\", \"expression\": \"abs(diff)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"distance\"]}}",
-    "computed_answer_sympy": "7",
-    "computed_answer": "7",
-    "computed_answer_fraction": "7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"1 - (-7)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -689,6 +657,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question distance = ['x', 'y1', 'y2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": "duplicate numbers"
   }
 ]

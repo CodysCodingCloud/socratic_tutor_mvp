@@ -62,12 +62,13 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner completed a race in 15 minutes. The runner's average speed was 4/5 of a mile per minute. How many miles did the runner complete during the race?",
-    "new_symbolic_struct": "[[var time = 15]]\n[[var rate_numerator = 4]]\n[[var rate_denominator = 5]]\n[[var total_miles = (rate_numerator / rate_denominator) * time]]\n[[question result = ['total_miles']]]",
-    "answer": "12",
+    "statement": "A cyclist rode for 15 minutes. The cyclist's average speed was 2/5 of a mile per minute. How many miles did the cyclist ride?",
+    "new_symbolic_struct": "[[var v = 15 * 2/5]]\n[[question result = ['v']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "number",
@@ -86,48 +87,37 @@
     "question_sub_num_id": 301,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var time = 15]]\n[[var rate_numerator = 4]]\n[[var rate_denominator = 5]]\n[[var total_miles = (rate_numerator / rate_denominator) * time]]\n[[question result = ['total_miles']]]",
+    "symbolic_struct_source": "[[var v = 15 * 2/5]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "time",
-          "expression": "15"
-        },
-        {
-          "name": "rate_numerator",
-          "expression": "4"
-        },
-        {
-          "name": "rate_denominator",
-          "expression": "5"
-        },
-        {
-          "name": "total_miles",
-          "expression": "(rate_numerator / rate_denominator) * time"
+          "name": "v",
+          "expression": "15 * 2/5"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_miles"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"time\", \"expression\": \"15\"}, {\"name\": \"rate_numerator\", \"expression\": \"4\"}, {\"name\": \"rate_denominator\", \"expression\": \"5\"}, {\"name\": \"total_miles\", \"expression\": \"(rate_numerator / rate_denominator) * time\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_miles\"]}}",
-    "computed_answer_sympy": "12",
-    "computed_answer": "12",
-    "computed_answer_fraction": "12",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"15 * 2/5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "a runner at 4/5 mile per minute is not realistic"
   },
   {
     "statement": "A recipe for lemonade calls for a ratio of 3 cups of water to every 1 cup of lemon juice. If you use 9 cups of water, how many cups of lemon juice are needed to maintain this unit rate? Express your answer as a simplified fraction or whole number.",
@@ -193,7 +183,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe for lemonade calls for 3 cups of water for every 2 cups of lemon juice. What is the unit rate of cups of water per one cup of lemon juice?",
@@ -254,7 +245,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe for chocolate chip cookies requires 3 cups of flour to make 12 cookies. If you want to make a batch that uses exactly 6 cups of flour, how many cookies will you make? Explain your reasoning using rate language.",
@@ -326,7 +318,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe for strawberry jam requires 3 cups of strawberries to make 2 cups of finished jam. If you use this same ratio, how many cups of finished jam can you make if you start with 9 cups of strawberries? Express your answer as a whole number.",
@@ -394,7 +387,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A car travels 150 miles in 3 hours. What is the unit rate of speed in miles per hour? Express your answer as a single number.",
@@ -455,7 +449,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe calls for 3 cups of flour to make 6 batches of cookies. What is the unit rate of cups of flour per batch? Express your answer as a simplified fraction.",
@@ -516,7 +511,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah can type 45 words in 3 minutes. What is Sarah's unit rate of typing speed in words per minute?",
@@ -576,13 +572,14 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A car travels 150 miles in 3 hours at a constant speed. Find the unit rate of the car's speed in miles per hour.",
-    "new_symbolic_struct": "[[var distance = 150]]\n[[var time = 3]]\n[[var unit_rate = distance / time]]\n[[question result = ['unit_rate']]]",
-    "answer": "50",
-    "answer_type": "integer",
+    "statement": "A car travels 210 miles in 4 hours at a constant speed. Find the unit rate of the car's speed in miles per hour.",
+    "new_symbolic_struct": "[[var v = 210 / 4]]\n[[question result = ['v']]]",
+    "answer": "52.5",
+    "answer_type": "decimal",
     "accepted_answer_types": [
       "integer",
       "decimal"
@@ -603,41 +600,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var distance = 150]]\n[[var time = 3]]\n[[var unit_rate = distance / time]]\n[[question result = ['unit_rate']]]",
+    "symbolic_struct_source": "[[var v = 210 / 4]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "distance",
-          "expression": "150"
-        },
-        {
-          "name": "time",
-          "expression": "3"
-        },
-        {
-          "name": "unit_rate",
-          "expression": "distance / time"
+          "name": "v",
+          "expression": "210 / 4"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "unit_rate"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"distance\", \"expression\": \"150\"}, {\"name\": \"time\", \"expression\": \"3\"}, {\"name\": \"unit_rate\", \"expression\": \"distance / time\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"unit_rate\"]}}",
-    "computed_answer_sympy": "50",
-    "computed_answer": "50",
-    "computed_answer_fraction": "50",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"210 / 4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "105/2",
+    "computed_answer": "52.5",
+    "computed_answer_fraction": "105/2",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 6.RP.A.2-306"
   },
   {
     "statement": "A recipe calls for a ratio of 3 cups of flour to 5 cups of sugar. This can be written as the ratio 3:5. If you want to make a batch where the amount of sugar is 10 cups, how many cups of flour do you need? Express your answer as a single number.",
@@ -706,6 +696,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

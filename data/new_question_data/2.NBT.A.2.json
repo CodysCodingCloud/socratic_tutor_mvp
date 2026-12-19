@@ -60,10 +60,10 @@
     {
       "statement": "A number line starts at 0 and ends at 1000, with marks every 100 units. If you start at 0 and skip-count by 100s until you reach 800, what is the total number of steps taken? Then, continue skip-counting by 100s from 800 to reach 900. How many additional steps are needed?",
       "new_symbolic_struct": "[[var start = 0]]\n[[var step_size = 100]]\n[[var target_1 = 800]]\n[[var steps_to_target_1 = (target_1 - start) / step_size]]\n[[var current_pos = target_1]]\n[[var target_2 = 900]]\n[[var additional_steps = (target_2 - current_pos) / step_size]]\n[[question total_answer = ['steps_to_target_1', 'additional_steps']]]",
-      "answer": "1 + 1",
-      "answer_type": "integer",
+      "answer": "8; 1",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer"
+        "string"
       ],
       "grade": "2",
       "domain": "NBT",
@@ -71,7 +71,8 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-303-0"
+      "id": "2.NBT.A.2-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -115,8 +116,8 @@
   [
     {
       "statement": "Skip-count by 5s starting at 235. What is the number in the 10th position of the counting sequence?",
-      "new_symbolic_struct": "[[var start = 235]]\n[[var step = 5]]\n[[var count = 10]]\n[[var answer = start + (step * (count - 1))]]",
-      "answer": "285",
+      "new_symbolic_struct": "[[var start = 235]]\n[[var step = 5]]\n[[var tenth = start + 9 * step]]\n[[question result = ['tenth']]]",
+      "answer": "280",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -127,7 +128,8 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-306-0"
+      "id": "2.NBT.A.2-306-0",
+      "review_note": "wrong answer (10th number is 280)"
     }
   ],
   [
@@ -152,7 +154,7 @@
   ],
   [
     {
-      "statement": "Skip-count by 5s starting from 0. What is the number in the 20th position of this counting sequence?",
+      "statement": "Skip-count by 5s starting from 5. What is the number in the 20th position of this counting sequence?",
       "new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['result']]]",
       "answer": "100",
       "answer_type": "integer",
@@ -168,7 +170,8 @@
       "tag": "socratic original problem",
       "id": "2.NBT.A.2-308-0",
       "original_new_symbolic_struct": "[[var step = 5]]\n[[var count = 20]]\n[[var result = step * count]]\n[[question result = ['step', 'count']]]",
-      "repair_note": "answer variable set to 'result' (source format: directive)"
+      "repair_note": "answer variable set to 'result' (source format: directive)",
+      "review_note": "answer was wrong if 0 is the 1st position"
     }
   ],
   [
@@ -194,8 +197,8 @@
   [
     {
       "statement": "Start at the number 100. Skip-count by 5s until you reach 300. How many numbers did you count in total, including the starting number?",
-      "new_symbolic_struct": "[[var start = 100]]\n[[var end = 300]]\n[[var step = 5]]\n[[var diff = end - start]]\n[[var steps = diff / step]]\n[[var total_count = steps + 1]]",
-      "answer": "51",
+      "new_symbolic_struct": "[[var start = 100]]\n[[var end = 300]]\n[[var count = (end - start) / 5 + 1]]\n[[question result = ['count']]]",
+      "answer": "41",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -206,7 +209,8 @@
       "standard_num": "2",
       "standard": "2.NBT.A.2",
       "tag": "socratic original problem",
-      "id": "2.NBT.A.2-310-0"
+      "id": "2.NBT.A.2-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

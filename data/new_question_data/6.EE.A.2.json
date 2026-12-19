@@ -65,8 +65,8 @@
   [
     {
       "statement": "Evaluate the expression where a represents the number of apples in one basket and b represents the number of oranges in another basket. If a = 12 and b = 8, calculate the total value of 3a + 2b.",
-      "new_symbolic_struct": "[[var a = 12]]\n[[var b = 8]]\n[[var term1 = 3 * a]]\n[[var term2 = 2 * b]]\n[[var total = term1 + term2]]\n[[question total = ['a', 'b']]]",
-      "answer": "56",
+      "new_symbolic_struct": "[[var a = 12]]\n[[var b = 8]]\n[[var v = 3 * a + 2 * b]]\n[[question result = ['v']]]",
+      "answer": "52",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -78,12 +78,13 @@
       "standard_num": "2",
       "standard": "6.EE.A.2",
       "tag": "socratic original problem",
-      "id": "6.EE.A.2-303-0"
+      "id": "6.EE.A.2-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A store sells apples for $3 each and oranges for $4 each. Write an expression to represent the total cost of buying $a$ apples and $o$ oranges. Then, if a customer buys 5 apples and 2 oranges, evaluate your expression to find the total cost.",
+      "statement": "A store sells apples for $3 each and oranges for $4 each. Write an expression to represent the total cost of buying a apples and o oranges. Then, if a customer buys 5 apples and 2 oranges, evaluate your expression to find the total cost.",
       "new_symbolic_struct": "[[var price_apple = 3]][[var price_orange = 4]][[var count_apples = 5]][[var count_oranges = 2]][[var expression = price_apple * a + price_orange * o]][[var total_cost = expression.replace('a', count_apples).replace('o', count_oranges)]]",
       "answer": "23",
       "answer_type": "integer",
@@ -102,7 +103,7 @@
   ],
   [
     {
-      "statement": "Write a numerical expression for: subtract -5 from the sum of 12 and -8.",
+      "statement": "Write and evaluate a numerical expression for: subtract -5 from the sum of 12 and -8.",
       "new_symbolic_struct": "[[var part1 = 12 + (-8)]]\n[[var final_expr = part1 - (-5)]]\n[[question result = ['final_expr']]]",
       "answer": "9",
       "answer_type": "number",
@@ -119,12 +120,13 @@
       "tag": "socratic original problem",
       "id": "6.EE.A.2-305-0",
       "original_new_symbolic_struct": "[[var part1 = 12 + (-8)]]\n[[var final_expr = part1 - (-5)]]\n[[question final_expr = ['part1']]]",
-      "repair_note": "answer variable set to 'final_expr' (source format: directive)"
+      "repair_note": "answer variable set to 'final_expr' (source format: directive)",
+      "review_note": "asked only for an expression, but the answer was the value"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression: 3 \\times (y + 4) - 5, when y = 2.",
+      "statement": "Evaluate the expression: 3 × (y + 4) - 5, when y = 2.",
       "new_symbolic_struct": "[[var y = 2]]\n[[var final_result = 3 * (y + 4) - 5]]\n[[question result = ['final_result']]]",
       "answer": "13",
       "answer_type": "integer",
@@ -164,13 +166,11 @@
   [
     {
       "statement": "The cost of a movie ticket is $12.50, and the cost of a popcorn bucket is $4.75. Write an expression using variables to represent the total cost for buying x movie tickets and y popcorn buckets. Then, evaluate this expression when x = 3 and y = 2.",
-      "new_symbolic_struct": "[[var ticket_cost = 12.50]]\n[[var popcorn_cost = 4.75]]\n[[var x_val = 3]]\n[[var y_val = 2]]\n[[var expression_var_t = 't*x']] \n[[var expression_var_p = 'p*y']] \n[[var total_expression = ticket_cost + popcorn_cost]]",
-      "answer": "44.05",
-      "answer_type": "number",
+      "new_symbolic_struct": "",
+      "answer": "12.50x + 4.75y; 47.00",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number",
-        "integer",
-        "decimal"
+        "string"
       ],
       "grade": "6",
       "domain": "EE",
@@ -178,14 +178,15 @@
       "standard_num": "2",
       "standard": "6.EE.A.2",
       "tag": "socratic original problem",
-      "id": "6.EE.A.2-308-0"
+      "id": "6.EE.A.2-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Write an expression for the value of a gift card that starts with $20 and loses $3 each week after it is given. Use 'w' to represent the number of weeks.",
       "new_symbolic_struct": "[[var start_value = 20]]\n[[var loss_per_week = 3]]\n[[var w = 'weeks']]\n[[question TARGET = ['start_value', 'loss_per_week', 'w']]]",
-      "answer": "-3w+20",
+      "answer": "20 - 3w",
       "answer_type": "algebraic_expression",
       "accepted_answer_types": [
         "-3w+20",
@@ -200,12 +201,13 @@
       "standard_num": "2",
       "standard": "6.EE.A.2",
       "tag": "socratic original problem",
-      "id": "6.EE.A.2-309-0"
+      "id": "6.EE.A.2-309-0",
+      "review_note": "answer format"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression $3x + 5$ when $x = -2$. Write your answer as an integer, a decimal, or a fraction.",
+      "statement": "Evaluate the expression 3x + 5 when x = -2. Write your answer as an integer, a decimal, or a fraction.",
       "new_symbolic_struct": "[[var x_val = -2]]\n[[var constant = 5]]\n[[var coefficient = 3]]\n[[var term1 = coefficient * x_val]]\n[[var result = term1 + constant]]\n[[question result = ['result']]]",
       "answer": "-1",
       "answer_type": "integer",

@@ -57,7 +57,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine starts at an elevation of -200 meters below sea level. It then dives down by another 150 meters. Find the submarine's new elevation relative to sea level.",
@@ -120,7 +121,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A diver starts at a depth of -15 meters relative to sea level. The diver then ascends by 8 meters. If ascending is represented by adding a positive number and descending by adding a negative number, what is the diver's new position in meters? Calculate the sum: -15 + 8.",
@@ -181,7 +183,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine is at an elevation of -200 meters relative to sea level. It dives down another 50 meters, then rises up 75 meters. What is the submarine's final elevation?",
@@ -246,7 +249,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine is at a depth of 150 feet below sea level, which can be represented by -150. The submarine then ascends to a position that is 40 feet above its current position. What integer represents the submarine's new position relative to sea level?",
@@ -307,7 +311,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spelunker starts at an elevation of 10 meters below sea level. She descends 4 meters, then ascends 6 meters, and finally descends another 3 meters. What is her final elevation relative to sea level? Represent this sequence of movements on a number line where sea level is 0, negative numbers represent below sea level, and positive numbers represent above sea level.",
@@ -345,10 +350,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A scuba diver starts at a depth of -12 meters below sea level. The diver then ascends to a height of 5 meters above sea level. If we represent these positions on a number line where sea level is 0, what is the total distance represented by the sum of the starting position and the ending position? Calculate the value of (-12) + 5.",
+    "statement": "A scuba diver starts at a depth of -12 meters below sea level. The diver then ascends 5 meters. What is the diver's new position? Calculate (-12) + 5.",
     "new_symbolic_struct": "[[var start_pos = -12]]\n[[var end_pos = 5]]\n[[var result = start_pos + end_pos]]\n[[question result = ['result']]]",
     "answer": "-7",
     "answer_type": "integer",
@@ -407,7 +413,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "the context did not match the sum"
   },
   {
     "statement": "A diver descends from the surface of the ocean to a depth of -12 meters. Then, the diver ascends 8 meters. Finally, the diver descends another 5 meters. Represent these movements on a number line and calculate the diver's final position relative to the surface.",
@@ -483,7 +490,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine starts at a depth of -30 meters below sea level. It ascends to a position that is 15 meters higher than its starting position. If the submarine then descends to a final position that is 20 meters lower than its intermediate position, what is the submarine's final depth relative to sea level?",
@@ -552,19 +560,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A scuba diver starts at a depth of -15 meters below sea level. The diver then ascends 8 meters to reach a buoy. What is the diver's final position relative to sea level? Express your answer as a rational number.",
-    "new_symbolic_struct": "[[var start_depth = -15]]\n[[var ascent = 8]]\n[[var final_position = start_depth + ascent]]\n[[question result = ['final_position']]]",
-    "answer": "-7",
+    "statement": "A scuba diver starts at a depth of -22 meters below sea level. The diver then ascends 9 meters to reach a buoy. What is the diver's final position relative to sea level?",
+    "new_symbolic_struct": "[[var v = -22 + 9]]\n[[question result = ['v']]]",
+    "answer": "-13",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "-7",
-      "-7.0",
-      "-7 \\frac{0}{1}",
-      "-7 \\text{ meters below sea level}",
-      "rational_number"
+      "integer"
     ],
     "grade": "7",
     "domain": "NS",
@@ -579,44 +584,37 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_depth = -15]]\n[[var ascent = 8]]\n[[var final_position = start_depth + ascent]]\n[[question result = ['final_position']]]",
+    "symbolic_struct_source": "[[var v = -22 + 9]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "start_depth",
-          "expression": "-15"
-        },
-        {
-          "name": "ascent",
-          "expression": "8"
-        },
-        {
-          "name": "final_position",
-          "expression": "start_depth + ascent"
+          "name": "v",
+          "expression": "-22 + 9"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "final_position"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_depth\", \"expression\": \"-15\"}, {\"name\": \"ascent\", \"expression\": \"8\"}, {\"name\": \"final_position\", \"expression\": \"start_depth + ascent\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_position\"]}}",
-    "computed_answer_sympy": "-7",
-    "computed_answer": "-7",
-    "computed_answer_fraction": "-7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"-22 + 9\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-13",
+    "computed_answer": "-13",
+    "computed_answer_fraction": "-13",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.NS.A.1-302"
   },
   {
     "statement": "A scuba diver starts at an elevation of -12 meters relative to sea level. The diver then ascends 8.5 meters and descends 4.75 meters. What is the diver's final elevation in meters?",
@@ -685,6 +683,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

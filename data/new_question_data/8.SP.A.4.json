@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "A survey was conducted among students to determine their favorite fruit (Apple or Banana) and their favorite drink (Milk or Juice). The results are summarized in the two-way table below:\n\n| Favorite Fruit \\ Favorite Drink | Milk | Juice |\n|---|---|---|\n| Apple | 12 | 8 |\n| Banana | 5 | 15 |\n\nComplete the following sentences based on the data in the table:\nThe number of students who prefer both Apple and Milk is 12. The number of students who prefer both Banana and Juice is [[var x]]. If a student is selected at random from those who prefer Banana, the probability that they also prefer Juice is approximately [[var y]] (expressed as a decimal rounded to the nearest hundredth).",
+      "statement": "A survey was conducted among students to determine their favorite fruit (Apple or Banana) and their favorite drink (Milk or Juice). The results are summarized in the two-way table below: | Favorite Fruit / Favorite Drink | Milk | Juice | |---|---|---| | Apple | 12 | 8 | | Banana | 5 | 15 | If a student is selected at random from those who prefer Banana, what is the probability that they also prefer Juice? Express your answer as a decimal rounded to the nearest hundredth.",
       "new_symbolic_struct": "[[var apple_milk = 12]]\n[[var apple_juice = 8]]\n[[var banana_milk = 5]]\n[[var banana_juice = 15]]\n[[var x = banana_juice]]\n[[var total_banana = banana_milk + banana_juice]]\n[[var y = banana_juice / total_banana]]\n[[question result = ['y']]]",
       "answer": "0.75",
       "answer_type": "decimal",
@@ -16,14 +16,15 @@
       "tag": "socratic original problem",
       "id": "8.SP.A.4-300-0",
       "original_new_symbolic_struct": "[[var apple_milk = 12]]\n[[var apple_juice = 8]]\n[[var banana_milk = 5]]\n[[var banana_juice = 15]]\n[[var x = banana_juice]]\n[[var total_banana = banana_milk + banana_juice]]\n[[var y = banana_juice / total_banana]]\n[[question y = ['x', 'y']]]",
-      "repair_note": "answer variable set to 'y' (source format: directive)"
+      "repair_note": "answer variable set to 'y' (source format: directive)",
+      "review_note": "statement had struct placeholders in it"
     }
   ],
   [
     {
-      "statement": "A survey was conducted among students in two different classes to determine their preferred type of snack: chips or fruit. The results are summarized in a two-way table. In Class A, there were 20 students who prefer chips and 15 students who prefer fruit. In Class B, there were 10 students who prefer chips and 30 students who prefer fruit.\na) Construct the two-way relative frequency table for these data using relative frequencies for each row.\nb) Based on your table, which class shows a stronger association between the class attended and snack preference?",
+      "statement": "A survey was conducted among students in two different classes to determine their preferred type of snack: chips or fruit. The results are summarized in a two-way table. In Class A, there were 20 students who prefer chips and 15 students who prefer fruit. In Class B, there were 10 students who prefer chips and 30 students who prefer fruit. a) Construct the two-way relative frequency table for these data using relative frequencies for each row. b) Based on your table, is there an association between the class and snack preference? Explain.",
       "new_symbolic_struct": "Question: Compare Class A and Class B based on the following counts: Class A (Chips=20, Fruit=15), Class B (Chips=10, Fruit=30). Calculate Row Relative Frequencies.\nClass A Total = 20 + 15 = 35\nClass A Chips RelFreq = 20 / 35\nClass A Fruit RelFreq = 15 / 35\nClass B Total = 10 + 30 = 40\nClass B Chips RelFreq = 10 / 40\nClass B Fruit RelFreq = 30 / 40\nComparison: Class A prefers chips (20/35 > 15/35) while Class B prefers fruit (30/40 > 10/40).",
-      "answer": "Class B shows a stronger association because the relative frequency of students preferring fruit is higher in Class B (0.75) than in Class A (approx 0.43), and vice versa for chips.",
+      "answer": "Class A: chips 0.57, fruit 0.43. Class B: chips 0.25, fruit 0.75. Yes. The relative frequencies are very different, so there is an association: students in Class B are more likely to prefer fruit.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -34,7 +35,8 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-301-0"
+      "id": "8.SP.A.4-301-0",
+      "review_note": "question about association was not correct"
     }
   ],
   [
@@ -84,8 +86,8 @@
   [
     {
       "statement": "A school surveyed 50 students about their favorite subject (Math or Science) and whether they prefer to learn alone or in a group. The results are shown in the two-way table below:\n\n| Preference | Math | Science |\n| :--- | :---: | :---: |\n| Alone | 12 | 8 |\n| Group | 15 | 15 |\n\nCalculate the relative frequency for students who prefer **Math** given that they prefer to learn **Alone**. Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var alone_total = 12 + 8]]\n[[var math_alone = 12]]\n[[var relative_freq = math_alone / alone_total]]\n[[question relative_freq = ['math_alone', 'alone_total']]]",
-      "answer": "0.67",
+      "new_symbolic_struct": "[[var p = 12/(12 + 8)]]\n[[question result = ['p']]]",
+      "answer": "0.6",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -98,7 +100,8 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-304-0"
+      "id": "8.SP.A.4-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -122,8 +125,8 @@
   [
     {
       "statement": "A survey was conducted among students in an eighth-grade class to determine their preferred type of music (Rock or Pop) and their favorite color (Blue or Red). The results are summarized in the following two-way table:\n\n| Favorite Color | Rock | Pop |\n| :--- | :---: | :---: |\n| Blue | 12 | 18 |\n| Red | 8 | 10 |\n\nCalculate the relative frequency of students who prefer Rock music, rounded to the nearest hundredth.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"rock_blue\", \"value\": 12},\n    {\"name\": \"rock_pop\", \"value\": 18},\n    {\"name\": \"red_blue\", \"value\": 8},\n    {\"name\": \"red_pop\", \"value\": 10},\n    {\"name\": \"total_students\", \"expression\": \"rock_blue + rock_pop + red_blue + red_pop\"},\n    {\"name\": \"rock_total\", \"expression\": \"rock_blue + rock_pop\"},\n    {\"name\": \"relative_frequency_rock\", \"expression\": \"rock_total / total_students\"}\n  ],\n  \"question\": {\"target\": \"relative_frequency_rock\", \"dependencies\": [\"total_students\", \"rock_total\"]}\n}",
-      "answer": "0.64",
+      "new_symbolic_struct": "[[var p = (12 + 8)/(12 + 18 + 8 + 10)]]\n[[question result = ['p']]]",
+      "answer": "0.42",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -135,14 +138,15 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-306-0"
+      "id": "8.SP.A.4-306-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A survey of 50 eighth-grade students asked if they prefer Math or Science as their favorite subject. The results are summarized in the two-way table below:\n\n| | Prefer Math | Prefer Science |\n|---|---|---|\n| Boys | 12 | 8 |\n| Girls | 15 | 15 |\n\nWhat is the relative frequency of students who prefer Science, given that they are boys? Express your answer as a decimal rounded to the nearest hundredth.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"total_boys\", \"expr\": \"12 + 8\"},\n    {\n      \"name\": \"boys_science\",\n      \"expr\": \"8\"\n    },\n    {\n      \"name\": \"relative_frequency\",\n      \"expr\": \"boys_science / total_boys\"\n    }\n  ],\n  \"question\": \"relative_frequency = ['total_boys', 'boys_science']\"\n}",
-      "answer": "0.45",
+      "new_symbolic_struct": "[[var p = 8/(12 + 8)]]\n[[question result = ['p']]]",
+      "answer": "0.40",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -155,14 +159,15 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-307-0"
+      "id": "8.SP.A.4-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A survey was conducted to determine if students prefer Math or Science class. The results are shown in the two-way table below.\n\n| Preference | Male | Female |\n| :--- | :---: | :---: |\n| Math | 12 | 8 |\n| Science | 5 | 10 |\n\nCalculate the relative frequency of students who prefer Math out of the total number of males surveyed. Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var male_math = 12]]\n[[var female_math = 8]]\n[[var male_science = 5]]\n[[var female_science = 10]]\n[[var total_males = male_math + male_science]]\n[[var rel_freq_math_males = male_math / total_males]]\n[[question rel_freq_math_males = ['male_math', 'total_males']]]",
-      "answer": "3/5",
+      "new_symbolic_struct": "[[var p = 12/(12 + 5)]]\n[[question result = ['p']]]",
+      "answer": "12/17",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -174,7 +179,8 @@
       "standard_num": "4",
       "standard": "8.SP.A.4",
       "tag": "socratic original problem",
-      "id": "8.SP.A.4-308-0"
+      "id": "8.SP.A.4-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -198,7 +204,7 @@
   ],
   [
     {
-      "statement": "A survey was conducted among 100 students to determine their favorite type of music (Rock, Pop, or Jazz) and their preferred genre of movies (Action, Comedy, or Drama). The results are summarized in the two-way table below:\n\n| Music \\ Movie | Action | Comedy | Drama |\n| :--- | :---: | :---: | :---: |\n| Rock | 15 | 20 | 5 |\n| Pop | 25 | 30 | 10 |\n| Jazz | 0 | 10 | 15 |\n\nCalculate the relative frequency of students who prefer 'Rock' music AND watch 'Comedy' movies. Round your answer to the nearest hundredth.",
+      "statement": "A survey was conducted among 100 students to determine their favorite type of music (Rock, Pop, or Jazz) and their preferred genre of movies (Action, Comedy, or Drama). The results are summarized in the two-way table below:\n\n| Music / Movie | Action | Comedy | Drama |\n| :--- | :---: | :---: | :---: |\n| Rock | 15 | 20 | 5 |\n| Pop | 25 | 30 | 10 |\n| Jazz | 0 | 10 | 15 |\n\nCalculate the relative frequency of students who prefer 'Rock' music AND watch 'Comedy' movies. Round your answer to the nearest hundredth.",
       "new_symbolic_struct": "[[var total_students = 100]]\n[[var rock_comedy_count = 20]]\n[[var relative_frequency = rock_comedy_count / total_students]]\n[[question relative_frequency_rounded = ['relative_frequency']]]",
       "answer": "0.20",
       "answer_type": "decimal",

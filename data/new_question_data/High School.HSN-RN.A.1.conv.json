@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Evaluate the expression $8^{2/3}$. Explain how your result follows from the properties of integer exponents, specifically showing that $(8^2)^{1/3}$ or $(8^{1/3})^2$ yields the same value.",
+    "statement": "Evaluate the expression 8^(2/3). Explain how your result follows from the properties of integer exponents, specifically showing that (8^2)^(1/3) or (8^(1/3))^2 yields the same value.",
     "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** numerator) ** (1/denominator)]]\n[[question result = ['exponent_value']]]",
     "answer": "4",
     "answer_type": "integer",
@@ -61,10 +61,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Evaluate the expression $16^{3/2}$ by first rewriting it using radical notation as $(\\sqrt{16})^3$, then simplifying to find the final integer value.",
+    "statement": "Evaluate the expression 16^(3/2) by first rewriting it using radical notation as (√16)^3, then simplifying to find the final integer value.",
     "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_num = 3]]\n[[var exponent_denom = 2]]\n[[var root_val = sqrt(base)]]\n[[var final_answer = pow(root_val, exponent_num)]]\n[[question result = ['final_answer']]]",
     "answer": "64",
     "answer_type": "integer",
@@ -130,10 +131,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Simplify the expression $16^{\\frac{3}{4}}$. Express your final answer as an integer.",
+    "statement": "Simplify the expression 16^(3/4). Express your final answer as an integer.",
     "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_numerator = 3]]\n[[var exponent_denominator = 4]]\n[[var root_value = power(base, 1/exponent_denominator)]]\n[[var final_answer = power(root_value, exponent_numerator)]]",
     "answer": "8",
     "answer_type": "integer",
@@ -168,16 +170,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Rewrite the expression $\\sqrt[3]{x^4}$ using a rational exponent. First, express the radical as an exponent with a fractional denominator equal to the index of the root. Then, multiply this fraction by the power inside the radical. What is the final simplified expression in the form $x^{m/n}$?",
-    "new_symbolic_struct": "[[var n = 4]]\n[[var d = 3]]\n[[var exponent = (n / d)]]\n[[question result = ['exponent']]]",
-    "answer": "4/3",
-    "answer_type": "fraction",
+    "statement": "Rewrite the expression ∛(x^4) using a rational exponent. First, express the radical as an exponent with a fractional denominator equal to the index of the root. Then, multiply this fraction by the power inside the radical. What is the final simplified expression in the form x^(m/n)?",
+    "new_symbolic_struct": "",
+    "answer": "x^(4/3)",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "fraction",
-      "decimal"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -195,46 +197,25 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var n = 4]]\n[[var d = 3]]\n[[var exponent = (n / d)]]\n[[question result = ['exponent']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "n",
-          "expression": "4"
-        },
-        {
-          "name": "d",
-          "expression": "3"
-        },
-        {
-          "name": "exponent",
-          "expression": "(n / d)"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "exponent"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"4\"}, {\"name\": \"d\", \"expression\": \"3\"}, {\"name\": \"exponent\", \"expression\": \"(n / d)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"exponent\"]}}",
-    "computed_answer_sympy": "4/3",
-    "computed_answer": "4/3",
-    "computed_answer_fraction": "4/3",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "answer was the exponent only; the question asks for the expression"
   },
   {
-    "statement": "Simplify the expression $8^{2/3}$ by rewriting it using radical notation, evaluating the root, and then raising to the power. What is the final integer value?",
-    "new_symbolic_struct": "[[var base = 8]]\n[[var num = 2]]\n[[var den = 3]]\n[[var expression = (base ^ (num / den))]]\n[[question result = ['expression']]]",
-    "answer": "4",
+    "statement": "Simplify the expression 27^(2/3) by rewriting it using radical notation, evaluating the root, and then raising to the power. What is the final integer value?",
+    "new_symbolic_struct": "[[var v = 27**(2/3)]]\n[[question result = ['v']]]",
+    "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
       "4.0",
@@ -256,48 +237,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 8]]\n[[var num = 2]]\n[[var den = 3]]\n[[var expression = (base ^ (num / den))]]\n[[question result = ['expression']]]",
+    "symbolic_struct_source": "[[var v = 27**(2/3)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "8"
-        },
-        {
-          "name": "num",
-          "expression": "2"
-        },
-        {
-          "name": "den",
-          "expression": "3"
-        },
-        {
-          "name": "expression",
-          "expression": "(base ^ (num / den))"
+          "name": "v",
+          "expression": "27**(2/3)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "expression"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"8\"}, {\"name\": \"num\", \"expression\": \"2\"}, {\"name\": \"den\", \"expression\": \"3\"}, {\"name\": \"expression\", \"expression\": \"(base ^ (num / den))\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expression\"]}}",
-    "computed_answer_sympy": "4",
-    "computed_answer": "4",
-    "computed_answer_fraction": "4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"27**(2/3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 300"
   },
   {
-    "statement": "Explain why $8^{1/3}$ is equivalent to $\\sqrt[3]{8}$. Then, use this understanding to evaluate the expression $64^{2/3}$. Show your work by first simplifying $64^{1/3}$ as a radical and then squaring the result.",
+    "statement": "Explain why 8^(1/3) is equivalent to ∛8. Then, use this understanding to evaluate the expression 64^(2/3). Show your work by first simplifying 64^(1/3) as a radical and then squaring the result.",
     "new_symbolic_struct": "",
     "answer": "16",
     "answer_type": "integer",
@@ -333,15 +303,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Explain why $8^{2/3}$ is equal to 4 by connecting the definition of rational exponents to integer exponent properties. Specifically, show that taking the cube root of 8 first and then squaring the result yields the same value as squaring 8 first and then taking the cube root.",
-    "new_symbolic_struct": "[[var base = 8]]\n[[var exponent_num = 2]]\n[[var exponent_denom = 3]]\n[[var step1_root = (base ** (1/exponent_denom))]]\n[[var step2_sqr = (step1_root ** exponent_num)]]\n[[var step3_sqr = (base ** exponent_num)]]\n[[var step4_root = (step3_sqr ** (1/exponent_denom))]]\n[[question result = ['step4_root']]]",
-    "answer": "4",
+    "statement": "Explain why 125^(2/3) is equal to 25 by connecting the definition of rational exponents to integer exponent properties. Show that taking the cube root of 125 first and then squaring gives the same value as squaring 125 first and then taking the cube root.",
+    "new_symbolic_struct": "[[var v = 125**(2/3)]]\n[[question result = ['v']]]",
+    "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -356,65 +327,42 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 8]]\n[[var exponent_num = 2]]\n[[var exponent_denom = 3]]\n[[var step1_root = (base ** (1/exponent_denom))]]\n[[var step2_sqr = (step1_root ** exponent_num)]]\n[[var step3_sqr = (base ** exponent_num)]]\n[[var step4_root = (step3_sqr ** (1/exponent_denom))]]\n[[question result = ['step4_root']]]",
+    "symbolic_struct_source": "[[var v = 125**(2/3)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "8"
-        },
-        {
-          "name": "exponent_num",
-          "expression": "2"
-        },
-        {
-          "name": "exponent_denom",
-          "expression": "3"
-        },
-        {
-          "name": "step1_root",
-          "expression": "(base ** (1/exponent_denom))"
-        },
-        {
-          "name": "step2_sqr",
-          "expression": "(step1_root ** exponent_num)"
-        },
-        {
-          "name": "step3_sqr",
-          "expression": "(base ** exponent_num)"
-        },
-        {
-          "name": "step4_root",
-          "expression": "(step3_sqr ** (1/exponent_denom))"
+          "name": "v",
+          "expression": "125**(2/3)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "step4_root"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"8\"}, {\"name\": \"exponent_num\", \"expression\": \"2\"}, {\"name\": \"exponent_denom\", \"expression\": \"3\"}, {\"name\": \"step1_root\", \"expression\": \"(base ** (1/exponent_denom))\"}, {\"name\": \"step2_sqr\", \"expression\": \"(step1_root ** exponent_num)\"}, {\"name\": \"step3_sqr\", \"expression\": \"(base ** exponent_num)\"}, {\"name\": \"step4_root\", \"expression\": \"(step3_sqr ** (1/exponent_denom))\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"step4_root\"]}}",
-    "computed_answer_sympy": "4",
-    "computed_answer": "4",
-    "computed_answer_fraction": "4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"125**(2/3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 300"
   },
   {
-    "statement": "Simplify the expression $8^{2/3}$. Explain how you used the properties of integer exponents to extend the definition to this rational exponent.",
-    "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var root_val = base ** (1 / denominator)]]\n[[var final_val = root_val ** numerator]]\n[[question result = ['final_val']]]",
-    "answer": "4",
+    "statement": "Simplify the expression 32^(3/5). Explain how you used the properties of integer exponents to extend the definition to this rational exponent.",
+    "new_symbolic_struct": "[[var v = 32**(3/5)]]\n[[question result = ['v']]]",
+    "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
       "number",
@@ -433,57 +381,42 @@
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var root_val = base ** (1 / denominator)]]\n[[var final_val = root_val ** numerator]]\n[[question result = ['final_val']]]",
+    "symbolic_struct_source": "[[var v = 32**(3/5)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "8"
-        },
-        {
-          "name": "numerator",
-          "expression": "2"
-        },
-        {
-          "name": "denominator",
-          "expression": "3"
-        },
-        {
-          "name": "root_val",
-          "expression": "base ** (1 / denominator)"
-        },
-        {
-          "name": "final_val",
-          "expression": "root_val ** numerator"
+          "name": "v",
+          "expression": "32**(3/5)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "final_val"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"8\"}, {\"name\": \"numerator\", \"expression\": \"2\"}, {\"name\": \"denominator\", \"expression\": \"3\"}, {\"name\": \"root_val\", \"expression\": \"base ** (1 / denominator)\"}, {\"name\": \"final_val\", \"expression\": \"root_val ** numerator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_val\"]}}",
-    "computed_answer_sympy": "4",
-    "computed_answer": "4",
-    "computed_answer_fraction": "4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"32**(3/5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 300"
   },
   {
-    "statement": "Simplify the expression $16^{\\frac{3}{4}}$ by first rewriting it using radical notation, then evaluating the result.",
-    "new_symbolic_struct": "[[var base = 16]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var root_val = 2]]\n[[var power_val = 2]]\n[[var expected_result = 8]]",
-    "answer": "8",
+    "statement": "Simplify the expression 32^(4/5) by first rewriting it using radical notation, then evaluating the result.",
+    "new_symbolic_struct": "[[var v = 32**(4/5)]]\n[[question result = ['v']]]",
+    "answer": "16",
     "answer_type": "integer",
     "accepted_answer_types": [
       "rational_number",
@@ -502,27 +435,42 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 16]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var root_val = 2]]\n[[var power_val = 2]]\n[[var expected_result = 8]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 32**(4/5)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "32**(4/5)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"32**(4/5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "16",
+    "computed_answer": "16",
+    "computed_answer_fraction": "16",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 302"
   },
   {
-    "statement": "Evaluate the expression $8^{\\frac{2}{3}}$ by first rewriting it using radical notation, simplifying the result to an integer.",
-    "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** (numerator / denominator))]]\n[[question result = ['exponent_value']]]",
-    "answer": "4",
+    "statement": "Evaluate the expression 4^(5/2) by first rewriting it using radical notation. Simplify the result to an integer.",
+    "new_symbolic_struct": "[[var v = 4**(5/2)]]\n[[question result = ['v']]]",
+    "answer": "32",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -544,48 +492,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** (numerator / denominator))]]\n[[question result = ['exponent_value']]]",
+    "symbolic_struct_source": "[[var v = 4**(5/2)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "8"
-        },
-        {
-          "name": "numerator",
-          "expression": "2"
-        },
-        {
-          "name": "denominator",
-          "expression": "3"
-        },
-        {
-          "name": "exponent_value",
-          "expression": "(base ** (numerator / denominator))"
+          "name": "v",
+          "expression": "4**(5/2)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "exponent_value"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"8\"}, {\"name\": \"numerator\", \"expression\": \"2\"}, {\"name\": \"denominator\", \"expression\": \"3\"}, {\"name\": \"exponent_value\", \"expression\": \"(base ** (numerator / denominator))\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"exponent_value\"]}}",
-    "computed_answer_sympy": "4",
-    "computed_answer": "4",
-    "computed_answer_fraction": "4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"4**(5/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "32",
+    "computed_answer": "32",
+    "computed_answer_fraction": "32",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 300"
   },
   {
-    "statement": "Write $81^{\\frac{3}{4}}$ as a radical expression, simplify it to find its value, and then write the result using rational exponent notation. Specifically, express the number as $(\\sqrt[4]{81})^3$, evaluate the fourth root of 81, and cube the result.",
+    "statement": "Write 81^(3/4) as a radical expression, simplify it to find its value, and then write the result using rational exponent notation. Specifically, express the number as (∜81)^3, evaluate the fourth root of 81, and cube the result.",
     "new_symbolic_struct": "[[var base = 81]]",
     "answer": "27",
     "answer_type": "integer",
@@ -622,6 +559,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

@@ -160,9 +160,9 @@
   ],
   [
     {
-      "statement": "A baker has a bag of flour that weighs 50 grams. She needs to make 8 batches of cookies, and each batch requires exactly one amount equal to the weight of the single bag. How many total grams of flour does she need for all 8 batches?",
-      "new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question result = ['total_flour_needed']]]",
-      "answer": "400",
+      "statement": "Each batch of cookies needs 50 grams of flour. A baker makes 9 batches. How many grams of flour does she need in total?",
+      "new_symbolic_struct": "[[var groups = 9]]\n[[var per_group = 50]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "450",
       "answer_type": "integer",
       "accepted_answer_types": [
         "400",
@@ -176,15 +176,16 @@
       "tag": "socratic original problem",
       "id": "3.NBT.A.3-308-0",
       "original_new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
-      "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)",
+      "review_note": "confusing statement; duplicate of 3.NBT.A.3-300"
     }
   ],
   [
     {
-      "statement": "Multiply 4 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens and consider that 4 times 3 equals 12.)",
-      "new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor_tens_digit = 3]]\n[[var factor_value = 30]]\n[[var product = 120]]\n[[question product = ['multiplier', 'factor_value']]]",
-      "answer": "120",
-      "answer_type": "number",
+      "statement": "Multiply 9 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens, and 9 times 3 equals 27.)",
+      "new_symbolic_struct": "[[var groups = 9]]\n[[var per_group = 30]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "270",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "decimal",
@@ -196,7 +197,8 @@
       "standard_num": "3",
       "standard": "3.NBT.A.3",
       "tag": "socratic original problem",
-      "id": "3.NBT.A.3-309-0"
+      "id": "3.NBT.A.3-309-0",
+      "review_note": "duplicate of 3.NBT.A.3-307"
     }
   ],
   [

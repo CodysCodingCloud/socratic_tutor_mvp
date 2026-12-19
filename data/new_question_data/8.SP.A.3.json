@@ -1,13 +1,12 @@
 [
   [
     {
-      "statement": "The equation y = -2x + 50 represents a linear model for the relationship between the number of hours (x) spent studying and the test score (y) out of 100 points.\n\n1. Interpret the slope of -2 in this context.\n2. Calculate the predicted test score if a student studies for 4 hours.",
-      "new_symbolic_struct": "[[var m = -2]]\n[[var b = 50]]\n[[var x_val = 4]]\n[[var y_pred = m * x_val + b]]",
-      "answer": "-38",
-      "answer_type": "integer",
+      "statement": "The equation y = 5x + 50 is a linear model for the relationship between the number of hours (x) spent studying and the test score (y) out of 100 points. 1. Interpret the slope of 5 in this context. 2. Calculate the predicted test score if a student studies for 4 hours.",
+      "new_symbolic_struct": "",
+      "answer": "1. Each extra hour of study increases the predicted score by 5 points. 2. 70",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "-38",
-        "integer"
+        "string"
       ],
       "grade": "8",
       "domain": "SP",
@@ -15,12 +14,13 @@
       "standard_num": "3",
       "standard": "8.SP.A.3",
       "tag": "socratic original problem",
-      "id": "8.SP.A.3-300-0"
+      "id": "8.SP.A.3-300-0",
+      "review_note": "wrong answer; negative slope was not realistic"
     }
   ],
   [
     {
-      "statement": "A study found a linear relationship between the number of hours students spend studying ($h$) and their test score ($s$). The equation for this linear model is $s = 10h + 65$. What does the value 10 represent in this context? A. It represents the test score when no time is spent studying. B. It represents the increase in the test score for every additional hour of studying. C. It represents the total number of students in the study. D. It represents the maximum possible test score.",
+      "statement": "A study found a linear relationship between the number of hours students spend studying (h) and their test score (s). The equation for this linear model is s = 10h + 65. What does the value 10 represent in this context? A. It represents the test score when no time is spent studying. B. It represents the increase in the test score for every additional hour of studying. C. It represents the total number of students in the study. D. It represents the maximum possible test score.",
       "new_symbolic_struct": "[[var slope = 10]]\n[[var intercept = 65]]\n[[question concept = ['slope_interpretation']]]",
       "answer": "B",
       "answer_type": "multiple_choice",
@@ -38,7 +38,7 @@
   ],
   [
     {
-      "statement": "A study shows that the time $t$ (in minutes) it takes to run a certain distance is related to the distance $d$ (in kilometers) by the linear equation $t = 12d + 5$. Interpret the slope and intercept of this equation. Specifically, what does the value of the slope represent in the context of this problem? What does the value of the y-intercept represent?",
+      "statement": "A study shows that the time t (in minutes) it takes to run a certain distance is related to the distance d (in kilometers) by the linear equation t = 12d + 5. Interpret the slope and intercept of this equation. Specifically, what does the value of the slope represent in the context of this problem? What does the value of the y-intercept represent?",
       "new_symbolic_struct": "",
       "answer": "The slope represents the rate of change (12 minutes per km) and the intercept represents the initial time when distance is 0 (5 minutes).",
       "answer_type": "string",
@@ -56,12 +56,12 @@
   ],
   [
     {
-      "statement": "A school track team records the time (in seconds) it takes to run a race based on the number of times they have practiced. They found that the relationship between practice sessions ($x$) and race time ($y$) can be modeled by the equation $y = -0.5x + 12$. What does the slope of $-0.5$ represent in this context?",
+      "statement": "A school track team records the time (in seconds) it takes to run a race based on the number of times they have practiced. They found that the relationship between practice sessions (x) and race time (y) can be modeled by the equation y = -0.5x + 12. What does the slope of -0.5 represent in this context?",
       "new_symbolic_struct": "",
-      "answer": "-0.5",
-      "answer_type": "number",
+      "answer": "Each extra practice session decreases the race time by 0.5 seconds.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number"
+        "string"
       ],
       "grade": "8",
       "domain": "SP",
@@ -69,7 +69,8 @@
       "standard_num": "3",
       "standard": "8.SP.A.3",
       "tag": "socratic original problem",
-      "id": "8.SP.A.3-303-0"
+      "id": "8.SP.A.3-303-0",
+      "review_note": "answer did not interpret the slope"
     }
   ],
   [
@@ -96,13 +97,12 @@
   ],
   [
     {
-      "statement": "A science class recorded the temperature (in degrees Fahrenheit) at different times of day. They found that the data fits the linear model T = -0.8h + 65, where T is the temperature and h is the number of hours after midnight.\n\n1. Explain what the y-intercept (65) represents in this specific context.\n2. Explain what the slope (-0.8) represents in this specific context.\n3. Use the equation to predict the temperature at 9:00 AM.",
-      "new_symbolic_struct": "[[var intercept = 65]]\n[[var slope = -0.8]]\n[[var hours = 9]]\n[[var predicted_temp = slope * hours + intercept]]",
-      "answer": "47.8",
-      "answer_type": "number",
+      "statement": "A science class recorded the temperature (in degrees Fahrenheit) at different times of day. They found that the data fits the linear model T = -0.8h + 65, where T is the temperature and h is the number of hours after noon. 1. Explain what the y-intercept (65) represents in this specific context. 2. Explain what the slope (-0.8) represents in this specific context. 3. Use the equation to predict the temperature at 9:00 PM.",
+      "new_symbolic_struct": "",
+      "answer": "1. The temperature at noon is 65°F. 2. The temperature drops 0.8°F each hour. 3. 57.8°F",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number",
-        "decimal"
+        "string"
       ],
       "grade": "8",
       "domain": "SP",
@@ -110,7 +110,8 @@
       "standard_num": "3",
       "standard": "8.SP.A.3",
       "tag": "socratic original problem",
-      "id": "8.SP.A.3-305-0"
+      "id": "8.SP.A.3-305-0",
+      "review_note": "wrong answer; temperature falling in the morning was not realistic"
     }
   ],
   [
@@ -154,7 +155,7 @@
   ],
   [
     {
-      "statement": "A science teacher models the relationship between a plant's height (in inches) and the number of weeks it has been growing using the linear equation $h = 2w + 3$, where $h$ represents the height in inches and $w$ represents the number of weeks. The slope of this model is 2. What does the value 2 represent in the context of this situation?",
+      "statement": "A science teacher models the relationship between a plant's height (in inches) and the number of weeks it has been growing using the linear equation h = 2w + 3, where h represents the height in inches and w represents the number of weeks. The slope of this model is 2. What does the value 2 represent in the context of this situation?",
       "new_symbolic_struct": "[[var slope = 2]]\n[[question slope = []]]",
       "answer": "The plant grows 2 inches per week",
       "answer_type": "string",

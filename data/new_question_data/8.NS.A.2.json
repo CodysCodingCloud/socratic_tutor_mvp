@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Estimate the value of the expression \\(\\sqrt{5} + \\pi\\). First, determine rational approximations for \\(\\sqrt{5}\\) and \\(\\pi\\) by comparing them to perfect squares and known values. Then, add these approximations together. Round your final answer to the nearest hundredth.",
+      "statement": "Estimate the value of the expression √5 + π. First, determine rational approximations for √5 and π by comparing them to perfect squares and known values. Then, add these approximations together. Round your final answer to the nearest hundredth.",
       "new_symbolic_struct": "[[var sqrt5_approx = 2.24]]\n[[var pi_approx = 3.14]]\n[[var total = sqrt5_approx + pi_approx]]\n[[question total = ['sqrt5_approx', 'pi_approx']]]",
       "answer": "5.38",
       "answer_type": "string",
@@ -19,7 +19,7 @@
   ],
   [
     {
-      "statement": "Estimate the value of the expression (\\sqrt{2} + \\pi) by first approximating each irrational number with a rational number to the nearest tenth. Then, add these two rational approximations together to find your final estimated sum.",
+      "statement": "Estimate the value of the expression (√2 + π) by first approximating each irrational number with a rational number to the nearest tenth. Then, add these two rational approximations together to find your final estimated sum.",
       "new_symbolic_struct": "[[var sqrt2_approx = 1.4]]\n[[var pi_approx = 3.1]]\n[[var total_estimate = sqrt2_approx + pi_approx]]\n[[question result = ['total_estimate']]]",
       "answer": "4.5",
       "answer_type": "number",
@@ -39,14 +39,12 @@
   ],
   [
     {
-      "statement": "Estimate the value of $\\pi^2$ by using rational approximations for $\\pi$. Use the approximation $3.14$ for $\\pi$, square this value, and round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var expression = pi_approx * pi_approx]]\n[[question answer = ['expression']]]",
-      "answer": "9.86",
-      "answer_type": "number",
+      "statement": "Estimate the value of π^2 by using rational approximations for π. Use the approximation 3.14 for π, square this value, and round your answer to the nearest tenth.",
+      "new_symbolic_struct": "[[var v = floor(3.14**2*10 + 1/2)/10]]\n[[question result = ['v']]]",
+      "answer": "9.9",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "9.86",
-        "9.859",
-        "number"
+        "decimal"
       ],
       "grade": "8",
       "domain": "NS",
@@ -54,12 +52,13 @@
       "standard_num": "2",
       "standard": "8.NS.A.2",
       "tag": "socratic original problem",
-      "id": "8.NS.A.2-302-0"
+      "id": "8.NS.A.2-302-0",
+      "review_note": "answer not rounded as asked"
     }
   ],
   [
     {
-      "statement": "Estimate the value of the expression $\\sqrt{50}$ by comparing it to the square roots of perfect squares. Which two consecutive integers does $\\sqrt{50}$ lie between? Explain your reasoning using known perfect squares.",
+      "statement": "Estimate the value of the expression √50 by comparing it to the square roots of perfect squares. Which two consecutive integers does √50 lie between? Explain your reasoning using known perfect squares.",
       "new_symbolic_struct": "",
       "answer": "7 and 8",
       "answer_type": "text",
@@ -77,9 +76,9 @@
   ],
   [
     {
-      "statement": "Compare the irrational numbers \\sqrt{10} and \\sqrt{29}. Determine which is larger by finding rational approximations for each. Then, estimate the value of the expression (\\sqrt{10})^2 + 3.",
+      "statement": "Compare the irrational numbers √10 and √29. Determine which is larger by finding rational approximations for each. Then, estimate the value of the expression (√10)^2 + 3.",
       "new_symbolic_struct": "[[var a = 10]]\n[[var b = 29]]\n[[var sqrt_a = Math.sqrt(a)]]\n[[var sqrt_b = Math.sqrt(b)]]\n[[var approx_sqrt_a = Math.round(sqrt_a * 100) / 100]]\n[[var approx_sqrt_b = Math.round(sqrt_b * 100) / 100]]\n[[var expression_val = a + 3]]",
-      "answer": "\\sqrt{29} is larger; the estimated value of (\\sqrt{10})^2 + 3 is 13.",
+      "answer": "√29 is larger; the estimated value of (√10)^2 + 3 is 13.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -95,7 +94,7 @@
   ],
   [
     {
-      "statement": "Compare the values of $\\sqrt{2}$ and $1.4$. Determine which number is larger by using rational approximations of $\\sqrt{2}$ to justify your answer.",
+      "statement": "Compare the values of √2 and 1.4. Determine which number is larger by using rational approximations of √2 to justify your answer.",
       "new_symbolic_struct": "[[var sqrt_2 = 1.414]]\n[[var value_1 = 1.4]]\n[[var comparison = sqrt_2 > value_1]]",
       "answer": "sqrt(2) is larger than 1.4",
       "answer_type": "text",
@@ -114,9 +113,9 @@
   ],
   [
     {
-      "statement": "Estimate the value of pi squared (π²) by comparing it to the perfect squares of rational numbers. Given that π ≈ 3.14, calculate the approximate range for π² by multiplying 3.14 by itself and rounding your result to the nearest whole number.",
-      "new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question result = ['calculation_expr']]]",
-      "answer": "9.8596",
+      "statement": "Estimate the value of √20 to the nearest tenth by comparing it to the square roots of perfect squares.",
+      "new_symbolic_struct": "[[var v = floor(20**(1/2)*10 + 1/2)/10]]\n[[question result = ['v']]]",
+      "answer": "4.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -130,7 +129,8 @@
       "tag": "socratic original problem",
       "id": "8.NS.A.2-306-0",
       "original_new_symbolic_struct": "[[var pi_approx = 3.14]]\n[[var calculation_expr = pi_approx * pi_approx]]\n[[question calculation_expr = ['pi_approx']]]",
-      "repair_note": "answer variable set to 'calculation_expr' (source format: directive)"
+      "repair_note": "answer variable set to 'calculation_expr' (source format: directive)",
+      "review_note": "duplicate of 302; answer not rounded as asked"
     }
   ],
   [
@@ -157,11 +157,11 @@
   [
     {
       "statement": "Use rational approximations to compare the sizes of the irrational numbers √3, √5, and √8.\n\n1. Find a rational number between 1.7 and 1.8 that approximates √3.\n2. Find a rational number between 2.2 and 2.3 that approximates √5.\n3. Find a rational number between 2.8 and 2.9 that approximates √8.\n\nOrder these three irrational numbers from least to greatest based on your rational approximations.",
-      "new_symbolic_struct": "[[var sqrt3_approx = 1.73]]\n[[var sqrt5_approx = 2.23]]\n[[var sqrt8_approx = 2.82]]\n[[question ordering = ['sqrt3_approx', 'sqrt5_approx', 'sqrt8_approx']]]",
-      "answer": "[\"sqrt3_approx\", \"sqrt5_approx\", \"sqrt8_approx\"]",
-      "answer_type": "list",
+      "new_symbolic_struct": "",
+      "answer": "√3 ≈ 1.73, √5 ≈ 2.24, √8 ≈ 2.83. Order from least to greatest: √3, √5, √8.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "list"
+        "string"
       ],
       "grade": "8",
       "domain": "NS",
@@ -169,12 +169,13 @@
       "standard_num": "2",
       "standard": "8.NS.A.2",
       "tag": "socratic original problem",
-      "id": "8.NS.A.2-308-0"
+      "id": "8.NS.A.2-308-0",
+      "review_note": "answer was variable names"
     }
   ],
   [
     {
-      "statement": "Compare the values of two irrational numbers by estimating their squares: Determine whether $\\sqrt{2}$ or $\\sqrt{3}$ is larger. To do this, calculate the approximate values of $(\\sqrt{2})^2$ and $(\\sqrt{3})^2$, then use these results to decide which original number is greater.",
+      "statement": "Compare the values of two irrational numbers by estimating their squares: Determine whether √2 or √3 is larger. To do this, calculate the approximate values of (√2)^2 and (√3)^2, then use these results to decide which original number is greater.",
       "new_symbolic_struct": "[[var val1 = 2]][[var val2 = 3]][[var sq1 = 2]][[var sq2 = 3]]",
       "answer": "square root of 3",
       "answer_type": "string",
@@ -193,12 +194,10 @@
   [
     {
       "statement": "Estimate the value of the expression √80 by approximating it to two decimal places. Then, compare this value to 9. Is √80 greater than or less than 9?",
-      "new_symbolic_struct": "[[var target = 9]]\n[[var estimate_var = \"sqrt(80)\"]]\n[[var compare_result = (estimate_var < target) ? \"less\" : \"greater\"]]",
-      "answer": "less",
+      "new_symbolic_struct": "",
+      "answer": "√80 ≈ 8.94, which is less than 9.",
       "answer_type": "string",
       "accepted_answer_types": [
-        "less",
-        "<",
         "string"
       ],
       "grade": "8",
@@ -207,7 +206,8 @@
       "standard_num": "2",
       "standard": "8.NS.A.2",
       "tag": "socratic original problem",
-      "id": "8.NS.A.2-310-0"
+      "id": "8.NS.A.2-310-0",
+      "review_note": "answer did not give the estimate"
     }
   ]
 ]

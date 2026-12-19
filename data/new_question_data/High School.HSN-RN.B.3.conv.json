@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Let $r = \\frac{5}{2}$ and let $i = \\sqrt{3}$. Calculate the value of $p = r + i$. Explain why the result $p$ is an irrational number based on the properties of rational and irrational numbers.",
+    "statement": "Let r = 5/2 and let i = √3. Calculate the value of p = r + i. Explain why the result p is an irrational number based on the properties of rational and irrational numbers.",
     "new_symbolic_struct": "[[var r = 5/2]]\n[[var i = sqrt(3)]]\n[[var p = r + i]]",
     "answer": "2.5 + sqrt(3)",
     "answer_type": "string",
@@ -33,10 +33,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Let $r$ be a rational number such that $r = -\\frac{2}{5}$ and let $i$ be an irrational number such that $i = \\sqrt{3}$. Calculate the sum $s = r + i$. Explain why the result $s$ must be an irrational number based on the properties of rational and irrational numbers.",
+    "statement": "Let r be a rational number such that r = -2/5 and let i be an irrational number such that i = √3. Calculate the sum s = r + i. Explain why the result s must be an irrational number based on the properties of rational and irrational numbers.",
     "new_symbolic_struct": "[[var r = -2/5]]\n[[var i = sqrt(3)]]\n[[var s = r + i]]\n[[question is_irrational = 's_is_irrational']]",
     "answer": "irrational",
     "answer_type": "string",
@@ -70,15 +71,15 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Let $r = -3$ and let $i = \frac{\text{sqrt}(2)}{\text{2}}$. Determine which of the following statements is mathematically true: (A) The sum $(r + i)$ is rational, or (B) The product $(r \times i)$ is irrational.",
-    "new_symbolic_struct": "[[var r = -3]]\n[[var i_expr = \"sqrt(2)/2\"]]\n[[var sum_expr = \"-3 + sqrt(2)/2\"]]\n[[var prod_expr = \"-3 * sqrt(2)/2\"]]",
-    "answer": "irrational",
+    "statement": "Let r = -3 and let i = √2/2. Which of the following statements is true? (A) The sum r + i is rational. (B) The product r × i is irrational.",
+    "new_symbolic_struct": "",
+    "answer": "B",
     "answer_type": "string",
     "accepted_answer_types": [
-      "irrational",
       "string"
     ],
     "grade": "High School",
@@ -95,29 +96,28 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = -3]]\n[[var i_expr = \"sqrt(2)/2\"]]\n[[var sum_expr = \"-3 + sqrt(2)/2\"]]\n[[var prod_expr = \"-3 * sqrt(2)/2\"]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "statement had broken LaTeX; answer was not an option"
   },
   {
-    "statement": "Let x be the rational number -1/2 and let y be the irrational number sqrt(3). Calculate the sum z = x + y. Express your final answer as a single term in the form of a rational number plus an irrational number.",
-    "new_symbolic_struct": "[[var x = -1/2]]\n[[var y = \"sqrt(3)\"]]\n[[var z = x + y]]\n[[question z = ['x', 'y']]]",
-    "answer": "-0.5 + sqrt(3)",
+    "statement": "Let x = 1/2 and y = 1/3. Calculate x + y and x × y. Are the results rational or irrational? Explain.",
+    "new_symbolic_struct": "",
+    "answer": "5/6 and 1/6. Both are rational, because the sum and product of two rational numbers are always rational.",
     "answer_type": "string",
     "accepted_answer_types": [
-      "-1/2 + sqrt(3)",
-      "-0.5 + sqrt(3)",
-      "rational_plus_irrational"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -130,50 +130,28 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = -1/2]]\n[[var y = \"sqrt(3)\"]]\n[[var z = x + y]]\n[[question z = ['x', 'y']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "x",
-          "expression": "-1/2"
-        },
-        {
-          "name": "y",
-          "expression": "\"sqrt(3)\""
-        },
-        {
-          "name": "z",
-          "expression": "x + y"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "z",
-        "depends_on": [
-          "x",
-          "y"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"-1/2\"}, {\"name\": \"y\", \"expression\": \"\\\"sqrt(3)\\\"\"}, {\"name\": \"z\", \"expression\": \"x + y\"}], \"equations\": [], \"question\": {\"target\": \"z\", \"depends_on\": [\"x\", \"y\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 301"
   },
   {
-    "statement": "Let $r = \\frac{3}{4}$ and let $i = \\sqrt{2}$. Calculate the sum $s = r + i$. Explain why this result is an irrational number based on the properties of rational and irrational numbers.",
-    "new_symbolic_struct": "[[var r = 3/4]]\n[[var i = sqrt(2)]]\n[[var s = r + i]]\n[[question \"Is s rational or irrational?\" = ['s']]]",
-    "answer": "irrational",
+    "statement": "Is the sum of √2 and -√2 rational or irrational? What does this show about the sum of two irrational numbers?",
+    "new_symbolic_struct": "",
+    "answer": "Rational. The sum is 0. This shows that the sum of two irrational numbers can be rational.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -192,29 +170,27 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 3/4]]\n[[var i = sqrt(2)]]\n[[var s = r + i]]\n[[question \"Is s rational or irrational?\" = ['s']]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: \"Is s rational or irrational?\" = ['s']",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate"
   },
   {
-    "statement": "Let $a$ be a rational number equal to $-\\frac{3}{5}$ and let $b$ be an irrational number equal to $\\sqrt{2}$. Calculate the sum $c = a + b$ and explain why this result must be an irrational number based on the properties of rational and irrational numbers.",
-    "new_symbolic_struct": "[[var a = -3/5]]\n[[var b = sqrt(2)]]\n[[var c = a + b]]\n[[question type = 'explanation']] [[var sum_is_irrational = true]]",
-    "answer": "irrational",
+    "statement": "Is the product of √2 and √8 rational or irrational? What does this show about the product of two irrational numbers?",
+    "new_symbolic_struct": "",
+    "answer": "Rational. √2 × √8 = √16 = 4. This shows that the product of two irrational numbers can be rational.",
     "answer_type": "string",
     "accepted_answer_types": [
-      "irrational",
-      "Irrational",
-      "The sum is irrational",
       "string"
     ],
     "grade": "High School",
@@ -231,28 +207,28 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3/5]]\n[[var b = sqrt(2)]]\n[[var c = a + b]]\n[[question type = 'explanation']] [[var sum_is_irrational = true]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: type = 'explanation'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate"
   },
   {
-    "statement": "Explain why the sum of 2/3 and sqrt(5) is irrational.",
-    "new_symbolic_struct": "[[var rational_number = 2/3]]\n[[var irrational_number = \"sqrt(5)\"]]\n[[var sum_expression = rational_number + irrational_number]]\n[[question result_type = ['rational', 'irrational']]]",
-    "answer": "irrational",
+    "statement": "Explain why the product of 2/3 and √5 is irrational.",
+    "new_symbolic_struct": "",
+    "answer": "irrational. If (2/3)√5 were rational, then √5 = (3/2) × (a rational number) would also be rational, which is false.",
     "answer_type": "string",
     "accepted_answer_types": [
-      "irrational",
-      "classification"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -265,45 +241,23 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rational_number = 2/3]]\n[[var irrational_number = \"sqrt(5)\"]]\n[[var sum_expression = rational_number + irrational_number]]\n[[question result_type = ['rational', 'irrational']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "rational_number",
-          "expression": "2/3"
-        },
-        {
-          "name": "irrational_number",
-          "expression": "\"sqrt(5)\""
-        },
-        {
-          "name": "sum_expression",
-          "expression": "rational_number + irrational_number"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result_type",
-        "depends_on": [
-          "rational",
-          "irrational"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rational_number\", \"expression\": \"2/3\"}, {\"name\": \"irrational_number\", \"expression\": \"\\\"sqrt(5)\\\"\"}, {\"name\": \"sum_expression\", \"expression\": \"rational_number + irrational_number\"}], \"equations\": [], \"question\": {\"target\": \"result_type\", \"depends_on\": [\"rational\", \"irrational\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 308"
   },
   {
     "statement": "Calculate the sum of the rational number -3/4 and the irrational number sqrt(2). Express your final answer as a single value in the form 'rational_part + irrational_part', where the rational part is an integer or simplified fraction and the irrational part is in the form k*sqrt(n) with no perfect square factors in n.",
@@ -341,10 +295,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Let $r = \\frac{2}{3}$ and let $i = \\sqrt{5}$. Calculate the sum of $r$ and $i$, written as $s = r + i$. Express your final answer in the form $\\frac{a}{b} + c\\sqrt{d}$, where $a, b, c,$ and $d$ are integers and $d$ has no perfect square factors other than 1.",
+    "statement": "Let r = 2/3 and let i = √5. Calculate the sum of r and i, written as s = r + i. Express your final answer in the form a/b + c√d, where a, b, c, and d are integers and d has no perfect square factors other than 1.",
     "new_symbolic_struct": "\n[[var r = 2/3]]\n[[var i = sqrt(5)]]\n[[var s = r + i]]\n[[question s = ['r', 'i']]]",
     "answer": "(2/3) + sqrt(5)",
     "answer_type": "string",
@@ -401,10 +356,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Let $a = \\frac{3}{4}$ and $b = \\sqrt{17}$. Calculate the sum $s = a + b$. Explain why $s$ must be an irrational number based on the properties of rational and irrational numbers.",
+    "statement": "Let a = 3/4 and b = √17. Calculate the sum s = a + b. Explain why s must be an irrational number based on the properties of rational and irrational numbers.",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"a\", \"expr\": \"3/4\"},\n    {\"name\": \"b\", \"expr\": \"sqrt(17)\"},\n    {\"name\": \"s\", \"expr\": \"a + b\"}\n  ],\n  \"question\": {\n    \"target\": [\"s\"],\n    \"dependencies\": [\"a\", \"b\"]\n  }\n}",
     "answer": "0.75 + sqrt(17)",
     "answer_type": "string",
@@ -438,10 +394,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Consider the number $x = \\sqrt{2}$. Let $r$ be a rational number such that $r = 5$. Calculate the product $P = r \\times x$. Based on your calculation and the properties of rational and irrational numbers, explain why $P$ must be an irrational number.",
+    "statement": "Consider the number x = √2. Let r be a rational number such that r = 5. Calculate the product P = r × x. Based on your calculation and the properties of rational and irrational numbers, explain why P must be an irrational number.",
     "new_symbolic_struct": "[[var r = 5]]\n[[var x_val = \"sqrt(2)\"]]\n[[var P_expr = r * x_val]]\n[[question is_irrational = (P_expr == \"5*sqrt(2)\")]]",
     "answer": "irrational",
     "answer_type": "string",
@@ -476,6 +433,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

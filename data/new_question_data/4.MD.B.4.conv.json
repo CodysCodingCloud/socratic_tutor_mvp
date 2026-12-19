@@ -2,8 +2,8 @@
   {
     "statement": "Sarah measured the lengths of five leaves in inches. The measurements were: 1/2, 1/4, 1/2, 3/4, and 1/4. She recorded these on a line plot.\n\nPart A: How many leaves had a length greater than 1/4 inch?\nPart B: If Sarah finds another leaf that is 1/8 of an inch long, what will be the new total sum of all six leaf lengths?",
     "new_symbolic_struct": "[[var leaf1 = 1/2]]\n[[var leaf2 = 1/4]]\n[[var leaf3 = 1/2]]\n[[var leaf4 = 3/4]]\n[[var leaf5 = 1/4]]\n[[var count_greater = 3]]\n[[var sum_original = (1/2) + (1/4) + (1/2) + (3/4) + (1/4)]]\n[[var leaf6 = 1/8]]\n[[var sum_new = sum_original + leaf6]]",
-    "answer": "7/8",
-    "answer_type": "fraction",
+    "answer": "Part A: 3; Part B: 19/8 (2 3/8) inches",
+    "answer_type": "string",
     "accepted_answer_types": [
       "Fraction",
       "Decimal",
@@ -16,6 +16,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-300-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -41,8 +42,8 @@
   },
   {
     "statement": "The table below shows the lengths of five leaves measured to the nearest eighth of an inch.\n\nLeaf A: 1/2 inch\nLeaf B: 3/4 inch\nLeaf C: 5/8 inch\nLeaf D: 1/2 inch\nLeaf E: 3/8 inch\n\nIf you were to make a line plot of this data, what would be the sum of the lengths of Leaf A and Leaf C?",
-    "new_symbolic_struct": "[[var len_A = \"1/2\"]]\n[[var len_B = \"3/4\"]]\n[[var len_C = \"5/8\"]]\n[[var len_D = \"1/2\"]]\n[[var len_E = \"3/8\"]]\n[[var sum_AC = len_A + len_C]]\n[[question sum_AC = ['len_A', 'len_C']]]",
-    "answer": "4/8",
+    "new_symbolic_struct": "[[var a = 1/2]]\n[[var c = 5/8]]\n[[var total = a + c]]\n[[question result = ['total']]]",
+    "answer": "9/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -55,6 +56,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-301-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -62,50 +64,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var len_A = \"1/2\"]]\n[[var len_B = \"3/4\"]]\n[[var len_C = \"5/8\"]]\n[[var len_D = \"1/2\"]]\n[[var len_E = \"3/8\"]]\n[[var sum_AC = len_A + len_C]]\n[[question sum_AC = ['len_A', 'len_C']]]",
+    "symbolic_struct_source": "[[var a = 1/2]]\n[[var c = 5/8]]\n[[var total = a + c]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "len_A",
-          "expression": "\"1/2\""
+          "name": "a",
+          "expression": "1/2"
         },
         {
-          "name": "len_B",
-          "expression": "\"3/4\""
+          "name": "c",
+          "expression": "5/8"
         },
         {
-          "name": "len_C",
-          "expression": "\"5/8\""
-        },
-        {
-          "name": "len_D",
-          "expression": "\"1/2\""
-        },
-        {
-          "name": "len_E",
-          "expression": "\"3/8\""
-        },
-        {
-          "name": "sum_AC",
-          "expression": "len_A + len_C"
+          "name": "total",
+          "expression": "a + c"
         }
       ],
       "equations": [],
       "question": {
-        "target": "sum_AC",
+        "target": "result",
         "depends_on": [
-          "len_A",
-          "len_C"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"len_A\", \"expression\": \"\\\"1/2\\\"\"}, {\"name\": \"len_B\", \"expression\": \"\\\"3/4\\\"\"}, {\"name\": \"len_C\", \"expression\": \"\\\"5/8\\\"\"}, {\"name\": \"len_D\", \"expression\": \"\\\"1/2\\\"\"}, {\"name\": \"len_E\", \"expression\": \"\\\"3/8\\\"\"}, {\"name\": \"sum_AC\", \"expression\": \"len_A + len_C\"}], \"equations\": [], \"question\": {\"target\": \"sum_AC\", \"depends_on\": [\"len_A\", \"len_C\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"1/2\"}, {\"name\": \"c\", \"expression\": \"5/8\"}, {\"name\": \"total\", \"expression\": \"a + c\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "9/8",
+    "computed_answer": "9/8",
+    "computed_answer_fraction": "9/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -116,7 +105,7 @@
   {
     "statement": "The table below shows the lengths of five river stones collected by a class: Stone A (3/4 inch), Stone B (1/2 inch), Stone C (3/4 inch), Stone D (1/2 inch), and Stone E (1/8 inch). If you were to create a line plot for these measurements, how many stones would be plotted at the 3/4-inch mark? After creating the plot mentally, solve this problem: What is the total length of the three longest stones combined?",
     "new_symbolic_struct": "[[var stone_a = 3/4]]\n[[var stone_b = 1/2]]\n[[var stone_c = 3/4]]\n[[var stone_d = 1/2]]\n[[var stone_e = 1/8]]\n[[var stones_3_4 = 2]]\n[[var stones_1_2 = 2]]\n[[var stones_1_8 = 1]]\n[[var longest_stone_1 = 3/4]]\n[[var longest_stone_2 = 3/4]]\n[[var longest_stone_3 = 1/2]]\n[[var sum_longest = longest_stone_1 + longest_stone_2 + longest_stone_3]]",
-    "answer": "1 5/8",
+    "answer": "2 stones; 2 inches",
     "answer_type": "string",
     "accepted_answer_types": [
       "fraction",
@@ -130,6 +119,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-302-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -168,6 +158,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-303-0",
+    "review_note": null,
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -207,11 +198,10 @@
   },
   {
     "statement": "Mr. Lee measured the length of five flower pots in his garden. He recorded the lengths as follows: one pot was 2/4 feet long, another was 3/4 feet long, a third was 1/2 foot long, a fourth was 3/4 feet long, and the fifth was 1/4 foot long. If Mr. Lee wants to find the total length of all five flower pots combined, what is that total length in feet?",
-    "new_symbolic_struct": "[[var pot1 = 2/4]]\n[[var pot2 = 3/4]]\n[[var pot3 = 1/2]]\n[[var pot4 = 3/4]]\n[[var pot5 = 1/4]]\n[[var total = pot1 + pot2 + pot3 + pot4 + pot5]]",
-    "answer": "3.25",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "[[var total = 2/4 + 3/4 + 1/2 + 3/4 + 1/4]]\n[[question result = ['total']]]",
+    "answer": "11/4",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "number",
       "fraction"
     ],
     "grade": "4",
@@ -221,24 +211,39 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-304-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pot1 = 2/4]]\n[[var pot2 = 3/4]]\n[[var pot3 = 1/2]]\n[[var pot4 = 3/4]]\n[[var pot5 = 1/4]]\n[[var total = pot1 + pot2 + pot3 + pot4 + pot5]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var total = 2/4 + 3/4 + 1/2 + 3/4 + 1/4]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "2/4 + 3/4 + 1/2 + 3/4 + 1/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"2/4 + 3/4 + 1/2 + 3/4 + 1/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "11/4",
+    "computed_answer": "11/4",
+    "computed_answer_fraction": "11/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
@@ -246,9 +251,9 @@
   },
   {
     "statement": "Mrs. Gable measured the lengths of her students' pencils in inches. The data set is shown below:\n1/2, 1/4, 1/8, 1/2, 3/4, 1/4, 1/2, 1/8, 3/4, 1/2.\nFirst, imagine making a line plot of this data. If you were to add the lengths of the three shortest pencils together, what would be their total length?",
-    "new_symbolic_struct": "[[var pencil_lengths = [0.5, 0.25, 0.125, 0.5, 0.75, 0.25, 0.5, 0.125, 0.75, 0.5]]]",
-    "answer": "0.875",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "[[var total = 1/8 + 1/8 + 1/4]]\n[[question result = ['total']]]",
+    "answer": "1/2",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
       "mixed_number",
@@ -261,6 +266,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-305-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -268,17 +274,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var pencil_lengths = [0.5, 0.25, 0.125, 0.5, 0.75, 0.25, 0.5, 0.125, 0.75, 0.5]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var total = 1/8 + 1/8 + 1/4]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "total",
+          "expression": "1/8 + 1/8 + 1/4"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"1/8 + 1/8 + 1/4\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "1/2",
+    "computed_answer": "1/2",
+    "computed_answer_fraction": "1/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
@@ -300,6 +320,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-306-0",
+    "review_note": null,
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -358,13 +379,12 @@
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
-    "statement": "A scientist measured the lengths of five leaves in centimeters. The measurements were: 1/2 cm, 1/4 cm, 3/4 cm, 1/2 cm, and 5/8 cm.\n\nFirst, create a line plot to display this data set.\nThen, calculate the total length of all five leaves combined by adding the fractions shown in your line plot.",
-    "new_symbolic_struct": "[[var leaf1 = 1/2]]\n[[var leaf2 = 1/4]]\n[[var leaf3 = 3/4]]\n[[var leaf4 = 1/2]]\n[[var leaf5 = 5/8]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4', 'leaf5']]]",
-    "answer": "3.0625",
-    "answer_type": "decimal",
+    "statement": "A scientist measured the lengths of five leaves in centimeters. The measurements were: 1/2 cm, 1/4 cm, 3/4 cm, 1/2 cm, and 5/8 cm. Calculate the total length of all five leaves combined.",
+    "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 3/4 + 1/2 + 5/8]]\n[[question result = ['total']]]",
+    "answer": "21/8",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "fraction",
-      "decimal"
+      "fraction"
     ],
     "grade": "4",
     "domain": "MD",
@@ -373,6 +393,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-307-0",
+    "review_note": "wrong answer; asked for a drawing",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -380,62 +401,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var leaf1 = 1/2]]\n[[var leaf2 = 1/4]]\n[[var leaf3 = 3/4]]\n[[var leaf4 = 1/2]]\n[[var leaf5 = 5/8]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4', 'leaf5']]]",
+    "symbolic_struct_source": "[[var total = 1/2 + 1/4 + 3/4 + 1/2 + 5/8]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "leaf1",
-          "expression": "1/2"
-        },
-        {
-          "name": "leaf2",
-          "expression": "1/4"
-        },
-        {
-          "name": "leaf3",
-          "expression": "3/4"
-        },
-        {
-          "name": "leaf4",
-          "expression": "1/2"
-        },
-        {
-          "name": "leaf5",
-          "expression": "5/8"
-        },
-        {
-          "name": "total_length",
-          "expression": "leaf1 + leaf2 + leaf3 + leaf4 + leaf5"
+          "name": "total",
+          "expression": "1/2 + 1/4 + 3/4 + 1/2 + 5/8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total_length",
+        "target": "result",
         "depends_on": [
-          "leaf1",
-          "leaf2",
-          "leaf3",
-          "leaf4",
-          "leaf5"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"leaf1\", \"expression\": \"1/2\"}, {\"name\": \"leaf2\", \"expression\": \"1/4\"}, {\"name\": \"leaf3\", \"expression\": \"3/4\"}, {\"name\": \"leaf4\", \"expression\": \"1/2\"}, {\"name\": \"leaf5\", \"expression\": \"5/8\"}, {\"name\": \"total_length\", \"expression\": \"leaf1 + leaf2 + leaf3 + leaf4 + leaf5\"}], \"equations\": [], \"question\": {\"target\": \"total_length\", \"depends_on\": [\"leaf1\", \"leaf2\", \"leaf3\", \"leaf4\", \"leaf5\"]}}",
-    "computed_answer_sympy": "{'leaf1': 1/2, 'leaf2': 1/4, 'leaf3': 3/4, 'leaf4': 1/2, 'leaf5': 5/8}",
-    "computed_answer": "{'leaf1': '1/2', 'leaf2': '1/4', 'leaf3': '3/4', 'leaf4': '1/2', 'leaf5': '5/8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"1/2 + 1/4 + 3/4 + 1/2 + 5/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "21/8",
+    "computed_answer": "21/8",
+    "computed_answer_fraction": "21/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "The table below shows the lengths in inches of several pencils measured by a class. The measurements are given as fractions: 1/2, 1/4, or 3/4.\n\nLength (inches): Frequency\n1/2: 2\n1/4: 3\n3/4: 4\n\nFirst, imagine a line plot where you mark an X above each tick mark corresponding to a pencil's length. If you were to add another pencil that measures exactly 1/2 inch to your data set, which of the following expressions represents the new total number of pencils measuring 1/2 inch? Use the values from the table and the count of the new pencil.",
+    "statement": "A class measured the lengths of several pencils in inches. The results are: 2 pencils are 1/2 inch, 3 pencils are 1/4 inch, and 4 pencils are 3/4 inch. If you add another pencil that measures exactly 1/2 inch to your data set, how many pencils will measure 1/2 inch?",
     "new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question result = ['final_1_2_count']]]",
     "answer": "3",
     "answer_type": "integer",
@@ -450,6 +447,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-308-0",
+    "review_note": "asked for an expression with no options",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -497,12 +495,11 @@
   },
   {
     "statement": "Mr. Lee measured the lengths of five leaves in millimeters and recorded them as fractions: 1/2, 1/4, 1/2, 3/4, and 1/8. He wants to find the total length of all five leaves combined. What is the sum of these measurements?",
-    "new_symbolic_struct": "[[var l1 = '1/2']]\n[[var l2 = '1/4']]\n[[var l3 = '1/2']]\n[[var l4 = '3/4']]\n[[var l5 = '1/8']]\n[[var sum = l1 + l2 + l3 + l4 + l5]]\n[[question sum = ['l1', 'l2', 'l3', 'l4', 'l5']]]",
-    "answer": "3.875",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 1/2 + 3/4 + 1/8]]\n[[question result = ['total']]]",
+    "answer": "17/8",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "fraction",
-      "decimal"
+      "fraction"
     ],
     "grade": "4",
     "domain": "MD",
@@ -511,6 +508,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-309-0",
+    "review_note": "wrong answer",
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -518,55 +516,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l1 = '1/2']]\n[[var l2 = '1/4']]\n[[var l3 = '1/2']]\n[[var l4 = '3/4']]\n[[var l5 = '1/8']]\n[[var sum = l1 + l2 + l3 + l4 + l5]]\n[[question sum = ['l1', 'l2', 'l3', 'l4', 'l5']]]",
+    "symbolic_struct_source": "[[var total = 1/2 + 1/4 + 1/2 + 3/4 + 1/8]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "l1",
-          "expression": "'1/2'"
-        },
-        {
-          "name": "l2",
-          "expression": "'1/4'"
-        },
-        {
-          "name": "l3",
-          "expression": "'1/2'"
-        },
-        {
-          "name": "l4",
-          "expression": "'3/4'"
-        },
-        {
-          "name": "l5",
-          "expression": "'1/8'"
-        },
-        {
-          "name": "sum",
-          "expression": "l1 + l2 + l3 + l4 + l5"
+          "name": "total",
+          "expression": "1/2 + 1/4 + 1/2 + 3/4 + 1/8"
         }
       ],
       "equations": [],
       "question": {
-        "target": "sum",
+        "target": "result",
         "depends_on": [
-          "l1",
-          "l2",
-          "l3",
-          "l4",
-          "l5"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l1\", \"expression\": \"'1/2'\"}, {\"name\": \"l2\", \"expression\": \"'1/4'\"}, {\"name\": \"l3\", \"expression\": \"'1/2'\"}, {\"name\": \"l4\", \"expression\": \"'3/4'\"}, {\"name\": \"l5\", \"expression\": \"'1/8'\"}, {\"name\": \"sum\", \"expression\": \"l1 + l2 + l3 + l4 + l5\"}], \"equations\": [], \"question\": {\"target\": \"sum\", \"depends_on\": [\"l1\", \"l2\", \"l3\", \"l4\", \"l5\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
-    "answer_verification_method": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"1/2 + 1/4 + 1/2 + 3/4 + 1/8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "17/8",
+    "computed_answer": "17/8",
+    "computed_answer_fraction": "17/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
@@ -588,6 +562,7 @@
     "standard": "4.MD.B.4",
     "tag": "socratic original problem",
     "id": "4.MD.B.4-310-0",
+    "review_note": null,
     "standard_full": "4.MD.B.4",
     "question_sub_num_id": 310,
     "question_order": 0,

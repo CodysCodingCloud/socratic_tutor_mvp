@@ -2,12 +2,11 @@
   [
     {
       "statement": "Sarah starts with a collection of 3 blocks. Every day, she adds 4 more blocks to her collection. She makes this for 5 days.\n\na) Complete the pattern by listing the total number of blocks in Sarah's collection after Day 1, Day 2, and Day 3.\nb) How many blocks does Sarah have at the end of Day 5?",
-      "new_symbolic_struct": "[[var start = 3]]\n[[var add = 4]]\n[[var days = 5]]\n[[var day1 = start + add]]\n[[var day2 = start + (add * 2)]]\n[[var day3 = start + (add * 3)]]\n[[var day5 = start + (add * 5)]]\n[[question result = ['day5']]]",
-      "answer": "23",
-      "answer_type": "integer",
+      "new_symbolic_struct": "",
+      "answer": "a) 7, 11, 15; b) 23",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer",
-        "whole number"
+        "string"
       ],
       "grade": "4",
       "domain": "OA",
@@ -17,14 +16,15 @@
       "tag": "socratic original problem",
       "id": "4.OA.C.5-300-0",
       "original_new_symbolic_struct": "[[var start = 3]][[var add = 4]][[var days = 5]][[var day1 = start + add]][[var day2 = start + (add * 2)]][[var day3 = start + (add * 3)]][[var day5 = start + (add * 5)]]",
-      "repair_note": "answer variable set to 'day5' (source format: directive)"
+      "repair_note": "answer variable set to 'day5' (source format: directive)",
+      "review_note": "answer did not answer part a"
     }
   ],
   [
     {
       "statement": "Start with the number 3. Add 5 to it repeatedly to create a pattern of numbers: 3, 8, 13, ... What is the 6th number in this sequence?",
-      "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var count = 6]]\n[[var term_2 = start + step]]\n[[var term_3 = term_2 + step]]\n[[var term_4 = term_3 + step]]\n[[var term_5 = term_4 + step]]\n[[var term_6 = term_5 + step]]\n[[question term_6 = ['start', 'step', 'count']]]",
-      "answer": "33",
+      "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var sixth = start + 5 * step]]\n[[question result = ['sixth']]]",
+      "answer": "28",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -35,14 +35,15 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-301-0"
+      "id": "4.OA.C.5-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Start with the number 3. Add 5 to each number in the sequence. List the first three numbers in this pattern.",
+      "statement": "Start with the number 3. Add 5 each time to get the next number. List the first three numbers in this pattern, starting with 3.",
       "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[question result = ['n1', 'n2', 'n3']]]",
-      "answer": "8, 13, 18",
+      "answer": "3, 8, 13",
       "answer_type": "list_of_integers",
       "accepted_answer_types": [
         "list_of_integers"
@@ -53,14 +54,15 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-302-0"
+      "id": "4.OA.C.5-302-0",
+      "review_note": "unclear if the start number was included"
     }
   ],
   [
     {
       "statement": "Start with the number 5. Each time you move one step, add 4 to the current number. Write down the first 5 numbers in this pattern: 5, __, __, __, __.",
       "new_symbolic_struct": "[[var start = 5]][[var rule = 4]][[var n1 = start + rule]][[var n2 = n1 + rule]][[var n3 = n2 + rule]][[var n4 = n3 + rule]][[question pattern = ['start', 'n1', 'n2', 'n3', 'n4']]]",
-      "answer": "[5, 9, 13, 17, 21]",
+      "answer": "5, 9, 13, 17, 21",
       "answer_type": "list_of_integers",
       "accepted_answer_types": [
         "list_of_integers"
@@ -71,14 +73,15 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-303-0"
+      "id": "4.OA.C.5-303-0",
+      "review_note": "answer used code list format"
     }
   ],
   [
     {
-      "statement": "Start with the number 3. Add 5 to the current number to get the next number in the pattern. Continue this rule until you reach a number greater than 20. What is the last number in your pattern?",
-      "new_symbolic_struct": "[[var start = 3]]\n[[var step = 5]]\n[[var target_limit = 20]]\n[[var current = start]]\n[[var next_val = current + step]]\n[[question last_number = ['current', 'next_val']]]",
-      "answer": "18",
+      "statement": "Start with the number 3. Add 5 to the current number to get the next number in the pattern. Continue this rule until you reach a number greater than 20. What is the first number in your pattern that is greater than 20?",
+      "new_symbolic_struct": "[[var n = 3 + 5 * 4]]\n[[question result = ['n']]]",
+      "answer": "23",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -89,14 +92,15 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-304-0"
+      "id": "4.OA.C.5-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Start with a number pattern where you begin at 50 and add 8 to each number in the sequence. Write out the first four numbers of this pattern. Then, identify the rule for finding any number in the pattern based on its position (e.g., 1st number, 2nd number), and describe one feature of the numbers you notice that was not explicitly stated in the 'add 8' rule.",
+      "statement": "Start with 50 and add 8 to get each next number. Write out the first four numbers of this pattern. Then, describe one feature of the numbers that is not stated in the 'add 8' rule.",
       "new_symbolic_struct": "[[var start = 50]]\n[[var step = 8]]\n[[var n1 = start + (1 - 1) * step]]\n[[var n2 = start + (2 - 1) * step]]\n[[var n3 = start + (3 - 1) * step]]\n[[var n4 = start + (4 - 1) * step]]\n[[question n4 = ['start', 'step']]]",
-      "answer": "59",
+      "answer": "50, 58, 66, 74. All the numbers are even.",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -107,7 +111,8 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-305-0"
+      "id": "4.OA.C.5-305-0",
+      "review_note": "answer was one number; the position rule is above grade 4"
     }
   ],
   [
@@ -131,8 +136,8 @@
   [
     {
       "statement": "Start with 2 and add 5 to make the next number in a pattern. The rule is 'add 5'. Write the first three numbers in this pattern. What is the third number?",
-      "new_symbolic_struct": "[[var start = 2]]\n[[var rule = 5]]\n[[var num1 = start + rule]]\n[[var num2 = num1 + rule]]\n[[var num3 = num2 + rule]]\n[[question result = ['num3']]]",
-      "answer": "17",
+      "new_symbolic_struct": "[[var start = 2]]\n[[var step = 5]]\n[[var third = start + 2 * step]]\n[[question result = ['third']]]",
+      "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -145,7 +150,8 @@
       "tag": "socratic original problem",
       "id": "4.OA.C.5-307-0",
       "original_new_symbolic_struct": "[[var start = 2]]\n[[var rule = 5]]\n[[var num1 = start + rule]]\n[[var num2 = num1 + rule]]\n[[var num3 = num2 + rule]]\n[[question target = 'num3']] ",
-      "repair_note": "answer variable set to 'num3' (source format: directive)"
+      "repair_note": "answer variable set to 'num3' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -192,8 +198,8 @@
   [
     {
       "statement": "Start with 3 and keep adding 4 to find the next three numbers in the pattern: 3, 7, 11, ... What is the sum of these next three numbers?",
-      "new_symbolic_struct": "[[var start = 3]]\n[[var step = 4]]\n[[var n1 = start + step]]\n[[var n2 = n1 + step]]\n[[var n3 = n2 + step]]\n[[var sum = n1 + n2 + n3]]\n[[question sum = ['n1', 'n2', 'n3']]]",
-      "answer": "24",
+      "new_symbolic_struct": "[[var total = 15 + 19 + 23]]\n[[question result = ['total']]]",
+      "answer": "57",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -205,7 +211,8 @@
       "standard_num": "5",
       "standard": "4.OA.C.5",
       "tag": "socratic original problem",
-      "id": "4.OA.C.5-310-0"
+      "id": "4.OA.C.5-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

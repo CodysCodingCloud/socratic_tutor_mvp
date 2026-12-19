@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A baker has 48 cookies to pack into boxes. Each box can hold exactly 6 cookies. How many boxes does the baker need to pack all the cookies?",
@@ -117,10 +118,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A baker has 54 cookies to pack into boxes. Each box holds exactly 6 cookies. How many empty boxes does the baker need to use to hold all the cookies?",
+    "statement": "A baker has 54 cookies to pack into boxes. Each box holds exactly 6 cookies. How many boxes does the baker need to hold all the cookies?",
     "new_symbolic_struct": "Let var total_cookies = 54; Let var cookies_per_box = 6; Let var num_boxes = total_cookies / cookies_per_box; Question asks for num_boxes.",
     "answer": "9",
     "answer_type": "integer",
@@ -156,11 +158,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "'empty boxes' was confusing"
   },
   {
-    "statement": "Sara has 48 stickers. She wants to put them into equal groups of 6. How many groups can she make?",
-    "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question result = ['num_groups']]]",
+    "statement": "Sara has 56 stickers. She wants to put them into equal groups of 7. How many groups can she make?",
+    "new_symbolic_struct": "[[var total = 56]]\n[[var groups = 7]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -183,31 +186,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question result = ['num_groups']]]",
+    "symbolic_struct_source": "[[var total = 56]]\n[[var groups = 7]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_stickers",
-          "expression": "48"
+          "name": "total",
+          "expression": "56"
         },
         {
-          "name": "group_size",
-          "expression": "6"
+          "name": "groups",
+          "expression": "7"
         },
         {
-          "name": "num_groups",
-          "expression": "total_stickers / group_size"
+          "name": "each",
+          "expression": "total / groups"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "num_groups"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_stickers\", \"expression\": \"48\"}, {\"name\": \"group_size\", \"expression\": \"6\"}, {\"name\": \"num_groups\", \"expression\": \"total_stickers / group_size\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_groups\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"56\"}, {\"name\": \"groups\", \"expression\": \"7\"}, {\"name\": \"each\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
     "computed_answer_sympy": "8",
     "computed_answer": "8",
     "computed_answer_fraction": "8",
@@ -217,7 +220,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "There are 24 apples in a basket. If you divide the apples equally into groups of 6, how many groups will there be?",
@@ -281,11 +285,12 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "If there are 54 apples in a crate and each box can hold exactly 6 apples, how many boxes are needed to pack all the apples?",
-    "new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question result = ['num_boxes']]]",
+    "statement": "If there are 72 apples in a crate and each box can hold exactly 8 apples, how many boxes are needed to pack all the apples?",
+    "new_symbolic_struct": "[[var total = 72]]\n[[var groups = 8]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -308,31 +313,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question result = ['num_boxes']]]",
+    "symbolic_struct_source": "[[var total = 72]]\n[[var groups = 8]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_apples",
-          "expression": "54"
+          "name": "total",
+          "expression": "72"
         },
         {
-          "name": "apples_per_box",
-          "expression": "6"
+          "name": "groups",
+          "expression": "8"
         },
         {
-          "name": "num_boxes",
-          "expression": "total_apples / apples_per_box"
+          "name": "each",
+          "expression": "total / groups"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "num_boxes"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"54\"}, {\"name\": \"apples_per_box\", \"expression\": \"6\"}, {\"name\": \"num_boxes\", \"expression\": \"total_apples / apples_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_boxes\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"72\"}, {\"name\": \"groups\", \"expression\": \"8\"}, {\"name\": \"each\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
     "computed_answer_sympy": "9",
     "computed_answer": "9",
     "computed_answer_fraction": "9",
@@ -342,12 +347,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 3.OA.C.7-302"
   },
   {
-    "statement": "A basket contains 48 apples. If you want to divide these apples equally among 6 friends, how many apples will each friend receive?",
-    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
-    "answer": "8",
+    "statement": "A basket contains 63 apples. If you want to divide these apples equally among 9 friends, how many apples will each friend receive?",
+    "new_symbolic_struct": "[[var total = 63]]\n[[var groups = 9]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
+    "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -369,45 +375,46 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
+    "symbolic_struct_source": "[[var total = 63]]\n[[var groups = 9]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_apples",
-          "expression": "48"
+          "name": "total",
+          "expression": "63"
         },
         {
-          "name": "num_friends",
-          "expression": "6"
+          "name": "groups",
+          "expression": "9"
         },
         {
-          "name": "apples_per_friend",
-          "expression": "total_apples / num_friends"
+          "name": "each",
+          "expression": "total / groups"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "apples_per_friend"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"num_friends\", \"expression\": \"6\"}, {\"name\": \"apples_per_friend\", \"expression\": \"total_apples / num_friends\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_friend\"]}}",
-    "computed_answer_sympy": "8",
-    "computed_answer": "8",
-    "computed_answer_fraction": "8",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"63\"}, {\"name\": \"groups\", \"expression\": \"9\"}, {\"name\": \"each\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   },
   {
-    "statement": "There are 48 apples in a crate. If you divide the apples equally into 6 bags, how many apples will be in each bag?",
-    "new_symbolic_struct": "[[var total_apples = 48]]\n[[var bags = 6]]\n[[var apples_per_bag = total_apples / bags]]\n[[question result = ['apples_per_bag']]]",
+    "statement": "There are 40 apples in a crate. If you divide the apples equally into 5 bags, how many apples will be in each bag?",
+    "new_symbolic_struct": "[[var total = 40]]\n[[var groups = 5]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -429,31 +436,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 48]]\n[[var bags = 6]]\n[[var apples_per_bag = total_apples / bags]]\n[[question result = ['apples_per_bag']]]",
+    "symbolic_struct_source": "[[var total = 40]]\n[[var groups = 5]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_apples",
-          "expression": "48"
+          "name": "total",
+          "expression": "40"
         },
         {
-          "name": "bags",
-          "expression": "6"
+          "name": "groups",
+          "expression": "5"
         },
         {
-          "name": "apples_per_bag",
-          "expression": "total_apples / bags"
+          "name": "each",
+          "expression": "total / groups"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "apples_per_bag"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"48\"}, {\"name\": \"bags\", \"expression\": \"6\"}, {\"name\": \"apples_per_bag\", \"expression\": \"total_apples / bags\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"apples_per_bag\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"40\"}, {\"name\": \"groups\", \"expression\": \"5\"}, {\"name\": \"each\", \"expression\": \"total / groups\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
     "computed_answer_sympy": "8",
     "computed_answer": "8",
     "computed_answer_fraction": "8",
@@ -463,7 +470,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "A bakery sells cupcakes in boxes of 12. The baker wants to make enough cupcakes to fill exactly 7 boxes. How many individual cupcakes must the baker make in total?",
@@ -523,7 +531,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Solve for the missing number: if you multiply 8 by an unknown number, the result is 72. What is the missing number?",
@@ -584,7 +593,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Use multiplication to find the missing factor in the equation: 5 × ? = 40.",
@@ -622,6 +632,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

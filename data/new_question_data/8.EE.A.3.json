@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Estimate how many times greater the population of City A is than the population of City B. The population of City A is approximately $4 \\times 10^6$ and the population of City B is approximately $8 \\times 10^5$. Express your answer as a simple integer.",
+      "statement": "Estimate how many times greater the population of City A is than the population of City B. The population of City A is approximately 4 × 10^6 and the population of City B is approximately 8 × 10^5. Express your answer as a simple integer.",
       "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"pop_A\",\n      \"expression\": \"4 * (10 ** 6)\"\n    },\n    {\n      \"name\": \"pop_B\",\n      \"expression\": \"8 * (10 ** 5)\"\n    }\n  ],\n  \"question\": \"ratio = ['pop_A', 'pop_B']\"\n}",
       "answer": "5",
       "answer_type": "integer",
@@ -19,13 +19,12 @@
   ],
   [
     {
-      "statement": "The mass of a single atom of hydrogen is approximately $1 \\times 10^{-24}$ grams. The mass of a large truck is approximately $3 \\times 10^6$ kilograms (which is equivalent to $3 \\times 10^9$ grams). Estimate how many times greater the mass of the truck is compared to the mass of one hydrogen atom.",
-      "new_symbolic_struct": "[[var mass_atom = 1e-24]]\n[[var mass_truck_g = 3e9]]\n[[var ratio = mass_truck_g / mass_atom]]\n[[question ratio = ['mass_truck_g', 'mass_atom']]]",
-      "answer": "3000000000000000000000000",
-      "answer_type": "integer",
+      "statement": "The mass of a single atom of hydrogen is approximately 1 × 10^(-24) grams. The mass of a large truck is approximately 3 × 10^6 kilograms (which is equivalent to 3 × 10^9 grams). Estimate how many times greater the mass of the truck is compared to the mass of one hydrogen atom.",
+      "new_symbolic_struct": "",
+      "answer": "3 × 10^33",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer",
-        "scientific notation"
+        "string"
       ],
       "grade": "8",
       "domain": "EE",
@@ -33,14 +32,15 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-301-0"
+      "id": "8.EE.A.3-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A scientist measures a cell as having a diameter of 0.00008 meters and a large asteroid as having a diameter of 8,000,000 meters. First, express both measurements in scientific notation. Then, determine how many times larger the asteroid's diameter is compared to the cell's diameter.",
-      "new_symbolic_struct": "[[var cell_diameter = 8 * 10^-5]]\n[[var asteroid_diameter = 8 * 10^6]]\n[[var ratio = asteroid_diameter / cell_diameter]]",
-      "answer": "100000000",
+      "new_symbolic_struct": "[[var v = 8*10**6/(8*10**(-5))]]\n[[question result = ['v']]]",
+      "answer": "100000000000",
       "answer_type": "integer",
       "accepted_answer_types": [
         "scientific notation (8 * 10^8)",
@@ -53,12 +53,13 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-302-0"
+      "id": "8.EE.A.3-302-0",
+      "review_note": "wrong answer (10^11)"
     }
   ],
   [
     {
-      "statement": "The mass of a single grain of sand is approximately $2 \\times 10^{-4}$ grams, and the mass of a large boulder is approximately $5 \\times 10^3$ grams. Estimate how many times as much the mass of the boulder is compared to the mass of one grain of sand.",
+      "statement": "The mass of a single grain of sand is approximately 2 × 10^(-4) grams, and the mass of a large boulder is approximately 5 × 10^3 grams. Estimate how many times as much the mass of the boulder is compared to the mass of one grain of sand.",
       "new_symbolic_struct": "[[var mass_grain = 2e-4]]\n[[var mass_boulder = 5e3]]\n[[var comparison_ratio = mass_boulder / mass_grain]]\n[[question result = ['comparison_ratio']]]",
       "answer": "25000000",
       "answer_type": "number",
@@ -78,9 +79,9 @@
   ],
   [
     {
-      "statement": "The mass of a blue whale is approximately $9 \\times 10^6$ kilograms, and the mass of an ant is approximately $3 \\times 10^{-6}$ kilograms. Estimate how many times as much more massive the blue whale is compared to the ant by calculating the quotient $(9 \\times 10^6) \\div (3 \\times 10^{-6})$.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_whale\", \"value\": \"9 * 10 ** 6\"},\n    {\"name\": \"mass_ant\", \"value\": \"3 * 10 ** -6\"}\n  ],\n  \"question\": {\n    \"target_expr\": \"mass_whale / mass_ant\",\n    \"dependencies\": [\"mass_whale\", \"mass_ant\"]\n  }\n}",
-      "answer": "3000000000",
+      "statement": "The mass of a blue whale is approximately 9 × 10^6 kilograms, and the mass of an ant is approximately 3 × 10^(-6) kilograms. Estimate how many times as much more massive the blue whale is compared to the ant by calculating the quotient (9 × 10^6) ÷ (3 × 10^(-6)).",
+      "new_symbolic_struct": "[[var v = 9*10**6/(3*10**(-6))]]\n[[question result = ['v']]]",
+      "answer": "3000000000000",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -92,12 +93,13 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-304-0"
+      "id": "8.EE.A.3-304-0",
+      "review_note": "wrong answer (3 × 10^12)"
     }
   ],
   [
     {
-      "statement": "A virus has a diameter of about $1.0 \\times 10^{-5}$ meters, and a grain of sand has a diameter of about $3.0 \\times 10^{-4}$ meters. Estimate how many times larger the grain of sand is compared to the virus by dividing their diameters.",
+      "statement": "A virus has a diameter of about 1.0 × 10^(-5) meters, and a grain of sand has a diameter of about 3.0 × 10^(-4) meters. Estimate how many times larger the grain of sand is compared to the virus by dividing their diameters.",
       "new_symbolic_struct": "[[var virus_diameter = 1.0e-5]]\n[[var sand_diameter = 3.0e-4]]\n[[var ratio = sand_diameter / virus_diameter]]\n[[question result = ['ratio']]]",
       "answer": "30",
       "answer_type": "number",
@@ -118,7 +120,7 @@
   ],
   [
     {
-      "statement": "The mass of a dust particle is approximately $3 \\times 10^{-6}$ grams, and the mass of a large grain of sand is approximately $4 \\times 10^{-3}$ grams. How many times as much is the mass of the grain of sand compared to the mass of the dust particle?",
+      "statement": "The mass of a dust particle is approximately 3 × 10^(-6) grams, and the mass of a large grain of sand is approximately 4 × 10^(-3) grams. How many times as much is the mass of the grain of sand compared to the mass of the dust particle?",
       "new_symbolic_struct": "[[var m_dust = 3e-6]]\n[[var m_sand = 4e-3]]\n[[var ratio = m_sand / m_dust]]\n[[question result = ['ratio']]]",
       "answer": "1333.3333333333333",
       "answer_type": "number",
@@ -138,7 +140,7 @@
   ],
   [
     {
-      "statement": "A scientist estimates that there are approximately $3 \\times 10^6$ bacteria in a culture dish. Another sample contains approximately $9 \\times 10^4$ bacteria. How many times as much bacteria are in the first sample compared to the second sample?",
+      "statement": "A scientist estimates that there are approximately 3 × 10^6 bacteria in a culture dish. Another sample contains approximately 9 × 10^4 bacteria. How many times as much bacteria are in the first sample compared to the second sample?",
       "new_symbolic_struct": "[[var n1 = 3 * (10 ** 6)]]\n[[var n2 = 9 * (10 ** 4)]]\n[[var ratio = n1 / n2]]\n[[question result = ['ratio']]]",
       "answer": "33.333333333333336",
       "answer_type": "number",
@@ -158,7 +160,7 @@
   ],
   [
     {
-      "statement": "The mass of a dust particle is approximately $4 \\times 10^{-6}$ grams, and the mass of a grain of sand is approximately $2 \\times 10^{-3}$ grams. Estimate how many times heavier a grain of sand is than a dust particle by first rewriting both numbers so they have the same power of 10, then dividing the larger value by the smaller value.",
+      "statement": "The mass of a dust particle is approximately 4 × 10^(-6) grams, and the mass of a grain of sand is approximately 2 × 10^(-3) grams. Estimate how many times heavier a grain of sand is than a dust particle by first rewriting both numbers so they have the same power of 10, then dividing the larger value by the smaller value.",
       "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"dust_mass\",\n      \"expression\": \"4 * (10 ** -6)\"\n    },\n    {\n      \"name\": \"sand_mass\",\n      \"expression\": \"2 * (10 ** -3)\"\n    },\n    {\n      \"name\": \"exponent_diff\",\n      \"expression\": \"-3 - (-6)\"\n    },\n    {\n      \"name\": \"scaled_dust\",\n      \"expression\": \"4 * 10 ** 3\"\n    },\n    {\n      \"name\": \"scaled_sand\",\n      \"expression\": \"2 * (10 ** -3) / (10 ** -6)\"\n    }\n  ],\n  \"question\": [\n    {\n      \"target\": \"dust_mass\",\n      \"dependencies\": []\n    },\n    {\n      \"target\": \"sand_mass\",\n      \"dependencies\": []\n    },\n    {\n      \"target\": \"ratio\",\n      \"dependencies\": [\"scaled_dust\", \"scaled_sand\"]\n    }\n  ],\n  \"answer\": 500\n}",
       "answer": "500",
       "answer_type": "integer",
@@ -177,7 +179,7 @@
   ],
   [
     {
-      "statement": "The average distance from Earth to the Sun is approximately $9.3 \\times 10^7$ kilometers. The average distance from the Moon to Earth is approximately $3.8 \\times 10^5$ kilometers. Estimate how many times farther the Sun is from Earth than the Moon is from Earth by comparing these numbers in scientific notation.",
+      "statement": "The average distance from Earth to the Sun is approximately 9.3 × 10^7 kilometers. The average distance from the Moon to Earth is approximately 3.8 × 10^5 kilometers. Estimate how many times farther the Sun is from Earth than the Moon is from Earth by comparing these numbers in scientific notation.",
       "new_symbolic_struct": "[[var d_sun = 9.3]]\n[[var exp_sun = 7]]\n[[var d_moon = 3.8]]\n[[var exp_moon = 5]]\n[[var ratio_main = d_sun / d_moon]]\n[[var ratio_exponent = exp_sun - exp_moon]]\n[[question target = \"ratio_main * 10^(ratio_exponent)\", dependencies = [\"ratio_main\", \"ratio_exponent\"]]]",
       "answer": "244.73684210526315",
       "answer_type": "rational_number",
@@ -197,13 +199,12 @@
   ],
   [
     {
-      "statement": "The distance from the Earth to the Sun is approximately $9.3 \\times 10^7$ kilometers, and the diameter of the Earth is approximately $1.27 \\times 10^4$ kilometers. Estimate how many times larger the distance to the Sun is compared to the diameter of the Earth by dividing the two numbers.",
-      "new_symbolic_struct": "[[var sun_dist = 9.3]]\n[[var earth_diam = 1.27]]\n[[var ratio = sun_dist / earth_diam]]\n[[question ratio = ['sun_dist', 'earth_diam']]]",
-      "answer": "73.228346456689e0",
-      "answer_type": "number",
+      "statement": "The distance from the Earth to the Sun is approximately 9.3 × 10^7 kilometers, and the diameter of the Earth is approximately 1.27 × 10^4 kilometers. Estimate how many times larger the distance to the Sun is compared to the diameter of the Earth by dividing the two numbers. Round your answer to the nearest whole number.",
+      "new_symbolic_struct": "[[var v = floor(9.3*10**7/(1.27*10**4) + 1/2)]]\n[[question result = ['v']]]",
+      "answer": "7323",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number",
-        "float"
+        "integer"
       ],
       "grade": "8",
       "domain": "EE",
@@ -211,7 +212,8 @@
       "standard_num": "3",
       "standard": "8.EE.A.3",
       "tag": "socratic original problem",
-      "id": "8.EE.A.3-310-0"
+      "id": "8.EE.A.3-310-0",
+      "review_note": "wrong answer (about 7323)"
     }
   ]
 ]

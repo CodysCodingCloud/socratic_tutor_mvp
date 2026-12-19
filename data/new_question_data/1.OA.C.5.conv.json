@@ -57,7 +57,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Start with the number 10. Count forward by 3 to find a new number, then count back from that new number by 2 to find the final answer.",
@@ -125,7 +126,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = 10]][[var step_forward = 3]][[var current = start + step_forward]][[var step_back = 2]][[var result = current - step_back]][[question result]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Start with the number 8. First, count forward by 3 to find the next number in the sequence. Then, from that new number, count backward by 2 to find the final result. What is the final number?",
@@ -163,12 +165,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Start with the number 8. Count up by ones until you reach 15, then count back down by ones until you reach 7. How many numbers did you count in total? (Include both the starting number and the ending number in your count.)",
-    "new_symbolic_struct": "{\n    \"vars\": [\n      {\n        \"name\": \"start\",\n        \"expression\": \"8\"\n      },\n      {\n        \"name\": \"peak\",\n        \"expression\": \"15\"\n      },\n      {\n        \"name\": \"end\",\n        \"expression\": \"7\"\n      }\n    ],\n    \"question\": \"total_count = ['start', 'peak', 'end']\"\n  }",
-    "answer": "21",
+    "statement": "Start with the number 8. Count up by ones until you reach 15. How many numbers did you say? (Include both 8 and 15.)",
+    "new_symbolic_struct": "[[var start = 8]]\n[[var end = 15]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
+    "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -187,21 +190,44 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n    \"vars\": [\n      {\n        \"name\": \"start\",\n        \"expression\": \"8\"\n      },\n      {\n        \"name\": \"peak\",\n        \"expression\": \"15\"\n      },\n      {\n        \"name\": \"end\",\n        \"expression\": \"7\"\n      }\n    ],\n    \"question\": \"total_count = ['start', 'peak', 'end']\"\n  }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n    \"vars\": [\\n      {\\n        \"name\": \"start\",\\n        \"expression\": \"8\"\\n      },\\n      {\\n        \"name\": \"peak\",\\n        \"expression\": \"15\"\\n      },\\n      {\\n        \"name\": \"end\",\\n        \"expression\": \"7\"\\n      }\\n    ],\\n    \"question\": \"total_count = [\\'start\\', \\'peak\\', \\'end\\']\"\\n  }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var start = 8]]\n[[var end = 15]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "start",
+          "expression": "8"
+        },
+        {
+          "name": "end",
+          "expression": "15"
+        },
+        {
+          "name": "count",
+          "expression": "end - start + 1"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "count"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"8\"}, {\"name\": \"end\", \"expression\": \"15\"}, {\"name\": \"count\", \"expression\": \"end - start + 1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"count\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer (21)"
   },
   {
     "statement": "Start with the number 15. Count forward by 3 to find the next number, then count forward by 2 more to find the final number. What is the final number?",
@@ -269,7 +295,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = 15]]\n[[var step1 = 3]]\n[[var temp = start + step1]]\n[[var step2 = 2]]\n[[var final = temp + step2]]\n[[question final = ['start', 'step1', 'step2']]]",
-    "repair_note": "answer variable set to 'final' (source format: directive)"
+    "repair_note": "answer variable set to 'final' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "You have 3 blocks. You add 5 more blocks to your pile. Then you take away 2 blocks. How many blocks do you have now?",
@@ -333,7 +360,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = 3]]\n[[var add = 5]]\n[[var sub = 2]]\n[[var total = start + add - sub]]\n[[question total = ['start', 'add', 'sub']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)"
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Start with the number 8. Count forward by 1 four times to add. Then, from that result, count backward by 1 three times to subtract. What is the final number?",
@@ -401,7 +429,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = 8]]\n[[var added_count = 4]]\n[[var sub_count = 3]]\n[[var intermediate = start + added_count]]\n[[var result = intermediate - sub_count]]\n[[question result = ['start', 'added_count', 'sub_count']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Start with the number 14. Count forward 3 numbers to find a total, then count back 2 numbers from that total to find your final number. What is your final number?",
@@ -469,7 +498,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = 14]]\n[[var add_count = 3]]\n[[var intermediate = start + add_count]]\n[[var sub_count = 2]]\n[[var final = intermediate - sub_count]]\n[[question final = ['start', 'add_count', 'sub_count']]]",
-    "repair_note": "answer variable set to 'final' (source format: directive)"
+    "repair_note": "answer variable set to 'final' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Sarah has 8 red marbles and 5 blue marbles in a jar. She puts them all into one pile. How many marbles are there in the pile? Use addition to solve the problem.",
@@ -529,7 +559,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var red_marbles = 8]]\n[[var blue_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[question total_marbles = ['red_marbles', 'blue_marbles']]]",
-    "repair_note": "answer variable set to 'total_marbles' (source format: directive)"
+    "repair_note": "answer variable set to 'total_marbles' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A student counts forward by 3 starting from 2 to find the total number of items in a group. The sequence is 2, 5, 8, 11, 14, 17. How many numbers are in this sequence?",
@@ -593,7 +624,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "There are 8 red apples on the table. Then, 5 green apples are added to the pile. How many apples are there in total?",
@@ -653,6 +685,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "\n[[var a = 8]]\n[[var b = 5]]\n[[var c = a + b]]\n[[question c = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": null
   }
 ]

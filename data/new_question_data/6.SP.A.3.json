@@ -65,7 +65,7 @@
     {
       "statement": "A science teacher recorded the heights of five students in centimeters: 145, 150, 152, 148, and 153. Calculate the mean (average) height of these students. Then, calculate the range of their heights by subtracting the smallest value from the largest value.",
       "new_symbolic_struct": "[[var h1 = 145]]\n[[var h2 = 150]]\n[[var h3 = 152]]\n[[var h4 = 148]]\n[[var h5 = 153]]\n[[var sum_heights = h1 + h2 + h3 + h4 + h5]]\n[[var n_students = 5]]\n[[var mean_height = sum_heights / n_students]]\n[[var min_height = 145]]\n[[var max_height = 153]]\n[[var range_height = max_height - min_height]]",
-      "answer": "150",
+      "answer": "Mean 149.6 cm; range 8 cm",
       "answer_type": "number",
       "accepted_answer_types": [
         "150",
@@ -78,7 +78,8 @@
       "standard_num": "3",
       "standard": "6.SP.A.3",
       "tag": "socratic original problem",
-      "id": "6.SP.A.3-303-0"
+      "id": "6.SP.A.3-303-0",
+      "review_note": "wrong answer; range missing"
     }
   ],
   [
@@ -105,7 +106,7 @@
     {
       "statement": "The number of steps taken by five students to get to school is shown in the list: 450, 380, 420, 380, and 410.\nCalculate the mean (average) number of steps and the range (difference between the highest and lowest values) for this data set.",
       "new_symbolic_struct": "[[var data_set = [450, 380, 420, 380, 410]]]\n[[var sum_steps = 450 + 380 + 420 + 380 + 410]]\n[[var count = 5]]\n[[var mean = sum_steps / count]]\n[[var max_val = 450]]\n[[var min_val = 380]]\n[[var range_val = max_val - min_val]]\n[[question result = ['mean', 'range_val']]]",
-      "answer": "428, 70",
+      "answer": "Mean 408 steps; range 70 steps",
       "answer_type": "list",
       "accepted_answer_types": [
         "list"
@@ -116,14 +117,15 @@
       "standard_num": "3",
       "standard": "6.SP.A.3",
       "tag": "socratic original problem",
-      "id": "6.SP.A.3-305-0"
+      "id": "6.SP.A.3-305-0",
+      "review_note": "wrong mean"
     }
   ],
   [
     {
       "statement": "A class measured the number of red marbles in several bags of mixed-color marbles. The counts were: Bag A has 4, Bag B has 8, Bag C has 5, Bag D has 9, and Bag E has 3.\n\nCalculate the mean (average) number of red marbles for these five bags.\nThen, calculate the range (the difference between the highest and lowest counts).\n\nIf you were describing this data set to a new student, would you say it has 'high variability' or 'low variability'? Explain your choice based on your calculated range.",
       "new_symbolic_struct": "[[var bagA = 4]]\n[[var bagB = 8]]\n[[var bagC = 5]]\n[[var bagD = 9]]\n[[var bagE = 3]]\n[[var n = 5]]\n[[var sumValues = bagA + bagB + bagC + bagD + bagE]]\n[[var meanValue = sumValues / n]]\n[[var maxVal = 9]]\n[[var minVal = 3]]\n[[var rangeVal = maxVal - minVal]]",
-      "answer": "5.2",
+      "answer": "Mean 5.8; range 6. The variability is low, because the counts differ by at most 6 marbles.",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -135,7 +137,8 @@
       "standard_num": "3",
       "standard": "6.SP.A.3",
       "tag": "socratic original problem",
-      "id": "6.SP.A.3-306-0"
+      "id": "6.SP.A.3-306-0",
+      "review_note": "wrong mean; parts missing"
     }
   ],
   [
@@ -181,7 +184,7 @@
     {
       "statement": "The number of minutes five students spent reading this week are listed below: 20, 45, 30, 15, and 60.\nCalculate the mean (average) and the range of this data set. Then explain how these two numbers together describe the center and the spread of the data.",
       "new_symbolic_struct": "[[var values = [20, 45, 30, 15, 60]]]\n[[var sum_values = 20 + 45 + 30 + 15 + 60]]\n[[var count = 5]]\n[[var mean = sum_values / count]]\n[[var min_val = 15]]\n[[var max_val = 60]]\n[[var range = max_val - min_val]]\n[[question result = ['mean', 'range']]]",
-      "answer": "28, 45",
+      "answer": "Mean 34; range 45. The mean shows the center of the data and the range shows how spread out it is.",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -192,17 +195,18 @@
       "standard_num": "3",
       "standard": "6.SP.A.3",
       "tag": "socratic original problem",
-      "id": "6.SP.A.3-309-0"
+      "id": "6.SP.A.3-309-0",
+      "review_note": "wrong mean"
     }
   ],
   [
     {
       "statement": "A teacher recorded the number of pages read by 5 students in one week: 10, 20, 30, 40, and 50.\n\nCalculate the mean (average) number of pages read. Then, calculate the range (the difference between the highest and lowest values).\n\nExplain which measure summarizes the central location of the data and which measure describes how much the data varies.",
-      "new_symbolic_struct": "[[var mean = (10 + 20 + 30 + 40 + 50) / 5]]\n[[question result = ['mean']]]",
-      "answer": "30",
-      "answer_type": "number",
+      "new_symbolic_struct": "",
+      "answer": "Mean 30; range 40. The mean summarizes the center of the data and the range describes how much the data varies.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number"
+        "string"
       ],
       "grade": "6",
       "domain": "SP",
@@ -212,7 +216,8 @@
       "tag": "socratic original problem",
       "id": "6.SP.A.3-310-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"values\", \"value\": \"[10, 20, 30, 40, 50]\"},\n    {\"name\": \"count\", \"value\": \"5\"},\n    {\"name\": \"sum_val\", \"value\": \"10 + 20 + 30 + 40 + 50\"},\n    {\"name\": \"mean\", \"value\": \"(10 + 20 + 30 + 40 + 50) / 5\"},\n    {\"name\": \"max_val\", \"value\": \"50\"},\n    {\"name\": \"min_val\", \"value\": \"10\"},\n    {\"name\": \"range\", \"value\": \"50 - 10\"}\n  ],\n  \"question_target\": \"mean\"\n}",
-      "repair_note": "answer variable set to 'mean' (question target; source format: json)"
+      "repair_note": "answer variable set to 'mean' (question target; source format: json)",
+      "review_note": "answer did not give the range or explanation"
     }
   ]
 ]

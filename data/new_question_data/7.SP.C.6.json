@@ -129,9 +129,9 @@
   ],
   [
     {
-      "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 12 times. Based on this data, what is the approximate probability of landing on section B?",
-      "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
-      "answer": "0.24",
+      "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 14 times. Based on this data, what is the approximate probability of landing on section B?",
+      "new_symbolic_struct": "[[var p = 14/50]]\n[[question result = ['p']]]",
+      "answer": "0.28",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -145,7 +145,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.C.6-306-0",
       "original_new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question approx_prob = ['favorable_outcomes', 'total_spins']]]",
-      "repair_note": "answer variable set to 'approx_prob' (source format: directive)"
+      "repair_note": "answer variable set to 'approx_prob' (source format: directive)",
+      "review_note": "duplicate of 302"
     }
   ],
   [
@@ -191,9 +192,9 @@
   ],
   [
     {
-      "statement": "A bag contains 5 red marbles and 7 blue marbles. If you draw one marble at random, record its color, and return it to the bag, repeat this process 20 times. Based on the theoretical probability of drawing a blue marble, predict how many of those 20 trials should result in drawing a blue marble.",
-      "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[var prob_blue = blue / total]]\n[[var trials = 20]]\n[[var expected_blue = prob_blue * trials]]\n[[question expected_blue = ['red', 'blue', 'trials']]]",
-      "answer": "14",
+      "statement": "A bag contains 5 red marbles and 7 blue marbles. You draw one marble at random, record its color, and return it to the bag. You repeat this 20 times. Based on the theoretical probability of drawing a blue marble, predict how many of the 20 trials should result in a blue marble. Round your answer to the nearest whole number.",
+      "new_symbolic_struct": "[[var n = floor(7/12*20 + 1/2)]]\n[[question result = ['n']]]",
+      "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -205,7 +206,8 @@
       "standard_num": "6",
       "standard": "7.SP.C.6",
       "tag": "socratic original problem",
-      "id": "7.SP.C.6-309-0"
+      "id": "7.SP.C.6-309-0",
+      "review_note": "wrong answer (7/12 × 20 ≈ 11.67)"
     }
   ],
   [

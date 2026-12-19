@@ -23,7 +23,7 @@
     {
       "statement": "A student wants to buy a new pair of shoes for $45. She currently has $18 saved and plans to save an additional $5 each week. Write and solve an equation to find 'w', the number of weeks she needs to save until she can afford the shoes. What is the value of w?",
       "new_symbolic_struct": "[[var cost = 45]]\n[[var saved = 18]]\n[[var weekly_savings = 5]]\n[[var w = (cost - saved) / weekly_savings]]\n[[question w = ['cost', 'saved', 'weekly_savings']]]",
-      "answer": "6.6",
+      "answer": "18 + 5w = 45, so w = 5.4; she needs 6 weeks",
       "answer_type": "number",
       "accepted_answer_types": [
         "integer",
@@ -37,14 +37,15 @@
       "standard_num": "4",
       "standard": "7.EE.B.4",
       "tag": "socratic original problem",
-      "id": "7.EE.B.4-301-0"
+      "id": "7.EE.B.4-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A student wants to save money for a new bike that costs $85. She currently has saved $24 in her piggy bank. She plans to save an equal amount each week. Write and solve an equation to find the number of weeks, w, she needs to save if she adds $11 to her savings each week until she has enough money to buy the bike.",
       "new_symbolic_struct": "[[var cost = 85]]\n[[var current_savings = 24]]\n[[var weekly_savings = 11]]\n[[var needed_amount = cost - current_savings]]\n[[var weeks = needed_amount / weekly_savings]]\n[[question weeks = ['needed_amount', 'weekly_savings']]]",
-      "answer": "5",
+      "answer": "24 + 11w = 85, so w is about 5.5; she needs 6 weeks",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -56,7 +57,8 @@
       "standard_num": "4",
       "standard": "7.EE.B.4",
       "tag": "socratic original problem",
-      "id": "7.EE.B.4-302-0"
+      "id": "7.EE.B.4-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -121,9 +123,9 @@
   ],
   [
     {
-      "statement": "A school fundraiser raised a total of $150. The principal spent $45 on supplies. Let x represent the amount of money remaining in the fundraiser account. Write and solve an equation to find the value of x.",
-      "new_symbolic_struct": "{ \"vars\": [\"total\", \"spent\", \"x\"], \"equation\": \"total - spent = x\" }",
-      "answer": "105",
+      "statement": "A school fundraiser raised a total of $240. The principal spent $75 on supplies. Let x represent the amount of money remaining in the fundraiser account. Write and solve an equation to find the value of x.",
+      "new_symbolic_struct": "[[var v = 240 - 75]]\n[[question result = ['v']]]",
+      "answer": "165",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -135,7 +137,8 @@
       "standard_num": "4",
       "standard": "7.EE.B.4",
       "tag": "socratic original problem",
-      "id": "7.EE.B.4-306-0"
+      "id": "7.EE.B.4-306-0",
+      "review_note": "duplicate of 7.EE.B.4-300"
     }
   ],
   [
@@ -159,14 +162,12 @@
   ],
   [
     {
-      "statement": "A school club has a budget of $50 for buying notebooks. Each notebook costs $3.50. Let n represent the number of notebooks they can buy if they spend exactly their entire budget. Write and solve an equation to find n.",
-      "new_symbolic_struct": "[[var budget = 50]]\n[[var cost_per_notebook = 3.50]]\n[[var n = budget / cost_per_notebook]]\n[[question result = ['n']]]",
-      "answer": "14.28",
-      "answer_type": "decimal",
+      "statement": "A school club has a budget of $50 for buying notebooks. Each notebook costs $2.50. Let n represent the number of notebooks they can buy if they spend exactly their entire budget. Write and solve an equation to find n.",
+      "new_symbolic_struct": "[[var v = 50 / 2.5]]\n[[question result = ['v']]]",
+      "answer": "20",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "fraction",
-        "mixed_number",
-        "decimal"
+        "integer"
       ],
       "grade": "7",
       "domain": "EE",
@@ -176,14 +177,15 @@
       "tag": "socratic original problem",
       "id": "7.EE.B.4-308-0",
       "original_new_symbolic_struct": "[[var budget = 50]]\n[[var cost_per_notebook = 3.50]]\n[[var n = budget / cost_per_notebook]]\n[[question n = ['budget', 'cost_per_notebook']]]",
-      "repair_note": "answer variable set to 'n' (source format: directive)"
+      "repair_note": "answer variable set to 'n' (source format: directive)",
+      "review_note": "$50 / $3.50 is not a whole number of notebooks"
     }
   ],
   [
     {
       "statement": "A school club has a budget of $150 for buying notebooks. Each notebook costs $4. The club decides to save $18 for a future field trip. Let n represent the number of notebooks they can buy. Write and solve an inequality to find the maximum number of notebooks, n, the club can purchase. Then determine if they can afford 35 notebooks.",
       "new_symbolic_struct": "[[var budget = 150]]\n[[var cost_per_notebook = 4]]\n[[var savings = 18]]\n[[var available_funds = budget - savings]]\n[[question n_max = available_funds / cost_per_notebook]]",
-      "answer": "33",
+      "answer": "4n ≤ 132, so n ≤ 33. No, they cannot afford 35 notebooks.",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -195,7 +197,8 @@
       "standard_num": "4",
       "standard": "7.EE.B.4",
       "tag": "socratic original problem",
-      "id": "7.EE.B.4-309-0"
+      "id": "7.EE.B.4-309-0",
+      "review_note": "answer did not answer the second question"
     }
   ],
   [

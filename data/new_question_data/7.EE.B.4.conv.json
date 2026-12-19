@@ -57,13 +57,14 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A student wants to buy a new pair of shoes for $45. She currently has $18 saved and plans to save an additional $5 each week. Write and solve an equation to find 'w', the number of weeks she needs to save until she can afford the shoes. What is the value of w?",
     "new_symbolic_struct": "[[var cost = 45]]\n[[var saved = 18]]\n[[var weekly_savings = 5]]\n[[var w = (cost - saved) / weekly_savings]]\n[[question w = ['cost', 'saved', 'weekly_savings']]]",
-    "answer": "6.6",
-    "answer_type": "decimal",
+    "answer": "18 + 5w = 45, so w = 5.4; she needs 6 weeks",
+    "answer_type": "string",
     "accepted_answer_types": [
       "integer",
       "decimal",
@@ -124,14 +125,15 @@
     "answer_verification_detail": "Source answer is not a readable variable-value mapping",
     "answer_verification_method": "unparsed_mapping",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "A student wants to save money for a new bike that costs $85. She currently has saved $24 in her piggy bank. She plans to save an equal amount each week. Write and solve an equation to find the number of weeks, w, she needs to save if she adds $11 to her savings each week until she has enough money to buy the bike.",
     "new_symbolic_struct": "[[var cost = 85]]\n[[var current_savings = 24]]\n[[var weekly_savings = 11]]\n[[var needed_amount = cost - current_savings]]\n[[var weeks = needed_amount / weekly_savings]]\n[[question weeks = ['needed_amount', 'weekly_savings']]]",
-    "answer": "5",
+    "answer": "24 + 11w = 85, so w is about 5.5; she needs 6 weeks",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -196,7 +198,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "A local bakery sells muffins for $4 each. On Monday, the total revenue from selling muffins was $28. Let x represent the number of muffins sold on Monday. Write and solve an equation to find x. How many muffins were sold?",
@@ -262,7 +265,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school club sells T-shirts to raise money for a field trip. The cost to make each T-shirt is $8.50. If the club spends a total of $127.50 making T-shirts, use the equation c = 8.50t to find t, the number of T-shirts made. What is the value of t?",
@@ -323,7 +327,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The temperature at the start of a hike was -5 degrees Fahrenheit. As the hikers climbed, the temperature dropped by 3 degrees. Then, they descended and the temperature rose by 12 degrees. Let t represent the final temperature in degrees Fahrenheit. Write an equation to find the value of t, then solve it.",
@@ -387,12 +392,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A school fundraiser raised a total of $150. The principal spent $45 on supplies. Let x represent the amount of money remaining in the fundraiser account. Write and solve an equation to find the value of x.",
-    "new_symbolic_struct": "{ \"vars\": [\"total\", \"spent\", \"x\"], \"equation\": \"total - spent = x\" }",
-    "answer": "105",
+    "statement": "A school fundraiser raised a total of $240. The principal spent $75 on supplies. Let x represent the amount of money remaining in the fundraiser account. Write and solve an equation to find the value of x.",
+    "new_symbolic_struct": "[[var v = 240 - 75]]\n[[question result = ['v']]]",
+    "answer": "165",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -414,19 +420,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"total\", \"spent\", \"x\"], \"equation\": \"total - spent = x\" }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"total\", \"spent\", \"x\"], \"equation\": \"total - spent = x\" }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 240 - 75]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "240 - 75"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"240 - 75\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "165",
+    "computed_answer": "165",
+    "computed_answer_fraction": "165",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.EE.B.4-300"
   },
   {
     "statement": "A school bake sale sold cookies for $0.75 each. The seller collected a total of $12.00 from selling cookies. Let c represent the number of cookies sold. Write and solve an equation to find the value of c.",
@@ -465,17 +486,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A school club has a budget of $50 for buying notebooks. Each notebook costs $3.50. Let n represent the number of notebooks they can buy if they spend exactly their entire budget. Write and solve an equation to find n.",
-    "new_symbolic_struct": "[[var budget = 50]]\n[[var cost_per_notebook = 3.50]]\n[[var n = budget / cost_per_notebook]]\n[[question result = ['n']]]",
-    "answer": "14.28",
-    "answer_type": "decimal",
+    "statement": "A school club has a budget of $50 for buying notebooks. Each notebook costs $2.50. Let n represent the number of notebooks they can buy if they spend exactly their entire budget. Write and solve an equation to find n.",
+    "new_symbolic_struct": "[[var v = 50 / 2.5]]\n[[question result = ['v']]]",
+    "answer": "20",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "fraction",
-      "mixed_number",
-      "decimal"
+      "integer"
     ],
     "grade": "7",
     "domain": "EE",
@@ -493,46 +513,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var budget = 50]]\n[[var cost_per_notebook = 3.50]]\n[[var n = budget / cost_per_notebook]]\n[[question result = ['n']]]",
+    "symbolic_struct_source": "[[var v = 50 / 2.5]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "budget",
-          "expression": "50"
-        },
-        {
-          "name": "cost_per_notebook",
-          "expression": "3.50"
-        },
-        {
-          "name": "n",
-          "expression": "budget / cost_per_notebook"
+          "name": "v",
+          "expression": "50 / 2.5"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "n"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"budget\", \"expression\": \"50\"}, {\"name\": \"cost_per_notebook\", \"expression\": \"3.50\"}, {\"name\": \"n\", \"expression\": \"budget / cost_per_notebook\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
-    "computed_answer_sympy": "100/7",
-    "computed_answer": "14.2857",
-    "computed_answer_fraction": "100/7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"50 / 2.5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
     "answer_verification_status": "pass",
-    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/175",
-    "answer_verification_method": "decimal_precision",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "$50 / $3.50 is not a whole number of notebooks"
   },
   {
     "statement": "A school club has a budget of $150 for buying notebooks. Each notebook costs $4. The club decides to save $18 for a future field trip. Let n represent the number of notebooks they can buy. Write and solve an inequality to find the maximum number of notebooks, n, the club can purchase. Then determine if they can afford 35 notebooks.",
     "new_symbolic_struct": "[[var budget = 150]]\n[[var cost_per_notebook = 4]]\n[[var savings = 18]]\n[[var available_funds = budget - savings]]\n[[question n_max = available_funds / cost_per_notebook]]",
-    "answer": "33",
+    "answer": "4n ≤ 132, so n ≤ 33. No, they cannot afford 35 notebooks.",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -566,7 +579,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "answer did not answer the second question"
   },
   {
     "statement": "A school fundraiser raised $120 in total. The money was spent on two items: a projector costing $45 and a sound system with an unknown cost represented by s. Write and solve an equation to find the value of s.",
@@ -629,6 +643,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

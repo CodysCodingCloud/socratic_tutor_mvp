@@ -58,7 +58,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe requires 4 kilograms of flour. You want to convert this amount into grams. Since there are 1,000 grams in 1 kilogram, how many grams of flour are needed?",
@@ -119,7 +120,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A runner completed a race that was 1 kilometer long. Since there are 1,000 meters in 1 kilometer, how many times further than the distance of 1 meter did the runner run?",
@@ -179,7 +181,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe calls for 3 kilograms of flour, but you only have a bag that holds 1000 grams. How many more grams of flour do you need to buy? (Note: 1 kilogram equals 1000 grams.)",
@@ -248,7 +251,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A riverboat captain measures the length of two sections of a river. The first section is 3 kilometers long, and the second section is 400 meters long. How many meters longer is the first section than the second section? (Remember that 1 kilometer equals 1,000 meters.)",
@@ -317,12 +321,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner runs a distance of 2 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
-    "new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question result = ['meters']]]",
-    "answer": "2000",
+    "statement": "A runner runs a distance of 7 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
+    "new_symbolic_struct": "[[var km = 7]]\n[[var m = km * 1000]]\n[[question result = ['m']]]",
+    "answer": "7000",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -343,41 +348,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question result = ['meters']]]",
+    "symbolic_struct_source": "[[var km = 7]]\n[[var m = km * 1000]]\n[[question result = ['m']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "km",
-          "expression": "2"
+          "expression": "7"
         },
         {
-          "name": "conversion_factor",
-          "expression": "1000"
-        },
-        {
-          "name": "meters",
-          "expression": "km * conversion_factor"
+          "name": "m",
+          "expression": "km * 1000"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "meters"
+          "m"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"km\", \"expression\": \"2\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"meters\", \"expression\": \"km * conversion_factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"meters\"]}}",
-    "computed_answer_sympy": "2000",
-    "computed_answer": "2000",
-    "computed_answer_fraction": "2000",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"km\", \"expression\": \"7\"}, {\"name\": \"m\", \"expression\": \"km * 1000\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "7000",
+    "computed_answer": "7000",
+    "computed_answer_fraction": "7000",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 4.MD.A.1-300"
   },
   {
     "statement": "A runner travels a distance of 5 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
@@ -438,7 +440,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A runner has completed a distance of 3 kilometers. Knowing that there are 1,000 meters in 1 kilometer, how many total meters has the runner run?",
@@ -499,12 +502,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A runner completed a race that was exactly 5 kilometers long. Knowing that 1 kilometer is equal to 1,000 meters, how many total meters did the runner run?",
-    "new_symbolic_struct": "[[var kilometers = 5]]\n[[var conversion_factor = 1000]]\n[[var total_meters = kilometers * conversion_factor]]\n[[var question_target = total_meters]]\n[[question result = ['question_target']]]",
-    "answer": "5000",
+    "statement": "A movie is 2 hours long. Knowing that 1 hour is equal to 60 minutes, how many minutes long is the movie?",
+    "new_symbolic_struct": "[[var hours = 2]]\n[[var minutes = hours * 60]]\n[[question result = ['minutes']]]",
+    "answer": "120",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -525,50 +529,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var kilometers = 5]]\n[[var conversion_factor = 1000]]\n[[var total_meters = kilometers * conversion_factor]]\n[[var question_target = total_meters]]\n[[question result = ['question_target']]]",
+    "symbolic_struct_source": "[[var hours = 2]]\n[[var minutes = hours * 60]]\n[[question result = ['minutes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "kilometers",
-          "expression": "5"
+          "name": "hours",
+          "expression": "2"
         },
         {
-          "name": "conversion_factor",
-          "expression": "1000"
-        },
-        {
-          "name": "total_meters",
-          "expression": "kilometers * conversion_factor"
-        },
-        {
-          "name": "question_target",
-          "expression": "total_meters"
+          "name": "minutes",
+          "expression": "hours * 60"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "question_target"
+          "minutes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"kilometers\", \"expression\": \"5\"}, {\"name\": \"conversion_factor\", \"expression\": \"1000\"}, {\"name\": \"total_meters\", \"expression\": \"kilometers * conversion_factor\"}, {\"name\": \"question_target\", \"expression\": \"total_meters\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
-    "computed_answer_sympy": "5000",
-    "computed_answer": "5000",
-    "computed_answer_fraction": "5000",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"hours\", \"expression\": \"2\"}, {\"name\": \"minutes\", \"expression\": \"hours * 60\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"minutes\"]}}",
+    "computed_answer_sympy": "120",
+    "computed_answer": "120",
+    "computed_answer_fraction": "120",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 4.MD.A.1-306"
   },
   {
-    "statement": "A runner has completed a distance of 3 kilometers (km). She knows that 1 kilometer is equal to 1,000 meters (m). How many meters did she run?",
-    "new_symbolic_struct": "[[var km = 3]]\n[[var conversion = 1000]]\n[[var meters = km * conversion]]\n[[question result = ['meters']]]",
-    "answer": "3000",
+    "statement": "A bucket holds 6 liters (L) of water. She knows that 1 liter is equal to 1,000 milliliters (mL). How many milliliters of water does the bucket hold?",
+    "new_symbolic_struct": "[[var liters = 6]]\n[[var ml = liters * 1000]]\n[[question result = ['ml']]]",
+    "answer": "6000",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -587,44 +584,41 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var km = 3]]\n[[var conversion = 1000]]\n[[var meters = km * conversion]]\n[[question result = ['meters']]]",
+    "symbolic_struct_source": "[[var liters = 6]]\n[[var ml = liters * 1000]]\n[[question result = ['ml']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "km",
-          "expression": "3"
+          "name": "liters",
+          "expression": "6"
         },
         {
-          "name": "conversion",
-          "expression": "1000"
-        },
-        {
-          "name": "meters",
-          "expression": "km * conversion"
+          "name": "ml",
+          "expression": "liters * 1000"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "meters"
+          "ml"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"km\", \"expression\": \"3\"}, {\"name\": \"conversion\", \"expression\": \"1000\"}, {\"name\": \"meters\", \"expression\": \"km * conversion\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"meters\"]}}",
-    "computed_answer_sympy": "3000",
-    "computed_answer": "3000",
-    "computed_answer_fraction": "3000",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"liters\", \"expression\": \"6\"}, {\"name\": \"ml\", \"expression\": \"liters * 1000\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"ml\"]}}",
+    "computed_answer_sympy": "6000",
+    "computed_answer": "6000",
+    "computed_answer_fraction": "6000",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 4.MD.A.1-307"
   },
   {
     "statement": "A marathon runner has a distance of 10 kilometers. She wants to know how many meters this distance is, knowing that there are 1,000 meters in 1 kilometer. How many meters are in 10 kilometers?",
@@ -684,6 +678,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

@@ -43,8 +43,8 @@
   [
     {
       "statement": "A square has a side length of 5 units. A rectangle has a length of 6 units and a width of 4 units. Find the difference in area between the rectangle and the square.",
-      "new_symbolic_struct": "[[var s_side = 5]]\n[[var r_length = 6]]\n[[var r_width = 4]]\n[[var s_area = s_side * s_side]]\n[[var r_area = r_length * r_width]]\n[[var diff = r_area - s_area]]\n[[question diff = ['s_area', 'r_area']]]",
-      "answer": "10",
+      "new_symbolic_struct": "[[var square = 5 * 5]]\n[[var rect = 6 * 4]]\n[[var diff = square - rect]]\n[[question result = ['diff']]]",
+      "answer": "1",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -55,14 +55,15 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-302-0"
+      "id": "3.MD.C.5-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Rectangle A has a length of 5 units and a width of 4 units. Rectangle B has a length of 3 units and a width of 6 units. Calculate the area of each rectangle by multiplying its length by its width. Which rectangle has the greater area?",
       "new_symbolic_struct": "[[var rectA_len = 5]]\n[[var rectA_width = 4]]\n[[var rectB_len = 3]]\n[[var rectB_width = 6]]\n[[var area_A = rectA_len * rectA_width]]\n[[var area_B = rectB_len * rectB_width]]\n[[question max_area = ['area_A', 'area_B']]]",
-      "answer": "area_A",
+      "answer": "Rectangle A",
       "answer_type": "variable_reference",
       "accepted_answer_types": [
         "area_A",
@@ -75,7 +76,8 @@
       "standard_num": "5",
       "standard": "3.MD.C.5",
       "tag": "socratic original problem",
-      "id": "3.MD.C.5-303-0"
+      "id": "3.MD.C.5-303-0",
+      "review_note": "answer was a code"
     }
   ],
   [

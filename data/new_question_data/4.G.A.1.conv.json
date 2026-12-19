@@ -52,10 +52,9 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
     "statement": "Look at the diagram of the clock face. Ray OA points to the number 12, and Ray OB points to the number 4. The angle formed by these two rays is labeled with an arc and a question mark. Based on the positions of the rays, classify this angle as acute, right, or obtuse.",
@@ -94,13 +93,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
-    "statement": "Draw a line segment that starts at point A and ends at point B. Then, draw another line segment starting at point C and ending at point D such that it never intersects the first line segment, no matter how far you extend them. Label the second line as 'parallel'. What is the relationship between the two drawn line segments?",
+    "statement": "Two line segments, AB and CD, never meet, no matter how far you extend them. What is the relationship between the two line segments?",
     "new_symbolic_struct": "[[var shape1 = \"line_segment_AB\"]]",
     "answer": "parallel",
     "answer_type": "string",
@@ -135,10 +133,9 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked for a drawing",
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
     "statement": "Look at the set of lines shown below. Line p is horizontal, and line q is vertical. They intersect to form four angles. If you place a protractor on the angle formed where they cross, you will find it measures exactly 90 degrees. Based on the definition of perpendicular lines (lines that meet to form right angles), which statement correctly describes the relationship between line p and line q?\n\nA) Line p and line q are parallel because they never meet.\nB) Line p and line q are intersecting but not perpendicular.\nC) Line p and line q are perpendicular because they meet at a 90-degree angle.",
@@ -193,15 +190,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
-    "statement": "Look at the figure below. Point A is connected to point B, and point B is connected to point C. There is a third line passing through points X and Y that intersects the segment AB extended. Based on standard geometric definitions, count how many distinct rays are formed by the three collinear points X, Y, and Z (where Z is another point on the line), assuming no other points lie on this specific infinite line.",
-    "new_symbolic_struct": "[[var num_points = 3]]\n[[var num_rays = 2 * num_points]]\n[[question result = ['num_rays']]]",
-    "answer": "6",
+    "statement": "Three points X, Y, and Z lie on one straight line, in that order. A ray starts at one of these points and passes through another of them. How many different rays are there? (Hint: ray XY and ray XZ are the same ray.)",
+    "new_symbolic_struct": "",
+    "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -220,41 +216,22 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var num_points = 3]]\n[[var num_rays = 2 * num_points]]\n[[question result = ['num_rays']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "num_points",
-          "expression": "3"
-        },
-        {
-          "name": "num_rays",
-          "expression": "2 * num_points"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "num_rays"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"num_points\", \"expression\": \"3\"}, {\"name\": \"num_rays\", \"expression\": \"2 * num_points\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"num_rays\"]}}",
-    "computed_answer_sympy": "6",
-    "computed_answer": "6",
-    "computed_answer_fraction": "6",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "point Z was never defined and a figure was needed",
     "original_new_symbolic_struct": "[[var num_points = 3]][[var num_rays = 2 * num_points]][[question answer = ['num_points']]]",
-    "repair_note": "answer variable set to 'num_rays' (source format: directive)",
-    "excluded": true,
-    "excluded_reason": "refers to a point that is not defined"
+    "repair_note": "answer variable set to 'num_rays' (source format: directive)"
   },
   {
     "statement": "In the diagram below, two lines intersect at a point to form four angles labeled A, B, C, and D. If angle A measures 65 degrees and angle B is adjacent to angle A on a straight line, what type of angle is angle B? Is it acute, right, obtuse, or straight?",
@@ -310,13 +287,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
-    "statement": "Draw a point on paper. From that point, draw two rays that form an angle where one side goes straight up and the other side goes slightly to the right and down. Based on the shape of this angle (which is less than a right angle), identify it as either acute, right, or obtuse.",
+    "statement": "Draw a point on paper. From that point, draw two rays: one goes straight up, and the other goes up and slightly to the right. Based on the shape of this angle (which is less than a right angle), identify it as acute, right, or obtuse.",
     "new_symbolic_struct": "",
     "answer": "acute",
     "answer_type": "string",
@@ -351,10 +327,9 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "the described rays made an obtuse angle",
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
     "statement": "Look at the diagram below. There are two lines drawn on a grid. Line A connects the points (0, 2) and (4, 6). Line B connects the points (1, 1) and (5, 5). Are Line A and Line B parallel? Explain your reasoning based on their slopes or visual appearance.",
@@ -393,15 +368,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
-    "statement": "Look at the figure below. Which pair of lines in the figure are parallel? (A) Line segment AB and Line segment CD (B) Line segment EF and Line segment GH (C) Line segment IJ and Line segment KL",
+    "statement": "Rectangle ABCD has the vertices A, B, C, and D in order. Which side is parallel to side AB? (A) Side BC (B) Side CD (C) Side DA",
     "new_symbolic_struct": "",
-    "answer": "A",
+    "answer": "B",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -433,13 +407,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "needed a figure; now described in words",
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": true,
-    "excluded_reason": "needs a figure that does not exist"
+    "repair_note": null
   },
   {
-    "statement": "Look at the figure below. Which of the following pairs of lines are parallel? (A) Line segment AB and Line segment CD, (B) Line segment EF and Line segment GH, or (C) Line segment IJ and Line segment KL.",
+    "statement": "Line AB is horizontal. Line CD is vertical. Line EF is horizontal and does not touch line AB. Which pair of lines is parallel? (A) AB and CD (B) AB and EF (C) CD and EF",
     "new_symbolic_struct": "{\n    \"vars\": [],\n    \"question\": {\n        \"target\": [\"parallel_lines\"]\n    }\n}\n",
     "answer": "B",
     "answer_type": "string",
@@ -473,15 +446,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "needed a figure; now described in words",
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": true,
-    "excluded_reason": "needs a figure that does not exist"
+    "repair_note": null
   },
   {
-    "statement": "Look at the diagram below showing two lines intersecting at point P. Line AB is vertical, and Line CD is horizontal. Another line, Line EF, passes through point P but is not vertical or horizontal.\n1. Identify which pair of lines in the figure are perpendicular to each other.\n2. Identify which angle formed by the intersection of Line AB and Line CD is a right angle.",
+    "statement": "Two lines intersect at point P. Line AB is vertical, and Line CD is horizontal. Another line, Line EF, passes through point P but is not vertical or horizontal. 1. Identify which pair of lines are perpendicular to each other. 2. How many right angles do Line AB and Line CD form?",
     "new_symbolic_struct": "[[var line_AB = \"vertical\"]]",
-    "answer": "Line AB and Line CD",
+    "answer": "1. Line AB and Line CD. 2. Four right angles.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -513,9 +485,8 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "answer did not answer part 2",
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   }
 ]

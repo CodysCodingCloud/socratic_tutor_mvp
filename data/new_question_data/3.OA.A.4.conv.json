@@ -61,13 +61,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "Find the missing number in the multiplication equation: ? × 6 = 42.",
-    "new_symbolic_struct": "[[var x = 7]]\n[[var target_eq = x * 6]]\n[[question target_eq = ['x']]]",
-    "answer": "7",
+    "statement": "Find the missing number in the multiplication equation: ? × 7 = 56.",
+    "new_symbolic_struct": "[[var product = 56]]\n[[var factor = 7]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
+    "answer": "8",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -84,33 +85,37 @@
     "question_sub_num_id": 301,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 7]]\n[[var target_eq = x * 6]]\n[[question target_eq = ['x']]]",
+    "symbolic_struct_source": "[[var product = 56]]\n[[var factor = 7]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x",
+          "name": "product",
+          "expression": "56"
+        },
+        {
+          "name": "factor",
           "expression": "7"
         },
         {
-          "name": "target_eq",
-          "expression": "x * 6"
+          "name": "missing",
+          "expression": "product / factor"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target_eq",
+        "target": "result",
         "depends_on": [
-          "x"
+          "missing"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"7\"}, {\"name\": \"target_eq\", \"expression\": \"x * 6\"}], \"equations\": [], \"question\": {\"target\": \"target_eq\", \"depends_on\": [\"x\"]}}",
-    "computed_answer_sympy": "7",
-    "computed_answer": "7",
-    "computed_answer_fraction": "7",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"product\", \"expression\": \"56\"}, {\"name\": \"factor\", \"expression\": \"7\"}, {\"name\": \"missing\", \"expression\": \"product / factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing\"]}}",
+    "computed_answer_sympy": "8",
+    "computed_answer": "8",
+    "computed_answer_fraction": "8",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -118,6 +123,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "duplicate of 3.OA.A.4-300",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -178,13 +184,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var a = 6]]\n[[var b = 48]]\n[[var c = b / a]]\n[[question c = ['a', 'b']]]",
     "repair_note": "answer variable set to 'c' (source format: directive)"
   },
   {
-    "statement": "Find the missing number in the equation: [?] × 6 = 42.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"target\",\n      \"expr\": \"42 / 6\"\n    },\n    {\n      \"name\": \"mult_factor\",\n      \"expr\": \"6\"\n    },\n    {\n      \"name\": \"product\",\n      \"expr\": \"42\"\n    }\n  ],\n  \"question\": \"target = ['mult_factor', 'product']\"\n}",
-    "answer": "7",
+    "statement": "Find the missing number in the equation: [?] × 9 = 54.",
+    "new_symbolic_struct": "[[var product = 54]]\n[[var factor = 9]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -204,19 +211,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"target\",\n      \"expr\": \"42 / 6\"\n    },\n    {\n      \"name\": \"mult_factor\",\n      \"expr\": \"6\"\n    },\n    {\n      \"name\": \"product\",\n      \"expr\": \"42\"\n    }\n  ],\n  \"question\": \"target = ['mult_factor', 'product']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"target\",\\n      \"expr\": \"42 / 6\"\\n    },\\n    {\\n      \"name\": \"mult_factor\",\\n      \"expr\": \"6\"\\n    },\\n    {\\n      \"name\": \"product\",\\n      \"expr\": \"42\"\\n    }\\n  ],\\n  \"question\": \"target = [\\'mult_factor\\', \\'product\\']\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var product = 54]]\n[[var factor = 9]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "product",
+          "expression": "54"
+        },
+        {
+          "name": "factor",
+          "expression": "9"
+        },
+        {
+          "name": "missing",
+          "expression": "product / factor"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "missing"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"product\", \"expression\": \"54\"}, {\"name\": \"factor\", \"expression\": \"9\"}, {\"name\": \"missing\", \"expression\": \"product / factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "duplicate of 3.OA.A.4-300",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -282,6 +312,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var unknown = 7]]\n[[var factor1 = unknown]]\n[[var factor2 = 4]]\n[[var product = 28]]\n[[question target = 'factor1', deps = ['factor2', 'product']]]",
     "repair_note": "answer variable set to 'factor1' (source format: directive)"
   },
@@ -343,6 +374,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var known_factor = 5]]\n[[var product = 40]]\n[[var unknown = product / known_factor]]\n[[question unknown = ['known_factor', 'product']]]",
     "repair_note": "answer variable set to 'unknown' (source format: directive)"
   },
@@ -403,6 +435,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var total_stickers = 48]]\n[[var stickers_per_friend = 6]]\n[[var num_friends = total_stickers / stickers_per_friend]]\n[[question num_friends = ['total_stickers', 'stickers_per_friend']]]",
     "repair_note": "answer variable set to 'num_friends' (source format: directive)"
   },
@@ -465,6 +498,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -525,6 +559,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var known_factor = 8]]\n[[var product = 72]]\n[[var unknown_factor = product / known_factor]]\n[[question unknown_factor = ['known_factor', 'product']]]",
     "repair_note": "answer variable set to 'unknown_factor' (source format: directive)"
   },
@@ -578,13 +613,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "Solve for the missing number in the equation: ? × 5 = 40",
-    "new_symbolic_struct": "[[var x = 8]]\n[[var result = x * 5]]\n[[question result = ['x']]]",
-    "answer": "8",
+    "statement": "Solve for the missing number in the equation: ? × 5 = 35",
+    "new_symbolic_struct": "[[var product = 35]]\n[[var factor = 5]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
+    "answer": "7",
     "answer_type": "integer",
     "accepted_answer_types": [
       "8",
@@ -604,30 +640,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 8]]\n[[var result = x * 5]]\n[[question result = ['x']]]",
+    "symbolic_struct_source": "[[var product = 35]]\n[[var factor = 5]]\n[[var missing = product / factor]]\n[[question result = ['missing']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x",
-          "expression": "8"
+          "name": "product",
+          "expression": "35"
         },
         {
-          "name": "result",
-          "expression": "x * 5"
+          "name": "factor",
+          "expression": "5"
+        },
+        {
+          "name": "missing",
+          "expression": "product / factor"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "x"
+          "missing"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"8\"}, {\"name\": \"result\", \"expression\": \"x * 5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
-    "computed_answer_sympy": "8",
-    "computed_answer": "8",
-    "computed_answer_fraction": "8",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"product\", \"expression\": \"35\"}, {\"name\": \"factor\", \"expression\": \"5\"}, {\"name\": \"missing\", \"expression\": \"product / factor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"missing\"]}}",
+    "computed_answer_sympy": "7",
+    "computed_answer": "7",
+    "computed_answer_fraction": "7",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -635,6 +675,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "duplicate of 3.OA.A.4-305",
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

@@ -81,7 +81,7 @@
   ],
   [
     {
-      "statement": "A circular garden has a radius of 10 meters. Calculate the area of the garden in square meters.",
+      "statement": "A circular garden has a radius of 10 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
       "new_symbolic_struct": "[[var r = 10]]\n[[var pi_val = 3.14]]\n[[var A = pi_val * r * r]]\n[[question result = ['A']]]",
       "answer": "314",
       "answer_type": "number",
@@ -97,18 +97,18 @@
       "tag": "socratic original problem",
       "id": "7.G.B.4-304-0",
       "original_new_symbolic_struct": "[[var r = 10]]\n[[var pi_val = 3.14]]\n[[var A = pi_val * r * r]]\n[[question A = ['r', 'pi_val']]]",
-      "repair_note": "answer variable set to 'A' (source format: directive)"
+      "repair_note": "answer variable set to 'A' (source format: directive)",
+      "review_note": "did not say which value of pi to use"
     }
   ],
   [
     {
-      "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters, rounded to two decimal places.",
-      "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"r\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"A\",\n      \"value\": \"3.14 * r^2\"\n    }\n  ],\n  \"question\": [\n    \"A\"\n  ]\n}",
-      "answer": "78.50",
-      "answer_type": "string",
+      "statement": "A circular garden has a radius of 3 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+      "new_symbolic_struct": "[[var v = 3.14 * 3**2]]\n[[question result = ['v']]]",
+      "answer": "28.26",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "string"
+        "decimal"
       ],
       "grade": "7",
       "domain": "G",
@@ -116,17 +116,18 @@
       "standard_num": "4",
       "standard": "7.G.B.4",
       "tag": "socratic original problem",
-      "id": "7.G.B.4-305-0"
+      "id": "7.G.B.4-305-0",
+      "review_note": "5 problems used a radius of 5"
     }
   ],
   [
     {
-      "statement": "A circular garden has a diameter of 14 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"d\",\n      \"value\": \"14\"\n    },\n    {\n      \"name\": \"r\",\n      \"expression\": \"var d = 14; var r = d / 2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"var pi_val = 3.14; var r = d / 2; var area = pi_val * r * r\"\n    }\n  ],\n  \"question\": \"area\"\n}",
-      "answer": "153.86",
-      "answer_type": "number",
+      "statement": "A circular garden has a diameter of 12 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+      "new_symbolic_struct": "[[var v = 3.14 * 6**2]]\n[[question result = ['v']]]",
+      "answer": "113.04",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "7",
       "domain": "G",
@@ -134,14 +135,15 @@
       "standard_num": "4",
       "standard": "7.G.B.4",
       "tag": "socratic original problem",
-      "id": "7.G.B.4-306-0"
+      "id": "7.G.B.4-306-0",
+      "review_note": "duplicate of 7.G.B.4-300"
     }
   ],
   [
     {
-      "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
-      "new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
-      "answer": "78.50",
+      "statement": "A circular garden has a radius of 4 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+      "new_symbolic_struct": "[[var v = 3.14 * 4**2]]\n[[question result = ['v']]]",
+      "answer": "50.24",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -155,12 +157,13 @@
       "tag": "socratic original problem",
       "id": "7.G.B.4-307-0",
       "original_new_symbolic_struct": "[[var r = 5]][[var pi = 3.14]][[var A = pi * (r ** 2)]]",
-      "repair_note": "answer variable set to 'A' (source format: directive)"
+      "repair_note": "answer variable set to 'A' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "A circular garden has a radius of 6 meters. Calculate the circumference of the garden.",
+      "statement": "A circular garden has a radius of 6 meters. Calculate the circumference of the garden. Use 3.14 for pi.",
       "new_symbolic_struct": "[[var r = 6]]\n[[var pi_val = 3.14]]\n[[var c = 2 * pi_val * r]]\n[[question result = ['c']]]",
       "answer": "37.68",
       "answer_type": "number",
@@ -175,18 +178,18 @@
       "tag": "socratic original problem",
       "id": "7.G.B.4-308-0",
       "original_new_symbolic_struct": "[[var r = 6]]\n[[var pi_val = 3.14]]\n[[var c = 2 * pi_val * r]]\n[[question c = ['r', 'pi_val']]]",
-      "repair_note": "answer variable set to 'c' (source format: directive)"
+      "repair_note": "answer variable set to 'c' (source format: directive)",
+      "review_note": "did not say which value of pi to use"
     }
   ],
   [
     {
-      "statement": "A circular garden has a radius of 5 meters. Calculate the area of this garden in square meters. Round your answer to two decimal places if necessary.",
-      "new_symbolic_struct": "[[var r = 5]]\n[[var pi_val = 3.1415926535]]\n[[var A = pi_val * (r ** 2)]]\n[[question result = ['A']]]",
-      "answer": "78.54",
-      "answer_type": "number",
+      "statement": "A circular garden has a radius of 8 meters. Calculate the area of this garden in square meters. Round your answer to two decimal places.",
+      "new_symbolic_struct": "[[var v = pi * 8**2]]\n[[question result = ['v']]]",
+      "answer": "201.06",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "integer"
+        "decimal"
       ],
       "grade": "7",
       "domain": "G",
@@ -196,18 +199,18 @@
       "tag": "socratic original problem",
       "id": "7.G.B.4-309-0",
       "original_new_symbolic_struct": "[[var r = 5]]\n[[var pi_val = 3.1415926535]]\n[[var A = pi_val * (r ** 2)]]\n[[question A = ['r']]]",
-      "repair_note": "answer variable set to 'A' (source format: directive)"
+      "repair_note": "answer variable set to 'A' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "A circular garden has a radius of 5 meters. Using the formula for the area of a circle (A = πr²), calculate the approximate area of the garden if you use 3.14 for π. Round your answer to two decimal places.",
-      "new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
-      "answer": "78.50",
-      "answer_type": "number",
+      "statement": "A circular garden has a radius of 9 meters. Using the formula for the area of a circle (A = πr²), calculate the approximate area of the garden if you use 3.14 for π. Round your answer to two decimal places.",
+      "new_symbolic_struct": "[[var v = 3.14 * 9**2]]\n[[question result = ['v']]]",
+      "answer": "254.34",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "integer"
+        "decimal"
       ],
       "grade": "7",
       "domain": "G",
@@ -217,7 +220,8 @@
       "tag": "socratic original problem",
       "id": "7.G.B.4-310-0",
       "original_new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question A = ['r', 'pi']]]",
-      "repair_note": "answer variable set to 'A' (source format: directive)"
+      "repair_note": "answer variable set to 'A' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ]
 ]

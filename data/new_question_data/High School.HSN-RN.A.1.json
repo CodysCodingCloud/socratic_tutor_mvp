@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Evaluate the expression $8^{2/3}$. Explain how your result follows from the properties of integer exponents, specifically showing that $(8^2)^{1/3}$ or $(8^{1/3})^2$ yields the same value.",
+      "statement": "Evaluate the expression 8^(2/3). Explain how your result follows from the properties of integer exponents, specifically showing that (8^2)^(1/3) or (8^(1/3))^2 yields the same value.",
       "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** numerator) ** (1/denominator)]]\n[[question result = ['exponent_value']]]",
       "answer": "4",
       "answer_type": "number",
@@ -21,7 +21,7 @@
   ],
   [
     {
-      "statement": "Evaluate the expression $16^{3/2}$ by first rewriting it using radical notation as $(\\sqrt{16})^3$, then simplifying to find the final integer value.",
+      "statement": "Evaluate the expression 16^(3/2) by first rewriting it using radical notation as (√16)^3, then simplifying to find the final integer value.",
       "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_num = 3]]\n[[var exponent_denom = 2]]\n[[var root_val = sqrt(base)]]\n[[var final_answer = pow(root_val, exponent_num)]]\n[[question result = ['final_answer']]]",
       "answer": "64",
       "answer_type": "integer",
@@ -42,7 +42,7 @@
   ],
   [
     {
-      "statement": "Simplify the expression $16^{\\frac{3}{4}}$. Express your final answer as an integer.",
+      "statement": "Simplify the expression 16^(3/4). Express your final answer as an integer.",
       "new_symbolic_struct": "[[var base = 16]]\n[[var exponent_numerator = 3]]\n[[var exponent_denominator = 4]]\n[[var root_value = power(base, 1/exponent_denominator)]]\n[[var final_answer = power(root_value, exponent_numerator)]]",
       "answer": "8",
       "answer_type": "integer",
@@ -60,13 +60,12 @@
   ],
   [
     {
-      "statement": "Rewrite the expression $\\sqrt[3]{x^4}$ using a rational exponent. First, express the radical as an exponent with a fractional denominator equal to the index of the root. Then, multiply this fraction by the power inside the radical. What is the final simplified expression in the form $x^{m/n}$?",
-      "new_symbolic_struct": "[[var n = 4]]\n[[var d = 3]]\n[[var exponent = (n / d)]]\n[[question result = ['exponent']]]",
-      "answer": "4/3",
-      "answer_type": "fraction",
+      "statement": "Rewrite the expression ∛(x^4) using a rational exponent. First, express the radical as an exponent with a fractional denominator equal to the index of the root. Then, multiply this fraction by the power inside the radical. What is the final simplified expression in the form x^(m/n)?",
+      "new_symbolic_struct": "",
+      "answer": "x^(4/3)",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "fraction",
-        "decimal"
+        "string"
       ],
       "grade": "High School",
       "domain": "HSN-RN",
@@ -76,14 +75,15 @@
       "tag": "socratic original problem",
       "id": "High School.HSN-RN.A.1-303-0",
       "original_new_symbolic_struct": "[[var n = 4]]\n[[var d = 3]]\n[[var exponent = (n / d)]]\n[[question exponent = ['n', 'd']]]",
-      "repair_note": "answer variable set to 'exponent' (source format: directive)"
+      "repair_note": "answer variable set to 'exponent' (source format: directive)",
+      "review_note": "answer was the exponent only; the question asks for the expression"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $8^{2/3}$ by rewriting it using radical notation, evaluating the root, and then raising to the power. What is the final integer value?",
-      "new_symbolic_struct": "[[var base = 8]]\n[[var num = 2]]\n[[var den = 3]]\n[[var expression = (base ^ (num / den))]]\n[[question result = ['expression']]]",
-      "answer": "4",
+      "statement": "Simplify the expression 27^(2/3) by rewriting it using radical notation, evaluating the root, and then raising to the power. What is the final integer value?",
+      "new_symbolic_struct": "[[var v = 27**(2/3)]]\n[[question result = ['v']]]",
+      "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
         "4.0",
@@ -97,12 +97,13 @@
       "tag": "socratic original problem",
       "id": "High School.HSN-RN.A.1-304-0",
       "original_new_symbolic_struct": "[[var base = 8]]\n[[var num = 2]]\n[[var den = 3]]\n[[var expression = (base ^ (num / den))]]",
-      "repair_note": "answer variable set to 'expression' (source format: directive)"
+      "repair_note": "answer variable set to 'expression' (source format: directive)",
+      "review_note": "duplicate of 300"
     }
   ],
   [
     {
-      "statement": "Explain why $8^{1/3}$ is equivalent to $\\sqrt[3]{8}$. Then, use this understanding to evaluate the expression $64^{2/3}$. Show your work by first simplifying $64^{1/3}$ as a radical and then squaring the result.",
+      "statement": "Explain why 8^(1/3) is equivalent to ∛8. Then, use this understanding to evaluate the expression 64^(2/3). Show your work by first simplifying 64^(1/3) as a radical and then squaring the result.",
       "new_symbolic_struct": "",
       "answer": "16",
       "answer_type": "integer",
@@ -121,12 +122,12 @@
   ],
   [
     {
-      "statement": "Explain why $8^{2/3}$ is equal to 4 by connecting the definition of rational exponents to integer exponent properties. Specifically, show that taking the cube root of 8 first and then squaring the result yields the same value as squaring 8 first and then taking the cube root.",
-      "new_symbolic_struct": "[[var base = 8]]\n[[var exponent_num = 2]]\n[[var exponent_denom = 3]]\n[[var step1_root = (base ** (1/exponent_denom))]]\n[[var step2_sqr = (step1_root ** exponent_num)]]\n[[var step3_sqr = (base ** exponent_num)]]\n[[var step4_root = (step3_sqr ** (1/exponent_denom))]]\n[[question result = ['step4_root']]]",
-      "answer": "4",
-      "answer_type": "number",
+      "statement": "Explain why 125^(2/3) is equal to 25 by connecting the definition of rational exponents to integer exponent properties. Show that taking the cube root of 125 first and then squaring gives the same value as squaring 125 first and then taking the cube root.",
+      "new_symbolic_struct": "[[var v = 125**(2/3)]]\n[[question result = ['v']]]",
+      "answer": "25",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "High School",
       "domain": "HSN-RN",
@@ -136,15 +137,16 @@
       "tag": "socratic original problem",
       "id": "High School.HSN-RN.A.1-306-0",
       "original_new_symbolic_struct": "[[var base = 8]]\n[[var exponent_num = 2]]\n[[var exponent_denom = 3]]\n[[var step1_root = (base ** (1/exponent_denom))]]\n[[var step2_sqr = (step1_root ** exponent_num)]]\n[[var step3_sqr = (base ** exponent_num)]]\n[[var step4_root = (step3_sqr ** (1/exponent_denom))]]\n[[question check = ['step2_sqr', 'step4_root']]]",
-      "repair_note": "answer variable set to 'step4_root' (source format: directive)"
+      "repair_note": "answer variable set to 'step4_root' (source format: directive)",
+      "review_note": "duplicate of 300"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $8^{2/3}$. Explain how you used the properties of integer exponents to extend the definition to this rational exponent.",
-      "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var root_val = base ** (1 / denominator)]]\n[[var final_val = root_val ** numerator]]\n[[question result = ['final_val']]]",
-      "answer": "4",
-      "answer_type": "number",
+      "statement": "Simplify the expression 32^(3/5). Explain how you used the properties of integer exponents to extend the definition to this rational exponent.",
+      "new_symbolic_struct": "[[var v = 32**(3/5)]]\n[[question result = ['v']]]",
+      "answer": "8",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "number",
         "integer"
@@ -157,15 +159,16 @@
       "tag": "socratic original problem",
       "id": "High School.HSN-RN.A.1-307-0",
       "original_new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var root_val = base ** (1 / denominator)]]\n[[var final_val = root_val ** numerator]]\n[[question final_val = ['base', 'numerator', 'denominator']]]",
-      "repair_note": "answer variable set to 'final_val' (source format: directive)"
+      "repair_note": "answer variable set to 'final_val' (source format: directive)",
+      "review_note": "duplicate of 300"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $16^{\\frac{3}{4}}$ by first rewriting it using radical notation, then evaluating the result.",
-      "new_symbolic_struct": "[[var base = 16]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var root_val = 2]]\n[[var power_val = 2]]\n[[var expected_result = 8]]",
-      "answer": "8",
-      "answer_type": "rational_number",
+      "statement": "Simplify the expression 32^(4/5) by first rewriting it using radical notation, then evaluating the result.",
+      "new_symbolic_struct": "[[var v = 32**(4/5)]]\n[[question result = ['v']]]",
+      "answer": "16",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "rational_number",
         "integer"
@@ -176,14 +179,15 @@
       "standard_num": "1",
       "standard": "High School.HSN-RN.A.1",
       "tag": "socratic original problem",
-      "id": "High School.HSN-RN.A.1-308-0"
+      "id": "High School.HSN-RN.A.1-308-0",
+      "review_note": "duplicate of 302"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression $8^{\\frac{2}{3}}$ by first rewriting it using radical notation, simplifying the result to an integer.",
-      "new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** (numerator / denominator))]]\n[[question result = ['exponent_value']]]",
-      "answer": "4",
+      "statement": "Evaluate the expression 4^(5/2) by first rewriting it using radical notation. Simplify the result to an integer.",
+      "new_symbolic_struct": "[[var v = 4**(5/2)]]\n[[question result = ['v']]]",
+      "answer": "32",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -197,12 +201,13 @@
       "tag": "socratic original problem",
       "id": "High School.HSN-RN.A.1-309-0",
       "original_new_symbolic_struct": "[[var base = 8]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var exponent_value = (base ** (numerator / denominator))]]",
-      "repair_note": "answer variable set to 'exponent_value' (source format: directive)"
+      "repair_note": "answer variable set to 'exponent_value' (source format: directive)",
+      "review_note": "duplicate of 300"
     }
   ],
   [
     {
-      "statement": "Write $81^{\\frac{3}{4}}$ as a radical expression, simplify it to find its value, and then write the result using rational exponent notation. Specifically, express the number as $(\\sqrt[4]{81})^3$, evaluate the fourth root of 81, and cube the result.",
+      "statement": "Write 81^(3/4) as a radical expression, simplify it to find its value, and then write the result using rational exponent notation. Specifically, express the number as (∜81)^3, evaluate the fourth root of 81, and cube the result.",
       "new_symbolic_struct": "[[var base = 81]]",
       "answer": "27",
       "answer_type": "number",

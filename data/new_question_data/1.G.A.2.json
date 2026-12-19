@@ -62,9 +62,9 @@
   ],
   [
     {
-      "statement": "A student starts with a square made of 4 unit squares. She cuts out one corner to make an L-shape (which is a composite shape). Then, she adds two more unit squares to the open side of the L-shape to form a new rectangle. How many unit squares are in the final rectangle?",
-      "new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question result = ['final_total']]]",
-      "answer": "5",
+      "statement": "A student starts with a square made of 4 unit squares. She removes one unit square from a corner to make an L-shape. Then she adds 3 unit squares to make a rectangle that is 2 squares tall and 3 squares wide. How many unit squares are in the final rectangle?",
+      "new_symbolic_struct": "[[var start_squares = 4]]\n[[var removed = 1]]\n[[var added = 3]]\n[[var final_total = start_squares - removed + added]]\n[[question result = ['final_total']]]",
+      "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -78,7 +78,8 @@
       "tag": "socratic original problem",
       "id": "1.G.A.2-303-0",
       "original_new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question final_total = ['start_squares', 'cut_square', 'added_squares']]]",
-      "repair_note": "answer variable set to 'final_total' (source format: directive)"
+      "repair_note": "answer variable set to 'final_total' (source format: directive)",
+      "review_note": "3 + 2 squares cannot make a rectangle from that L-shape"
     }
   ],
   [
@@ -188,9 +189,9 @@
   ],
   [
     {
-      "statement": "A student arranges two identical square tiles to form a rectangle. The side length of each square tile is 3 units. What is the perimeter of the resulting rectangular shape?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"s\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"l\",\n      \"expression\": \"2 * s\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"s\"\n    },\n    {\n      \"name\": \"P\",\n      \"expression\": \"2 * (l + w)\"\n    }\n  ],\n  \"question_target\": [\n    \"P\"\n  ]\n}",
-      "answer": "12",
+      "statement": "A student puts two identical square tiles side by side to form a rectangle. The side length of each square tile is 4 units. What is the perimeter of the rectangle?",
+      "new_symbolic_struct": "[[var side = 4]]\n[[var perimeter = 6 * side]]\n[[question result = ['perimeter']]]",
+      "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -201,7 +202,8 @@
       "standard_num": "2",
       "standard": "1.G.A.2",
       "tag": "socratic original problem",
-      "id": "1.G.A.2-309-0"
+      "id": "1.G.A.2-309-0",
+      "review_note": "wrong answer (12 instead of 18); also changed numbers so it is not a duplicate of 1.G.A.2-302"
     }
   ],
   [

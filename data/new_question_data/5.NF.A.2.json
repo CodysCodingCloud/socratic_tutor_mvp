@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Sarah has a pizza cut into 8 equal slices. She eats 3 slices, then her brother eats 2/8 of the remaining pizza. How much of the original pizza is left? Express your answer as a fraction.",
+      "statement": "Sarah has a pizza cut into 8 equal slices. She eats 3 slices, then her brother eats 2 more slices. How much of the original pizza is left? Express your answer as a fraction.",
       "new_symbolic_struct": "[[var total_slices = 8]]\n[[var sarah_eats = 3]]\n[[var remaining_after_sarah = total_slices - sarah_eats]]\n[[var brother_fraction = 2]]\n[[var brother_eats_num = brother_fraction]]\n[[var brother_eats_den = total_slices]]\n[[var brother_eats_val = brother_eats_num / brother_eats_den]]\n[[var remaining_after_brother_dec = (remaining_after_sarah * brother_eats_val) / 8]]\n[[var remaining_after_brother = remaining_after_sarah - remaining_after_brother_dec]]\n[[question remaining_after_brother = ['total_slices', 'sarah_eats', 'brother_fraction']]]",
       "answer": "3/8",
       "answer_type": "fraction",
@@ -17,12 +17,13 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-300-0"
+      "id": "5.NF.A.2-300-0",
+      "review_note": "'2/8 of the remaining pizza' gave a different answer"
     }
   ],
   [
     {
-      "statement": "Sarah has a garden plot that is divided into two sections. One section covers $3/8$ of the total area, and the other section covers $1/4$ of the total area. What fraction of the total garden plot does Sarah have if she combines both sections? Express your answer as a simplified fraction.",
+      "statement": "Sarah has a garden plot divided into two sections. One section covers 3/8 of the total area, and the other section covers 1/4 of the total area. What fraction of the total garden plot do the two sections cover together? Express your answer as a simplified fraction.",
       "new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question result = ['total_area']]]",
       "answer": "5/8",
       "answer_type": "fraction",
@@ -39,12 +40,13 @@
       "tag": "socratic original problem",
       "id": "5.NF.A.2-301-0",
       "original_new_symbolic_struct": "[[var part1 = 3/8]]\n[[var part2 = 1/4]]\n[[var common_denominator = 8]]\n[[var converted_part2 = 2/8]]\n[[var total_area = part1 + converted_part2]]\n[[question total_area = ['part1', 'converted_part2']]]",
-      "repair_note": "answer variable set to 'total_area' (source format: directive)"
+      "repair_note": "answer variable set to 'total_area' (source format: directive)",
+      "review_note": "LaTeX code"
     }
   ],
   [
     {
-      "statement": "Sarah has \\frac{3}{4} of a pizza left. She eats \\frac{1}{8} of the pizza at lunch and then eats another \\frac{1}{8} of the pizza at dinner. What fraction of the original pizza is left?",
+      "statement": "Sarah has 3/4 of a pizza left. She eats 1/8 of the pizza at lunch and then eats another 1/8 of the pizza at dinner. What fraction of the original pizza is left?",
       "new_symbolic_struct": "{ \"vars\": [{ \"name\": \"start\", \"value_expr\": \"3/4\" }, { \"name\": \"lunch\", \"value_expr\": \"1/8\" }, { \"name\": \"dinner\", \"value_expr\": \"1/8\" }, { \"name\": \"total_eaten\", \"value_expr\": \"lunch + dinner\" }, { \"name\": \"left\", \"value_expr\": \"start - total_eaten\" }], \"question_target\": [\"left\"] }",
       "answer": "1/2",
       "answer_type": "rational_number",
@@ -59,7 +61,8 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-302-0"
+      "id": "5.NF.A.2-302-0",
+      "review_note": "LaTeX code"
     }
   ],
   [
@@ -149,9 +152,9 @@
   ],
   [
     {
-      "statement": "Sarah has two pizzas. The first pizza is cut into 4 equal slices, and she eats 1 slice. The second pizza is cut into 8 equal slices, and she eats 3 slices. What fraction of the total amount of pizza (from both pies) did Sarah eat? Write your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var first_slices_total = 4]][[var first_slices_eaten = 1]][[var second_slices_total = 8]][[var second_slices_eaten = 3]][[var total_slices = first_slices_total + second_slices_total]][[var total_eaten = first_slices_eaten + (second_slices_eaten * (first_slices_total / second_slices_total))]]",
-      "answer": "7/4",
+      "statement": "Sarah has two pizzas of the same size. The first pizza is cut into 4 equal slices, and she eats 3 slices. The second pizza is cut into 8 equal slices, and she eats 3 slices. How many pizzas did Sarah eat in total? Write your answer as a fraction.",
+      "new_symbolic_struct": "[[var s = 3/4 + 3/8]]\n[[question result = ['s']]]",
+      "answer": "9/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -163,7 +166,8 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-307-0"
+      "id": "5.NF.A.2-307-0",
+      "review_note": "wrong answer and unclear whole"
     }
   ],
   [
@@ -187,9 +191,9 @@
   ],
   [
     {
-      "statement": "Sarah has two pizzas cut into different sizes. The first pizza is divided into 4 equal pieces, and she eats 1 piece. The second pizza is divided into 6 equal pieces, and she eats 2 pieces. What fraction of the total amount of pizza (both pizzas combined) did Sarah eat? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var p1_pieces = 4]]\n[[var p1_eaten = 1]]\n[[var p2_pieces = 6]]\n[[var p2_eaten = 2]]\n[[var total_p1 = 1]]\n[[var total_p2 = 1]]\n[[var eaten_fraction_p1 = p1_eaten / p1_pieces]]\n[[var eaten_fraction_p2 = p2_eaten / p2_pieces]]\n[[var common_denominator = 12]]\n[[var eaten_fraction_p1_common = eaten_fraction_p1 * (common_denominator / p1_pieces)]]\n[[var eaten_fraction_p2_common = eaten_fraction_p2 * (common_denominator / p2_pieces)]]\n[[var total_eaten_numerator = eaten_fraction_p1_common + eaten_fraction_p2_common]]\n[[question answer = total_eaten_numerator / common_denominator]]",
-      "answer": "5/6",
+      "statement": "Sarah has two pizzas of the same size. The first pizza is divided into 4 equal pieces, and she eats 1 piece. The second pizza is divided into 6 equal pieces, and she eats 2 pieces. How many pizzas did Sarah eat in total? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var s = 1/4 + 2/6]]\n[[question result = ['s']]]",
+      "answer": "7/12",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "5/6",
@@ -203,17 +207,18 @@
       "standard_num": "2",
       "standard": "5.NF.A.2",
       "tag": "socratic original problem",
-      "id": "5.NF.A.2-309-0"
+      "id": "5.NF.A.2-309-0",
+      "review_note": "wrong answer and unclear whole"
     }
   ],
   [
     {
-      "statement": "Sarah ate 1/4 of a pizza. Her brother then ate 3/8 of the same pizza. How much of the pizza did they eat in total?",
-      "new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question result = ['total_eaten']]]",
-      "answer": "5/8",
-      "answer_type": "Rational Number",
+      "statement": "Sarah ate 1/6 of a pizza. Her brother then ate 3/8 of the same pizza. How much of the pizza did they eat in total?",
+      "new_symbolic_struct": "[[var s = 1/6 + 3/8]]\n[[question result = ['s']]]",
+      "answer": "13/24",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "Rational Number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -223,7 +228,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.A.2-310-0",
       "original_new_symbolic_struct": "[[var part1 = 1/4]]\n[[var part2 = 3/8]]\n[[var common_denominator = 8]]\n[[var converted_part1 = 2/8]]\n[[var total_eaten = converted_part1 + part2]]\n[[question total_eaten = ['part1', 'part2']]]",
-      "repair_note": "answer variable set to 'total_eaten' (source format: directive)"
+      "repair_note": "answer variable set to 'total_eaten' (source format: directive)",
+      "review_note": "duplicate of 5.NF.A.2-308"
     }
   ]
 ]

@@ -2,30 +2,8 @@
   [
     {
       "statement": "Sarah wants to compare two lengths of ribbon. She has one ribbon that is 4 units long. She compares it to a second ribbon that is 5/2 units long. If she multiplies the length of the first ribbon (4) by a factor of 5/2, what is the resulting length? Does this new length represent an increase or a decrease in size compared to the original 4-unit ribbon?",
-      "new_symbolic_struct": "[[var original_length = 4]]\n[[var scaling_factor_num = 5]]\n[[var scaling_factor_denom = 2]]\n[[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]\n[[question result = ['new_length']]]",
-      "answer": "10",
-      "answer_type": "integer",
-      "accepted_answer_types": [
-        "integer",
-        "decimal",
-        "fraction"
-      ],
-      "grade": "5",
-      "domain": "NF",
-      "cluster": "B",
-      "standard_num": "5",
-      "standard": "5.NF.B.5",
-      "tag": "socratic original problem",
-      "id": "5.NF.B.5-300-0",
-      "original_new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
-      "repair_note": "answer variable set to 'new_length' (last calculated variable; source format: directive)"
-    }
-  ],
-  [
-    {
-      "statement": "When you multiply 3 by a number less than 1, the product is always smaller than 3. Explain why this happens using the concept of scaling. Specifically, compare the size of the product to the first factor (3) based on the size of the second factor.",
       "new_symbolic_struct": "",
-      "answer": "Scaling",
+      "answer": "10; an increase",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -36,12 +14,34 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-301-0"
+      "id": "5.NF.B.5-300-0",
+      "original_new_symbolic_struct": "[[var original_length = 4]][[var scaling_factor_num = 5]][[var scaling_factor_denom = 2]][[var scaling_factor = '5/2']][[var new_length = original_length * (scaling_factor_num / scaling_factor_denom)]]",
+      "repair_note": "answer variable set to 'new_length' (last calculated variable; source format: directive)",
+      "review_note": "answer did not answer the second question"
     }
   ],
   [
     {
-      "statement": "Compare the product $3 \\times \\frac{2}{5}$ to the factor $\\frac{2}{5}$. Since you are multiplying by a whole number greater than 1, is the product larger or smaller than the original fraction? Explain your reasoning using the size of the multiplier.",
+      "statement": "When you multiply 3 by a number less than 1, the product is always smaller than 3. Explain why this happens using the concept of scaling. Specifically, compare the size of the product to the first factor (3) based on the size of the second factor.",
+      "new_symbolic_struct": "",
+      "answer": "Multiplying 3 by a number less than 1 gives only a part of 3, so the product is smaller than 3.",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "5",
+      "domain": "NF",
+      "cluster": "B",
+      "standard_num": "5",
+      "standard": "5.NF.B.5",
+      "tag": "socratic original problem",
+      "id": "5.NF.B.5-301-0",
+      "review_note": "answer was one word"
+    }
+  ],
+  [
+    {
+      "statement": "Compare the product 3 × 2/5 to the factor 2/5. Since you are multiplying by a whole number greater than 1, is the product larger or smaller than the original fraction? Explain your reasoning using the size of the multiplier.",
       "new_symbolic_struct": "[[var factor = \"2/5\"]]",
       "answer": "larger",
       "answer_type": "string",
@@ -54,14 +54,15 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-302-0"
+      "id": "5.NF.B.5-302-0",
+      "review_note": "LaTeX code"
     }
   ],
   [
     {
-      "statement": "Consider the multiplication problem: $2 \\times \\frac{3}{5}$. Explain why the product is greater than the factor $\\frac{3}{5}$ but less than the factor $2$.",
+      "statement": "Consider the multiplication problem 2 × 3/5. Explain why the product is greater than the factor 3/5 but less than the factor 2.",
       "new_symbolic_struct": "",
-      "answer": "The product is between 3/5 and 2",
+      "answer": "The product is 6/5. It is greater than 3/5 because 3/5 is multiplied by 2, which is greater than 1. It is less than 2 because 2 is multiplied by 3/5, which is less than 1.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -72,7 +73,8 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-303-0"
+      "id": "5.NF.B.5-303-0",
+      "review_note": "LaTeX code; answer did not explain"
     }
   ],
   [
@@ -98,7 +100,7 @@
   ],
   [
     {
-      "statement": "Compare the size of the product $3 \\times \\frac{1}{4}$ to the size of the factor $\\frac{1}{4}$. Since you are multiplying by 3, which is greater than 1, the product must be larger than the original fraction. What is the value of the product?",
+      "statement": "Compare the size of the product 3 × 1/4 to the size of the factor 1/4. Since you are multiplying by 3, which is greater than 1, the product must be larger than the original fraction. What is the value of the product?",
       "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"factor\",\n      \"value\": \"1/4\"\n    },\n    {\n      \"name\": \"multiplier\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"product\",\n      \"value\": \"3 * (1/4)\"\n    }\n  ],\n  \"question\": [\n    \"product\"\n  ]\n}",
       "answer": "3/4",
       "answer_type": "fraction",
@@ -112,12 +114,13 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-305-0"
+      "id": "5.NF.B.5-305-0",
+      "review_note": "LaTeX code"
     }
   ],
   [
     {
-      "statement": "Jada has a rope that is 4 meters long. She cuts off a piece that is \\frac{1}{2} of the total length. Is the piece she cut off longer or shorter than the original rope? Explain your answer by comparing the size of the product to the size of one factor.",
+      "statement": "Jada has a rope that is 4 meters long. She cuts off a piece that is 1/2 of the total length. Is the piece she cut off longer or shorter than the original rope? Explain your answer by comparing the size of the product to the size of one factor.",
       "new_symbolic_struct": "\n[[var original_rope = 4]]\n[[var fraction_cut = 0.5]]\n[[var piece_length = original_rope * fraction_cut]]\n[[question comparison = ['piece_length', 'original_rope']]]",
       "answer": "shorter",
       "answer_type": "string",
@@ -130,20 +133,18 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-306-0"
+      "id": "5.NF.B.5-306-0",
+      "review_note": "LaTeX code"
     }
   ],
   [
     {
       "statement": "Imagine a rectangle has an area of 2 square units. If you multiply this area by the fraction 3/2, what is the size of the new area? Does the new area represent a larger amount or a smaller amount than the original 2 square units?",
-      "new_symbolic_struct": "[[var original_area = 2]]\n[[var multiplier = 3/2]]\n[[var new_area_expr = original_area * multiplier]]\n[[question result = ['new_area_expr']]]",
-      "answer": "3",
-      "answer_type": "number",
+      "new_symbolic_struct": "",
+      "answer": "3; larger",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer",
-        "decimal",
-        "fraction",
-        "number"
+        "string"
       ],
       "grade": "5",
       "domain": "NF",
@@ -153,7 +154,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.5-307-0",
       "original_new_symbolic_struct": "[[var original_area = 2]][[var multiplier = \"3/2\"]][[var new_area_expr = original_area * multiplier]][[question target = 'new_area_expr', deps = ['original_area', 'multiplier']]]",
-      "repair_note": "answer variable set to 'new_area_expr' (last calculated variable; source format: directive)"
+      "repair_note": "answer variable set to 'new_area_expr' (last calculated variable; source format: directive)",
+      "review_note": "answer did not answer the second question"
     }
   ],
   [
@@ -178,7 +180,7 @@
     {
       "statement": "Sarah wants to compare two areas. She has a rectangular garden that is 3 meters wide and 4 meters long. Another rectangular garden is 6 meters wide and 2 meters long. The area of the first garden is 3 multiplied by 4. The area of the second garden is 6 multiplied by 2. Compare the two products to see which area is larger based on how the factors changed.",
       "new_symbolic_struct": "[[var a = 3]][[var b = 4]][[var c = a * b]][[var d = 6]][[var e = 2]][[var f = d * e]]",
-      "answer": "6",
+      "answer": "Both areas are 12 square meters. The width doubled (3 to 6) and the length was halved (4 to 2), so the product stayed the same.",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -189,12 +191,13 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-309-0"
+      "id": "5.NF.B.5-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Compare the product of $\\frac{3}{4}$ and $2$ to the factor $\\frac{3}{4}$. Explain whether the product is greater than or less than $\\frac{3}{4}$ by reasoning about the size of the other factor ($2$).",
+      "statement": "Compare the product of 3/4 and 2 to the factor 3/4. Explain whether the product is greater than or less than 3/4 by reasoning about the size of the other factor (2).",
       "new_symbolic_struct": "[[var factor1 = 3/4]]\n[[var factor2 = 2]]\n[[var product = factor1 * factor2]]\n[[question result = ['product', 'factor1', 'factor2']]]",
       "answer": "greater",
       "answer_type": "string",
@@ -209,7 +212,8 @@
       "standard_num": "5",
       "standard": "5.NF.B.5",
       "tag": "socratic original problem",
-      "id": "5.NF.B.5-310-0"
+      "id": "5.NF.B.5-310-0",
+      "review_note": "LaTeX code"
     }
   ]
 ]

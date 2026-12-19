@@ -125,7 +125,7 @@
   ],
   [
     {
-      "statement": "A scuba diver starts at a depth of -12 meters below sea level. The diver then ascends to a height of 5 meters above sea level. If we represent these positions on a number line where sea level is 0, what is the total distance represented by the sum of the starting position and the ending position? Calculate the value of (-12) + 5.",
+      "statement": "A scuba diver starts at a depth of -12 meters below sea level. The diver then ascends 5 meters. What is the diver's new position? Calculate (-12) + 5.",
       "new_symbolic_struct": "[[var start_pos = -12]]\n[[var end_pos = 5]]\n[[var result = start_pos + end_pos]]\n[[question result = ['result']]]",
       "answer": "-7",
       "answer_type": "rational_number",
@@ -142,7 +142,8 @@
       "tag": "socratic original problem",
       "id": "7.NS.A.1-306-0",
       "original_new_symbolic_struct": "[[var start_pos = -12]][[var end_pos = 5]][[var result = start_pos + end_pos]][[question result = ['start_pos', 'end_pos']]]",
-      "repair_note": "answer variable set to 'result' (source format: directive)"
+      "repair_note": "answer variable set to 'result' (source format: directive)",
+      "review_note": "the context did not match the sum"
     }
   ],
   [
@@ -188,16 +189,12 @@
   ],
   [
     {
-      "statement": "A scuba diver starts at a depth of -15 meters below sea level. The diver then ascends 8 meters to reach a buoy. What is the diver's final position relative to sea level? Express your answer as a rational number.",
-      "new_symbolic_struct": "[[var start_depth = -15]]\n[[var ascent = 8]]\n[[var final_position = start_depth + ascent]]\n[[question result = ['final_position']]]",
-      "answer": "-7",
-      "answer_type": "rational_number",
+      "statement": "A scuba diver starts at a depth of -22 meters below sea level. The diver then ascends 9 meters to reach a buoy. What is the diver's final position relative to sea level?",
+      "new_symbolic_struct": "[[var v = -22 + 9]]\n[[question result = ['v']]]",
+      "answer": "-13",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "-7",
-        "-7.0",
-        "-7 \\frac{0}{1}",
-        "-7 \\text{ meters below sea level}",
-        "rational_number"
+        "integer"
       ],
       "grade": "7",
       "domain": "NS",
@@ -207,7 +204,8 @@
       "tag": "socratic original problem",
       "id": "7.NS.A.1-309-0",
       "original_new_symbolic_struct": "[[var start_depth = -15]]\n[[var ascent = 8]]\n[[var final_position = start_depth + ascent]]\n[[question final_position = ['start_depth', 'ascent']]]",
-      "repair_note": "answer variable set to 'final_position' (source format: directive)"
+      "repair_note": "answer variable set to 'final_position' (source format: directive)",
+      "review_note": "duplicate of 7.NS.A.1-302"
     }
   ],
   [

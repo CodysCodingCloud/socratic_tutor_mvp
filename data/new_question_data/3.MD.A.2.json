@@ -22,9 +22,9 @@
   ],
   [
     {
-      "statement": "A bottle of water has a mass of 500 grams (g). A jar of honey has a mass of 2 kilograms (kg). How many more grams does the jar of honey have compared to the bottle of water? Remember that 1 kilogram equals 1,000 grams.",
-      "new_symbolic_struct": "[[var mass_bottle = 500]]\n[[var mass_honey_kg = 2]]\n[[var conversion_factor = 1000]]\n[[var mass_honey_g = mass_honey_kg * conversion_factor]]\n[[var difference = mass_honey_g - mass_bottle]]\n[[question result = ['difference']]]",
-      "answer": "1500",
+      "statement": "A bottle of water has a mass of 700 grams (g). A jar of honey has a mass of 3 kilograms (kg). How many more grams does the jar of honey have compared to the bottle of water? Remember that 1 kilogram equals 1,000 grams.",
+      "new_symbolic_struct": "[[var honey = 3 * 1000]]\n[[var water = 700]]\n[[var diff = honey - water]]\n[[question result = ['diff']]]",
+      "answer": "2300",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -38,14 +38,15 @@
       "tag": "socratic original problem",
       "id": "3.MD.A.2-301-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mass_bottle\", \"value\": \"500\"},\n    {\"name\": \"mass_honey_kg\", \"value\": \"2\"},\n    {\"name\": \"conversion_factor\", \"value\": \"1000\"},\n    {\"name\": \"mass_honey_g\", \"expression\": \"mass_honey_kg * conversion_factor\"},\n    {\"name\": \"difference\", \"expression\": \"mass_honey_g - mass_bottle\"}\n  ],\n  \"question\": {\n    \"target\": [\"difference\"],\n    \"dependencies\": [\"mass_bottle\", \"mass_honey_kg\", \"conversion_factor\", \"mass_honey_g\"]\n  }\n}",
-      "repair_note": "answer variable set to 'difference' (source format: json)"
+      "repair_note": "answer variable set to 'difference' (source format: json)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "A pitcher of juice weighs 2 kilograms (kg). A small bottle of water weighs 500 grams (g). How much heavier is the pitcher of juice than the bottle of water? Express your answer in grams.",
-      "new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]\n[[question result = ['difference']]]",
-      "answer": "1500",
+      "statement": "A pitcher of juice weighs 3 kilograms (kg). A small bottle of water weighs 250 grams (g). How much heavier is the pitcher of juice than the bottle of water? Express your answer in grams.",
+      "new_symbolic_struct": "[[var juice = 3 * 1000]]\n[[var water = 250]]\n[[var diff = juice - water]]\n[[question result = ['diff']]]",
+      "answer": "2750",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -58,7 +59,8 @@
       "tag": "socratic original problem",
       "id": "3.MD.A.2-302-0",
       "original_new_symbolic_struct": "[[var mass_pitcher_kg = 2]]\n[[var mass_bottle_g = 500]]\n[[var mass_pitcher_g = mass_pitcher_kg * 1000]]\n[[var difference = mass_pitcher_g - mass_bottle_g]]",
-      "repair_note": "answer variable set to 'difference' (source format: directive)"
+      "repair_note": "answer variable set to 'difference' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
@@ -147,8 +149,8 @@
   ],
   [
     {
-      "statement": "Lena measures a bottle of water and finds it weighs 500 grams. She adds another identical bottle to the scale, but she forgets to reset the zero. The scale now shows 950 grams for both bottles together. How many grams does one bottle of water weigh?",
-      "new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question result = ['weight_second_bottle']]]",
+      "statement": "Lena puts two identical bottles of water on a scale. The scale shows 900 grams. How many grams does one bottle of water weigh?",
+      "new_symbolic_struct": "[[var total = 900]]\n[[var one = total / 2]]\n[[question result = ['one']]]",
       "answer": "450",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -162,7 +164,8 @@
       "tag": "socratic original problem",
       "id": "3.MD.A.2-307-0",
       "original_new_symbolic_struct": "[[var w_one = 500]]\n[[var total_weight = 950]]\n[[var weight_second_bottle = total_weight - w_one]]\n[[question answer = ['w_one', 'weight_second_bottle']]]",
-      "repair_note": "answer variable set to 'weight_second_bottle' (source format: directive)"
+      "repair_note": "answer variable set to 'weight_second_bottle' (source format: directive)",
+      "review_note": "confusing premise about the scale"
     }
   ],
   [
@@ -209,9 +212,9 @@
   ],
   [
     {
-      "statement": "A jar of honey weighs 2 kilograms. A jar of jam weighs 500 grams. How many more grams does the jar of honey weigh than the jar of jam?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"honey_kg\",\n      \"expr\": \"2\"\n    },\n    {\n      \"name\": \"jam_g\",\n      \"expr\": \"500\"\n    },\n    {\n      \"name\": \"honey_g\",\n      \"expr\": \"honey_kg * 1000\"\n    },\n    {\n      \"name\": \"difference\",\n      \"expr\": \"honey_g - jam_g\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"difference\",\n    \"dependencies\": [\"honey_kg\", \"jam_g\"]\n  }\n}",
-      "answer": "1500",
+      "statement": "A jar of honey weighs 5 kilograms. A jar of jam weighs 800 grams. How many more grams does the jar of honey weigh than the jar of jam?",
+      "new_symbolic_struct": "[[var honey = 5 * 1000]]\n[[var jam = 800]]\n[[var diff = honey - jam]]\n[[question result = ['diff']]]",
+      "answer": "4200",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -223,7 +226,8 @@
       "standard_num": "2",
       "standard": "3.MD.A.2",
       "tag": "socratic original problem",
-      "id": "3.MD.A.2-310-0"
+      "id": "3.MD.A.2-310-0",
+      "review_note": "duplicate numbers"
     }
   ]
 ]

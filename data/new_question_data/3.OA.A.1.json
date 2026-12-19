@@ -1,8 +1,8 @@
 [
   [
     {
-      "statement": "There are 4 baskets of apples. Each basket contains 6 apples. What is the total number of apples in all 4 baskets? Interpret this situation as the product 4 x 6.",
-      "new_symbolic_struct": "{ \"vars\": [\"baskets\", \"apples_per_basket\", \"total_apples\"], \"expressions\": [\"baskets = 4\", \"apples_per_basket = 6\", \"total_apples = baskets * apples_per_basket\"] }",
+      "statement": "There are 3 baskets of apples. Each basket contains 8 apples. What is the total number of apples in all 3 baskets? Interpret this situation as the product 3 x 8.",
+      "new_symbolic_struct": "[[var groups = 3]]\n[[var per_group = 8]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
       "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -15,7 +15,8 @@
       "standard_num": "1",
       "standard": "3.OA.A.1",
       "tag": "socratic original problem",
-      "id": "3.OA.A.1-300-0"
+      "id": "3.OA.A.1-300-0",
+      "review_note": "7 problems used 4 x 6"
     }
   ],
   [
@@ -40,9 +41,9 @@
   ],
   [
     {
-      "statement": "There are 4 baskets. Each basket has 6 apples in it. How many apples are there in total? Interpret this as a product of whole numbers.",
-      "new_symbolic_struct": "[[var baskets = 4]]\n[[var apples_per_basket = 6]]\n[[var total_apples = baskets * apples_per_basket]]\n[[var question_target = total_apples]]\n[[question result = ['question_target']]]",
-      "answer": "24",
+      "statement": "There are 7 baskets. Each basket has 3 apples in it. How many apples are there in total? Interpret this as a product of whole numbers.",
+      "new_symbolic_struct": "[[var groups = 7]]\n[[var per_group = 3]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "21",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -56,14 +57,15 @@
       "tag": "socratic original problem",
       "id": "3.OA.A.1-302-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"baskets\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"apples_per_basket\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"total_apples\",\n      \"expression\": \"baskets * apples_per_basket\"\n    }\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"baskets\", \"apples_per_basket\"]\n}",
-      "repair_note": "answer variable set to 'question_target' (source format: json)"
+      "repair_note": "answer variable set to 'question_target' (source format: json)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "There are 4 baskets of apples. Each basket contains 6 apples. What is the total number of apples in all 4 baskets combined? Interpret this situation as a multiplication problem: 4 groups of 6 objects each.",
-      "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total_apples = groups * items_per_group]]\n[[question result = ['total_apples']]]",
-      "answer": "24",
+      "statement": "There are 4 baskets of apples. Each basket contains 9 apples. What is the total number of apples in all 4 baskets combined? Interpret this situation as a multiplication problem: 4 groups of 9 objects each.",
+      "new_symbolic_struct": "[[var groups = 4]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "36",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -77,7 +79,8 @@
       "tag": "socratic original problem",
       "id": "3.OA.A.1-303-0",
       "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total_apples = groups * items_per_group]]\n[[question total_apples = ['groups', 'items_per_group']]]",
-      "repair_note": "answer variable set to 'total_apples' (source format: directive)"
+      "repair_note": "answer variable set to 'total_apples' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
@@ -103,9 +106,9 @@
   ],
   [
     {
-      "statement": "There are 4 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-      "answer": "24",
+      "statement": "There are 2 baskets of apples. Each basket contains 9 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var groups = 2]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "18",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -118,14 +121,15 @@
       "tag": "socratic original problem",
       "id": "3.OA.A.1-305-0",
       "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question total = ['groups', 'items_per_group']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "Sarah has 4 baskets. Each basket contains exactly 6 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-      "answer": "24",
+      "statement": "Sarah has 7 baskets. Each basket contains exactly 4 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var groups = 7]]\n[[var per_group = 4]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "28",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -138,7 +142,8 @@
       "tag": "socratic original problem",
       "id": "3.OA.A.1-306-0",
       "original_new_symbolic_struct": "[[var groups = 4]][[var items_per_group = 6]][[var total = groups * items_per_group]][[question total = ['groups', 'items_per_group']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
@@ -184,9 +189,9 @@
   ],
   [
     {
-      "statement": "There are 4 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-      "answer": "24",
+      "statement": "There are 5 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var groups = 5]]\n[[var per_group = 6]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+      "answer": "30",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -200,8 +205,7 @@
       "id": "3.OA.A.1-309-0",
       "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question total = ['groups', 'items_per_group']]]",
       "repair_note": "answer variable set to 'total' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of 3.OA.A.1-305-0"
+      "review_note": "duplicate rewritten"
     }
   ],
   [

@@ -35,10 +35,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "A right triangle has legs with lengths of 3 units and 4 units. Using the Pythagorean Theorem ($a^2 + b^2 = c^2$), calculate the length of the hypotenuse.",
+    "statement": "A right triangle has legs with lengths of 3 units and 4 units. Using the Pythagorean Theorem (a^2 + b^2 = c^2), calculate the length of the hypotenuse.",
     "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a**2 + b**2]]\n[[var c = (c_sq)**0.5]]\n[[question result = ['c']]]",
     "answer": "5",
     "answer_type": "integer",
@@ -102,10 +103,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 3]][[var b = 4]][[var c_sq = a**2 + b**2]][[var c = (c_sq)**0.5]][[question c]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Triangle XYZ has side lengths $XY = 6$, $YZ = 8$, and $XZ = 10$. Use the Pythagorean Theorem to determine if Triangle XYZ is a right triangle. If it is, identify which angle is the right angle.",
+    "statement": "Triangle XYZ has side lengths XY = 6, YZ = 8, and XZ = 10. Use the Pythagorean Theorem to determine if Triangle XYZ is a right triangle. If it is, identify which angle is the right angle.",
     "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c = 10]]\n[[var a_sq = a**2]]\n[[var b_sq = b**2]]\n[[var c_sq = c**2]]\n[[var sum_legs = a_sq + b_sq]]\n[[question is_right = (sum_legs == c_sq) & angle = 'Y' if is_right else 'X']]]",
     "answer": "right triangle, angle Y",
     "answer_type": "string",
@@ -140,12 +142,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Consider a right triangle where one leg has length 3 units and the other leg has length 4 units. Let $c$ be the length of the hypotenuse. Calculate the value of $c^2$ using the Pythagorean Theorem ($a^2 + b^2 = c^2$).",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question result = ['c_squared']]]",
-    "answer": "25",
+    "statement": "Consider a right triangle where one leg has length 5 units and the other leg has length 12 units. Let c be the length of the hypotenuse. Calculate the value of c² using the Pythagorean Theorem (a² + b² = c²).",
+    "new_symbolic_struct": "[[var c2 = 5**2 + 12**2]]\n[[question result = ['c2']]]",
+    "answer": "169",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -165,34 +168,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question result = ['c_squared']]]",
+    "symbolic_struct_source": "[[var c2 = 5**2 + 12**2]]\n[[question result = ['c2']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "3"
-        },
-        {
-          "name": "b",
-          "expression": "4"
-        },
-        {
-          "name": "c_squared",
-          "expression": "a**2 + b**2"
+          "name": "c2",
+          "expression": "5**2 + 12**2"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "c_squared"
+          "c2"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"c_squared\", \"expression\": \"a**2 + b**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c_squared\"]}}",
-    "computed_answer_sympy": "25",
-    "computed_answer": "25",
-    "computed_answer_fraction": "25",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c2\", \"expression\": \"5**2 + 12**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c2\"]}}",
+    "computed_answer_sympy": "169",
+    "computed_answer": "169",
+    "computed_answer_fraction": "169",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -201,15 +196,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question c_squared = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'c_squared' (source format: directive)"
+    "repair_note": "answer variable set to 'c_squared' (source format: directive)",
+    "review_note": "duplicate of 301"
   },
   {
     "statement": "Triangle RST has side lengths RS = 6 inches, ST = 8 inches, and RT = 10 inches. Use the Pythagorean Theorem to determine if Triangle RST is a right triangle. If it is right-angled, identify which angle is the right angle.",
-    "new_symbolic_struct": "[[var rs = 6]]\n[[var st = 8]]\n[[var rt = 10]]\n[[var rs_sq = rs * rs]]\n[[var st_sq = st * st]]\n[[var rt_sq = rt * rt]]\n[[var sum_legs = rs_sq + st_sq]]\n[[question is_right_angle = 'sum_legs == rt_sq', angle = 'rt']]",
-    "answer": "false",
+    "new_symbolic_struct": "",
+    "answer": "true; angle S is the right angle",
     "answer_type": "string",
     "accepted_answer_types": [
-      "boolean"
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -222,29 +218,30 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var rs = 6]]\n[[var st = 8]]\n[[var rt = 10]]\n[[var rs_sq = rs * rs]]\n[[var st_sq = st * st]]\n[[var rt_sq = rt * rt]]\n[[var sum_legs = rs_sq + st_sq]]\n[[question is_right_angle = 'sum_legs == rt_sq', angle = 'rt']]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: is_right_angle = 'sum_legs == rt_sq', angle = 'rt'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer"
   },
   {
-    "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse, $c$, rounded to two decimal places if necessary. Then, verify your result by checking if the converse of the Pythagorean Theorem holds true for a triangle with side lengths 3, 4, and your calculated $c$.",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question result = ['c']]]",
-    "answer": "5",
+    "statement": "Consider a right triangle with leg lengths of 8 units and 15 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse, c. Then verify your result with the converse of the Pythagorean Theorem for a triangle with side lengths 8, 15, and c.",
+    "new_symbolic_struct": "[[var c = (8**2 + 15**2)**(1/2)]]\n[[question result = ['c']]]",
+    "answer": "17",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -262,27 +259,15 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question result = ['c']]]",
+    "symbolic_struct_source": "[[var c = (8**2 + 15**2)**(1/2)]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "3"
-        },
-        {
-          "name": "b",
-          "expression": "4"
-        },
-        {
-          "name": "c_squared",
-          "expression": "a**2 + b**2"
-        },
-        {
           "name": "c",
-          "expression": "(c_squared)**0.5"
+          "expression": "(8**2 + 15**2)**(1/2)"
         }
       ],
       "equations": [],
@@ -293,10 +278,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"c_squared\", \"expression\": \"a**2 + b**2\"}, {\"name\": \"c\", \"expression\": \"(c_squared)**0.5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
-    "computed_answer_sympy": "5",
-    "computed_answer": "5",
-    "computed_answer_fraction": "5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"(8**2 + 15**2)**(1/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "17",
+    "computed_answer": "17",
+    "computed_answer_fraction": "17",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -305,12 +290,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question c = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": "duplicate of 301"
   },
   {
-    "statement": "A square has a side length of $s$. Four congruent right triangles are arranged around this square to form a larger square with side length $h$, such that the legs of each right triangle are $a$ and $b$. If the area of the inner square is 144 and the area of one right triangle is 50, find the value of $h^2$ given that $h = a + b$.",
-    "new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question result = ['h_sq_expr']]]",
-    "answer": "344",
+    "statement": "A square has a side length of c. Four congruent right triangles are arranged around this square to form a larger square with side length h, such that the legs of each right triangle are a and b. If the area of the inner square is 100 and the area of one right triangle is 24, find the value of h² given that h = a + b.",
+    "new_symbolic_struct": "[[var h2 = 100 + 4*24]]\n[[question result = ['h2']]]",
+    "answer": "196",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -329,34 +315,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question result = ['h_sq_expr']]]",
+    "symbolic_struct_source": "[[var h2 = 100 + 4*24]]\n[[question result = ['h2']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "inner_area",
-          "expression": "144"
-        },
-        {
-          "name": "triangle_area",
-          "expression": "50"
-        },
-        {
-          "name": "h_sq_expr",
-          "expression": "(inner_area + 4 * triangle_area)"
+          "name": "h2",
+          "expression": "100 + 4*24"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "h_sq_expr"
+          "h2"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"inner_area\", \"expression\": \"144\"}, {\"name\": \"triangle_area\", \"expression\": \"50\"}, {\"name\": \"h_sq_expr\", \"expression\": \"(inner_area + 4 * triangle_area)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"h_sq_expr\"]}}",
-    "computed_answer_sympy": "344",
-    "computed_answer": "344",
-    "computed_answer_fraction": "344",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h2\", \"expression\": \"100 + 4*24\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"h2\"]}}",
+    "computed_answer_sympy": "196",
+    "computed_answer": "196",
+    "computed_answer_fraction": "196",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -365,7 +343,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question h_sq_expr = ['inner_area', 'triangle_area']]]",
-    "repair_note": "answer variable set to 'h_sq_expr' (source format: directive)"
+    "repair_note": "answer variable set to 'h_sq_expr' (source format: directive)",
+    "review_note": "numbers were not possible (a² + b² cannot be less than 2ab)"
   },
   {
     "statement": "A right triangle has legs measuring 6 units and 8 units. Calculate the square of the length of the hypotenuse (c²) using the Pythagorean Theorem.",
@@ -425,12 +404,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 6]][[var b = 8]][[var c_squared = a**2 + b**2]][[question c_squared]]",
-    "repair_note": "answer variable set to 'c_squared' (source format: directive)"
+    "repair_note": "answer variable set to 'c_squared' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Let x represent the length of the hypotenuse. Using the Pythagorean Theorem (a² + b² = c²), find the value of x. Then, verify your result by showing that if you take a triangle with sides 3, 4, and your calculated x, it must be a right triangle based on the converse of the Pythagorean Theorem.",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question result = ['c']]]",
-    "answer": "5",
+    "statement": "Consider a right triangle with leg lengths of 7 units and 24 units. Let x represent the length of the hypotenuse. Using the Pythagorean Theorem (a² + b² = c²), find the value of x. Then show that a triangle with sides 7, 24, and x must be a right triangle by the converse of the Pythagorean Theorem.",
+    "new_symbolic_struct": "[[var x = (7**2 + 24**2)**(1/2)]]\n[[question result = ['x']]]",
+    "answer": "25",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -449,38 +429,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question result = ['c']]]",
+    "symbolic_struct_source": "[[var x = (7**2 + 24**2)**(1/2)]]\n[[question result = ['x']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "3"
-        },
-        {
-          "name": "b",
-          "expression": "4"
-        },
-        {
-          "name": "c_sq",
-          "expression": "a*a + b*b"
-        },
-        {
-          "name": "c",
-          "expression": "sqrt(c_sq)"
+          "name": "x",
+          "expression": "(7**2 + 24**2)**(1/2)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "c"
+          "x"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"c_sq\", \"expression\": \"a*a + b*b\"}, {\"name\": \"c\", \"expression\": \"sqrt(c_sq)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
-    "computed_answer_sympy": "5",
-    "computed_answer": "5",
-    "computed_answer_fraction": "5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x\", \"expression\": \"(7**2 + 24**2)**(1/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"x\"]}}",
+    "computed_answer_sympy": "25",
+    "computed_answer": "25",
+    "computed_answer_fraction": "25",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -489,12 +457,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": "duplicate of 301"
   },
   {
-    "statement": "Consider two squares built on the legs of a right triangle with side lengths $a=3$ and $b=4$. The area of the square on leg $a$ is $A = a^2$, and the area of the square on leg $b$ is $B = b^2$. If $c$ represents the length of the hypotenuse, calculate the value of $c^2$ using the Pythagorean relationship $c^2 = A + B$. Then, find the integer value of $c$ by taking the square root of your result.",
-    "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var A = pow(a, 2)]]\n[[var B = pow(b, 2)]]\n[[var c_squared = A + B]]\n[[var c = sqrt(c_squared)]]\n[[var question_target = c]]\n[[question result = ['question_target']]]",
-    "answer": "5",
+    "statement": "Consider two squares built on the legs of a right triangle with side lengths a = 9 and b = 12. The area of the square on leg a is A = a², and the area of the square on leg b is B = b². If c represents the length of the hypotenuse, calculate c² using c² = A + B. Then find the value of c.",
+    "new_symbolic_struct": "[[var c = (9**2 + 12**2)**(1/2)]]\n[[question result = ['c']]]",
+    "answer": "15",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -514,50 +483,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 3]]\n[[var b = 4]]\n[[var A = pow(a, 2)]]\n[[var B = pow(b, 2)]]\n[[var c_squared = A + B]]\n[[var c = sqrt(c_squared)]]\n[[var question_target = c]]\n[[question result = ['question_target']]]",
+    "symbolic_struct_source": "[[var c = (9**2 + 12**2)**(1/2)]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "3"
-        },
-        {
-          "name": "b",
-          "expression": "4"
-        },
-        {
-          "name": "A",
-          "expression": "pow(a, 2)"
-        },
-        {
-          "name": "B",
-          "expression": "pow(b, 2)"
-        },
-        {
-          "name": "c_squared",
-          "expression": "A + B"
-        },
-        {
           "name": "c",
-          "expression": "sqrt(c_squared)"
-        },
-        {
-          "name": "question_target",
-          "expression": "c"
+          "expression": "(9**2 + 12**2)**(1/2)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "question_target"
+          "c"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3\"}, {\"name\": \"b\", \"expression\": \"4\"}, {\"name\": \"A\", \"expression\": \"pow(a, 2)\"}, {\"name\": \"B\", \"expression\": \"pow(b, 2)\"}, {\"name\": \"c_squared\", \"expression\": \"A + B\"}, {\"name\": \"c\", \"expression\": \"sqrt(c_squared)\"}, {\"name\": \"question_target\", \"expression\": \"c\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
-    "computed_answer_sympy": "5",
-    "computed_answer": "5",
-    "computed_answer_fraction": "5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"c\", \"expression\": \"(9**2 + 12**2)**(1/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "15",
+    "computed_answer": "15",
+    "computed_answer_fraction": "15",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -566,15 +511,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"A\",\n      \"expression\": \"pow(a, 2)\"\n    },\n    {\n      \"name\": \"B\",\n      \"expression\": \"pow(b, 2)\"\n    },\n    {\n      \"name\": \"c_squared\",\n      \"expression\": \"A + B\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"sqrt(c_squared)\"\n    }\n  ],\n  \"question_target\": \"c\"\n}",
-    "repair_note": "answer variable set to 'question_target' (source format: json)"
+    "repair_note": "answer variable set to 'question_target' (source format: json)",
+    "review_note": "duplicate of 301"
   },
   {
     "statement": "A triangle has side lengths of 3 units, 4 units, and 5 units. Determine whether this triangle is a right triangle by calculating the square of each side length. Then, explain how the relationship between these squared values proves or disproves that the triangle contains a right angle.",
     "new_symbolic_struct": "",
-    "answer": "",
+    "answer": "Yes. 3² + 4² = 9 + 16 = 25 = 5², so the triangle is a right triangle.",
     "answer_type": "string",
     "accepted_answer_types": [
-      ""
+      "string"
     ],
     "grade": "8",
     "domain": "G",
@@ -587,7 +533,7 @@
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
     "symbolic_struct_source": null,
@@ -604,6 +550,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer was empty"
   }
 ]

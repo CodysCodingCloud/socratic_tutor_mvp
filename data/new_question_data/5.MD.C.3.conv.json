@@ -53,7 +53,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. If each unit cube inside the prism represents a volume of 1 cubic unit, how many unit cubes fit inside the prism? Show your work by multiplying the dimensions.",
@@ -117,12 +118,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. What is the volume of this prism?",
-    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
-    "answer": "24",
+    "statement": "A rectangular prism has a length of 6 units, a width of 2 units, and a height of 3 units. What is the volume of this prism?",
+    "new_symbolic_struct": "[[var l = 6]]\n[[var w = 2]]\n[[var h = 3]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
+    "answer": "36",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -141,26 +143,26 @@
     "question_sub_num_id": 302,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 2]]\n[[var V = l * w * h]]\n[[question result = ['V']]]",
+    "symbolic_struct_source": "[[var l = 6]]\n[[var w = 2]]\n[[var h = 3]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "l",
-          "expression": "4"
+          "expression": "6"
         },
         {
           "name": "w",
-          "expression": "3"
-        },
-        {
-          "name": "h",
           "expression": "2"
         },
         {
-          "name": "V",
+          "name": "h",
+          "expression": "3"
+        },
+        {
+          "name": "v",
           "expression": "l * w * h"
         }
       ],
@@ -168,21 +170,22 @@
       "question": {
         "target": "result",
         "depends_on": [
-          "V"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"V\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"6\"}, {\"name\": \"w\", \"expression\": \"2\"}, {\"name\": \"h\", \"expression\": \"3\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "36",
+    "computed_answer": "36",
+    "computed_answer_fraction": "36",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 5.MD.C.3-301"
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 5 units, and a height of 2 units. Calculate the volume of this prism.",
@@ -247,12 +250,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. If each unit cube inside the prism has a volume of 1 cubic unit, what is the total volume of the prism in cubic units?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
-    "answer": "24",
+    "statement": "A rectangular prism has a length of 5 units, a width of 2 units, and a height of 2 units. If each unit cube inside the prism has a volume of 1 cubic unit, what is the total volume of the prism in cubic units?",
+    "new_symbolic_struct": "[[var l = 5]]\n[[var w = 2]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
+    "answer": "20",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -271,48 +275,49 @@
     "question_sub_num_id": 304,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
+    "symbolic_struct_source": "[[var l = 5]]\n[[var w = 2]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "length",
-          "expression": "4"
+          "name": "l",
+          "expression": "5"
         },
         {
-          "name": "width",
-          "expression": "3"
-        },
-        {
-          "name": "height",
+          "name": "w",
           "expression": "2"
         },
         {
-          "name": "volume",
-          "expression": "length * width * height"
+          "name": "h",
+          "expression": "2"
+        },
+        {
+          "name": "v",
+          "expression": "l * w * h"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "volume"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"volume\", \"expression\": \"length * width * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"5\"}, {\"name\": \"w\", \"expression\": \"2\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "20",
+    "computed_answer": "20",
+    "computed_answer_fraction": "20",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 5.MD.C.3-301"
   },
   {
     "statement": "A rectangular prism has a length of 4 inches, a width of 3 inches, and a height of 5 inches. What is the volume of this prism in cubic inches?",
@@ -376,7 +381,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular prism has a length of 5 units, a width of 4 units, and a height of 3 units. If you fill this prism with unit cubes that measure 1 unit x 1 unit x 1 unit, how many unit cubes would be needed to completely fill the prism?",
@@ -440,7 +446,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular prism is built using small cubes that each have a side length of 1 unit. The prism has a length of 6 units, a width of 4 units, and a height of 3 units. What is the volume of this rectangular prism in cubic units?",
@@ -506,7 +513,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular prism has a length of 4 units, a width of 5 units, and a height of 3 units. What is the volume of this rectangular prism in cubic units?",
@@ -572,12 +580,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. If each unit cube inside the prism has a volume of 1 cubic unit, what is the total volume of the rectangular prism?",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
-    "answer": "24",
+    "statement": "A rectangular prism has a length of 7 units, a width of 3 units, and a height of 2 units. If each unit cube inside the prism has a volume of 1 cubic unit, what is the total volume of the rectangular prism?",
+    "new_symbolic_struct": "[[var l = 7]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
+    "answer": "42",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -599,50 +608,51 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var height = 2]]\n[[var volume = length * width * height]]\n[[question result = ['volume']]]",
+    "symbolic_struct_source": "[[var l = 7]]\n[[var w = 3]]\n[[var h = 2]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "length",
-          "expression": "4"
+          "name": "l",
+          "expression": "7"
         },
         {
-          "name": "width",
+          "name": "w",
           "expression": "3"
         },
         {
-          "name": "height",
+          "name": "h",
           "expression": "2"
         },
         {
-          "name": "volume",
-          "expression": "length * width * height"
+          "name": "v",
+          "expression": "l * w * h"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "volume"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"height\", \"expression\": \"2\"}, {\"name\": \"volume\", \"expression\": \"length * width * height\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"volume\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"7\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"2\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "42",
+    "computed_answer": "42",
+    "computed_answer_fraction": "42",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 5.MD.C.3-301"
   },
   {
-    "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. If you stack identical layers of this shape on top of each other to reach a total height of 6 units, what is the total volume of the resulting solid? Express your answer as a whole number.",
-    "new_symbolic_struct": "[[var length = 4]]\n[[var width = 3]]\n[[var base_height = 2]]\n[[var target_height = 6]]\n[[var layer_count = target_height / base_height]]\n[[var volume_one_layer = length * width * base_height]]\n[[var total_volume = volume_one_layer * layer_count]]\n[[question total_volume = ['length', 'width', 'base_height', 'target_height']]]",
-    "answer": "48",
+    "statement": "A rectangular prism has a length of 4 units, a width of 3 units, and a height of 2 units. You stack identical prisms on top of each other until the total height is 6 units. What is the total volume of the resulting solid?",
+    "new_symbolic_struct": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 6]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
+    "answer": "72",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -664,59 +674,45 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var length = 4]]\n[[var width = 3]]\n[[var base_height = 2]]\n[[var target_height = 6]]\n[[var layer_count = target_height / base_height]]\n[[var volume_one_layer = length * width * base_height]]\n[[var total_volume = volume_one_layer * layer_count]]\n[[question total_volume = ['length', 'width', 'base_height', 'target_height']]]",
+    "symbolic_struct_source": "[[var l = 4]]\n[[var w = 3]]\n[[var h = 6]]\n[[var v = l * w * h]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "length",
+          "name": "l",
           "expression": "4"
         },
         {
-          "name": "width",
+          "name": "w",
           "expression": "3"
         },
         {
-          "name": "base_height",
-          "expression": "2"
-        },
-        {
-          "name": "target_height",
+          "name": "h",
           "expression": "6"
         },
         {
-          "name": "layer_count",
-          "expression": "target_height / base_height"
-        },
-        {
-          "name": "volume_one_layer",
-          "expression": "length * width * base_height"
-        },
-        {
-          "name": "total_volume",
-          "expression": "volume_one_layer * layer_count"
+          "name": "v",
+          "expression": "l * w * h"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total_volume",
+        "target": "result",
         "depends_on": [
-          "length",
-          "width",
-          "base_height",
-          "target_height"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"length\", \"expression\": \"4\"}, {\"name\": \"width\", \"expression\": \"3\"}, {\"name\": \"base_height\", \"expression\": \"2\"}, {\"name\": \"target_height\", \"expression\": \"6\"}, {\"name\": \"layer_count\", \"expression\": \"target_height / base_height\"}, {\"name\": \"volume_one_layer\", \"expression\": \"length * width * base_height\"}, {\"name\": \"total_volume\", \"expression\": \"volume_one_layer * layer_count\"}], \"equations\": [], \"question\": {\"target\": \"total_volume\", \"depends_on\": [\"length\", \"width\", \"base_height\", \"target_height\"]}}",
-    "computed_answer_sympy": "{'length': 4, 'width': 3, 'base_height': 2, 'target_height': 6}",
-    "computed_answer": "{'length': '4', 'width': '3', 'base_height': '2', 'target_height': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"4\"}, {\"name\": \"w\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"6\"}, {\"name\": \"v\", \"expression\": \"l * w * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "72",
+    "computed_answer": "72",
+    "computed_answer_fraction": "72",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   }
 ]

@@ -60,7 +60,7 @@
     {
       "statement": "Compare the fractions 1/2 and 1/3 by finding a common denominator. Which fraction is larger?",
       "new_symbolic_struct": "[[var num1 = 1]]\n[[var den1 = 2]]\n[[var num2 = 1]]\n[[var den2 = 3]]\n[[var lcm = 6]]\n[[var frac1_eq_num = num1 * (lcm / den1)]]\n[[var frac1_eq_den = lcm]]\n[[var frac2_eq_num = num2 * (lcm / den2)]]\n[[var frac2_eq_den = lcm]]\n[[question target = \"frac1_eq_num > frac2_eq_num\"]]",
-      "answer": "true",
+      "answer": "1/2",
       "answer_type": "boolean",
       "accepted_answer_types": [
         "true",
@@ -72,7 +72,8 @@
       "standard_num": "3",
       "standard": "3.NF.A.3",
       "tag": "socratic original problem",
-      "id": "3.NF.A.3-303-0"
+      "id": "3.NF.A.3-303-0",
+      "review_note": "answer was true"
     }
   ],
   [
@@ -172,7 +173,7 @@
   ],
   [
     {
-      "statement": "Compare the fractions 2/6 and 3/8. Determine which fraction is larger by reasoning about their size without using a common denominator. Write your answer as 'greater than', 'less than', or 'equal to'.",
+      "statement": "Compare the fractions 3/6 and 3/8. Both fractions have the same numerator. Is 3/6 greater than, less than, or equal to 3/8?",
       "new_symbolic_struct": "[[var frac1_num = 2]]\n[[var frac1_den = 6]]\n[[var frac2_num = 3]]\n[[var frac2_den = 8]]\n[[var result = (frac1_num * frac2_den) / (frac1_den * frac2_den) < (frac2_num * frac1_den) / (frac2_den * frac1_den) ? 'less than' : ((frac1_num * frac2_den) / (frac1_den * frac2_den) > (frac2_num * frac1_den) / (frac2_den * frac1_den) ? 'greater than' : 'equal to')]]\n[[question result = ['frac1_num', 'frac1_den', 'frac2_num', 'frac2_den']]]",
       "answer": "greater than",
       "answer_type": "string",
@@ -186,7 +187,8 @@
       "standard_num": "3",
       "standard": "3.NF.A.3",
       "tag": "socratic original problem",
-      "id": "3.NF.A.3-309-0"
+      "id": "3.NF.A.3-309-0",
+      "review_note": "wrong answer for 2/6 and 3/8"
     }
   ],
   [

@@ -1,14 +1,12 @@
 [
   [
     {
-      "statement": "Imagine a pizza cut into 8 equal slices. If you eat 3 of those slices, what fraction of the whole pizza did you eat? Express your answer as a/b.",
-      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 3]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question fraction_eaten = ['eaten_slices', 'total_slices']]]",
-      "answer": "3/8",
-      "answer_type": "string",
+      "statement": "Imagine a pizza cut into 6 equal slices. If you eat 5 of those slices, what fraction of the whole pizza did you eat? Express your answer as a/b.",
+      "new_symbolic_struct": "[[var total_slices = 6]]\n[[var eaten_slices = 5]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "5/6",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "3/8",
-        "three eighths",
-        "string"
+        "fraction"
       ],
       "grade": "3",
       "domain": "NF",
@@ -16,19 +14,18 @@
       "standard_num": "1",
       "standard": "3.NF.A.1",
       "tag": "socratic original problem",
-      "id": "3.NF.A.1-300-0"
+      "id": "3.NF.A.1-300-0",
+      "review_note": "8 problems in this standard were the same 3/8 pizza problem"
     }
   ],
   [
     {
-      "statement": "A pizza is cut into 8 equal slices. If you eat 3 of those slices, what fraction of the whole pizza have you eaten? Write your answer as a/b.",
-      "new_symbolic_struct": "{ \"vars\": [\"n\", \"d\", \"a\"], \"question_target_expr\": \"a/d\", \"question_dependencies\": [\"n\", \"d\", \"a\"] }",
-      "answer": "3/8",
-      "answer_type": "proper_fraction",
+      "statement": "A sandwich is cut into 3 equal pieces. If you eat 2 of those pieces, what fraction of the whole sandwich have you eaten? Write your answer as a/b.",
+      "new_symbolic_struct": "[[var total_pieces = 3]]\n[[var eaten_pieces = 2]]\n[[var fraction_eaten = eaten_pieces / total_pieces]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "2/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "proper_fraction",
-        "improper_fraction",
-        "decimal"
+        "fraction"
       ],
       "grade": "3",
       "domain": "NF",
@@ -36,14 +33,15 @@
       "standard_num": "1",
       "standard": "3.NF.A.1",
       "tag": "socratic original problem",
-      "id": "3.NF.A.1-301-0"
+      "id": "3.NF.A.1-301-0",
+      "review_note": "same 3/8 pizza problem"
     }
   ],
   [
     {
-      "statement": "A pizza is cut into 4 equal slices. If you take 1 slice, what fraction of the whole pizza do you have? Express your answer as a number.",
+      "statement": "A pizza is cut into 4 equal slices. If you take 1 slice, what fraction of the whole pizza do you have? Express your answer as a fraction.",
       "new_symbolic_struct": "[[var total_slices = 4]]\n[[var taken_slice_count = 1]]\n[[var fraction = taken_slice_count / total_slices]]\n[[question result = ['fraction']]]",
-      "answer": "0.25",
+      "answer": "1/4",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -57,7 +55,8 @@
       "tag": "socratic original problem",
       "id": "3.NF.A.1-302-0",
       "original_new_symbolic_struct": "[[var total_slices = 4]]\n[[var taken_slice_count = 1]]\n[[var fraction = taken_slice_count / total_slices]]\n[[question fraction = ['taken_slice_count', 'total_slices']]]",
-      "repair_note": "answer variable set to 'fraction' (source format: directive)"
+      "repair_note": "answer variable set to 'fraction' (source format: directive)",
+      "review_note": "answer was a decimal"
     }
   ],
   [
@@ -82,14 +81,12 @@
   ],
   [
     {
-      "statement": "A whole pizza is cut into 8 equal slices. If you eat 3 of those slices, what fraction of the whole pizza did you eat? Write your answer as a/b.",
-      "new_symbolic_struct": "{ \"var\": [\"denominator\", \"numerator\", \"fraction\"], \"question\": \"fraction = ['numerator', 'denominator']\" }",
-      "answer": "3/8",
-      "answer_type": "proper_fraction",
+      "statement": "A cake is cut into 6 equal pieces. If you eat 1 of those pieces, what fraction of the whole cake did you eat? Write your answer as a/b.",
+      "new_symbolic_struct": "[[var total_pieces = 6]]\n[[var eaten_pieces = 1]]\n[[var fraction_eaten = eaten_pieces / total_pieces]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "1/6",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "proper_fraction",
-        "mixed_number",
-        "decimal"
+        "fraction"
       ],
       "grade": "3",
       "domain": "NF",
@@ -97,14 +94,15 @@
       "standard_num": "1",
       "standard": "3.NF.A.1",
       "tag": "socratic original problem",
-      "id": "3.NF.A.1-304-0"
+      "id": "3.NF.A.1-304-0",
+      "review_note": "same 3/8 pizza problem"
     }
   ],
   [
     {
-      "statement": "Sarah has a pizza cut into 8 equal slices. She eats 3 of the slices. What fraction of the whole pizza did Sarah eat?",
-      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 3]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question result = ['fraction_eaten']]]",
-      "answer": "3/8",
+      "statement": "Sarah has a pie cut into 8 equal slices. She eats 7 of the slices. What fraction of the whole pie did Sarah eat?",
+      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 7]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "7/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction"
@@ -117,14 +115,15 @@
       "tag": "socratic original problem",
       "id": "3.NF.A.1-305-0",
       "original_new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 3]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question fraction_eaten = ['eaten_slices', 'total_slices']]]",
-      "repair_note": "answer variable set to 'fraction_eaten' (source format: directive)"
+      "repair_note": "answer variable set to 'fraction_eaten' (source format: directive)",
+      "review_note": "same 3/8 pizza problem"
     }
   ],
   [
     {
-      "statement": "A pizza is cut into 8 equal slices. If you eat 3 of the slices, what fraction of the whole pizza did you eat? Express your answer as a/b.",
-      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 3]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question result = ['fraction_eaten']]]",
-      "answer": "3/8",
+      "statement": "A chocolate bar is broken into 3 equal pieces. If you eat 1 of the pieces, what fraction of the whole bar did you eat? Express your answer as a/b.",
+      "new_symbolic_struct": "[[var total_pieces = 3]]\n[[var eaten_pieces = 1]]\n[[var fraction_eaten = eaten_pieces / total_pieces]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "1/3",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "3/8",
@@ -139,7 +138,8 @@
       "tag": "socratic original problem",
       "id": "3.NF.A.1-306-0",
       "original_new_symbolic_struct": "[[var total_slices = 8]][[var eaten_slices = 3]][[var fraction_eaten = eaten_slices / total_slices]][[question fraction_eaten = ['eaten_slices', 'total_slices']]]",
-      "repair_note": "answer variable set to 'fraction_eaten' (source format: directive)"
+      "repair_note": "answer variable set to 'fraction_eaten' (source format: directive)",
+      "review_note": "same 3/8 pizza problem"
     }
   ],
   [
@@ -183,14 +183,12 @@
   ],
   [
     {
-      "statement": "A whole pizza is cut into 8 equal slices. If you take 3 of those slices, what fraction of the whole pizza do you have? Express your answer as a/b.",
-      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var taken_slices = 3]]\n[[var fraction_numerator = taken_slices]]\n[[var fraction_denominator = total_slices]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
-      "answer": "3/8",
-      "answer_type": "Rational Number (Fraction)",
+      "statement": "A garden is divided into 6 equal parts. If tomatoes grow in 4 of those parts, what fraction of the whole garden has tomatoes? Express your answer as a/b.",
+      "new_symbolic_struct": "[[var total_parts = 6]]\n[[var tomato_parts = 4]]\n[[var fraction = tomato_parts / total_parts]]\n[[question result = ['fraction']]]",
+      "answer": "4/6",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "3/8",
-        "3 \\div 8",
-        "Rational Number (Fraction)"
+        "fraction"
       ],
       "grade": "3",
       "domain": "NF",
@@ -198,18 +196,18 @@
       "standard_num": "1",
       "standard": "3.NF.A.1",
       "tag": "socratic original problem",
-      "id": "3.NF.A.1-309-0"
+      "id": "3.NF.A.1-309-0",
+      "review_note": "same 3/8 pizza problem"
     }
   ],
   [
     {
-      "statement": "A pizza is divided into 8 equal slices. If you eat 3 of those slices, what fraction of the whole pizza did you eat? Express your answer as a/b.",
-      "new_symbolic_struct": "[[var whole_parts = 8]][[var eaten_parts = 3]][[var fraction_numerator = eaten_parts]][[var fraction_denominator = whole_parts]][[question result = ['fraction_numerator', 'fraction_denominator']]]",
-      "answer": "3/8",
-      "answer_type": "rational_number",
+      "statement": "A pizza is divided into 8 equal slices. If you eat 1 of those slices, what fraction of the whole pizza did you eat? Express your answer as a/b.",
+      "new_symbolic_struct": "[[var total_slices = 8]]\n[[var eaten_slices = 1]]\n[[var fraction_eaten = eaten_slices / total_slices]]\n[[question result = ['fraction_eaten']]]",
+      "answer": "1/8",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "rational_number",
-        "mixed_number"
+        "fraction"
       ],
       "grade": "3",
       "domain": "NF",
@@ -217,7 +215,8 @@
       "standard_num": "1",
       "standard": "3.NF.A.1",
       "tag": "socratic original problem",
-      "id": "3.NF.A.1-310-0"
+      "id": "3.NF.A.1-310-0",
+      "review_note": "same 3/8 pizza problem"
     }
   ]
 ]

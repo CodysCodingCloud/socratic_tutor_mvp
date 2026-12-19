@@ -2,8 +2,8 @@
   [
     {
       "statement": "A car rental company charges a base fee of $50 plus $20 for every hour the car is rented. Another company charges no base fee but charges $24 for every hour. If both companies charge the same total amount, how many hours (h) was the car rented? Express the relationship between the number of hours and the cost for each company using equations, then solve for h.",
-      "new_symbolic_struct": "[[var c1 = 50]]\n[[var r1 = 20]]\n[[var c2_base = 0]]\n[[var r2 = 24]]\n[[var cost1_expr = c1 + r1 * h]]\n[[var cost2_expr = c2_base + r2 * h]]\n[[question target = cost1_expr - cost2_expr = ['h']]]",
-      "answer": "50/4 = 12.5",
+      "new_symbolic_struct": "[[var h = 50/(24 - 20)]]\n[[question result = ['h']]]",
+      "answer": "12.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -15,7 +15,8 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-300-0"
+      "id": "8.EE.B.5-300-0",
+      "review_note": "answer format"
     }
   ],
   [
@@ -38,9 +39,9 @@
   ],
   [
     {
-      "statement": "A store sells small notebooks for $2.50 each and large notebooks for $3.75 each. The total cost, in dollars, of buying $n$ small notebooks is represented by the equation $y = 2.5n$. The total cost, in dollars, of buying $m$ large notebooks is represented by the equation $z = 3.75m$. \n\n1. Graph both relationships on a coordinate plane where the x-axis represents the number of notebooks and the y-axis represents the total cost.\n2. Identify which relationship has the steeper slope.\n3. Explain what the difference in slopes means in the context of buying these notebooks.",
+      "statement": "A store sells small notebooks for $2.50 each and large notebooks for $3.75 each. The total cost, in dollars, of n small notebooks is y = 2.5n. The total cost, in dollars, of n large notebooks is y = 3.75n. Both relationships are graphed with the number of notebooks on the x-axis and the total cost on the y-axis. 1. Which relationship has the steeper slope? 2. Explain what the difference in slopes means in the context of buying these notebooks.",
       "new_symbolic_struct": "[[var small_price = 2.5]][[var large_price = 3.75]]",
-      "answer": "The relationship for large notebooks ($z = 3.75m$) has the steeper slope because 3.75 > 2.50, meaning large notebooks cost more per unit than small notebooks.",
+      "answer": "The large notebooks (y = 3.75n) have the steeper slope because 3.75 > 2.50. Each large notebook costs $1.25 more than each small notebook.",
       "answer_type": "explanation",
       "accepted_answer_types": [
         "explanation"
@@ -51,12 +52,13 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-302-0"
+      "id": "8.EE.B.5-302-0",
+      "review_note": "asked the student to draw a graph"
     }
   ],
   [
     {
-      "statement": "A toy store sells action figures at a constant rate. The table below shows the cost of buying different numbers of action figures.\n\nNumber of Figures (x) | Total Cost (y)\n-----------------------|------------------\n1                      | 8\n2                      | 16\n3                      | 24\n4                      | 32\n\nGraph this relationship on a coordinate plane where the x-axis represents the number of figures and the y-axis represents the total cost. Identify the point on your graph that represents buying exactly one action figure. What are the coordinates of this point?",
+      "statement": "A toy store sells action figures at a constant rate. The table below shows the cost of buying different numbers of action figures. Number of Figures (x) | Total Cost (y) -----------------------|------------------ 1 | 8 2 | 16 3 | 24 4 | 32 Suppose this relationship is graphed on a coordinate plane where the x-axis represents the number of figures and the y-axis represents the total cost. Identify the point on the graph that represents buying exactly one action figure. What are the coordinates of this point?",
       "new_symbolic_struct": "[[var rate = 8]]\n[[var x1 = 1]]\n[[var y1 = rate * x1]]\n[[question target_point = ['x1', 'y1']]]",
       "answer": "(1, 8)",
       "answer_type": "tuple",
@@ -70,12 +72,13 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-303-0"
+      "id": "8.EE.B.5-303-0",
+      "review_note": "asked the student to draw a graph"
     }
   ],
   [
     {
-      "statement": "A store sells notebooks at a constant rate. The table shows the number of notebooks sold ($n$) based on the number of hours the store has been open ($h$).\n\n| Hours Open ($h$) | Notebooks Sold ($n$) |\n| :--- | :--- |\n| 1 | 45 |\n| 2 | 90 |\n| 3 | 135 |\n\nIf the store continues to sell notebooks at this same constant rate, how many hours will it take for them to sell exactly 270 notebooks? Express your answer as a fraction.",
+      "statement": "A store sells notebooks at a constant rate. The table shows the number of notebooks sold (n) based on the number of hours the store has been open (h). | Hours Open (h) | Notebooks Sold (n) | | :--- | :--- | | 1 | 45 | | 2 | 90 | | 3 | 135 | If the store continues to sell notebooks at this same constant rate, how many hours will it take for them to sell exactly 270 notebooks?",
       "new_symbolic_struct": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question result = ['hours_needed']]]",
       "answer": "6",
       "answer_type": "rational_number",
@@ -92,18 +95,18 @@
       "tag": "socratic original problem",
       "id": "8.EE.B.5-304-0",
       "original_new_symbolic_struct": "[[var h1 = 1]]\n[[var n1 = 45]]\n[[var h_target = 270]]\n[[var rate = n1 / h1]]\n[[var hours_needed = h_target / rate]]\n[[question hours_needed = ['h_target', 'rate']]]",
-      "repair_note": "answer variable set to 'hours_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'hours_needed' (source format: directive)",
+      "review_note": "unneeded instruction"
     }
   ],
   [
     {
-      "statement": "Two friends are saving money for a gift. Friend A starts with $12 in their jar and saves an additional $3 every week. Friend B starts with $50 in their jar and saves an additional $2 every week.\nLet x represent the number of weeks saved.\n\na) Write two equations to model the amount of money each friend has after x weeks.\nb) Graph both lines on a coordinate plane where the x-axis represents 'weeks' (from 0 to 15) and the y-axis represents 'dollars'.\nc) Interpret the slope of Friend A's line. What does this value represent in the context of the problem?\nd) At what week will both friends have the exact same amount of money? Show your work.",
-      "new_symbolic_struct": "[[var friendA_start = 12]]\n[[var friendA_rate = 3]]\n[[var friendB_start = 50]]\n[[var friendB_rate = 2]]\n[[var equationA = \"y = \" + friendA_rate + \"x + \" + friendA_start]]\n[[var equationB = \"y = \" + friendB_rate + \"x + \" + friendB_start]]\n[[var slopeA = friendA_rate]]\n[[var slopeInterpretation = \"Friend A saves $\" + string(slopeA) + \" per week\"]]\n[[var solve_x = 14]]\n[[question target = [solve_x, equationA, equationB, slopeInterpretation], dependencies = [friendA_start, friendA_rate, friendB_start, friendB_rate]]]]",
-      "answer": "14",
-      "answer_type": "integer",
+      "statement": "Two friends are saving money for a gift. Friend A starts with $12 and saves $3 every week. Friend B starts with $26 and saves $2 every week. Let x represent the number of weeks. a) Write an equation for the amount of money each friend has after x weeks. b) What does the slope of Friend A's equation represent? c) After how many weeks will both friends have the same amount of money?",
+      "new_symbolic_struct": "",
+      "answer": "a) Friend A: y = 12 + 3x; Friend B: y = 26 + 2x. b) Friend A saves $3 each week. c) After 14 weeks (both have $54).",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer",
-        "decimal"
+        "string"
       ],
       "grade": "8",
       "domain": "EE",
@@ -111,18 +114,18 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-305-0"
+      "id": "8.EE.B.5-305-0",
+      "review_note": "wrong answer (old numbers gave 38 weeks); asked the student to draw a graph"
     }
   ],
   [
     {
       "statement": "Two students are walking at constant speeds. In 4 hours, Student A has walked 28 miles, and in 6 hours, Student B has walked 30 miles. If both students continue walking at these same constant rates, who will walk a greater distance after 12 hours?",
-      "new_symbolic_struct": "[[var rateA = 28 / 4]]\n[[var rateB = 30 / 6]]\n[[var distA_12 = rateA * 12]]\n[[var distB_12 = rateB * 12]]\n[[question result = ['distA_12', 'distB_12']]]",
-      "answer": "Student B",
+      "new_symbolic_struct": "",
+      "answer": "Student A",
       "answer_type": "string",
       "accepted_answer_types": [
-        "string",
-        "text"
+        "string"
       ],
       "grade": "8",
       "domain": "EE",
@@ -130,14 +133,15 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-306-0"
+      "id": "8.EE.B.5-306-0",
+      "review_note": "wrong answer (A: 7 mi/h → 84 mi; B: 5 mi/h → 60 mi)"
     }
   ],
   [
     {
-      "statement": "Two delivery companies offer different pricing plans for shipping packages. Company A charges a base fee of $5 plus $2 for every mile traveled, resulting in a total cost modeled by the equation y = 2x + 5, where x is the number of miles and y is the total cost. Company B charges no base fee but $3 for every mile traveled, resulting in the equation y = 3x. If a package travels exactly 10 miles, what is the difference in cost between Company A and Company B? Round to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var x = 10]]\n[[var rate_a = 2]]\n[[var intercept_a = 5]]\n[[var cost_a = rate_a * x + intercept_a]]\n[[var rate_b = 3]]\n[[var intercept_b = 0]]\n[[var cost_b = rate_b * x + intercept_b]]\n[[var diff = cost_b - cost_a]]\n[[question diff = ['x', 'rate_a', 'intercept_a', 'rate_b', 'intercept_b']]]",
-      "answer": "-5",
+      "statement": "Two delivery companies offer different pricing plans for shipping packages. Company A charges a base fee of $5 plus $2 for every mile traveled, resulting in a total cost modeled by the equation y = 2x + 5, where x is the number of miles and y is the total cost. Company B charges no base fee but $3 for every mile traveled, resulting in the equation y = 3x. If a package travels exactly 10 miles, how much more does Company B charge than Company A?",
+      "new_symbolic_struct": "[[var d = 3*10 - (2*10 + 5)]]\n[[question result = ['d']]]",
+      "answer": "5",
       "answer_type": "integer",
       "accepted_answer_types": [
         "-5",
@@ -149,14 +153,15 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-307-0"
+      "id": "8.EE.B.5-307-0",
+      "review_note": "answer sign did not match question"
     }
   ],
   [
     {
       "statement": "A gym charges a membership fee of $50 to join, plus a monthly fee of $15. A second gym charges no joining fee but charges $20 per month. If 'm' represents the number of months and 'c' represents the total cost, write two equations for c in terms of m for each gym. Then, determine the number of months after which both gyms will cost the same amount.",
-      "new_symbolic_struct": "[[var fee1 = 50]]\n[[var rate1 = 15]]\n[[var fee2 = 0]]\n[[var rate2 = 20]]\n[[var diff = rate2 - rate1]]\n[[var months = diff / (rate2 - rate1)]]",
-      "answer": "5",
+      "new_symbolic_struct": "[[var m = 50/(20 - 15)]]\n[[question result = ['m']]]",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -168,14 +173,15 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-308-0"
+      "id": "8.EE.B.5-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Two delivery companies offer different pricing plans for moving boxes.\n\nCompany A charges a flat fee of $10 plus $2 per box.\nCompany B charges a flat fee of $4 plus $3 per box.\n\nGraph the linear equation representing Company A's cost ($y = 2x + 10$) and Company B's cost ($y = 3x + 4$) on a coordinate plane where the x-axis represents the number of boxes and the y-axis represents the total cost in dollars. Identify the slope of each line and explain what the slopes represent in this specific context.",
+      "statement": "Two delivery companies offer different pricing plans for moving boxes. Company A charges a flat fee of $10 plus $2 per box. Company B charges a flat fee of $4 plus $3 per box. Consider the linear equation for Company A's cost (y = 2x + 10) and Company B's cost (y = 3x + 4), where x is the number of boxes and y is the total cost in dollars. Identify the slope of each line and explain what the slopes represent in this specific context.",
       "new_symbolic_struct": "[[var m_A = 2]]\n[[var b_A = 10]]\n[[var m_B = 3]]\n[[var b_B = 4]]\n[[question slope_A = ['m_A']]]\n[[question slope_B = ['m_B']]]",
-      "answer": "Company A slope: 2, Company B slope: 3",
+      "answer": "Company A slope: 2, Company B slope: 3. The slope is the cost for each extra box.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -186,7 +192,8 @@
       "standard_num": "5",
       "standard": "8.EE.B.5",
       "tag": "socratic original problem",
-      "id": "8.EE.B.5-309-0"
+      "id": "8.EE.B.5-309-0",
+      "review_note": "asked the student to draw a graph"
     }
   ],
   [

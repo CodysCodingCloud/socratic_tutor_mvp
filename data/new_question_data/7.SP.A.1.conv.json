@@ -34,11 +34,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A school principal wants to estimate the average height of all 8th-grade students in her school. She measures the heights of 50 randomly selected 8th-grade students and finds their average height is 160 cm. Which of the following statements correctly explains why this sample allows for a valid inference about the population?",
+    "statement": "A school principal wants to estimate the average height of all 8th-grade students in her school. She measures the heights of 50 randomly selected 8th-grade students and finds their average height is 160 cm. Explain why this sample allows for a valid inference about the population.",
     "new_symbolic_struct": "[[var sample_size = 50]][[var avg_sample_height = 160]][[var population = \"all 8th-grade students\"]][[question text = [\"The sample was randomly selected and thus likely representative of the population.\", \"The sample size is small, so the inference is invalid.\", \"The average height of the sample must be exactly the same as the population.\"]]]",
     "answer": "The sample was randomly selected and thus likely representative of the population.",
     "answer_type": "string",
@@ -96,13 +97,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked for a statement but gave no options",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A school cafeteria wants to know if students prefer pizza or tacos for lunch. They take a random sample of 50 students from each grade level in their middle school: Grade 6, Grade 7, and Grade 8. In the sample, 30 students chose pizza and 20 chose tacos. Because the sample was chosen randomly from all grades, can we conclude that more than half of the entire student population prefers pizza? Explain why random sampling supports this conclusion.",
+    "statement": "A school cafeteria wants to know if students prefer pizza or tacos for lunch. They take a random sample of 50 students from each grade level in their middle school: Grade 6, Grade 7, and Grade 8 (150 students in total). In the sample, 90 students chose pizza and 60 chose tacos. Because the sample was chosen randomly from all grades, can we conclude that more than half of the entire student population prefers pizza? Explain why random sampling supports this conclusion.",
     "new_symbolic_struct": "",
-    "answer": "Yes",
+    "answer": "Yes. 90 out of 150 students (60%) chose pizza. The sample was random and included all grades, so it is likely representative. More than half of the population probably prefers pizza.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -134,6 +136,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "sample counts did not add to sample size",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -172,6 +175,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -212,11 +216,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A school wants to estimate the average number of hours students spend on homework each week. They randomly select 30 students from different grades and find that their average is 4.5 hours. Another group selects 30 students only from the junior high class and finds an average of 6.2 hours. Which statement best describes why the inference about the entire school population might be invalid based on the second sample?",
+    "statement": "A school wants to estimate the average number of hours students spend on homework each week. They randomly select 30 students from different grades and find that their average is 4.5 hours. Another group selects 30 students only from the junior high class and finds an average of 6.2 hours. Explain why an inference about the entire school population might be invalid if it is based on the second sample.",
     "new_symbolic_struct": "",
     "answer": "The second sample is not representative of the entire school population because it only includes junior high students.",
     "answer_type": "string",
@@ -251,13 +256,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked for a statement but gave no options",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A school wants to estimate the average number of hours students spend on homework each week. They randomly select 20 students from a total population of 500 students and find that the sample average is 4.2 hours. Which statement best describes the validity of using this sample average to infer the population average?",
+    "statement": "A school wants to estimate the average number of hours students spend on homework each week. They randomly select 20 students from a total population of 500 students and find that the sample average is 4.2 hours. Is it valid to use this sample average to estimate the population average? Explain.",
     "new_symbolic_struct": "",
-    "answer": "The sample is representative, so the inference is valid.",
+    "answer": "Yes. The sample was selected randomly, so it is likely representative and the inference is valid. A larger sample would give a more reliable estimate.",
     "answer_type": "string",
     "accepted_answer_types": [
       "The sample is representative, so the inference is valid.",
@@ -290,6 +296,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked for a statement but gave no options",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -351,6 +358,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var total_hours = 140]]\n[[var sample_size = 20]]\n[[var average_hours = total_hours / sample_size]]\n[[question average_hours = ['total_hours', 'sample_size']]]",
     "repair_note": "answer variable set to 'average_hours' (source format: directive)"
   },
@@ -420,6 +428,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var total_population = 800]]\n[[var sample_size = 40]]\n[[var math_sample_count = 12]]\n[[var math_sample_rate = math_sample_count / sample_size]]\n[[var estimated_total = total_population * math_sample_rate]]\n[[question estimated_total = ['total_population', 'sample_size', 'math_sample_count']]]",
     "repair_note": "answer variable set to 'estimated_total' (source format: directive)"
   },
@@ -458,6 +467,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -496,6 +506,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

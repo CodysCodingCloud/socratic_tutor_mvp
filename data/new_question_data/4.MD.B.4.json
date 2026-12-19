@@ -3,7 +3,7 @@
     {
       "statement": "Sarah measured the lengths of five leaves in inches. The measurements were: 1/2, 1/4, 1/2, 3/4, and 1/4. She recorded these on a line plot.\n\nPart A: How many leaves had a length greater than 1/4 inch?\nPart B: If Sarah finds another leaf that is 1/8 of an inch long, what will be the new total sum of all six leaf lengths?",
       "new_symbolic_struct": "[[var leaf1 = 1/2]]\n[[var leaf2 = 1/4]]\n[[var leaf3 = 1/2]]\n[[var leaf4 = 3/4]]\n[[var leaf5 = 1/4]]\n[[var count_greater = 3]]\n[[var sum_original = (1/2) + (1/4) + (1/2) + (3/4) + (1/4)]]\n[[var leaf6 = 1/8]]\n[[var sum_new = sum_original + leaf6]]",
-      "answer": "7/8",
+      "answer": "Part A: 3; Part B: 19/8 (2 3/8) inches",
       "answer_type": "Rational Number",
       "accepted_answer_types": [
         "Fraction",
@@ -16,14 +16,15 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-300-0"
+      "id": "4.MD.B.4-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "The table below shows the lengths of five leaves measured to the nearest eighth of an inch.\n\nLeaf A: 1/2 inch\nLeaf B: 3/4 inch\nLeaf C: 5/8 inch\nLeaf D: 1/2 inch\nLeaf E: 3/8 inch\n\nIf you were to make a line plot of this data, what would be the sum of the lengths of Leaf A and Leaf C?",
-      "new_symbolic_struct": "[[var len_A = \"1/2\"]]\n[[var len_B = \"3/4\"]]\n[[var len_C = \"5/8\"]]\n[[var len_D = \"1/2\"]]\n[[var len_E = \"3/8\"]]\n[[var sum_AC = len_A + len_C]]\n[[question sum_AC = ['len_A', 'len_C']]]",
-      "answer": "4/8",
+      "new_symbolic_struct": "[[var a = 1/2]]\n[[var c = 5/8]]\n[[var total = a + c]]\n[[question result = ['total']]]",
+      "answer": "9/8",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -35,14 +36,15 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-301-0"
+      "id": "4.MD.B.4-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "The table below shows the lengths of five river stones collected by a class: Stone A (3/4 inch), Stone B (1/2 inch), Stone C (3/4 inch), Stone D (1/2 inch), and Stone E (1/8 inch). If you were to create a line plot for these measurements, how many stones would be plotted at the 3/4-inch mark? After creating the plot mentally, solve this problem: What is the total length of the three longest stones combined?",
       "new_symbolic_struct": "[[var stone_a = 3/4]]\n[[var stone_b = 1/2]]\n[[var stone_c = 3/4]]\n[[var stone_d = 1/2]]\n[[var stone_e = 1/8]]\n[[var stones_3_4 = 2]]\n[[var stones_1_2 = 2]]\n[[var stones_1_8 = 1]]\n[[var longest_stone_1 = 3/4]]\n[[var longest_stone_2 = 3/4]]\n[[var longest_stone_3 = 1/2]]\n[[var sum_longest = longest_stone_1 + longest_stone_2 + longest_stone_3]]",
-      "answer": "1 5/8",
+      "answer": "2 stones; 2 inches",
       "answer_type": "mixed_number",
       "accepted_answer_types": [
         "fraction",
@@ -55,7 +57,8 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-302-0"
+      "id": "4.MD.B.4-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -81,11 +84,10 @@
   [
     {
       "statement": "Mr. Lee measured the length of five flower pots in his garden. He recorded the lengths as follows: one pot was 2/4 feet long, another was 3/4 feet long, a third was 1/2 foot long, a fourth was 3/4 feet long, and the fifth was 1/4 foot long. If Mr. Lee wants to find the total length of all five flower pots combined, what is that total length in feet?",
-      "new_symbolic_struct": "[[var pot1 = 2/4]]\n[[var pot2 = 3/4]]\n[[var pot3 = 1/2]]\n[[var pot4 = 3/4]]\n[[var pot5 = 1/4]]\n[[var total = pot1 + pot2 + pot3 + pot4 + pot5]]",
-      "answer": "3.25",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var total = 2/4 + 3/4 + 1/2 + 3/4 + 1/4]]\n[[question result = ['total']]]",
+      "answer": "11/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "number",
         "fraction"
       ],
       "grade": "4",
@@ -94,15 +96,16 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-304-0"
+      "id": "4.MD.B.4-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Mrs. Gable measured the lengths of her students' pencils in inches. The data set is shown below:\n1/2, 1/4, 1/8, 1/2, 3/4, 1/4, 1/2, 1/8, 3/4, 1/2.\nFirst, imagine making a line plot of this data. If you were to add the lengths of the three shortest pencils together, what would be their total length?",
-      "new_symbolic_struct": "[[var pencil_lengths = [0.5, 0.25, 0.125, 0.5, 0.75, 0.25, 0.5, 0.125, 0.75, 0.5]]]",
-      "answer": "0.875",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var total = 1/8 + 1/8 + 1/4]]\n[[question result = ['total']]]",
+      "answer": "1/2",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "mixed_number",
@@ -114,7 +117,8 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-305-0"
+      "id": "4.MD.B.4-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -140,13 +144,12 @@
   ],
   [
     {
-      "statement": "A scientist measured the lengths of five leaves in centimeters. The measurements were: 1/2 cm, 1/4 cm, 3/4 cm, 1/2 cm, and 5/8 cm.\n\nFirst, create a line plot to display this data set.\nThen, calculate the total length of all five leaves combined by adding the fractions shown in your line plot.",
-      "new_symbolic_struct": "[[var leaf1 = 1/2]]\n[[var leaf2 = 1/4]]\n[[var leaf3 = 3/4]]\n[[var leaf4 = 1/2]]\n[[var leaf5 = 5/8]]\n[[var total_length = leaf1 + leaf2 + leaf3 + leaf4 + leaf5]]\n[[question total_length = ['leaf1', 'leaf2', 'leaf3', 'leaf4', 'leaf5']]]",
-      "answer": "3.0625",
-      "answer_type": "decimal",
+      "statement": "A scientist measured the lengths of five leaves in centimeters. The measurements were: 1/2 cm, 1/4 cm, 3/4 cm, 1/2 cm, and 5/8 cm. Calculate the total length of all five leaves combined.",
+      "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 3/4 + 1/2 + 5/8]]\n[[question result = ['total']]]",
+      "answer": "21/8",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "fraction",
-        "decimal"
+        "fraction"
       ],
       "grade": "4",
       "domain": "MD",
@@ -154,12 +157,13 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-307-0"
+      "id": "4.MD.B.4-307-0",
+      "review_note": "wrong answer; asked for a drawing"
     }
   ],
   [
     {
-      "statement": "The table below shows the lengths in inches of several pencils measured by a class. The measurements are given as fractions: 1/2, 1/4, or 3/4.\n\nLength (inches): Frequency\n1/2: 2\n1/4: 3\n3/4: 4\n\nFirst, imagine a line plot where you mark an X above each tick mark corresponding to a pencil's length. If you were to add another pencil that measures exactly 1/2 inch to your data set, which of the following expressions represents the new total number of pencils measuring 1/2 inch? Use the values from the table and the count of the new pencil.",
+      "statement": "A class measured the lengths of several pencils in inches. The results are: 2 pencils are 1/2 inch, 3 pencils are 1/4 inch, and 4 pencils are 3/4 inch. If you add another pencil that measures exactly 1/2 inch to your data set, how many pencils will measure 1/2 inch?",
       "new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question result = ['final_1_2_count']]]",
       "answer": "3",
       "answer_type": "number",
@@ -175,18 +179,18 @@
       "tag": "socratic original problem",
       "id": "4.MD.B.4-308-0",
       "original_new_symbolic_struct": "[[var original_1_2_count = 2]]\n[[var new_pencil_count = 1]]\n[[var final_1_2_count = original_1_2_count + new_pencil_count]]\n[[question final_1_2_count = ['original_1_2_count', 'new_pencil_count']]]",
-      "repair_note": "answer variable set to 'final_1_2_count' (source format: directive)"
+      "repair_note": "answer variable set to 'final_1_2_count' (source format: directive)",
+      "review_note": "asked for an expression with no options"
     }
   ],
   [
     {
       "statement": "Mr. Lee measured the lengths of five leaves in millimeters and recorded them as fractions: 1/2, 1/4, 1/2, 3/4, and 1/8. He wants to find the total length of all five leaves combined. What is the sum of these measurements?",
-      "new_symbolic_struct": "[[var l1 = '1/2']]\n[[var l2 = '1/4']]\n[[var l3 = '1/2']]\n[[var l4 = '3/4']]\n[[var l5 = '1/8']]\n[[var sum = l1 + l2 + l3 + l4 + l5]]\n[[question sum = ['l1', 'l2', 'l3', 'l4', 'l5']]]",
-      "answer": "3.875",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var total = 1/2 + 1/4 + 1/2 + 3/4 + 1/8]]\n[[question result = ['total']]]",
+      "answer": "17/8",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "fraction",
-        "decimal"
+        "fraction"
       ],
       "grade": "4",
       "domain": "MD",
@@ -194,7 +198,8 @@
       "standard_num": "4",
       "standard": "4.MD.B.4",
       "tag": "socratic original problem",
-      "id": "4.MD.B.4-309-0"
+      "id": "4.MD.B.4-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

@@ -1,6 +1,6 @@
 [
   {
-    "statement": "In the figure shown, lines AB and CD intersect at point E to form vertical angles. One of the angles formed is labeled with measure $x$ degrees. The angle adjacent to it measures $(3x + 20)$ degrees. If these two angles are supplementary (sum to 180 degrees), what is the value of $x$?",
+    "statement": "Lines AB and CD intersect at point E. One of the angles formed measures x degrees. The angle adjacent to it measures (3x + 20) degrees. These two angles are supplementary (they add up to 180 degrees). What is the value of x?",
     "new_symbolic_struct": "[[var x = 'unknown_angle_measure']]",
     "answer": "40",
     "answer_type": "integer",
@@ -16,6 +16,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-300-0",
+    "review_note": "called adjacent angles vertical angles; LaTeX code",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -40,7 +41,7 @@
     "repair_note": null
   },
   {
-    "statement": "In the figure below, two lines intersect to form four angles. Angle 1 and Angle 3 are vertical angles. If the measure of Angle 1 is represented by $x$ and the measure of Angle 3 is $2x - 15$, write an equation for $x$ and solve it. What is the measure of Angle 1?",
+    "statement": "In the figure below, two lines intersect to form four angles. Angle 1 and Angle 3 are vertical angles. If the measure of Angle 1 is represented by x and the measure of Angle 3 is 2x - 15, write an equation for x and solve it. What is the measure of Angle 1?",
     "new_symbolic_struct": "\n[[var angle1 = x]]\n[[var angle3 = 2*x - 15]]\n[[var relationship = angle1 = angle3]]\n[[question x = ['angle1', 'angle3']]]",
     "answer": "15",
     "answer_type": "integer",
@@ -55,6 +56,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-301-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -102,7 +104,7 @@
     "repair_note": null
   },
   {
-    "statement": "In a diagram, two lines intersect to form four angles. The measure of one angle is $40^\\circ$. Angle $A$ and this $40^\\circ$ angle are vertical angles. If angle $B$ is adjacent to angle $A$ and forms a straight line with it (making them a linear pair), what is the measure of angle $B$?",
+    "statement": "In a diagram, two lines intersect to form four angles. The measure of one angle is 40°. Angle A and this 40° angle are vertical angles. If angle B is adjacent to angle A and forms a straight line with it (making them a linear pair), what is the measure of angle B?",
     "new_symbolic_struct": "[[var angle1 = 40]]\n[[var angleA = angle1]]\n[[var angleB = 180 - angleA]]\n[[question result = ['angleB']]]",
     "answer": "140",
     "answer_type": "integer",
@@ -117,6 +119,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-302-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -163,12 +166,12 @@
     "repair_note": "answer variable set to 'angleB' (source format: directive)"
   },
   {
-    "statement": "In the figure shown, lines AB and CD intersect at point E to form vertical angles. If the measure of angle AEC is $(3x + 10)$ degrees and the measure of angle BED is $(5x - 26)$ degrees, what is the value of x? (Recall that vertical angles are congruent, meaning their measures are equal.)",
-    "new_symbolic_struct": "{ \"vars\": [{ \"name\": \"angle_AEC_expr\", \"value\": \"3*x + 10\" }, { \"name\": \"angle_BED_expr\", \"value\": \"5*x - 26\" }], \"question_target\": \"x_val\", \"dependencies\": [\"angle_AEC_expr\", \"angle_BED_expr\"] }",
-    "answer": "17.4",
-    "answer_type": "decimal",
+    "statement": "In the figure shown, lines AB and CD intersect at point E to form vertical angles. If the measure of angle AEC is (3x + 10) degrees and the measure of angle BED is (5x - 26) degrees, what is the value of x? (Recall that vertical angles are congruent, meaning their measures are equal.)",
+    "new_symbolic_struct": "[[var v = (26 + 10) / (5 - 3)]]\n[[question result = ['v']]]",
+    "answer": "18",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "7",
     "domain": "G",
@@ -177,34 +180,49 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-303-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [{ \"name\": \"angle_AEC_expr\", \"value\": \"3*x + 10\" }, { \"name\": \"angle_BED_expr\", \"value\": \"5*x - 26\" }], \"question_target\": \"x_val\", \"dependencies\": [\"angle_AEC_expr\", \"angle_BED_expr\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [{ \"name\": \"angle_AEC_expr\", \"value\": \"3*x + 10\" }, { \"name\": \"angle_BED_expr\", \"value\": \"5*x - 26\" }], \"question_target\": \"x_val\", \"dependencies\": [\"angle_AEC_expr\", \"angle_BED_expr\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = (26 + 10) / (5 - 3)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(26 + 10) / (5 - 3)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(26 + 10) / (5 - 3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "In the figure below, angle A and angle B are supplementary angles (they add up to 180 degrees). If the measure of angle A is $x + 20$ and the measure of angle B is $3x - 10$, write and solve an equation to find the value of x. What is the measure of angle A?",
+    "statement": "Angle A and angle B are supplementary angles (they add up to 180 degrees). The measure of angle A is x + 20 and the measure of angle B is 3x - 20. Write and solve an equation to find the value of x. What is the measure of angle A?",
     "new_symbolic_struct": "[[var angle_A_expr = 'x + 20']]",
-    "answer": "40",
-    "answer_type": "integer",
+    "answer": "x = 45; angle A = 65 degrees",
+    "answer_type": "string",
     "accepted_answer_types": [
       "number"
     ],
@@ -215,6 +233,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-304-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -254,6 +273,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-305-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -310,6 +330,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-306-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -334,7 +355,7 @@
     "repair_note": null
   },
   {
-    "statement": "In a diagram, two straight lines intersect to form four angles. The measure of one angle is $120^{\\\\circ}$. Let $x$ represent the measure of an angle adjacent to the $120^{\\\\circ}$ angle. Write and solve an equation using the fact that adjacent angles on a straight line are supplementary (add up to $180^{\\\\circ}$). What is the value of $x$?",
+    "statement": "In a diagram, two straight lines intersect to form four angles. The measure of one angle is 120°. Let x represent the measure of an angle adjacent to the 120° angle. Write and solve an equation using the fact that adjacent angles on a straight line are supplementary (add up to 180°). What is the value of x?",
     "new_symbolic_struct": "[[var angle1 = 120]]\n[[var sum_supplementary = 180]]\n[[var x = angle1]]\n[[question x = ['angle1', 'sum_supplementary']]]",
     "answer": "60",
     "answer_type": "integer",
@@ -349,6 +370,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-307-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -396,10 +418,10 @@
     "repair_note": null
   },
   {
-    "statement": "In a diagram, Ray BD stands perpendicular to Line AE at point B. This creates four angles: Angle 1, Angle 2, Angle 3, and Angle 4. Angle 1 and Angle 2 are adjacent angles that form a straight line (supplementary). The measure of Angle 1 is given by the expression (5x + 10) degrees. The measure of Angle 2 is given by the expression (3x - 8) degrees. If Angle 3 and Angle 4 are vertical angles, what is the value of x? After finding x, calculate the measure of Angle 3.",
+    "statement": "Two lines intersect at point B and form four angles: Angle 1, Angle 2, Angle 3, and Angle 4. Angle 1 and Angle 2 form a linear pair (they are supplementary). The measure of Angle 1 is (5x + 10) degrees and the measure of Angle 2 is (3x + 10) degrees. Angle 3 and Angle 1 are vertical angles. Find the value of x, and then find the measure of Angle 3.",
     "new_symbolic_struct": "[[var angle1_expr = '5*x + 10']]",
-    "answer": "52",
-    "answer_type": "integer",
+    "answer": "x = 20; Angle 3 = 110 degrees",
+    "answer_type": "string",
     "accepted_answer_types": [
       "number"
     ],
@@ -410,6 +432,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-308-0",
+    "review_note": "a perpendicular ray contradicted the given angle measures",
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -434,7 +457,7 @@
     "repair_note": null
   },
   {
-    "statement": "In a right triangle, one of the acute angles measures $25^{\\\textcirc}$. The other acute angle in the triangle is $x$ degrees. Because the two acute angles are complementary, their sum is $90^{\\\textcirc}}$. Write and solve an equation to find the value of $x$.",
+    "statement": "In a right triangle, one of the acute angles measures 25°. The other acute angle in the triangle is x degrees. Because the two acute angles are complementary, their sum is 90°. Write and solve an equation to find the value of x.",
     "new_symbolic_struct": "[[var angle1 = 25]]\n[[var total_complementary = 90]]\n[[var x = total_complementary - angle1]]\n[[question result = ['x']]]",
     "answer": "65",
     "answer_type": "integer",
@@ -450,6 +473,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-309-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -511,6 +535,7 @@
     "standard": "7.G.B.5",
     "tag": "socratic original problem",
     "id": "7.G.B.5-310-0",
+    "review_note": null,
     "standard_full": "7.G.B.5",
     "question_sub_num_id": 310,
     "question_order": 0,

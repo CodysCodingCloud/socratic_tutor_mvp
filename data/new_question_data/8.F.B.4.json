@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "A plant grows at a constant rate. The table below shows the height of the plant (in centimeters) for each day it has been grown.\n\n| Day ($x$) | Height ($y$) |\n| :---: | :---: |\n| 0 | 4 |\n| 2 | 10 |\n| 4 | 16 |\n| 6 | 22 |\n\nIf $x$ represents the number of days and $y$ represents the height in centimeters, construct a linear function that models this relationship. Then, determine the rate of change and the initial value from the table.",
+      "statement": "A plant grows at a constant rate. The table below shows the height of the plant (in centimeters) for each day it has been grown.\n\n| Day (x) | Height (y) |\n| :---: | :---: |\n| 0 | 4 |\n| 2 | 10 |\n| 4 | 16 |\n| 6 | 22 |\n\nIf x represents the number of days and y represents the height in centimeters, construct a linear function that models this relationship. Then, determine the rate of change and the initial value from the table.",
       "new_symbolic_struct": "[[var x1 = 0]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = 10]]\n[[var m = (y2 - y1) / (x2 - x1)]]\n[[var b = y1]]\n[[question f_expression = ['m', 'b']]]",
       "answer": "f(x) = 3x + 4",
       "answer_type": "expression",
@@ -82,9 +82,9 @@
   ],
   [
     {
-      "statement": "A car rental company charges a flat fee of $50 for insurance and an additional $25 for every mile driven. Let f(x) represent the total cost in dollars, where x is the number of miles driven.\n\n1. Write the function rule f(x) = mx + b that models this situation.\n2. Identify the rate of change (m) and the initial value (b) from your equation.\n3. Calculate the total cost if the car is driven 40 miles.",
-      "new_symbolic_struct": "",
-      "answer": "1050",
+      "statement": "A car rental company charges a flat fee of $50 for insurance and an additional $0.25 for every mile driven. Let f(x) represent the total cost in dollars, where x is the number of miles driven. 1. Write the function rule f(x) = mx + b that models this situation. 2. Identify the rate of change (m) and the initial value (b) from your equation. 3. Calculate the total cost if the car is driven 40 miles.",
+      "new_symbolic_struct": "[[var c = 50 + 0.25*40]]\n[[question result = ['c']]]",
+      "answer": "60",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -96,7 +96,8 @@
       "standard_num": "4",
       "standard": "8.F.B.4",
       "tag": "socratic original problem",
-      "id": "8.F.B.4-304-0"
+      "id": "8.F.B.4-304-0",
+      "review_note": "rate was not realistic"
     }
   ],
   [
@@ -139,9 +140,9 @@
   ],
   [
     {
-      "statement": "A car rental company charges a flat fee of $25 for insurance and an additional $18 for every mile driven. Let f(x) represent the total cost in dollars to drive x miles.\na) Write a function rule for f(x).\nb) Determine the rate of change and the initial value of this function.\nc) Interpret what the rate of change represents in the context of the rental company's pricing.",
+      "statement": "A car rental company charges a flat fee of $25 for insurance and an additional $18 for every day the car is rented. Let f(x) represent the total cost in dollars to rent the car for x days. a) Write a function rule for f(x). b) Determine the rate of change and the initial value of this function. c) Interpret what the rate of change represents in the context of the rental company's pricing.",
       "new_symbolic_struct": "[[var flat_fee = 25]]\n[[var cost_per_mile = 18]]\n[[var x = \"miles_driven\"]]\n[[var f_x_expr = cost_per_mile * x + flat_fee]]\n[[question target = \"f_x_expr\" deps = [\"flat_fee\", \"cost_per_mile\"]]]",
-      "answer": "f(x) = 18x + 25; Rate of change: 18 (dollars per mile); Initial value: 25 (base fee)",
+      "answer": "f(x) = 18x + 25; Rate of change: 18 (dollars per day); Initial value: 25 (insurance fee)",
       "answer_type": "algebraic_expression_with_interpretation",
       "accepted_answer_types": [
         "f(x) = 18x + 25",
@@ -156,14 +157,15 @@
       "standard_num": "4",
       "standard": "8.F.B.4",
       "tag": "socratic original problem",
-      "id": "8.F.B.4-307-0"
+      "id": "8.F.B.4-307-0",
+      "review_note": "rate was not realistic"
     }
   ],
   [
     {
-      "statement": "A plant's height grows at a constant rate. At week 0, the plant is 4 cm tall. At week 3, the plant is 16 cm tall. Let $h(t)$ represent the height of the plant in centimeters after $t$ weeks. Construct a linear function for this situation and determine the value of $h(5)$.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"initial_height\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"time1\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"height1\",\n      \"expression\": \"16\"\n    },\n    {\n      \"name\": \"rate_of_change\",\n      \"expression\": \"((height1 - initial_height) / time1)\"\n    },\n    {\n      \"name\": \"time_target\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"h_5\",\n      \"expression\": \"initial_height + (rate_of_change * time_target)\"\n    }\n  ],\n  \"question\": {\n    \"target\": [\"h_5\"]\n  }\n}",
-      "answer": "28",
+      "statement": "A plant's height grows at a constant rate. At week 0, the plant is 4 cm tall. At week 3, the plant is 16 cm tall. Let h(t) represent the height of the plant in centimeters after t weeks. Construct a linear function for this situation and determine the value of h(5).",
+      "new_symbolic_struct": "[[var h = 4 + (16 - 4)/3*5]]\n[[question result = ['h']]]",
+      "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -175,7 +177,8 @@
       "standard_num": "4",
       "standard": "8.F.B.4",
       "tag": "socratic original problem",
-      "id": "8.F.B.4-308-0"
+      "id": "8.F.B.4-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -199,9 +202,9 @@
   ],
   [
     {
-      "statement": "A delivery truck starts with 400 liters of fuel in its tank. After driving 120 kilometers, it has 368 liters of fuel remaining. The truck uses fuel at a constant rate.\n\nLet f(k) be the amount of fuel (in liters) left in the tank after driving k kilometers.\n\na) Determine the rate of change of the function f(k). Explain what this value represents in the context of the problem.\nb) Write a rule for the function f(k) in slope-intercept form (f(k) = mk + b).\nc) If the truck drives a total of 500 kilometers, how much fuel will be left in the tank?",
-      "new_symbolic_struct": "[[var initial_fuel = 400]]\n[[var distance1 = 120]]\n[[var fuel1 = 368]]\n[[var rate_of_change = (fuel1 - initial_fuel) / distance1]]\n[[var remaining_after_500 = initial_fuel + rate_of_change * 500]]\n[[question remaining_after_500 = ['initial_fuel', 'rate_of_change']]]",
-      "answer": "340",
+      "statement": "A delivery truck starts with 400 liters of fuel in its tank. After driving 120 kilometers, it has 376 liters of fuel remaining. The truck uses fuel at a constant rate. Let f(k) be the amount of fuel (in liters) left in the tank after driving k kilometers. a) Determine the rate of change of the function f(k). Explain what this value represents in the context of the problem. b) Write a rule for the function f(k) in slope-intercept form (f(k) = mk + b). c) If the truck drives a total of 500 kilometers, how much fuel will be left in the tank?",
+      "new_symbolic_struct": "[[var f = 400 + (376 - 400)/120*500]]\n[[question result = ['f']]]",
+      "answer": "300",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -213,7 +216,8 @@
       "standard_num": "4",
       "standard": "8.F.B.4",
       "tag": "socratic original problem",
-      "id": "8.F.B.4-310-0"
+      "id": "8.F.B.4-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

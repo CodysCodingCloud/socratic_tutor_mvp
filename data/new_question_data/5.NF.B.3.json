@@ -1,10 +1,10 @@
 [
   [
     {
-      "statement": "Sarah has 12 apples to share equally among her 4 friends. If each friend gets an equal number of whole apples, how many apples does each friend receive? Write your answer as a fraction in simplest form.",
-      "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
-      "answer": "3",
-      "answer_type": "integer",
+      "statement": "Sarah has 5 apples to share equally among her 4 friends. How much apple does each friend receive? Write your answer as a fraction.",
+      "new_symbolic_struct": "[[var total = 5]]\n[[var people = 4]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "5/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "integer",
         "fraction"
@@ -17,19 +17,18 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-300-0",
       "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
-      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
+      "review_note": "answer was a whole number, so it did not test fractions as division"
     }
   ],
   [
     {
-      "statement": "Sarah has 12 cookies to share equally among her 4 friends. If she divides the whole number of cookies by the number of friends, what fraction represents the amount of cookies each friend receives? Express your answer as a simplified mixed number.",
-      "new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question result = ['fraction_per_friend']]]",
-      "answer": "3",
-      "answer_type": "mixed_number",
+      "statement": "Sarah has 7 cookies to share equally among her 3 friends. How many cookies does each friend receive? Write your answer as a fraction or a mixed number.",
+      "new_symbolic_struct": "[[var total = 7]]\n[[var people = 3]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "7/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "decimal",
-        "mixed_number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -39,12 +38,13 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-301-0",
       "original_new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 4]]\n[[var fraction_per_friend = total_cookies / num_friends]]\n[[question fraction_per_friend = ['total_cookies', 'num_friends']]]",
-      "repair_note": "answer variable set to 'fraction_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'fraction_per_friend' (source format: directive)",
+      "review_note": "answer was a whole number but asked for a mixed number"
     }
   ],
   [
     {
-      "statement": "A group of students wants to share a pizza equally among themselves. If they cut the pizza into 8 slices and each student eats 3 slices, how many whole pizzas are needed if there are 24 students in total? Express your answer as a mixed number.",
+      "statement": "A group of 24 students want to share pizzas. Each pizza is cut into 8 slices and each student eats 3 slices. How many whole pizzas are needed?",
       "new_symbolic_struct": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question result = ['whole_pizzas']]]",
       "answer": "9",
       "answer_type": "integer",
@@ -59,18 +59,18 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-302-0",
       "original_new_symbolic_struct": "[[var total_students = 24]]\n[[var slices_per_person = 3]]\n[[var slices_needed = total_students * slices_per_person]]\n[[var whole_pizzas = slices_needed / 8]]\n[[question whole_pizzas = ['slices_needed', 'whole_pizzas']]]",
-      "repair_note": "answer variable set to 'whole_pizzas' (source format: directive)"
+      "repair_note": "answer variable set to 'whole_pizzas' (source format: directive)",
+      "review_note": "asked for a mixed number but the answer is whole"
     }
   ],
   [
     {
-      "statement": "Sarah has 12 apples to share equally among her 3 friends. If she divides the apples into groups based on the number of friends, how many apples does each friend receive? Write your answer as a mixed number.",
-      "new_symbolic_struct": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
-      "answer": "4",
-      "answer_type": "integer",
+      "statement": "Sarah has 10 apples to share equally among her 3 friends. How many apples does each friend receive? Write your answer as a fraction or a mixed number.",
+      "new_symbolic_struct": "[[var total = 10]]\n[[var people = 3]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "10/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "mixed_number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -80,15 +80,16 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-303-0",
       "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
-      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
+      "review_note": "answer was a whole number but asked for a mixed number"
     }
   ],
   [
     {
-      "statement": "Sarah has 12 apples and wants to share them equally among her 4 friends. How many apples does each friend get? Express your answer as a fraction.",
-      "new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
-      "answer": "3",
-      "answer_type": "integer",
+      "statement": "Sarah has 3 pizzas and wants to share them equally among her 4 friends. How much pizza does each friend get? Express your answer as a fraction.",
+      "new_symbolic_struct": "[[var total = 3]]\n[[var people = 4]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "3/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "integer",
         "fraction"
@@ -101,7 +102,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-304-0",
       "original_new_symbolic_struct": "[[var total_apples = 12]]\n[[var num_friends = 4]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
-      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
+      "review_note": "answer was a whole number but asked for a fraction"
     }
   ],
   [
@@ -127,7 +129,7 @@
   ],
   [
     {
-      "statement": "A school bake sale sells cookies for $\\frac{3}{4}$ of a dollar each. If the total money collected is $9$ dollars, how many cookies were sold? Express your answer as a mixed number.",
+      "statement": "A school bake sale sells cookies for 3/4 of a dollar each. The total money collected is 9 dollars. How many cookies were sold?",
       "new_symbolic_struct": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question result = ['num_cookies']]]",
       "answer": "12",
       "answer_type": "integer",
@@ -143,18 +145,18 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-306-0",
       "original_new_symbolic_struct": "[[var price_per_cookie = 0.75]]\n[[var total_revenue = 9]]\n[[var num_cookies = total_revenue / price_per_cookie]]\n[[question num_cookies = ['total_revenue', 'price_per_cookie']]]",
-      "repair_note": "answer variable set to 'num_cookies' (source format: directive)"
+      "repair_note": "answer variable set to 'num_cookies' (source format: directive)",
+      "review_note": "LaTeX code; asked for a mixed number but the answer is whole"
     }
   ],
   [
     {
-      "statement": "Sarah has 12 cookies to share equally among her friends. If she gives each friend an equal number of cookies and divides them all up, what fraction represents the number of cookies each friend receives if there are 3 friends?",
-      "new_symbolic_struct": "[[var total_cookies = 12]]\n[[var num_friends = 3]]\n[[var cookies_per_friend = total_cookies / num_friends]]\n[[question result = ['cookies_per_friend']]]",
-      "answer": "4",
-      "answer_type": "integer",
+      "statement": "Sarah has 9 cookies to share equally among her 4 friends. What fraction represents the number of cookies each friend receives?",
+      "new_symbolic_struct": "[[var total = 9]]\n[[var people = 4]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "9/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "whole number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -162,7 +164,8 @@
       "standard_num": "3",
       "standard": "5.NF.B.3",
       "tag": "socratic original problem",
-      "id": "5.NF.B.3-307-0"
+      "id": "5.NF.B.3-307-0",
+      "review_note": "answer was a whole number but asked for a fraction"
     }
   ],
   [
@@ -188,13 +191,12 @@
   ],
   [
     {
-      "statement": "Sarah has 15 apples to share equally among her 3 friends. How many apples does each friend receive? Express your answer as a whole number or mixed number if necessary.",
-      "new_symbolic_struct": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question result = ['apples_per_friend']]]",
-      "answer": "5",
-      "answer_type": "integer",
+      "statement": "Sarah has 16 apples to share equally among her 3 friends. How many apples does each friend receive? Express your answer as a fraction or a mixed number.",
+      "new_symbolic_struct": "[[var total = 16]]\n[[var people = 3]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "16/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "whole number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -204,19 +206,18 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-309-0",
       "original_new_symbolic_struct": "[[var total_apples = 15]]\n[[var friends = 3]]\n[[var apples_per_friend = total_apples / friends]]\n[[question apples_per_friend = ['total_apples', 'friends']]]",
-      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
+      "review_note": "duplicate whole-number answer"
     }
   ],
   [
     {
-      "statement": "A baker has 15 cups of flour and wants to divide it equally among 3 batches of cookies. How many cups of flour will be used for each batch? Express your answer as a fraction or mixed number.",
-      "new_symbolic_struct": "[[var total_flour = 15]]\n[[var batches = 3]]\n[[var flour_per_batch = total_flour / batches]]\n[[question result = ['flour_per_batch']]]",
-      "answer": "5",
-      "answer_type": "number",
+      "statement": "A baker has 15 cups of flour and wants to divide it equally among 4 batches of cookies. How many cups of flour will be used for each batch? Express your answer as a fraction or mixed number.",
+      "new_symbolic_struct": "[[var total = 15]]\n[[var people = 4]]\n[[var each = total / people]]\n[[question result = ['each']]]",
+      "answer": "15/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "decimal",
-        "number"
+        "fraction"
       ],
       "grade": "5",
       "domain": "NF",
@@ -226,7 +227,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.3-310-0",
       "original_new_symbolic_struct": "[[var total_flour = 15]][[var batches = 3]][[var flour_per_batch = total_flour / batches]][[question flour_per_batch = ['total_flour', 'batches']]]",
-      "repair_note": "answer variable set to 'flour_per_batch' (source format: directive)"
+      "repair_note": "answer variable set to 'flour_per_batch' (source format: directive)",
+      "review_note": "duplicate whole-number answer"
     }
   ]
 ]

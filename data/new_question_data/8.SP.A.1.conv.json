@@ -34,11 +34,12 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A scientist measures the temperature (in degrees Celsius) and the amount of ice remaining (in grams) in a cup at various times. The data points are: (-5, 10), (-3, 8), (-2, 6), (0, 4), (2, 2), (4, 0). Plot these ordered pairs on a coordinate plane where the x-axis represents temperature and the y-axis represents ice remaining. Describe the pattern of association between the two quantities based on your plot.",
+    "statement": "A scientist measures the temperature (in degrees Celsius) and the amount of ice remaining (in grams) in a cup at various times. The data points are: (-5, 10), (-3, 8), (-2, 6), (0, 4), (2, 2), (4, 0). Suppose these ordered pairs are plotted on a coordinate plane where the x-axis represents temperature and the y-axis represents ice remaining. Describe the pattern of association between the two quantities based on the data.",
     "new_symbolic_struct": "[[var x1 = -5]][[var y1 = 10]][[var x2 = -3]][[var y2 = 8]][[var x3 = -2]][[var y3 = 6]][[var x4 = 0]][[var y4 = 4]][[var x5 = 2]][[var y5 = 2]][[var x6 = 4]][[var y6 = 0]]",
     "answer": "negative linear association",
     "answer_type": "string",
@@ -72,6 +73,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "asked the student to draw a graph",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -142,16 +144,17 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var h1 = 60]]\n[[var s1 = 7]]\n[[var h2 = 66]]\n[[var s2 = 10]]\n[[var slope = (s2 - s1) / (h2 - h1)]]\n[[question slope = ['h1', 's1', 'h2', 's2']]]",
     "repair_note": "answer variable set to 'slope' (source format: directive)"
   },
   {
     "statement": "The table below shows the relationship between the number of hours a student studies per week (h) and their test score (s). \n\n| Hours Studied (h) | Test Score (s) |\n|---|---|\n| 2 | 65 |\n| 4 | 72 |\n| 6 | 80 |\n| 8 | 88 |\n| 10 | 95 |\n\nCalculate the slope of the line that passes through the points (4, 72) and (10, 95). Round your answer to two decimal places.",
-    "new_symbolic_struct": "[[var h1 = 4]]\n[[var s1 = 72]]\n[[var h2 = 10]]\n[[var s2 = 95]]\n[[var slope = (s2 - s1) / (h2 - h1)]]",
-    "answer": "1.38",
+    "new_symbolic_struct": "[[var m = (95 - 72)/(10 - 4)]]\n[[question result = ['m']]]",
+    "answer": "3.83",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "Number"
+      "decimal"
     ],
     "grade": "8",
     "domain": "SP",
@@ -164,29 +167,44 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 4]]\n[[var s1 = 72]]\n[[var h2 = 10]]\n[[var s2 = 95]]\n[[var slope = (s2 - s1) / (h2 - h1)]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var m = (95 - 72)/(10 - 4)]]\n[[question result = ['m']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "m",
+          "expression": "(95 - 72)/(10 - 4)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "m"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"m\", \"expression\": \"(95 - 72)/(10 - 4)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"m\"]}}",
+    "computed_answer_sympy": "23/6",
+    "computed_answer": "3.83333",
+    "computed_answer_fraction": "23/6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "wrong answer",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
     "statement": "A scientist recorded the height of two different plant species, Species A and Species B, every week for 8 weeks. The data points (Week, Height in cm) are plotted on a scatter plot.\n\nFor Species A, the heights at Weeks 1 through 8 are: 2.1, 2.3, 2.5, 2.7, 2.9, 3.1, 3.3, and 3.5.\nFor Species B, the heights at Weeks 1 through 8 are: 4.0, 4.2, 4.4, 4.6, 4.8, 5.0, 5.2, and 5.4.\n\nCompare the two scatter plots. Describe the pattern of association for both species and compare their rates of growth (slope) based on the numerical data provided.",
     "new_symbolic_struct": "[[var week_start = 1]]\n[[var week_end = 8]]\n[[var a_1 = 2.1]]\n[[var a_8 = 3.5]]\n[[var b_1 = 4.0]]\n[[var b_8 = 5.4]]\n[[var growth_a = (a_8 - a_1) / (week_end - week_start)]]\n[[var growth_b = (b_8 - b_1) / (week_end - week_start)]]\n[[question compare = ['growth_a', 'growth_b']]]",
-    "answer": "Species A grows at a rate of 0.2 cm/week, while Species B grows at a rate of 0.25 cm/week. Both exhibit a positive linear association.",
+    "answer": "Both species show a positive linear association. Both grow at 0.2 cm per week, so their rates are the same. Species B is always 1.9 cm taller.",
     "answer_type": "string",
     "accepted_answer_types": [
       "text"
@@ -261,16 +279,17 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "wrong rate for Species B",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A science teacher recorded the temperature (in degrees Fahrenheit) and the number of hours of sunlight for a specific plant in a garden over 10 days. The data points are: (-2, 5), (0, 6), (1, 7), (3, 8), (5, 9), (7, 10), (8, 10.5), (9, 11), (10, 11.5), and (12, 12). When these points are plotted on a scatter plot, what type of association does the data show, and what is the approximate value of y when x = 6?",
-    "new_symbolic_struct": "[[var x_values = [-2, 0, 1, 3, 5, 7, 8, 9, 10, 12]]]\n[[var y_values = [5, 6, 7, 8, 9, 10, 10.5, 11, 11.5, 12]]]\n[[var x_target = 6]]\n[[var slope = (12 - 5) / (12 - (-2))]]\n[[var intercept_estimate = 5 - slope * (-2)]]\n[[var y_at_6 = intercept_estimate + slope * x_target]]\n[[question type_of_association = ['positive', 'linear']]]",
-    "answer": "7.5",
-    "answer_type": "decimal",
+    "statement": "A teacher recorded the height of a plant (y, in centimeters) at different numbers of days after planting (x). The data points are: (0, 6), (1, 7), (3, 8), (5, 9), (7, 10), (8, 10.5), (9, 11), (10, 11.5), and (12, 12). When these points are plotted on a scatter plot, what type of association does the data show, and what is the approximate value of y when x = 6?",
+    "new_symbolic_struct": "",
+    "answer": "Positive linear association; y is about 9.5 when x = 6.",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "number"
+      "string"
     ],
     "grade": "8",
     "domain": "SP",
@@ -283,57 +302,23 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_values = [-2, 0, 1, 3, 5, 7, 8, 9, 10, 12]]]\n[[var y_values = [5, 6, 7, 8, 9, 10, 10.5, 11, 11.5, 12]]]\n[[var x_target = 6]]\n[[var slope = (12 - 5) / (12 - (-2))]]\n[[var intercept_estimate = 5 - slope * (-2)]]\n[[var y_at_6 = intercept_estimate + slope * x_target]]\n[[question type_of_association = ['positive', 'linear']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "x_values",
-          "expression": "[-2, 0, 1, 3, 5, 7, 8, 9, 10, 12]"
-        },
-        {
-          "name": "y_values",
-          "expression": "[5, 6, 7, 8, 9, 10, 10.5, 11, 11.5, 12]"
-        },
-        {
-          "name": "x_target",
-          "expression": "6"
-        },
-        {
-          "name": "slope",
-          "expression": "(12 - 5) / (12 - (-2))"
-        },
-        {
-          "name": "intercept_estimate",
-          "expression": "5 - slope * (-2)"
-        },
-        {
-          "name": "y_at_6",
-          "expression": "intercept_estimate + slope * x_target"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "type_of_association",
-        "depends_on": [
-          "positive",
-          "linear"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_values\", \"expression\": \"[-2, 0, 1, 3, 5, 7, 8, 9, 10, 12]\"}, {\"name\": \"y_values\", \"expression\": \"[5, 6, 7, 8, 9, 10, 10.5, 11, 11.5, 12]\"}, {\"name\": \"x_target\", \"expression\": \"6\"}, {\"name\": \"slope\", \"expression\": \"(12 - 5) / (12 - (-2))\"}, {\"name\": \"intercept_estimate\", \"expression\": \"5 - slope * (-2)\"}, {\"name\": \"y_at_6\", \"expression\": \"intercept_estimate + slope * x_target\"}], \"equations\": [], \"question\": {\"target\": \"type_of_association\", \"depends_on\": [\"positive\", \"linear\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "wrong answer; context was not realistic",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -372,6 +357,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -412,6 +398,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -450,6 +437,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -489,6 +477,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -527,6 +516,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

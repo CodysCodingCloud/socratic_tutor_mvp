@@ -58,10 +58,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Sarah has 3 boxes of pencils. Each box contains 8 pencils. She wants to share these pencils equally among her friends so that each friend gets a whole number of pencils, and she wants to give as many friends as possible without having any pencils left over. If Sarah gives one box's worth of pencils to each friend (meaning the number of pencils per friend must be a multiple of 8), how many friends can she share with?\n\nWait, let's re-read the standard. It involves multiplicative comparison. Let's create a problem about comparing quantities using multiplication.\n\nSarah has 4 times as many stickers as her brother. Her brother has 5 stickers. How many more stickers does Sarah have than her brother?",
+    "statement": "Sarah has 4 times as many stickers as her brother. Her brother has 5 stickers. How many more stickers does Sarah have than her brother?",
     "new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question result = ['difference']]]",
     "answer": "15",
     "answer_type": "integer",
@@ -123,7 +124,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "statement had unfinished draft text"
   },
   {
     "statement": "A school library has 4 shelves of fiction books. Each shelf holds 12 books. How many fiction books are there in total?",
@@ -187,7 +189,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 3 bags of marbles. Each bag contains 8 marbles. How many marbles does Sarah have in total?",
@@ -247,7 +250,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. How many marbles does Sarah have in total? Represent the problem with an equation using a symbol for the unknown number.",
@@ -285,7 +289,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 6 boxes of crayons. Each box contains 8 crayons. How many total crayons does Sarah have? Represent the problem using an equation with a symbol for the unknown number.",
@@ -346,12 +351,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Sarah has 3 boxes of crayons. Each box contains 8 crayons. How many crayons does Sarah have in total? Let c represent the total number of crayons.",
-    "new_symbolic_struct": "[[var boxes = 3]]\n[[var per_box = 8]]\n[[var c = boxes * per_box]]\n[[question result = ['c']]]",
-    "answer": "24",
+    "statement": "Sarah has 7 boxes of crayons. Each box contains 9 crayons. How many crayons does Sarah have in total? Let c represent the total number of crayons.",
+    "new_symbolic_struct": "[[var boxes = 7]]\n[[var each = 9]]\n[[var c = boxes * each]]\n[[question result = ['c']]]",
+    "answer": "63",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -373,20 +379,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var boxes = 3]]\n[[var per_box = 8]]\n[[var c = boxes * per_box]]\n[[question result = ['c']]]",
+    "symbolic_struct_source": "[[var boxes = 7]]\n[[var each = 9]]\n[[var c = boxes * each]]\n[[question result = ['c']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "boxes",
-          "expression": "3"
+          "expression": "7"
         },
         {
-          "name": "per_box",
-          "expression": "8"
+          "name": "each",
+          "expression": "9"
         },
         {
           "name": "c",
-          "expression": "boxes * per_box"
+          "expression": "boxes * each"
         }
       ],
       "equations": [],
@@ -397,22 +403,23 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"3\"}, {\"name\": \"per_box\", \"expression\": \"8\"}, {\"name\": \"c\", \"expression\": \"boxes * per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"boxes\", \"expression\": \"7\"}, {\"name\": \"each\", \"expression\": \"9\"}, {\"name\": \"c\", \"expression\": \"boxes * each\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"c\"]}}",
+    "computed_answer_sympy": "63",
+    "computed_answer": "63",
+    "computed_answer_fraction": "63",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 4.OA.A.2-303"
   },
   {
-    "statement": "Sarah has 3 baskets of apples. Each basket contains the same number of apples, and there are a total of 42 apples. If Sarah wants to put the same number of apples into each of her 7 baskets instead, how many apples will be in each new basket? Write an equation using a letter for the unknown number to represent this problem.",
-    "new_symbolic_struct": "[[var total_apples = 42]]\n[[var original_baskets = 3]]\n[[var final_baskets = 7]]\n[[var apples_per_original = total_apples / original_baskets]]\n[[var x = apples_per_original * final_baskets]]\n[[question x = ['apples_per_original', 'final_baskets']]]",
-    "answer": "42",
+    "statement": "Sarah has 42 apples. She wants to put the same number of apples into each of 7 baskets. How many apples will be in each basket? Write an equation using a letter for the unknown number.",
+    "new_symbolic_struct": "[[var total = 42]]\n[[var baskets = 7]]\n[[var each = total / baskets]]\n[[question result = ['each']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -433,55 +440,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_apples = 42]]\n[[var original_baskets = 3]]\n[[var final_baskets = 7]]\n[[var apples_per_original = total_apples / original_baskets]]\n[[var x = apples_per_original * final_baskets]]\n[[question x = ['apples_per_original', 'final_baskets']]]",
+    "symbolic_struct_source": "[[var total = 42]]\n[[var baskets = 7]]\n[[var each = total / baskets]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_apples",
+          "name": "total",
           "expression": "42"
         },
         {
-          "name": "original_baskets",
-          "expression": "3"
-        },
-        {
-          "name": "final_baskets",
+          "name": "baskets",
           "expression": "7"
         },
         {
-          "name": "apples_per_original",
-          "expression": "total_apples / original_baskets"
-        },
-        {
-          "name": "x",
-          "expression": "apples_per_original * final_baskets"
+          "name": "each",
+          "expression": "total / baskets"
         }
       ],
       "equations": [],
       "question": {
-        "target": "x",
+        "target": "result",
         "depends_on": [
-          "apples_per_original",
-          "final_baskets"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_apples\", \"expression\": \"42\"}, {\"name\": \"original_baskets\", \"expression\": \"3\"}, {\"name\": \"final_baskets\", \"expression\": \"7\"}, {\"name\": \"apples_per_original\", \"expression\": \"total_apples / original_baskets\"}, {\"name\": \"x\", \"expression\": \"apples_per_original * final_baskets\"}], \"equations\": [], \"question\": {\"target\": \"x\", \"depends_on\": [\"apples_per_original\", \"final_baskets\"]}}",
-    "computed_answer_sympy": "{'apples_per_original': 14, 'final_baskets': 7}",
-    "computed_answer": "{'apples_per_original': '14', 'final_baskets': '7'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"42\"}, {\"name\": \"baskets\", \"expression\": \"7\"}, {\"name\": \"each\", \"expression\": \"total / baskets\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. If she gives away one entire bag, how many marbles does she have left? Use multiplication to find the total number of marbles first.",
-    "new_symbolic_struct": "[[var bags_initial = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags_initial * marbles_per_bag]]\n[[var bags_given_away = 1]]\n[[var remaining_bags = bags_initial - bags_given_away]]\n[[var marbles_left = remaining_bags * marbles_per_bag]]\n[[question marbles_left = ['total_marbles', 'remaining_bags']]]",
-    "answer": "60",
+    "new_symbolic_struct": "[[var bags = 5]]\n[[var each = 12]]\n[[var left = (bags - 1) * each]]\n[[question result = ['left']]]",
+    "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -502,54 +501,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var bags_initial = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags_initial * marbles_per_bag]]\n[[var bags_given_away = 1]]\n[[var remaining_bags = bags_initial - bags_given_away]]\n[[var marbles_left = remaining_bags * marbles_per_bag]]\n[[question marbles_left = ['total_marbles', 'remaining_bags']]]",
+    "symbolic_struct_source": "[[var bags = 5]]\n[[var each = 12]]\n[[var left = (bags - 1) * each]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "bags_initial",
+          "name": "bags",
           "expression": "5"
         },
         {
-          "name": "marbles_per_bag",
+          "name": "each",
           "expression": "12"
         },
         {
-          "name": "total_marbles",
-          "expression": "bags_initial * marbles_per_bag"
-        },
-        {
-          "name": "bags_given_away",
-          "expression": "1"
-        },
-        {
-          "name": "remaining_bags",
-          "expression": "bags_initial - bags_given_away"
-        },
-        {
-          "name": "marbles_left",
-          "expression": "remaining_bags * marbles_per_bag"
+          "name": "left",
+          "expression": "(bags - 1) * each"
         }
       ],
       "equations": [],
       "question": {
-        "target": "marbles_left",
+        "target": "result",
         "depends_on": [
-          "total_marbles",
-          "remaining_bags"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags_initial\", \"expression\": \"5\"}, {\"name\": \"marbles_per_bag\", \"expression\": \"12\"}, {\"name\": \"total_marbles\", \"expression\": \"bags_initial * marbles_per_bag\"}, {\"name\": \"bags_given_away\", \"expression\": \"1\"}, {\"name\": \"remaining_bags\", \"expression\": \"bags_initial - bags_given_away\"}, {\"name\": \"marbles_left\", \"expression\": \"remaining_bags * marbles_per_bag\"}], \"equations\": [], \"question\": {\"target\": \"marbles_left\", \"depends_on\": [\"total_marbles\", \"remaining_bags\"]}}",
-    "computed_answer_sympy": "{'total_marbles': 60, 'remaining_bags': 4}",
-    "computed_answer": "{'total_marbles': '60', 'remaining_bags': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"bags\", \"expression\": \"5\"}, {\"name\": \"each\", \"expression\": \"12\"}, {\"name\": \"left\", \"expression\": \"(bags - 1) * each\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Sarah has 3 times as many stickers as her brother Mike. If Mike has 12 stickers, how many stickers does Sarah have?",
@@ -588,7 +575,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. If she wants to divide these marbles into smaller groups where each group has exactly 4 marbles, how many total groups can she make?",
@@ -656,6 +644,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

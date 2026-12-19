@@ -22,10 +22,10 @@
   ],
   [
     {
-      "statement": "A runner completed a race in 15 minutes. The runner's average speed was 4/5 of a mile per minute. How many miles did the runner complete during the race?",
-      "new_symbolic_struct": "[[var time = 15]]\n[[var rate_numerator = 4]]\n[[var rate_denominator = 5]]\n[[var total_miles = (rate_numerator / rate_denominator) * time]]\n[[question result = ['total_miles']]]",
-      "answer": "12",
-      "answer_type": "number",
+      "statement": "A cyclist rode for 15 minutes. The cyclist's average speed was 2/5 of a mile per minute. How many miles did the cyclist ride?",
+      "new_symbolic_struct": "[[var v = 15 * 2/5]]\n[[question result = ['v']]]",
+      "answer": "6",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "number",
         "integer"
@@ -38,7 +38,8 @@
       "tag": "socratic original problem",
       "id": "6.RP.A.2-301-0",
       "original_new_symbolic_struct": "[[var time = 15]]\n[[var rate_numerator = 4]]\n[[var rate_denominator = 5]]\n[[var total_miles = (rate_numerator / rate_denominator) * time]]\n[[question total_miles = ['time', 'rate_numerator', 'rate_denominator']]]",
-      "repair_note": "answer variable set to 'total_miles' (source format: directive)"
+      "repair_note": "answer variable set to 'total_miles' (source format: directive)",
+      "review_note": "a runner at 4/5 mile per minute is not realistic"
     }
   ],
   [
@@ -188,10 +189,10 @@
   ],
   [
     {
-      "statement": "A car travels 150 miles in 3 hours at a constant speed. Find the unit rate of the car's speed in miles per hour.",
-      "new_symbolic_struct": "[[var distance = 150]]\n[[var time = 3]]\n[[var unit_rate = distance / time]]\n[[question result = ['unit_rate']]]",
-      "answer": "50",
-      "answer_type": "integer",
+      "statement": "A car travels 210 miles in 4 hours at a constant speed. Find the unit rate of the car's speed in miles per hour.",
+      "new_symbolic_struct": "[[var v = 210 / 4]]\n[[question result = ['v']]]",
+      "answer": "52.5",
+      "answer_type": "decimal",
       "accepted_answer_types": [
         "integer",
         "decimal"
@@ -204,7 +205,8 @@
       "tag": "socratic original problem",
       "id": "6.RP.A.2-309-0",
       "original_new_symbolic_struct": "[[var distance = 150]]\n[[var time = 3]]\n[[var unit_rate = distance / time]]\n[[question unit_rate = ['distance', 'time']]]",
-      "repair_note": "answer variable set to 'unit_rate' (source format: directive)"
+      "repair_note": "answer variable set to 'unit_rate' (source format: directive)",
+      "review_note": "duplicate of 6.RP.A.2-306"
     }
   ],
   [

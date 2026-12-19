@@ -45,9 +45,9 @@
   ],
   [
     {
-      "statement": "A baker buys 3.5 pounds of flour for $4.20 per pound. She also buys a bag of sugar that costs -$1.75 (representing a credit or refund from the store). If she then sells some baked goods and receives a total payment of $68.10, what is her final net balance in dollars? Round your answer to the nearest cent.",
-      "new_symbolic_struct": "[[var flour_pounds = 3.5]]\n[[var cost_per_pound = 4.20]]\n[[var sugar_credit = -1.75]]\n[[var revenue = 68.10]]\n[[var flour_cost = flour_pounds * cost_per_pound]]\n[[var total_expenses = flour_cost + sugar_credit]]\n[[var final_balance = revenue - total_expenses]]",
-      "answer": "59.45",
+      "statement": "A baker buys 3.5 pounds of flour for $4.20 per pound. She gets a refund of $1.75 from the store. Then she sells baked goods and receives $68.10. Show money spent as negative and money received as positive. What is her final net balance in dollars?",
+      "new_symbolic_struct": "[[var v = -3.5 * 4.20 + 1.75 + 68.10]]\n[[question result = ['v']]]",
+      "answer": "55.15",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal"
@@ -58,7 +58,8 @@
       "standard_num": "3",
       "standard": "7.NS.A.3",
       "tag": "socratic original problem",
-      "id": "7.NS.A.3-302-0"
+      "id": "7.NS.A.3-302-0",
+      "review_note": "wrong answer; confusing signs"
     }
   ],
   [
@@ -108,16 +109,12 @@
   ],
   [
     {
-      "statement": "Liam needs to calculate his total spending for the week. He bought a video game for -$45.50 (representing a cost), spent $12.75 on snacks, and spent $8.25 on a soda. What is the sum of these three amounts?",
-      "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
-      "answer": "-24.50",
-      "answer_type": "number",
+      "statement": "Liam shows each cost as a negative number. He spent $45.50 on a video game, $12.75 on snacks, and $8.25 on a soda. What is the sum of these three amounts?",
+      "new_symbolic_struct": "[[var v = -45.50 - 12.75 - 8.25]]\n[[question result = ['v']]]",
+      "answer": "-66.50",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "-24.5",
-        "-24.50",
-        "-24\\frac{1}{2}",
-        "-24 \\frac{1}{2}",
-        "number"
+        "decimal"
       ],
       "grade": "7",
       "domain": "NS",
@@ -127,12 +124,13 @@
       "tag": "socratic original problem",
       "id": "7.NS.A.3-305-0",
       "original_new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question total_spending = ['cost_game', 'cost_snacks', 'cost_soda']]]",
-      "repair_note": "answer variable set to 'total_spending' (source format: directive)"
+      "repair_note": "answer variable set to 'total_spending' (source format: directive)",
+      "review_note": "mixed signs for the same kind of spending"
     }
   ],
   [
     {
-      "statement": "A company has a budget of -$450 for quarterly expenses. They spent $120 on supplies, $85 on travel, and $95 on software subscriptions. What is the company's remaining budget balance after these transactions?",
+      "statement": "A company's account balance is -$450. It then pays $120 for supplies, $85 for travel, and $95 for software. What is the company's new account balance?",
       "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question result = ['remaining_budget']]]",
       "answer": "-750",
       "answer_type": "integer",
@@ -149,14 +147,15 @@
       "tag": "socratic original problem",
       "id": "7.NS.A.3-306-0",
       "original_new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question remaining_budget = ['start_budget', 'expense_supplies', 'expense_travel', 'expense_software']]]",
-      "repair_note": "answer variable set to 'remaining_budget' (source format: directive)"
+      "repair_note": "answer variable set to 'remaining_budget' (source format: directive)",
+      "review_note": "'a budget of -$450' has no meaning"
     }
   ],
   [
     {
-      "statement": "A student owes $150 to a friend. The student then receives a gift card worth $45 and deposits it into their bank account, but immediately spends $60 on supplies. Finally, the student pays off $80 of the debt. If we represent money owed as negative values and money possessed as positive values, what is the student's final balance?",
-      "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
-      "answer": "-245",
+      "statement": "A student has a balance of -$150 (money owed). The student receives $45, then spends $60, and then earns $80 from a job. What is the student's final balance?",
+      "new_symbolic_struct": "[[var v = -150 + 45 - 60 + 80]]\n[[question result = ['v']]]",
+      "answer": "-85",
       "answer_type": "integer",
       "accepted_answer_types": [
         "-245",
@@ -171,7 +170,8 @@
       "tag": "socratic original problem",
       "id": "7.NS.A.3-307-0",
       "original_new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]",
-      "repair_note": "answer variable set to 'final_balance' (source format: directive)"
+      "repair_note": "answer variable set to 'final_balance' (source format: directive)",
+      "review_note": "confusing signs (paying off debt lowered the balance)"
     }
   ],
   [

@@ -2,12 +2,11 @@
   [
     {
       "statement": "A rectangular box has a length of 12 inches, a width of 9 inches, and a height of 5 inches. If you draw a diagonal line from one corner on the bottom face to the opposite corner on the top face, what is the length of this space diagonal in inches? Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question result = ['space_diag']]]",
-      "answer": "16.8",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (12**2 + 9**2 + 5**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "15.8",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "16.8"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -17,17 +16,18 @@
       "tag": "socratic original problem",
       "id": "8.G.B.7-300-0",
       "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var h = 5]]\n[[var base_diag_sq = l**2 + w**2]]\n[[var space_diag_sq = base_diag_sq + h**2]]\n[[var space_diag = (space_diag_sq)**(1/2)]]\n[[question round(space_diag, 1) = ['l', 'w', 'h']]]",
-      "repair_note": "answer variable set to 'space_diag' (source format: directive)"
+      "repair_note": "answer variable set to 'space_diag' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A rectangular box has a length of 12 inches, a width of 5 inches, and a height of 8 inches. What is the distance from one bottom corner of the box to the diagonally opposite top corner? Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question result = ['d']]]",
-      "answer": "17.0",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (12**2 + 5**2 + 8**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "15.3",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -37,7 +37,8 @@
       "tag": "socratic original problem",
       "id": "8.G.B.7-301-0",
       "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 5]]\n[[var h = 8]]\n[[var base_diagonal_sq = l**2 + w**2]]\n[[var total_distance_sq = base_diagonal_sq + h**2]]\n[[var d = (total_distance_sq)**0.5]]\n[[question d = ['l', 'w', 'h']]]",
-      "repair_note": "answer variable set to 'd' (source format: directive)"
+      "repair_note": "answer variable set to 'd' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -63,9 +64,9 @@
   ],
   [
     {
-      "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet away from the wall, and the top of the ladder reaches 8 feet up the wall. Using the Pythagorean Theorem, calculate the length of the ladder in feet.",
-      "new_symbolic_struct": "[[var base = 6]]\n[[var height = 8]]\n[[var hypotenuse_sq = base**2 + height**2]]\n[[var hypotenuse = hypotenuse_sq**(1/2)]]\n[[question result = ['hypotenuse']]]",
-      "answer": "10",
+      "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 5 feet away from the wall, and the top of the ladder reaches 12 feet up the wall. Using the Pythagorean Theorem, calculate the length of the ladder in feet.",
+      "new_symbolic_struct": "[[var l = (5**2 + 12**2)**(1/2)]]\n[[question result = ['l']]]",
+      "answer": "13",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -79,14 +80,15 @@
       "tag": "socratic original problem",
       "id": "8.G.B.7-303-0",
       "original_new_symbolic_struct": "[[var base = 6]][[var height = 8]][[var hypotenuse_sq = base**2 + height**2]][[var hypotenuse = hypotenuse_sq**(1/2)]]",
-      "repair_note": "answer variable set to 'hypotenuse' (source format: directive)"
+      "repair_note": "answer variable set to 'hypotenuse' (source format: directive)",
+      "review_note": "duplicate of 302"
     }
   ],
   [
     {
-      "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The space diagonal of the box (the line segment connecting opposite corners through the interior) is 15 inches long. What is the height of the box in inches?",
-      "new_symbolic_struct": "[[var w = 9]]\n[[var l = 12]]\n[[var d = 15]]\n[[var h_sq = d*d - l*l - w*w]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
-      "answer": "6",
+      "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The space diagonal of the box (the line segment connecting opposite corners through the interior) is 17 inches long. What is the height of the box in inches?",
+      "new_symbolic_struct": "[[var h = (17**2 - 12**2 - 9**2)**(1/2)]]\n[[question result = ['h']]]",
+      "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -97,14 +99,15 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-304-0"
+      "id": "8.G.B.7-304-0",
+      "review_note": "old numbers gave a height of 0"
     }
   ],
   [
     {
-      "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The distance from one corner of the bottom face to the opposite corner on the top face (the space diagonal) is 15 inches. What is the height of the box in inches?",
-      "new_symbolic_struct": "[[var l = 12]]\n[[var w = 9]]\n[[var d = 15]]\n[[var h_sq = d**2 - l**2 - w**2]]\n[[var h = sqrt(h_sq)]]\n[[question h = ['l', 'w', 'd']]]",
-      "answer": "6",
+      "statement": "A rectangular box has a length of 4 inches and a width of 3 inches. The distance from one corner of the bottom face to the opposite corner on the top face (the space diagonal) is 13 inches. What is the height of the box in inches?",
+      "new_symbolic_struct": "[[var h = (13**2 - 4**2 - 3**2)**(1/2)]]\n[[question result = ['h']]]",
+      "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -116,17 +119,18 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-305-0"
+      "id": "8.G.B.7-305-0",
+      "review_note": "old numbers gave a height of 0"
     }
   ],
   [
     {
-      "statement": "A ladder leans against a vertical wall, forming a right triangle with the ground. The base of the ladder is 6 feet from the wall, and the top of the ladder touches the wall at a height of 8 feet. How long is the ladder? Round your answer to the nearest tenth if necessary.",
-      "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question result = ['c']]]",
-      "answer": "10",
-      "answer_type": "number",
+      "statement": "A ramp forms a right triangle with the ground. The ramp covers a horizontal distance of 12 feet and rises 9 feet. How long is the ramp?",
+      "new_symbolic_struct": "[[var l = (12**2 + 9**2)**(1/2)]]\n[[question result = ['l']]]",
+      "answer": "15",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "8",
       "domain": "G",
@@ -136,15 +140,16 @@
       "tag": "socratic original problem",
       "id": "8.G.B.7-306-0",
       "original_new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c_squared = a**2 + b**2]]\n[[var c = c_squared**0.5]]\n[[question c = ['a', 'b']]]",
-      "repair_note": "answer variable set to 'c' (source format: directive)"
+      "repair_note": "answer variable set to 'c' (source format: directive)",
+      "review_note": "duplicate of 302"
     }
   ],
   [
     {
-      "statement": "A rectangular box has a length of 12 inches and a width of 9 inches. The space diagonal (the distance from one corner of the box to the opposite corner through the interior) is 15 inches. Using the Pythagorean Theorem, determine the height of the box in inches.",
-      "new_symbolic_struct": "[[var length = 12]]\n[[var width = 9]]\n[[var diagonal = 15]]\n[[var width_sq = width * width]]\n[[var length_sq = length * length]]\n[[var sum_squares = length_sq + width_sq]]\n[[var height_sq = diagonal * diagonal - sum_squares]]\n[[var height = Math.sqrt(height_sq)]]\n[[question height = ['length', 'width', 'diagonal']]]",
-      "answer": "5.0",
-      "answer_type": "number",
+      "statement": "A rectangular box has a length of 6 inches and a width of 2 inches. The space diagonal (the distance from one corner of the box to the opposite corner through the interior) is 7 inches. Using the Pythagorean Theorem, determine the height of the box in inches.",
+      "new_symbolic_struct": "[[var h = (7**2 - 6**2 - 2**2)**(1/2)]]\n[[question result = ['h']]]",
+      "answer": "3",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "number",
         "integer",
@@ -156,14 +161,15 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-307-0"
+      "id": "8.G.B.7-307-0",
+      "review_note": "old numbers gave a height of 0"
     }
   ],
   [
     {
-      "statement": "A ladder leans against a vertical wall. The base of the ladder is 6 feet away from the wall, and the top of the ladder reaches 8 feet up the wall. Assuming the ladder, the wall, and the ground form a right triangle, what is the length of the ladder in feet?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"base\", \"value\": \"6\"},\n    {\"name\": \"height\", \"value\": \"8\"}\n  ],\n  \"question_target\": \"hypotenuse\",\n  \"logic\": \"Find the square root of (6^2 + 8^2)\"\n}",
-      "answer": "10",
+      "statement": "A ladder that is 25 feet long leans against a vertical wall. The base of the ladder is 7 feet away from the wall. Assuming the ladder, the wall, and the ground form a right triangle, how high up the wall does the ladder reach, in feet?",
+      "new_symbolic_struct": "[[var h = (25**2 - 7**2)**(1/2)]]\n[[question result = ['h']]]",
+      "answer": "24",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -175,7 +181,8 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-308-0"
+      "id": "8.G.B.7-308-0",
+      "review_note": "duplicate of 302"
     }
   ],
   [
@@ -202,11 +209,11 @@
   [
     {
       "statement": "A rectangular box has a length of 9 inches, a width of 40 inches, and a height of 9 inches. Calculate the length of the space diagonal (the straight line distance from one corner of the box to the opposite corner). Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var l = 9]]\n[[var w = 40]]\n[[var h = 9]]\n[[var d_sq = w**2 + h**2]]\n[[var diagonal_bottom = sqrt(d_sq)]]\n[[var final_ans = sqrt(l**2 + diagonal_bottom**2)]]\n[[question final_ans = ['l', 'w', 'h']]]",
-      "answer": "41.36",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (9**2 + 40**2 + 9**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "41.98",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -214,7 +221,8 @@
       "standard_num": "7",
       "standard": "8.G.B.7",
       "tag": "socratic original problem",
-      "id": "8.G.B.7-310-0"
+      "id": "8.G.B.7-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

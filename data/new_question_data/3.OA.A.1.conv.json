@@ -1,7 +1,7 @@
 [
   {
-    "statement": "There are 4 baskets of apples. Each basket contains 6 apples. What is the total number of apples in all 4 baskets? Interpret this situation as the product 4 x 6.",
-    "new_symbolic_struct": "{ \"vars\": [\"baskets\", \"apples_per_basket\", \"total_apples\"], \"expressions\": [\"baskets = 4\", \"apples_per_basket = 6\", \"total_apples = baskets * apples_per_basket\"] }",
+    "statement": "There are 3 baskets of apples. Each basket contains 8 apples. What is the total number of apples in all 3 baskets? Interpret this situation as the product 3 x 8.",
+    "new_symbolic_struct": "[[var groups = 3]]\n[[var per_group = 8]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -15,6 +15,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-300-0",
+    "review_note": "7 problems used 4 x 6",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,23 +23,43 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [\"baskets\", \"apples_per_basket\", \"total_apples\"], \"expressions\": [\"baskets = 4\", \"apples_per_basket = 6\", \"total_apples = baskets * apples_per_basket\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [\"baskets\", \"apples_per_basket\", \"total_apples\"], \"expressions\": [\"baskets = 4\", \"apples_per_basket = 6\", \"total_apples = baskets * apples_per_basket\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var groups = 3]]\n[[var per_group = 8]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "groups",
+          "expression": "3"
+        },
+        {
+          "name": "per_group",
+          "expression": "8"
+        },
+        {
+          "name": "total",
+          "expression": "groups * per_group"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "total"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"3\"}, {\"name\": \"per_group\", \"expression\": \"8\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null,
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": null
   },
   {
     "statement": "There are 6 baskets of apples. Each basket contains 4 apples. How many apples are there in total? Write an expression to represent the situation and solve it.",
@@ -55,6 +76,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-301-0",
+    "review_note": null,
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -98,14 +120,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 6]][[var per_group = 4]][[var total = groups * per_group]][[question total = ['groups', 'per_group']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
-    "statement": "There are 4 baskets. Each basket has 6 apples in it. How many apples are there in total? Interpret this as a product of whole numbers.",
-    "new_symbolic_struct": "[[var baskets = 4]]\n[[var apples_per_basket = 6]]\n[[var total_apples = baskets * apples_per_basket]]\n[[var question_target = total_apples]]\n[[question result = ['question_target']]]",
-    "answer": "24",
+    "statement": "There are 7 baskets. Each basket has 3 apples in it. How many apples are there in total? Interpret this as a product of whole numbers.",
+    "new_symbolic_struct": "[[var groups = 7]]\n[[var per_group = 3]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "21",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -118,6 +138,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-302-0",
+    "review_note": "duplicate numbers",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -125,38 +146,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var baskets = 4]]\n[[var apples_per_basket = 6]]\n[[var total_apples = baskets * apples_per_basket]]\n[[var question_target = total_apples]]\n[[question result = ['question_target']]]",
+    "symbolic_struct_source": "[[var groups = 7]]\n[[var per_group = 3]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "baskets",
-          "expression": "4"
+          "name": "groups",
+          "expression": "7"
         },
         {
-          "name": "apples_per_basket",
-          "expression": "6"
+          "name": "per_group",
+          "expression": "3"
         },
         {
-          "name": "total_apples",
-          "expression": "baskets * apples_per_basket"
-        },
-        {
-          "name": "question_target",
-          "expression": "total_apples"
+          "name": "total",
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "question_target"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"baskets\", \"expression\": \"4\"}, {\"name\": \"apples_per_basket\", \"expression\": \"6\"}, {\"name\": \"total_apples\", \"expression\": \"baskets * apples_per_basket\"}, {\"name\": \"question_target\", \"expression\": \"total_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"question_target\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"7\"}, {\"name\": \"per_group\", \"expression\": \"3\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "21",
+    "computed_answer": "21",
+    "computed_answer_fraction": "21",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -165,14 +182,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"baskets\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"apples_per_basket\",\n      \"expression\": \"6\"\n    },\n    {\n      \"name\": \"total_apples\",\n      \"expression\": \"baskets * apples_per_basket\"\n    }\n  ],\n  \"question_target\": \"total_apples\",\n  \"dependencies\": [\"baskets\", \"apples_per_basket\"]\n}",
-    "repair_note": "answer variable set to 'question_target' (source format: json)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'question_target' (source format: json)"
   },
   {
-    "statement": "There are 4 baskets of apples. Each basket contains 6 apples. What is the total number of apples in all 4 baskets combined? Interpret this situation as a multiplication problem: 4 groups of 6 objects each.",
-    "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total_apples = groups * items_per_group]]\n[[question result = ['total_apples']]]",
-    "answer": "24",
+    "statement": "There are 4 baskets of apples. Each basket contains 9 apples. What is the total number of apples in all 4 baskets combined? Interpret this situation as a multiplication problem: 4 groups of 9 objects each.",
+    "new_symbolic_struct": "[[var groups = 4]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "36",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -185,6 +200,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-303-0",
+    "review_note": "duplicate numbers",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -192,7 +208,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total_apples = groups * items_per_group]]\n[[question result = ['total_apples']]]",
+    "symbolic_struct_source": "[[var groups = 4]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -200,26 +216,26 @@
           "expression": "4"
         },
         {
-          "name": "items_per_group",
-          "expression": "6"
+          "name": "per_group",
+          "expression": "9"
         },
         {
-          "name": "total_apples",
-          "expression": "groups * items_per_group"
+          "name": "total",
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_apples"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"4\"}, {\"name\": \"items_per_group\", \"expression\": \"6\"}, {\"name\": \"total_apples\", \"expression\": \"groups * items_per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"4\"}, {\"name\": \"per_group\", \"expression\": \"9\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "36",
+    "computed_answer": "36",
+    "computed_answer_fraction": "36",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -228,9 +244,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total_apples = groups * items_per_group]]\n[[question total_apples = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   },
   {
     "statement": "Sarah has 5 identical baskets. She puts exactly 7 apples in each basket. How many apples does Sarah have in total?",
@@ -248,6 +262,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-304-0",
+    "review_note": null,
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -291,14 +306,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 5]]\n[[var items_per_group = 7]]\n[[var total_apples = groups * items_per_group]]\n[[question total_apples = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   },
   {
-    "statement": "There are 4 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-    "answer": "24",
+    "statement": "There are 2 baskets of apples. Each basket contains 9 apples. How many apples are there in total?",
+    "new_symbolic_struct": "[[var groups = 2]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "18",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -310,6 +323,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-305-0",
+    "review_note": "duplicate numbers",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -317,20 +331,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var groups = 2]]\n[[var per_group = 9]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "groups",
-          "expression": "4"
+          "expression": "2"
         },
         {
-          "name": "items_per_group",
-          "expression": "6"
+          "name": "per_group",
+          "expression": "9"
         },
         {
           "name": "total",
-          "expression": "groups * items_per_group"
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
@@ -341,10 +355,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"4\"}, {\"name\": \"items_per_group\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"groups * items_per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"2\"}, {\"name\": \"per_group\", \"expression\": \"9\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "18",
+    "computed_answer": "18",
+    "computed_answer_fraction": "18",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -353,14 +367,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question total = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
-    "statement": "Sarah has 4 baskets. Each basket contains exactly 6 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-    "answer": "24",
+    "statement": "Sarah has 7 baskets. Each basket contains exactly 4 apples. How many apples are there in total?",
+    "new_symbolic_struct": "[[var groups = 7]]\n[[var per_group = 4]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "28",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -372,6 +384,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-306-0",
+    "review_note": "duplicate numbers",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -379,20 +392,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var groups = 7]]\n[[var per_group = 4]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "groups",
+          "expression": "7"
+        },
+        {
+          "name": "per_group",
           "expression": "4"
         },
         {
-          "name": "items_per_group",
-          "expression": "6"
-        },
-        {
           "name": "total",
-          "expression": "groups * items_per_group"
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
@@ -403,10 +416,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"4\"}, {\"name\": \"items_per_group\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"groups * items_per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"7\"}, {\"name\": \"per_group\", \"expression\": \"4\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "28",
+    "computed_answer": "28",
+    "computed_answer_fraction": "28",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -415,9 +428,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 4]][[var items_per_group = 6]][[var total = groups * items_per_group]][[question total = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Sarah has 4 baskets of apples. Each basket contains 6 apples. What is the total number of apples Sarah has? Explain how you used multiplication to find the answer.",
@@ -434,6 +445,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-307-0",
+    "review_note": null,
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -477,9 +489,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 4]]\n[[var objects_per_group = 6]]\n[[var total = groups * objects_per_group]]\n[[question total = ['groups', 'objects_per_group']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "Interpret the product 5 x 7 as the total number of objects in 5 groups of 7 objects each. If you have 5 bags, and each bag contains 7 apples, how many apples are there in total?",
@@ -497,6 +507,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-308-0",
+    "review_note": null,
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -540,14 +551,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var group_count = 5]]\n[[var items_per_group = 7]]\n[[var total_items = group_count * items_per_group]]\n[[question total_items = ['group_count', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total_items' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total_items' (source format: directive)"
   },
   {
-    "statement": "There are 4 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
-    "new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
-    "answer": "24",
+    "statement": "There are 5 baskets of apples. Each basket contains 6 apples. How many apples are there in total?",
+    "new_symbolic_struct": "[[var groups = 5]]\n[[var per_group = 6]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -559,6 +568,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-309-0",
+    "review_note": "duplicate rewritten",
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -566,20 +576,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var groups = 5]]\n[[var per_group = 6]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
           "name": "groups",
-          "expression": "4"
+          "expression": "5"
         },
         {
-          "name": "items_per_group",
+          "name": "per_group",
           "expression": "6"
         },
         {
           "name": "total",
-          "expression": "groups * items_per_group"
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
@@ -590,10 +600,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"4\"}, {\"name\": \"items_per_group\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"groups * items_per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "24",
-    "computed_answer": "24",
-    "computed_answer_fraction": "24",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"5\"}, {\"name\": \"per_group\", \"expression\": \"6\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -602,9 +612,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 4]]\n[[var items_per_group = 6]]\n[[var total = groups * items_per_group]]\n[[question total = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)",
-    "excluded": true,
-    "excluded_reason": "duplicate of 3.OA.A.1-305-0"
+    "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
     "statement": "There are 6 baskets of apples. Each basket contains 8 red apples. How many red apples are there in total?",
@@ -623,6 +631,7 @@
     "standard": "3.OA.A.1",
     "tag": "socratic original problem",
     "id": "3.OA.A.1-310-0",
+    "review_note": null,
     "standard_full": "3.OA.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -666,8 +675,6 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var groups = 6]]\n[[var items_per_group = 8]]\n[[var total_apples = groups * items_per_group]]\n[[question total_apples = ['groups', 'items_per_group']]]",
-    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
-    "excluded": null,
-    "excluded_reason": null
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
   }
 ]

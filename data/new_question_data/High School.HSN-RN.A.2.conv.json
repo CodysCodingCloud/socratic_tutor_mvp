@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Rewrite the expression $3^{\\frac{2}{5}} \\cdot 3^{\\frac{1}{5}}$ as a single power with a rational exponent. What is the simplified exponent?",
+    "statement": "Rewrite the expression 3^(2/5) · 3^(1/5) as a single power with a rational exponent. What is the simplified exponent?",
     "new_symbolic_struct": "[[var base = 3]]\n[[var exp1 = 2/5]]\n[[var exp2 = 1/5]]\n[[var sum_exp = exp1 + exp2]]\n[[question target = sum_exp]]",
     "answer": "3/5",
     "answer_type": "fraction",
@@ -63,10 +63,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Rewrite the expression $(81x^4)^{1/2}$ in its simplest form using rational exponents. Assume $x > 0$. Your final answer should be a single term with no fractional exponents remaining inside a radical or parentheses, and all constants must be simplified.",
+    "statement": "Rewrite the expression (81x^4)^(1/2) in its simplest form using rational exponents. Assume x > 0. Your final answer should be a single term with no fractional exponents remaining inside a radical or parentheses, and all constants must be simplified.",
     "new_symbolic_struct": "[[var base = 81]]\n[[var exponent_x = 4]]\n[[var outer_exp = 1/2]]\n[[var const_result = (base ** outer_exp)]]\n[[var x_result = x * (exponent_x * outer_exp)]]\n[[question simplified_expr = ['const_result', 'x_result']]]",
     "answer": "9x^2",
     "answer_type": "string",
@@ -132,10 +133,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 1,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Simplify the expression $27^{1/3} \\cdot 4^{0}$ by applying the properties of exponents.",
+    "statement": "Simplify the expression 27^(1/3) · 4^0 by applying the properties of exponents.",
     "new_symbolic_struct": "[[var base1 = 27]]\n[[var exp1 = 1.0 / 3.0]]\n[[var term1 = base1^exp1]]\n[[var base2 = 4]]\n[[var exp2 = 0.0]]\n[[var term2 = base2^exp2]]\n[[var result = term1 * term2]]\n[[question result = ['result']]]",
     "answer": "3",
     "answer_type": "integer",
@@ -209,17 +211,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var base1 = 27]]\n[[var exp1 = 1.0 / 3.0]]\n[[var term1 = base1^exp1]]\n[[var base2 = 4]]\n[[var exp2 = 0.0]]\n[[var term2 = base2^exp2]]\n[[var result = term1 * term2]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Simplify the expression $81^{\\frac{3}{4}}$ by rewriting it using radical form, evaluating the root, and applying the power rule.",
-    "new_symbolic_struct": "[[var base = 81]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var exp_val = numerator / denominator]]\n[[question exp_val = ['numerator', 'denominator']]]",
-    "answer": "27",
-    "answer_type": "integer",
+    "statement": "Rewrite the expression (x^(2/3))^(3/4) as a single power of x with a rational exponent. Assume x > 0.",
+    "new_symbolic_struct": "",
+    "answer": "x^(1/2)",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "fraction",
-      "mixed_number",
-      "integer"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -235,51 +236,25 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 81]]\n[[var numerator = 3]]\n[[var denominator = 4]]\n[[var exp_val = numerator / denominator]]\n[[question exp_val = ['numerator', 'denominator']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "base",
-          "expression": "81"
-        },
-        {
-          "name": "numerator",
-          "expression": "3"
-        },
-        {
-          "name": "denominator",
-          "expression": "4"
-        },
-        {
-          "name": "exp_val",
-          "expression": "numerator / denominator"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "exp_val",
-        "depends_on": [
-          "numerator",
-          "denominator"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"81\"}, {\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"denominator\", \"expression\": \"4\"}, {\"name\": \"exp_val\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"exp_val\", \"depends_on\": [\"numerator\", \"denominator\"]}}",
-    "computed_answer_sympy": "{'numerator': 3, 'denominator': 4}",
-    "computed_answer": "{'numerator': '3', 'denominator': '4'}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
     "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "duplicate of HSN-RN.A.1-310"
   },
   {
-    "statement": "Rewrite the expression $x^{1/3} \\cdot x^{2/5}$ as a single power of $x$ with a rational exponent. Simplify the exponent completely.",
+    "statement": "Rewrite the expression x^(1/3) · x^(2/5) as a single power of x with a rational exponent. Simplify the exponent completely.",
     "new_symbolic_struct": "[[var base = \"x\"]]",
     "answer": "x^(11/15)",
     "answer_type": "string",
@@ -317,11 +292,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Rewrite the expression $8^{1/3} \\cdot 27^{1/3}$ as a single rational exponent with base 1, then evaluate the result to find the final value.",
-    "new_symbolic_struct": "{ \"vars\": [{ \"name\": \"base1\", \"value\": \"8\" }, { \"name\": \"base2\", \"value\": \"27\" }, { \"name\": \"exp1\", \"value\": \"1/3\" }, { \"name\": \"exp2\", \"value\": \"1/3\" }, { \"name\": \"term1\", \"value\": \"(pow(base1, exp1))\" }, { \"name\": \"term2\", \"value\": \"(pow(base2, exp2))\" }, { \"name\": \"product\", \"value\": \"(mul(term1, term2))\" }], \"question_target\": [\"product\"] }",
+    "statement": "Rewrite the expression 8^(1/3) · 27^(1/3) as a single power (8 · 27)^(1/3). Then evaluate the result.",
+    "new_symbolic_struct": "[[var v = (8*27)**(1/3)]]\n[[question result = ['v']]]",
     "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -342,24 +318,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{ \"vars\": [{ \"name\": \"base1\", \"value\": \"8\" }, { \"name\": \"base2\", \"value\": \"27\" }, { \"name\": \"exp1\", \"value\": \"1/3\" }, { \"name\": \"exp2\", \"value\": \"1/3\" }, { \"name\": \"term1\", \"value\": \"(pow(base1, exp1))\" }, { \"name\": \"term2\", \"value\": \"(pow(base2, exp2))\" }, { \"name\": \"product\", \"value\": \"(mul(term1, term2))\" }], \"question_target\": [\"product\"] }",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{ \"vars\": [{ \"name\": \"base1\", \"value\": \"8\" }, { \"name\": \"base2\", \"value\": \"27\" }, { \"name\": \"exp1\", \"value\": \"1/3\" }, { \"name\": \"exp2\", \"value\": \"1/3\" }, { \"name\": \"term1\", \"value\": \"(pow(base1, exp1))\" }, { \"name\": \"term2\", \"value\": \"(pow(base2, exp2))\" }, { \"name\": \"product\", \"value\": \"(mul(term1, term2))\" }], \"question_target\": [\"product\"] }'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = (8*27)**(1/3)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(8*27)**(1/3)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(8*27)**(1/3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "statement said 'base 1', which is wrong"
   },
   {
-    "statement": "Rewrite the expression \frac{\root 3\rfloor{8x^6} \times \root 3\rfloor{27x^{12}}}{\root 3\rfloor{x^9}} as a single power of x. What is the simplified exponent of x in the final answer?",
+    "statement": "Simplify the expression ∛(8x^6) × ∛(27x^12) ÷ ∛(x^9). Write the result as a number times a single power of x. What is the exponent of x in the final answer?",
     "new_symbolic_struct": "{ \"vars\": [\"base\", \"exp1\", \"exp2\", \"divisor_exp\", \"final_exp\"], \"question\": \"final_exp\" }",
     "answer": "3",
     "answer_type": "integer",
@@ -395,16 +386,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "statement had broken LaTeX"
   },
   {
-    "statement": "Rewrite the expression $\\sqrt[4]{x^5} \\cdot \\sqrt[3]{x^{10}}$ using a rational exponent. Express your final answer as a single term with a rational exponent in the form $x^{a/b}$.",
-    "new_symbolic_struct": "[[var base = \"x\"]]\n[[var exp1_num = 5]]\n[[var exp1_denom = 4]]\n[[var exp2_num = 10]]\n[[var exp2_denom = 3]]\n[[var num = (exp1_num * exp2_denom) + (exp2_num * exp1_denom)]]\n[[var den = (exp1_denom * exp2_denom)]]\n[[question answer_base_exp = ['base', 'num', 'den']]]",
-    "answer": "x^{35/12}",
+    "statement": "Rewrite the expression ∜(x^5) · ∛(x^10) using a rational exponent. Express your final answer as a single term with a rational exponent in the form x^(a/b).",
+    "new_symbolic_struct": "",
+    "answer": "x^(55/12)",
     "answer_type": "string",
     "accepted_answer_types": [
-      "Rational Exponent Expression",
-      "Fractional Exponent Expression"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -417,72 +408,33 @@
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = \"x\"]]\n[[var exp1_num = 5]]\n[[var exp1_denom = 4]]\n[[var exp2_num = 10]]\n[[var exp2_denom = 3]]\n[[var num = (exp1_num * exp2_denom) + (exp2_num * exp1_denom)]]\n[[var den = (exp1_denom * exp2_denom)]]\n[[question answer_base_exp = ['base', 'num', 'den']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "base",
-          "expression": "\"x\""
-        },
-        {
-          "name": "exp1_num",
-          "expression": "5"
-        },
-        {
-          "name": "exp1_denom",
-          "expression": "4"
-        },
-        {
-          "name": "exp2_num",
-          "expression": "10"
-        },
-        {
-          "name": "exp2_denom",
-          "expression": "3"
-        },
-        {
-          "name": "num",
-          "expression": "(exp1_num * exp2_denom) + (exp2_num * exp1_denom)"
-        },
-        {
-          "name": "den",
-          "expression": "(exp1_denom * exp2_denom)"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "answer_base_exp",
-        "depends_on": [
-          "base",
-          "num",
-          "den"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"\\\"x\\\"\"}, {\"name\": \"exp1_num\", \"expression\": \"5\"}, {\"name\": \"exp1_denom\", \"expression\": \"4\"}, {\"name\": \"exp2_num\", \"expression\": \"10\"}, {\"name\": \"exp2_denom\", \"expression\": \"3\"}, {\"name\": \"num\", \"expression\": \"(exp1_num * exp2_denom) + (exp2_num * exp1_denom)\"}, {\"name\": \"den\", \"expression\": \"(exp1_denom * exp2_denom)\"}], \"equations\": [], \"question\": {\"target\": \"answer_base_exp\", \"depends_on\": [\"base\", \"num\", \"den\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'str' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer (5/4 + 10/3 = 55/12)"
   },
   {
-    "statement": "Rewrite the expression $\\left( \\frac{x^5 y^{-2}}{x^3 y^{-4}} \\right)^{-1/2}$ using fractional exponents and simplify it completely.",
-    "new_symbolic_struct": "[[var x = \"x\"]]",
-    "answer": "sqrt(xy)",
+    "statement": "Rewrite the expression ( (x^5 y^(-2))/(x^3 y^(-4)) )^(-1/2) using fractional exponents and simplify it completely.",
+    "new_symbolic_struct": "",
+    "answer": "1/(xy)",
     "answer_type": "string",
     "accepted_answer_types": [
-      "expression"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -495,29 +447,30 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = \"x\"]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer (the expression is (x^2 y^2)^(-1/2))"
   },
   {
-    "statement": "Rewrite the expression $64^{\\frac{2}{3}}$ as a simplified integer. Use the properties of exponents to first express the base 64 as a power of a smaller number, then apply the fractional exponent rule.",
-    "new_symbolic_struct": "[[var base = 64]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var small_base = 4]]\n[[var power_of_small_base = base ** (1 / denominator)]]\n[[var final_result = small_base ** numerator]]\n[[question result = ['final_result']]]",
-    "answer": "16",
+    "statement": "Rewrite the expression 243^(2/5) as a simplified integer. Use the properties of exponents to first write 243 as a power of a smaller number, then apply the fractional exponent rule.",
+    "new_symbolic_struct": "[[var v = 243**(2/5)]]\n[[question result = ['v']]]",
+    "answer": "9",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -537,46 +490,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 64]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var small_base = 4]]\n[[var power_of_small_base = base ** (1 / denominator)]]\n[[var final_result = small_base ** numerator]]\n[[question result = ['final_result']]]",
+    "symbolic_struct_source": "[[var v = 243**(2/5)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "64"
-        },
-        {
-          "name": "numerator",
-          "expression": "2"
-        },
-        {
-          "name": "denominator",
-          "expression": "3"
-        },
-        {
-          "name": "small_base",
-          "expression": "4"
-        },
-        {
-          "name": "power_of_small_base",
-          "expression": "base ** (1 / denominator)"
-        },
-        {
-          "name": "final_result",
-          "expression": "small_base ** numerator"
+          "name": "v",
+          "expression": "243**(2/5)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "final_result"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"64\"}, {\"name\": \"numerator\", \"expression\": \"2\"}, {\"name\": \"denominator\", \"expression\": \"3\"}, {\"name\": \"small_base\", \"expression\": \"4\"}, {\"name\": \"power_of_small_base\", \"expression\": \"base ** (1 / denominator)\"}, {\"name\": \"final_result\", \"expression\": \"small_base ** numerator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_result\"]}}",
-    "computed_answer_sympy": "16",
-    "computed_answer": "16",
-    "computed_answer_fraction": "16",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"243**(2/5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "9",
+    "computed_answer": "9",
+    "computed_answer_fraction": "9",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -585,15 +518,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var base = 64]]\n[[var numerator = 2]]\n[[var denominator = 3]]\n[[var small_base = 4]]\n[[var power_of_small_base = base ** (1 / denominator)]]\n[[var final_result = small_base ** numerator]]",
-    "repair_note": "answer variable set to 'final_result' (source format: directive)"
+    "repair_note": "answer variable set to 'final_result' (source format: directive)",
+    "review_note": "duplicate of HSN-RN.A.1-305"
   },
   {
-    "statement": "Rewrite the expression $8^{2/3}$ without using fractional exponents. Express your answer as a simplified radical.",
-    "new_symbolic_struct": "[[var base = 8]]",
-    "answer": "4",
-    "answer_type": "integer",
+    "statement": "Rewrite the expression 8^(2/3) without using fractional exponents. Express your answer as a simplified radical.",
+    "new_symbolic_struct": "",
+    "answer": "∛(8^2) = ∛64 = 4",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "integer"
+      "string"
     ],
     "grade": "High School",
     "domain": "HSN-RN",
@@ -609,20 +543,21 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 8]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer was not a radical as asked"
   }
 ]

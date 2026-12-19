@@ -58,7 +58,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Mentally add 10 to the number 458. What is the result?",
@@ -118,7 +119,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 340 stickers. Her friend gives her another 100 stickers. How many stickers does Sarah have now?",
@@ -178,12 +180,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Mentally add 10 to the number 450. What is the result?",
-    "new_symbolic_struct": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['result']]]",
-    "answer": "460",
+    "statement": "Mentally add 10 to the number 670. What is the result?",
+    "new_symbolic_struct": "[[var a = 670]]\n[[var total = a + 10]]\n[[question result = ['total']]]",
+    "answer": "680",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -204,41 +207,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base = 450]]\n[[var added_value = 10]]\n[[var result = base + added_value]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var a = 670]]\n[[var total = a + 10]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "base",
-          "expression": "450"
+          "name": "a",
+          "expression": "670"
         },
         {
-          "name": "added_value",
-          "expression": "10"
-        },
-        {
-          "name": "result",
-          "expression": "base + added_value"
+          "name": "total",
+          "expression": "a + 10"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base\", \"expression\": \"450\"}, {\"name\": \"added_value\", \"expression\": \"10\"}, {\"name\": \"result\", \"expression\": \"base + added_value\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "460",
-    "computed_answer": "460",
-    "computed_answer_fraction": "460",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"670\"}, {\"name\": \"total\", \"expression\": \"a + 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "680",
+    "computed_answer": "680",
+    "computed_answer_fraction": "680",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 2.NBT.B.8-300"
   },
   {
     "statement": "Sarah has 450 blocks. She adds another 100 blocks to her collection. How many blocks does Sarah have now?",
@@ -298,12 +298,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Mentally subtract 50 from the number 340. What is the result?",
-    "new_symbolic_struct": "[[var start = 340]]\n[[var diff = 50]]\n[[var result = start - diff]]\n[[question result = ['result']]]",
-    "answer": "290",
+    "statement": "Mentally subtract 100 from the number 340. What is the result?",
+    "new_symbolic_struct": "[[var a = 340]]\n[[var left = a - 100]]\n[[question result = ['left']]]",
+    "answer": "240",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -323,49 +324,46 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 340]]\n[[var diff = 50]]\n[[var result = start - diff]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var a = 340]]\n[[var left = a - 100]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "start",
+          "name": "a",
           "expression": "340"
         },
         {
-          "name": "diff",
-          "expression": "50"
-        },
-        {
-          "name": "result",
-          "expression": "start - diff"
+          "name": "left",
+          "expression": "a - 100"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"340\"}, {\"name\": \"diff\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start - diff\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "290",
-    "computed_answer": "290",
-    "computed_answer_fraction": "290",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"340\"}, {\"name\": \"left\", \"expression\": \"a - 100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "240",
+    "computed_answer": "240",
+    "computed_answer_fraction": "240",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses 10 or 100 only"
   },
   {
-    "statement": "Mentally subtract 50 from 342. What is the result?",
-    "new_symbolic_struct": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['result']]]",
-    "answer": "292",
+    "statement": "Mentally subtract 10 from 342. What is the result?",
+    "new_symbolic_struct": "[[var a = 342]]\n[[var left = a - 10]]\n[[question result = ['left']]]",
+    "answer": "332",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -387,41 +385,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_number = 342]]\n[[var subtract_amount = 50]]\n[[var result = start_number - subtract_amount]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var a = 342]]\n[[var left = a - 10]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "start_number",
+          "name": "a",
           "expression": "342"
         },
         {
-          "name": "subtract_amount",
-          "expression": "50"
-        },
-        {
-          "name": "result",
-          "expression": "start_number - subtract_amount"
+          "name": "left",
+          "expression": "a - 10"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_number\", \"expression\": \"342\"}, {\"name\": \"subtract_amount\", \"expression\": \"50\"}, {\"name\": \"result\", \"expression\": \"start_number - subtract_amount\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "292",
-    "computed_answer": "292",
-    "computed_answer_fraction": "292",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"342\"}, {\"name\": \"left\", \"expression\": \"a - 10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "332",
+    "computed_answer": "332",
+    "computed_answer_fraction": "332",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses 10 or 100 only"
   },
   {
     "statement": "Mentally add 10 to 345. What is the sum?",
@@ -482,7 +477,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Start with the number 450. Mentally subtract 100 from it. What is the result?",
@@ -543,7 +539,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Mentally subtract 10 from the number 430. What is the result?",
@@ -604,7 +601,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Start with the number 430. If you add 100 to it, what is the result?",
@@ -664,6 +662,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

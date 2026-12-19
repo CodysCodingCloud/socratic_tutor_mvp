@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "A bird feeder is located at point H (2, 4) on a coordinate grid where the x-axis represents feet east of a tree and the y-axis represents feet north of a tree. A squirrel starts at the base of the tree at point T (0, 0). The squirrel runs directly to the bird feeder. How many total feet does the squirrel run?",
-      "new_symbolic_struct": "",
-      "answer": "2",
+      "statement": "A bird feeder is at point H (2, 4) on a coordinate grid where the x-axis represents feet east of a tree and the y-axis represents feet north of the tree. A squirrel starts at the base of the tree at point T (0, 0). The squirrel runs east along the x-axis to (2, 0), then north to the bird feeder. How many feet does the squirrel run in total?",
+      "new_symbolic_struct": "[[var east = 2]]\n[[var north = 4]]\n[[var total = east + north]]\n[[question result = ['total']]]",
+      "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -14,7 +14,8 @@
       "standard_num": "2",
       "standard": "5.G.A.2",
       "tag": "socratic original problem",
-      "id": "5.G.A.2-300-0"
+      "id": "5.G.A.2-300-0",
+      "review_note": "wrong answer; a straight diagonal distance is not grade 5"
     }
   ],
   [
@@ -39,13 +40,12 @@
   ],
   [
     {
-      "statement": "A toy store uses a grid map where the x-axis represents street numbers (0 to 10) and the y-axis represents avenue numbers (0 to 10). The entrance to the store is located at point E(2, 4). The main display case is located at point D(8, 6). If a student walks from the entrance directly east to the edge of the grid, then turns north, how many blocks must they walk to reach an intersection that is exactly 3 units away horizontally from the display case? Provide the coordinates of this new intersection.",
-      "new_symbolic_struct": "[[var x_axis_max = 10]]\n[[var y_axis_max = 10]]\n[[var point_E_x = 2]]\n[[var point_E_y = 4]]\n[[var point_D_x = 8]]\n[[var point_D_y = 6]]\n[[var horizontal_distance_to_display = point_D_x - point_E_x]]\n[[var target_horizontal_offset = 3]]\n[[var new_intersection_x = point_D_x - target_horizontal_offset]]\n[[var new_intersection_y = point_E_y]]\n[[question result = ['new_intersection_x', 'new_intersection_y']]]",
-      "answer": "[5, 4]",
-      "answer_type": "list of two integers",
+      "statement": "A toy store uses a grid map. The entrance is at point E(2, 4) and the main display case is at point D(8, 6). A student walks east from the entrance until the x-coordinate is 8, then walks north to the display case. How many units does the student walk in total?",
+      "new_symbolic_struct": "[[var east = 8 - 2]]\n[[var north = 6 - 4]]\n[[var total = east + north]]\n[[question result = ['total']]]",
+      "answer": "8",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "list of two integers",
-        "ordered pair"
+        "integer"
       ],
       "grade": "5",
       "domain": "G",
@@ -53,7 +53,8 @@
       "standard_num": "2",
       "standard": "5.G.A.2",
       "tag": "socratic original problem",
-      "id": "5.G.A.2-302-0"
+      "id": "5.G.A.2-302-0",
+      "review_note": "confusing statement and answer"
     }
   ],
   [
@@ -160,12 +161,12 @@
   ],
   [
     {
-      "statement": "A city park is located at coordinate (3, 4) on a map where the x-axis represents the distance east in blocks and the y-axis represents the distance north in blocks. A community center is located at coordinate (7, 1). How many total blocks does a person walk if they travel directly from the park to the community center? Round your answer to the nearest whole number.",
-      "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 7]]\n[[var y2 = 1]]\n[[var diffX = x2 - x1]]\n[[var diffY = y1 - y2]]\n[[var distance = sqrt((diffX * diffX) + (diffY * diffY))]]\n[[question result = ['distance']]]",
-      "answer": "5",
-      "answer_type": "number",
+      "statement": "A city park is at coordinate (3, 4) on a map where the x-axis represents blocks east and the y-axis represents blocks north. A community center is at coordinate (7, 1). A person walks from the park east to (7, 4), then south to the community center. How many blocks does the person walk in total?",
+      "new_symbolic_struct": "[[var east = 7 - 3]]\n[[var south = 4 - 1]]\n[[var total = east + south]]\n[[question result = ['total']]]",
+      "answer": "7",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "5",
       "domain": "G",
@@ -175,14 +176,15 @@
       "tag": "socratic original problem",
       "id": "5.G.A.2-308-0",
       "original_new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 7]]\n[[var y2 = 1]]\n[[var diffX = x2 - x1]]\n[[var diffY = y1 - y2]]\n[[var distance = Math.sqrt((diffX * diffX) + (diffY * diffY))]]\n[[question roundedDistance = Math.round(distance)]]",
-      "repair_note": "answer variable set to 'distance' (source format: directive)"
+      "repair_note": "answer variable set to 'distance' (source format: directive)",
+      "review_note": "a straight diagonal distance is not grade 5"
     }
   ],
   [
     {
       "statement": "A school store sells stickers in a grid layout. The distance between adjacent vertical columns is 1 foot, and the distance between adjacent horizontal rows is 0.5 foot. Column A is at x = 0. If a sticker is placed in Column C and Row 4, what are the coordinates of that sticker? (Note: Columns increase by 1 unit to the right starting from Column A as x=0. Rows start at y=0 for Row 1).",
       "new_symbolic_struct": "[[var col_index = 2]][[var row_num = 4]][[var x_coord = col_index * 1]][[var y_coord = (row_num - 1) * 0.5]][[question point_coords = ['x_coord', 'y_coord']]]",
-      "answer": "[2, 1.5]",
+      "answer": "(2, 1.5)",
       "answer_type": "list",
       "accepted_answer_types": [
         "list",
@@ -194,7 +196,8 @@
       "standard_num": "2",
       "standard": "5.G.A.2",
       "tag": "socratic original problem",
-      "id": "5.G.A.2-309-0"
+      "id": "5.G.A.2-309-0",
+      "review_note": "answer used code list format"
     }
   ],
   [

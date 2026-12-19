@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A runner plans to run a total of 15 kilometers for the week. She has already run 4,500 meters on Monday and 3,200 meters on Tuesday. How many more meters does she need to run to reach her goal of 15 kilometers?",
@@ -130,7 +131,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe calls for 2 cups of flour. If you want to make half of the recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
@@ -191,10 +193,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A recipe calls for 4 cups of milk. You want to make a smaller batch that uses half as much milk. If you then need to add an additional 0.5 cup of milk to account for evaporation, how many total cups of milk do you need? First convert the initial amount needed from cups to fluid ounces (1 cup = 8 fluid ounces), calculate the reduced amount in cups, convert that back to fluid ounces if necessary or keep in cups, and then add the extra amount. Express your final answer in cups.",
+    "statement": "A recipe calls for 4 cups of milk. You want to make a smaller batch that uses half as much milk. Then you add another 0.5 cup of milk. How many cups of milk do you need in total?",
     "new_symbolic_struct": "[[var original_cups = 4]]\n[[var reduction_factor = 0.5]]\n[[var reduced_cups = original_cups * reduction_factor]]\n[[var evaporation_addition = 0.5]]\n[[var total_cups = reduced_cups + evaporation_addition]]\n[[question result = ['total_cups']]]",
     "answer": "2.5",
     "answer_type": "decimal",
@@ -260,13 +263,14 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "confusing conversion steps"
   },
   {
     "statement": "A recipe calls for 3/4 cup of sugar. If you want to double the recipe, how many cups of sugar will you need? Express your answer as a mixed number.",
     "new_symbolic_struct": "[[var initial_amount = 3/4]]\n[[var multiplier = 2]]\n[[var final_amount = initial_amount * multiplier]]\n[[question result = ['final_amount']]]",
-    "answer": "6/4",
-    "answer_type": "fraction",
+    "answer": "1 1/2",
+    "answer_type": "string",
     "accepted_answer_types": [
       "mixed_number",
       "improper_fraction",
@@ -316,16 +320,17 @@
     "computed_answer_sympy": "3/2",
     "computed_answer": "3/2",
     "computed_answer_fraction": "3/2",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
+    "answer_verification_status": "not_evaluated",
+    "answer_verification_detail": "Non-numeric string answer",
+    "answer_verification_method": "unparsed_string",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "asked for a mixed number"
   },
   {
-    "statement": "A recipe for lemonade requires 1/2 cup of sugar. If you want to make 4 batches of this lemonade, how many cups of sugar will you need in total? Express your answer as a mixed number.",
+    "statement": "A recipe for lemonade requires 1/2 cup of sugar. If you want to make 4 batches of this lemonade, how many cups of sugar will you need in total?",
     "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"num_batches\", \"total_cups\"], \"expressions\": [\"cups_per_batch = 1/2\", \"num_batches = 4\", \"total_cups = cups_per_batch * num_batches\"] }",
     "answer": "2",
     "answer_type": "integer",
@@ -360,7 +365,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "asked for a mixed number but the answer is whole"
   },
   {
     "statement": "A recipe requires 3/4 cup of flour. You want to make half of this recipe. How many cups of flour do you need? Express your answer as a simplified fraction.",
@@ -422,12 +428,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A recipe for baking cookies calls for 3/4 cup of chocolate chips. If you want to make twice as many cookies, how many cups of chocolate chips will you need? Express your answer as a fraction in simplest form.",
     "new_symbolic_struct": "[[var original_amount = 3/4]]\n[[var multiplier = 2]]\n[[var total_amount = original_amount * multiplier]]\n[[question result = ['total_amount']]]",
-    "answer": "6/4",
+    "answer": "3/2",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "simplified fraction",
@@ -484,7 +491,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "asked for simplest form"
   },
   {
     "statement": "A recipe calls for 3 cups of flour to make a batch of cookies. If you want to make 4 batches of cookies, how many cups of flour will you need in total? (Note: 1 cup = 8 fluid ounces, but you can answer in cups.)",
@@ -522,12 +530,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Sarah needs to buy a new rug for her bedroom. The rug is 3 meters long. Her bedroom floor plan shows that each small square represents an area of 0.5 square decimeters (dm²). If the room's length is measured as 60 small squares along the meter-marked wall, and Sarah wants to know how many square centimeters (cm²) the rug covers if she uses a smaller version of the rug that is exactly one-tenth the original length, what is the area in cm²?",
-    "new_symbolic_struct": "[[var room_length_squares = 60]][[var unit_area_dm2 = 0.5]][[var room_length_meters = 3]][[var original_rug_length_meters = 3]][[var new_rug_length_ratio = 1/10]][[var new_rug_length_meters = original_rug_length_meters * new_rug_length_ratio]][[var area_conversion_factor_dm2_to_cm2 = 100]]",
-    "answer": "90",
+    "statement": "A rug is 3 meters long and 2 meters wide. What is the area of the rug in square centimeters? (1 meter = 100 centimeters)",
+    "new_symbolic_struct": "[[var l = 3 * 100]]\n[[var w = 2 * 100]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+    "answer": "60000",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -546,22 +555,45 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var room_length_squares = 60]][[var unit_area_dm2 = 0.5]][[var room_length_meters = 3]][[var original_rug_length_meters = 3]][[var new_rug_length_ratio = 1/10]][[var new_rug_length_meters = original_rug_length_meters * new_rug_length_ratio]][[var area_conversion_factor_dm2_to_cm2 = 100]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var l = 3 * 100]]\n[[var w = 2 * 100]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "l",
+          "expression": "3 * 100"
+        },
+        {
+          "name": "w",
+          "expression": "2 * 100"
+        },
+        {
+          "name": "a",
+          "expression": "l * w"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "a"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"l\", \"expression\": \"3 * 100\"}, {\"name\": \"w\", \"expression\": \"2 * 100\"}, {\"name\": \"a\", \"expression\": \"l * w\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "60000",
+    "computed_answer": "60000",
+    "computed_answer_fraction": "60000",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "statement had no clear meaning"
   },
   {
     "statement": "A recipe for apple pie requires 2 and 1/4 cups of flour. You want to make 3 batches of this pie. If each cup of flour weighs 120 grams, how many total grams of flour will you need? First, convert the mixed number to an improper fraction or decimal, then multiply by the number of batches, and finally convert the total cups to grams.",
@@ -631,6 +663,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

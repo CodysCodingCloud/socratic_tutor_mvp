@@ -2,8 +2,8 @@
   [
     {
       "statement": "Evaluate the expression 2 + (3 × 4) - 5.\nFirst, multiply 3 by 4 inside the parentheses. Then, add 2 to the result. Finally, subtract 5 from that sum.",
-      "new_symbolic_struct": "[[var part1 = 3 * 4]]\n[[var step2 = 2 + part1]]\n[[var answer = step2 - 5]]\n[[question answer = ['part1', 'step2']]]",
-      "answer": "7",
+      "new_symbolic_struct": "[[var v = 2 + (3 * 4) - 5]]\n[[question result = ['v']]]",
+      "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -14,14 +14,15 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-300-0"
+      "id": "5.OA.A.1-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Evaluate the expression (12 + 8) × 3 - 5.",
-      "new_symbolic_struct": "[[var part1 = 12 + 8]][[var product = part1 * 3]][[var result = product - 5]][[question result]]",
-      "answer": "45",
+      "new_symbolic_struct": "[[var v = (12 + 8) * 3 - 5]]\n[[question result = ['v']]]",
+      "answer": "55",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -32,14 +33,15 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-301-0"
+      "id": "5.OA.A.1-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Evaluate the numerical expression using the correct order of operations: 2 × (5 + 3) - 4.",
-      "new_symbolic_struct": "[[var part1 = 5 + 3]]\n[[var part2 = 2 * part1]]\n[[var result = part2 - 4]]\n[[question result = ['part1', 'part2']]]",
-      "answer": "6",
+      "new_symbolic_struct": "[[var v = 2 * (5 + 3) - 4]]\n[[question result = ['v']]]",
+      "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
         "6",
@@ -51,14 +53,15 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-302-0"
+      "id": "5.OA.A.1-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Evaluate the numerical expression: (12 + 5) × 3 - 8.",
-      "new_symbolic_struct": "[[var part1 = 12 + 5]]\n[[var part2 = part1 * 3]]\n[[var answer = part2 - 8]]\n[[question answer = ['part1', 'part2']]]",
-      "answer": "49",
+      "new_symbolic_struct": "[[var v = (12 + 5) * 3 - 8]]\n[[question result = ['v']]]",
+      "answer": "43",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -70,7 +73,8 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-303-0"
+      "id": "5.OA.A.1-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -97,8 +101,8 @@
   [
     {
       "statement": "Evaluate the numerical expression: 12 + (8 - 3) x 4.",
-      "new_symbolic_struct": "[[var part1 = 8 - 3]]\n[[var part2 = part1 * 4]]\n[[var result = 12 + part2]]",
-      "answer": "40",
+      "new_symbolic_struct": "[[var v = 12 + (8 - 3) * 4]]\n[[question result = ['v']]]",
+      "answer": "32",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -110,7 +114,8 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-305-0"
+      "id": "5.OA.A.1-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -135,9 +140,9 @@
   ],
   [
     {
-      "statement": "Evaluate the expression: [ ( -8 + 3 ) × 4 ]. Show your steps by first calculating the value inside the parentheses, then multiplying the result by 4.",
-      "new_symbolic_struct": "[[var step1 = -8 + 3]]\n[[var final_expr = step1 * 4]]\n[[question result = ['final_expr']]]",
-      "answer": "-20",
+      "statement": "Evaluate the expression: [ (8 + 3) × 4 ]. Show your steps by first calculating the value inside the parentheses, then multiplying the result by 4.",
+      "new_symbolic_struct": "[[var v = (8 + 3) * 4]]\n[[question result = ['v']]]",
+      "answer": "44",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -151,14 +156,15 @@
       "tag": "socratic original problem",
       "id": "5.OA.A.1-307-0",
       "original_new_symbolic_struct": "[[var step1 = -8 + 3]][[var final_expr = step1 * 4]][[question final_expr = ['step1']]]",
-      "repair_note": "answer variable set to 'final_expr' (source format: directive)"
+      "repair_note": "answer variable set to 'final_expr' (source format: directive)",
+      "review_note": "negative numbers are not grade 5"
     }
   ],
   [
     {
       "statement": "Evaluate the expression (12 + 4) × 3 - 5. Use parentheses to group the addition first, then multiply by 3, and finally subtract 5.",
-      "new_symbolic_struct": "[[var part1 = 12 + 4]]\n[[var part2 = part1 * 3]]\n[[var final_answer = part2 - 5]]\n[[question final_answer = ['part1', 'part2']]]",
-      "answer": "49",
+      "new_symbolic_struct": "[[var v = (12 + 4) * 3 - 5]]\n[[question result = ['v']]]",
+      "answer": "43",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -169,14 +175,15 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-308-0"
+      "id": "5.OA.A.1-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Evaluate the expression by following the order of operations: first multiply 4 by 2, then subtract that result from 15, and finally add 3. Write your final answer as a whole number.\n\nThe expression is: 15 - (4 * 2) + 3",
-      "new_symbolic_struct": "[[var part1 = 4 * 2]]\n[[var part2 = 15 - part1]]\n[[var result = part2 + 3]]\n[[question result = ['part1', 'part2']]]",
-      "answer": "14",
+      "new_symbolic_struct": "[[var v = 15 - (4 * 2) + 3]]\n[[question result = ['v']]]",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -188,7 +195,8 @@
       "standard_num": "1",
       "standard": "5.OA.A.1",
       "tag": "socratic original problem",
-      "id": "5.OA.A.1-309-0"
+      "id": "5.OA.A.1-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

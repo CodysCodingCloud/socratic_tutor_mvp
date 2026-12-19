@@ -2,7 +2,7 @@
   {
     "statement": "Find the whole-number quotient and remainder when 3,482 is divided by 7.",
     "new_symbolic_struct": "[[var dividend = 3482]]\n[[var divisor = 7]]\n[[question target_dividend = ['dividend', 'divisor']]]",
-    "answer": "497 R5",
+    "answer": "497 R3",
     "answer_type": "string",
     "accepted_answer_types": [
       "string",
@@ -15,6 +15,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-300-0",
+    "review_note": "wrong remainder",
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -72,6 +73,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-301-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -125,7 +127,7 @@
   {
     "statement": "Find the quotient when 8,425 is divided by 7. Write your answer as a whole number with a remainder.",
     "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"dividend\", \"expression\": \"8425\" }, { \"name\": \"divisor\", \"expression\": \"7\" } ], \"question_target\": \"quotient_with_remainder\", \"question_syntax\": \"[[var dividend = 8425]][[var divisor = 7]][[var quotient = dividend / divisor]][[question remainder = ['dividend', 'divisor']]]",
-    "answer": "1203 R 2",
+    "answer": "1203 R4",
     "answer_type": "string",
     "accepted_answer_types": [
       "quotient_with_remainder",
@@ -139,6 +141,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-302-0",
+    "review_note": "wrong remainder",
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -178,6 +181,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-303-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -235,6 +239,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-304-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -286,9 +291,9 @@
     "repair_note": null
   },
   {
-    "statement": "A school library has 3,456 books in total. If each of the 8 classrooms receives an equal number of books and there are no books left over, how many books does each classroom receive?",
-    "new_symbolic_struct": "[[var dividend = 3456]]\n[[var divisor = 8]]\n[[var quotient = dividend / divisor]]\n[[question result = ['quotient']]]",
-    "answer": "432",
+    "statement": "A school library has 2,904 books in total. If each of the 8 classrooms receives an equal number of books and there are no books left over, how many books does each classroom receive?",
+    "new_symbolic_struct": "[[var total = 2904]]\n[[var rooms = 8]]\n[[var each = total / rooms]]\n[[question result = ['each']]]",
+    "answer": "363",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -300,6 +305,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-305-0",
+    "review_note": "duplicate of 4.NBT.B.6-301",
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -307,34 +313,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var dividend = 3456]]\n[[var divisor = 8]]\n[[var quotient = dividend / divisor]]\n[[question result = ['quotient']]]",
+    "symbolic_struct_source": "[[var total = 2904]]\n[[var rooms = 8]]\n[[var each = total / rooms]]\n[[question result = ['each']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "dividend",
-          "expression": "3456"
+          "name": "total",
+          "expression": "2904"
         },
         {
-          "name": "divisor",
+          "name": "rooms",
           "expression": "8"
         },
         {
-          "name": "quotient",
-          "expression": "dividend / divisor"
+          "name": "each",
+          "expression": "total / rooms"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "quotient"
+          "each"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"dividend\", \"expression\": \"3456\"}, {\"name\": \"divisor\", \"expression\": \"8\"}, {\"name\": \"quotient\", \"expression\": \"dividend / divisor\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"quotient\"]}}",
-    "computed_answer_sympy": "432",
-    "computed_answer": "432",
-    "computed_answer_fraction": "432",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"2904\"}, {\"name\": \"rooms\", \"expression\": \"8\"}, {\"name\": \"each\", \"expression\": \"total / rooms\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"each\"]}}",
+    "computed_answer_sympy": "363",
+    "computed_answer": "363",
+    "computed_answer_fraction": "363",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -362,6 +368,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-306-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -386,9 +393,9 @@
     "repair_note": null
   },
   {
-    "statement": "Find the quotient and remainder when 3,456 is divided by 8.",
+    "statement": "Find the quotient and remainder when 5,250 is divided by 9.",
     "new_symbolic_struct": "[[var dividend = 3456]]\n[[var divisor = 8]]\n[[question target = ['quotient', 'remainder']]]",
-    "answer": "432 R0",
+    "answer": "583 R3",
     "answer_type": "string",
     "accepted_answer_types": [
       "432 R0",
@@ -403,6 +410,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-307-0",
+    "review_note": "duplicate of 4.NBT.B.6-301",
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -463,6 +471,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-308-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -523,6 +532,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-309-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -562,6 +572,7 @@
     "standard": "4.NBT.B.6",
     "tag": "socratic original problem",
     "id": "4.NBT.B.6-310-0",
+    "review_note": null,
     "standard_full": "4.NBT.B.6",
     "question_sub_num_id": 310,
     "question_order": 0,

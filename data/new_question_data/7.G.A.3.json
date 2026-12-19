@@ -22,9 +22,9 @@
   ],
   [
     {
-      "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If this prism is sliced horizontally at a height of 1 unit from the bottom base, what are the dimensions (length, width, height) of the resulting two-dimensional cross-section?",
+      "statement": "A right rectangular prism has a length of 6 units, a width of 4 units, and a height of 3 units. If this prism is sliced horizontally at a height of 1 unit from the bottom base, what are the length and width of the resulting two-dimensional cross-section?",
       "new_symbolic_struct": "[[var length_prism = 6]]\n[[var width_prism = 4]]\n[[var height_slice = 1]]\n[[var dim_length = length_prism]]\n[[var dim_width = width_prism]]\n[[var question_target = [dim_length, dim_width]]]",
-      "answer": "[6, 4]",
+      "answer": "6 units by 4 units (a rectangle)",
       "answer_type": "list",
       "accepted_answer_types": [
         "[6, 4]",
@@ -36,7 +36,8 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-301-0"
+      "id": "7.G.A.3-301-0",
+      "review_note": "asked for a height of a 2D shape; answer used code list format"
     }
   ],
   [
@@ -103,12 +104,11 @@
   [
     {
       "statement": "A right rectangular pyramid has a base that is a rectangle with length 10 units and width 6 units. The height of the pyramid is 8 units. If you slice the pyramid horizontally at a height of 4 units from the apex (the top point), what is the area of the resulting two-dimensional cross-section? Express your answer as a decimal.",
-      "new_symbolic_struct": "[[var base_length = 10]]\n[[var base_width = 6]]\n[[var full_height = 8]]\n[[var slice_height_from_apex = 4]]\n[[var ratio = slice_height_from_apex / full_height]]\n[[var cross_section_length = base_length * ratio]]\n[[var cross_section_width = base_width * ratio]]\n[[var cross_section_area = cross_section_length * cross_section_width]]",
-      "answer": "6.0",
-      "answer_type": "Decimal",
+      "new_symbolic_struct": "[[var v = (10 / 2) * (6 / 2)]]\n[[question result = ['v']]]",
+      "answer": "15",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "Decimal",
-        "Integer"
+        "integer"
       ],
       "grade": "7",
       "domain": "G",
@@ -116,7 +116,8 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-305-0"
+      "id": "7.G.A.3-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -145,7 +146,7 @@
     {
       "statement": "Consider a right rectangular prism with a length of 8 units, a width of 5 units, and a height of 6 units. If you slice this prism horizontally at a height of 3 units from the base, what are the dimensions (length and width) of the resulting two-dimensional cross-section?",
       "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var height = 6]]\n[[var slice_height = 3]]\n[[var section_length = length]]\n[[var section_width = width]]\n[[question answer = ['section_length', 'section_width']]]",
-      "answer": "8,5",
+      "answer": "8 units by 5 units",
       "answer_type": "integer list",
       "accepted_answer_types": [
         "integer list",
@@ -157,19 +158,18 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-307-0"
+      "id": "7.G.A.3-307-0",
+      "review_note": "answer format"
     }
   ],
   [
     {
-      "statement": "A right rectangular pyramid has a base with length 10 units and width 6 units, and a height of 8 units. If you slice this pyramid horizontally at a height of 4 units from the base (exactly halfway up), what is the area of the resulting two-dimensional cross-section? Round your answer to the nearest whole number if necessary.",
-      "new_symbolic_struct": "[[var base_length = 10]]\n[[var base_width = 6]]\n[[var pyramid_height = 8]]\n[[var slice_height_from_base = 4]]\n[[var top_pyramid_height = pyramid_height - slice_height_from_base]]\n[[var scale_factor = slice_height_from_base / pyramid_height]]\n[[var cross_section_length = base_length * (1 - scale_factor)]]\n[[var cross_section_width = base_width * (1 - scale_factor)]]\n[[var cross_section_area = cross_section_length * cross_section_width]]",
-      "answer": "9.00",
-      "answer_type": "number",
+      "statement": "A right rectangular pyramid has a base with length 10 units and width 6 units, and a height of 8 units. If you slice this pyramid horizontally at a height of 6 units from the base, what is the area of the resulting two-dimensional cross-section?",
+      "new_symbolic_struct": "[[var v = (10 / 4) * (6 / 4)]]\n[[question result = ['v']]]",
+      "answer": "3.75",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "\"9.00\"",
-        "\"9\""
+        "decimal"
       ],
       "grade": "7",
       "domain": "G",
@@ -177,15 +177,16 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-308-0"
+      "id": "7.G.A.3-308-0",
+      "review_note": "wrong answer; duplicate of 7.G.A.3-305"
     }
   ],
   [
     {
       "statement": "A right rectangular pyramid has a square base with side length 4 units and a height of 6 units. A horizontal plane slices through the pyramid at a height of 3 units above the base (halfway up). What is the area, in square units, of the two-dimensional cross-section formed by this slice?",
-      "new_symbolic_struct": "[[var base_side = 4]][[var total_height = 6]][[var slice_height = 3]][[var remaining_height = total_height - slice_height]][[var scale_factor = remaining_height / total_height]][[var top_base_side = base_side * scale_factor]][[var cross_section_area = top_base_side * top_base_side]]",
-      "answer": "1",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var v = (4 / 2) * (4 / 2)]]\n[[question result = ['v']]]",
+      "answer": "4",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "number",
         "integer"
@@ -196,14 +197,15 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-309-0"
+      "id": "7.G.A.3-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A student slices a right rectangular prism with dimensions length = 8 cm, width = 4 cm, and height = 6 cm by cutting perpendicular to its longest edge (the length). The cut divides the prism into two smaller right rectangular prisms. If the first resulting prism has a length of 5 cm, what is the volume of the second resulting prism?",
-      "new_symbolic_struct": "[[var L = 8]][[var W = 4]][[var H = 6]][[var L1 = 5]][[var L2 = L - L1]][[var V1 = L1 * W * H]][[var V2 = L2 * W * H]]",
-      "answer": "28",
+      "new_symbolic_struct": "[[var v = (8 - 5) * 4 * 6]]\n[[question result = ['v']]]",
+      "answer": "72",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -215,7 +217,8 @@
       "standard_num": "3",
       "standard": "7.G.A.3",
       "tag": "socratic original problem",
-      "id": "7.G.A.3-310-0"
+      "id": "7.G.A.3-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

@@ -61,7 +61,7 @@
     {
       "statement": "A movie starts at 2:15 and lasts for 1 hour and 40 minutes. What time does the movie end? Express your answer in hours and minutes.",
       "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hour = 1]]\n[[var duration_minute = 40]]\n[[var end_minute = start_minute + duration_minute]]\n[[var total_minutes_added = duration_hour * 60 + duration_minute]]\n[[var extra_hours = total_minutes_added // 60]]\n[[var remaining_minutes = total_minutes_added % 60]]\n[[var end_hour = start_hour + extra_hours]]\n[[question answer_hour_and_minute = ['end_hour', 'remaining_minutes']]]",
-      "answer": "4:55",
+      "answer": "3:55",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -72,14 +72,15 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-303-0"
+      "id": "3.MD.A.1-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Katie starts her homework at 4:15 p.m. She studies for 30 minutes, takes a 15-minute break, and then studies for another 25 minutes. At what time does she finish her homework? Express your answer as a time to the nearest minute.",
       "new_symbolic_struct": "[[var start_time = \"4:15\"]]\n[[var study_1 = 30]]\n[[var break_time = 15]]\n[[var study_2 = 25]]\n[[var total_minutes = study_1 + break_time + study_2]]\n[[var minutes_part = ((start_time * 60) - 4 * 60) + total_minutes]]\n[[var finish_hour = (minutes_part // 60) % 12]]\n[[var finish_minute = minutes_part % 60]]\n[[question time = ['finish_hour', 'finish_minute']]]",
-      "answer": "5:35",
+      "answer": "5:25 p.m.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -90,7 +91,8 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-304-0"
+      "id": "3.MD.A.1-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -118,7 +120,7 @@
     {
       "statement": "The school day starts at 8:15 and lasts for 340 minutes. What time does the school day end? Write your answer in hours and minutes.",
       "new_symbolic_struct": "[[var start_hour = 8]]\n[[var start_minute = 15]]\n[[var duration_minutes = 340]]\n[[var total_minutes = start_hour * 60 + start_minute]]\n[[var end_total_minutes = total_minutes + duration_minutes]]\n[[var end_hour = floor(end_total_minutes / 60)]]\n[[var end_minute = end_total_minutes % 60]]",
-      "answer": "13:55",
+      "answer": "1:55 p.m.",
       "answer_type": "time_string",
       "accepted_answer_types": [
         "time_string",
@@ -130,14 +132,15 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-306-0"
+      "id": "3.MD.A.1-306-0",
+      "review_note": "answer used 24-hour time"
     }
   ],
   [
     {
       "statement": "A movie starts at 2:15 P.M. The movie is 1 hour and 30 minutes long. What time does the movie end? Write your answer using a colon (:) to separate hours and minutes.",
       "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration_hours = 1]]\n[[var duration_minutes = 30]]\n[[var total_duration_minutes = duration_hours * 60 + duration_minutes]]\n[[var end_total_minutes = start_hour * 60 + start_minute + total_duration_minutes]]\n[[var end_hour = end_total_minutes / 60]]\n[[var end_minute = end_total_minutes % 60]]\n[[question \"2:\" + end_minute = ['end_hour', 'end_minute']]]",
-      "answer": "4:45",
+      "answer": "3:45 P.M.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -148,7 +151,8 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-307-0"
+      "id": "3.MD.A.1-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -174,7 +178,7 @@
     {
       "statement": "Kara starts her science experiment at 2:15 p.m. She works on the experiment for 40 minutes. What time does she finish the experiment?",
       "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 15]]\n[[var duration = 40]]\n[[var total_minutes_start = start_hour * 60 + start_minute]]\n[[var finish_minutes = total_minutes_start + duration]]\n[[var finish_hour = math.floor(finish_minutes / 60)]]\n[[var finish_minute = finish_minutes % 60]]",
-      "answer": "3:55",
+      "answer": "2:55 p.m.",
       "answer_type": "time_string",
       "accepted_answer_types": [
         "time_string",
@@ -186,7 +190,8 @@
       "standard_num": "1",
       "standard": "3.MD.A.1",
       "tag": "socratic original problem",
-      "id": "3.MD.A.1-309-0"
+      "id": "3.MD.A.1-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

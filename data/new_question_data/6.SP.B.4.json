@@ -20,12 +20,11 @@
   [
     {
       "statement": "A class measured the heights of their students in centimeters. The data collected is: 145, 148, 150, 150, 152, 155, 155, 158, 160, 162.\n\nCalculate the median height of these students.",
-      "new_symbolic_struct": "[[var data = [145, 148, 150, 150, 152, 155, 155, 158, 160, 162]]]",
-      "answer": "153",
-      "answer_type": "integer",
+      "new_symbolic_struct": "[[var v = (152 + 155) / 2]]\n[[question result = ['v']]]",
+      "answer": "153.5",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "integer",
-        "float"
+        "decimal"
       ],
       "grade": "6",
       "domain": "SP",
@@ -33,7 +32,8 @@
       "standard_num": "4",
       "standard": "6.SP.B.4",
       "tag": "socratic original problem",
-      "id": "6.SP.B.4-301-0"
+      "id": "6.SP.B.4-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -57,9 +57,9 @@
   ],
   [
     {
-      "statement": "A class surveyed 10 students about how many minutes they spend reading each day. The results are: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Construct a dot plot for these data points. If you were to add one more student who reads for 42 minutes, which specific value on the number line of your dot plot would now have two dots stacked directly on top of each other?",
+      "statement": "A class surveyed 10 students about how many minutes they spend reading each day. The results are: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. You make a dot plot of these data. If you add one more student who reads for 45 minutes, which value on the number line will have two dots stacked on top of each other?",
       "new_symbolic_struct": "[[var data = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]\n[[var new_value = 42]]\n[[var target_value = 40]]\n[[question target_value = ['data', 'new_value']]]",
-      "answer": "40",
+      "answer": "45",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -70,7 +70,8 @@
       "standard_num": "4",
       "standard": "6.SP.B.4",
       "tag": "socratic original problem",
-      "id": "6.SP.B.4-303-0"
+      "id": "6.SP.B.4-303-0",
+      "review_note": "42 is not a data value, so no two dots would stack"
     }
   ],
   [

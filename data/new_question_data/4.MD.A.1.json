@@ -105,9 +105,9 @@
   ],
   [
     {
-      "statement": "A runner runs a distance of 2 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
-      "new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question result = ['meters']]]",
-      "answer": "2000",
+      "statement": "A runner runs a distance of 7 kilometers. Knowing that 1 kilometer is equal to 1,000 meters, how many meters did the runner travel?",
+      "new_symbolic_struct": "[[var km = 7]]\n[[var m = km * 1000]]\n[[question result = ['m']]]",
+      "answer": "7000",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -120,7 +120,8 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.1-305-0",
       "original_new_symbolic_struct": "[[var km = 2]]\n[[var conversion_factor = 1000]]\n[[var meters = km * conversion_factor]]\n[[question meters = ['km', 'conversion_factor']]]",
-      "repair_note": "answer variable set to 'meters' (source format: directive)"
+      "repair_note": "answer variable set to 'meters' (source format: directive)",
+      "review_note": "duplicate of 4.MD.A.1-300"
     }
   ],
   [
@@ -167,9 +168,9 @@
   ],
   [
     {
-      "statement": "A runner completed a race that was exactly 5 kilometers long. Knowing that 1 kilometer is equal to 1,000 meters, how many total meters did the runner run?",
-      "new_symbolic_struct": "[[var kilometers = 5]]\n[[var conversion_factor = 1000]]\n[[var total_meters = kilometers * conversion_factor]]\n[[var question_target = total_meters]]\n[[question result = ['question_target']]]",
-      "answer": "5000",
+      "statement": "A movie is 2 hours long. Knowing that 1 hour is equal to 60 minutes, how many minutes long is the movie?",
+      "new_symbolic_struct": "[[var hours = 2]]\n[[var minutes = hours * 60]]\n[[question result = ['minutes']]]",
+      "answer": "120",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -182,15 +183,16 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.1-308-0",
       "original_new_symbolic_struct": "{ \"vars\": [ { \"name\": \"kilometers\", \"value\": 5 }, { \"name\": \"conversion_factor\", \"value\": 1000 }, { \"name\": \"total_meters\", \"value\": \"kilometers * conversion_factor\" } ], \"question_target\": \"total_meters\", \"dependencies\": [ \"kilometers\", \"conversion_factor\" ] }",
-      "repair_note": "answer variable set to 'question_target' (source format: json)"
+      "repair_note": "answer variable set to 'question_target' (source format: json)",
+      "review_note": "duplicate of 4.MD.A.1-306"
     }
   ],
   [
     {
-      "statement": "A runner has completed a distance of 3 kilometers (km). She knows that 1 kilometer is equal to 1,000 meters (m). How many meters did she run?",
-      "new_symbolic_struct": "[[var km = 3]]\n[[var conversion = 1000]]\n[[var meters = km * conversion]]\n[[question result = ['meters']]]",
-      "answer": "3000",
-      "answer_type": "number",
+      "statement": "A bucket holds 6 liters (L) of water. She knows that 1 liter is equal to 1,000 milliliters (mL). How many milliliters of water does the bucket hold?",
+      "new_symbolic_struct": "[[var liters = 6]]\n[[var ml = liters * 1000]]\n[[question result = ['ml']]]",
+      "answer": "6000",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "number"
@@ -203,7 +205,8 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.1-309-0",
       "original_new_symbolic_struct": "[[var km = 3]][[var conversion = 1000]][[var meters = km * conversion]][[question meters = ['km', 'conversion']]]",
-      "repair_note": "answer variable set to 'meters' (source format: directive)"
+      "repair_note": "answer variable set to 'meters' (source format: directive)",
+      "review_note": "duplicate of 4.MD.A.1-307"
     }
   ],
   [

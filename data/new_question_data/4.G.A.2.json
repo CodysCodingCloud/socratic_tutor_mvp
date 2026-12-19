@@ -19,9 +19,9 @@
   ],
   [
     {
-      "statement": "Triangle ABC has a corner at point A where line segment AB meets line segment AC. The angle formed by these two segments measures exactly 90 degrees. Another triangle, Triangle DEF, has an angle that measures 45 degrees. Classify each triangle as right-angled or non-right-angled based on their angles.",
+      "statement": "Triangle ABC has a corner at point A where line segment AB meets line segment AC. The angle formed by these two segments measures exactly 90 degrees. Another triangle, Triangle DEF, has angles that measure 45, 60, and 75 degrees. Classify each triangle as right-angled or non-right-angled based on their angles.",
       "new_symbolic_struct": "[[var angle_A = 90]]\n[[var angle_D = 45]]\n[[var classification_ABC = \"right-angled\"]]\n[[var classification_DEF = \"non-right-angled\"]]\n[[question result = ['classification_ABC', 'classification_DEF']]]",
-      "answer": "right-angled, non-right-angled",
+      "answer": "Triangle ABC is right-angled; Triangle DEF is non-right-angled.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -32,7 +32,8 @@
       "standard_num": "2",
       "standard": "4.G.A.2",
       "tag": "socratic original problem",
-      "id": "4.G.A.2-301-0"
+      "id": "4.G.A.2-301-0",
+      "review_note": "a triangle with a 45 degree angle can still be a right triangle"
     }
   ],
   [
@@ -73,9 +74,9 @@
   ],
   [
     {
-      "statement": "Look at the four shapes below:\n1. A shape with two parallel sides and no perpendicular sides.\n2. A shape with two perpendicular sides and no parallel sides.\n3. A shape with two pairs of parallel sides and two right angles.\n4. A shape with one pair of parallel sides and no right angles.\nWhich of these shapes contains exactly one pair of parallel lines and at least one angle that is not a right angle?",
+      "statement": "Look at these four shapes: 1. A shape with two pairs of parallel sides and four right angles. 2. A shape with two perpendicular sides and no parallel sides. 3. A shape with exactly one pair of parallel sides and no right angles. 4. A shape with no parallel sides and no right angles. Which shape has exactly one pair of parallel sides?",
       "new_symbolic_struct": "",
-      "answer": "",
+      "answer": "Shape 3",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -86,7 +87,8 @@
       "standard_num": "2",
       "standard": "4.G.A.2",
       "tag": "socratic original problem",
-      "id": "4.G.A.2-304-0"
+      "id": "4.G.A.2-304-0",
+      "review_note": "answer was empty and two shapes matched"
     }
   ],
   [
@@ -111,7 +113,7 @@
   ],
   [
     {
-      "statement": "Triangle ABC has a right angle at vertex A. Triangle DEF has an acute angle at vertex D. Which statement correctly classifies these two triangles based on their angles?\nA) Both are right triangles.\nB) Triangle ABC is a right triangle, but Triangle DEF is not.\nC) Triangle ABC is not a right triangle, but Triangle DEF is.\nD) Neither triangle is a right triangle.",
+      "statement": "Triangle ABC has a right angle at vertex A. Triangle DEF has three acute angles. Which statement correctly classifies these two triangles based on their angles? A) Both are right triangles. B) Triangle ABC is a right triangle, but Triangle DEF is not. C) Triangle ABC is not a right triangle, but Triangle DEF is. D) Neither triangle is a right triangle.",
       "new_symbolic_struct": "[[var angle_A = 90]]\n[[var angle_D_type = \"acute\"]]\n[[var triangle_ABC_is_right = true]]\n[[var triangle_DEF_is_right = false]]\n[[var correct_option = \"B\"]]",
       "answer": "B",
       "answer_type": "string",
@@ -124,14 +126,15 @@
       "standard_num": "2",
       "standard": "4.G.A.2",
       "tag": "socratic original problem",
-      "id": "4.G.A.2-306-0"
+      "id": "4.G.A.2-306-0",
+      "review_note": "one acute angle does not show that DEF is not a right triangle"
     }
   ],
   [
     {
-      "statement": "Look at the triangle below. Determine if this is a right triangle. Remember, a right triangle has one angle that measures exactly 90 degrees.",
+      "statement": "A triangle has angles that measure 90 degrees, 35 degrees, and 55 degrees. Is this a right triangle? Remember, a right triangle has one angle that measures exactly 90 degrees.",
       "new_symbolic_struct": "[[var angle1 = 35]]\n[[var angle2 = 55]]\n[[var angle3 = 90]]\n[[var total_angle = angle1 + angle2 + angle3]]\n[[var has_right_triangle = true]]",
-      "answer": "true",
+      "answer": "yes",
       "answer_type": "boolean",
       "accepted_answer_types": [
         "boolean"
@@ -143,8 +146,7 @@
       "standard": "4.G.A.2",
       "tag": "socratic original problem",
       "id": "4.G.A.2-307-0",
-      "excluded": true,
-      "excluded_reason": "needs a figure that does not exist"
+      "review_note": "needed a figure; now described in words"
     }
   ],
   [
@@ -167,7 +169,7 @@
   ],
   [
     {
-      "statement": "Look at the rectangle shown below. Identify two pairs of parallel sides in this shape.",
+      "statement": "Rectangle ABCD has the vertices A, B, C, and D in order. Identify the two pairs of parallel sides in this shape.",
       "new_symbolic_struct": "[[var pair1 = \"Side AB and Side CD\"]]\n[[var pair2 = \"Side AD and Side BC\"]]\n[[question answer = ['pair1', 'pair2']]]",
       "answer": "Side AB and Side CD, Side AD and Side BC",
       "answer_type": "string",
@@ -181,8 +183,7 @@
       "standard": "4.G.A.2",
       "tag": "socratic original problem",
       "id": "4.G.A.2-309-0",
-      "excluded": true,
-      "excluded_reason": "needs a figure that does not exist"
+      "review_note": "needed a figure; now described in words"
     }
   ],
   [

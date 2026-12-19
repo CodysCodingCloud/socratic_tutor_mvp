@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Consider the equation y = 3x - 4. Identify which of the following ordered pairs (x, y) satisfies this equation: (-2, -10), (0, -4), or (1, 5). Then, write a sentence explaining why the function defined by y = x^2 is not linear based on the fact that its graph is not a straight line.",
+      "statement": "Consider the equation y = 3x - 4. Identify which of the following ordered pairs (x, y) satisfies this equation: (-2, -10), (0, 4), or (1, 5). Then, write a sentence explaining why the function defined by y = x^2 is not linear based on the fact that its graph is not a straight line.",
       "new_symbolic_struct": "[[var m = 3]]\n[[var b = -4]]\n[[var x1 = -2]]\n[[var y1_target = 3 * x1 + b]]\n[[var x2 = 0]]\n[[var y2_target = 3 * x2 + b]]\n[[var x3 = 1]]\n[[var y3_target = 3 * x3 + b]]\n[[var x4 = -1]]\n[[var y4_check = x4 ** 2]]",
       "answer": "(-2, -10)",
       "answer_type": "string",
@@ -14,14 +14,15 @@
       "standard_num": "3",
       "standard": "8.F.A.3",
       "tag": "socratic original problem",
-      "id": "8.F.A.3-300-0"
+      "id": "8.F.A.3-300-0",
+      "review_note": "two options satisfied the equation"
     }
   ],
   [
     {
-      "statement": "A delivery truck has a fuel tank with a capacity of 60 gallons. The truck consumes fuel at a constant rate of 4 gallons for every mile driven. If x represents the number of miles driven and y represents the remaining amount of fuel in the tank (in gallons), write an equation that models this situation in the form y = mx + b. Identify the values of m and b from your equation and explain what each value represents in the context of the truck's journey.",
+      "statement": "A delivery truck has a fuel tank with a capacity of 60 gallons. The truck uses fuel at a constant rate of 0.25 gallon for every mile driven. If x represents the number of miles driven and y represents the remaining amount of fuel in the tank (in gallons), write an equation that models this situation in the form y = mx + b. Identify the values of m and b and explain what each value represents.",
       "new_symbolic_struct": "[[var initial_fuel = 60]]\n[[var consumption_rate = 4]]\n[[var m = -consumption_rate]]\n[[var b = initial_fuel]]\n[[var equation = 'y = ' + m.to_string() + 'x + ' + b.to_string()]]",
-      "answer": "y = -4x + 60",
+      "answer": "y = -0.25x + 60. m = -0.25 is the fuel used for each mile; b = 60 is the fuel in the tank at the start.",
       "answer_type": "linear_equation",
       "accepted_answer_types": [
         "linear_equation",
@@ -33,12 +34,13 @@
       "standard_num": "3",
       "standard": "8.F.A.3",
       "tag": "socratic original problem",
-      "id": "8.F.A.3-301-0"
+      "id": "8.F.A.3-301-0",
+      "review_note": "rate was not realistic"
     }
   ],
   [
     {
-      "statement": "A delivery service charges a flat fee of $15 plus $2 for every mile driven. The total cost $y$ (in dollars) is related to the number of miles driven $x$ by the equation $y = 2x + 15$. If the total cost for a trip is $47, how many miles were driven?",
+      "statement": "A delivery service charges a flat fee of $15 plus $2 for every mile driven. The total cost y (in dollars) is related to the number of miles driven x by the equation y = 2x + 15. If the total cost for a trip is $47, how many miles were driven?",
       "new_symbolic_struct": "[[var flat_fee = 15]]\n[[var rate_per_mile = 2]]\n[[var total_cost = 47]]\n[[question miles_driven = 'total_cost - flat_fee / rate_per_mile']] ",
       "answer": "16",
       "answer_type": "integer",
@@ -135,7 +137,7 @@
     {
       "statement": "The equation y = 2x - 5 defines a linear function. Calculate the value of y when x is equal to 4. Then, determine if the point (3, 1) lies on the graph of this function by evaluating the equation at x = 3.",
       "new_symbolic_struct": "[[var m = 2]]\n[[var b = -5]]\n[[var x1 = 4]]\n[[var y1 = m * x1 + b]]\n[[var x2 = 3]]\n[[var y_expected = m * x2 + b]]\n[[var point_y_given = 1]]\n[[var is_linear_point_on_graph = (y_expected == point_y_given)]]\n[[question answer = ['y1', 'is_linear_point_on_graph']]]",
-      "answer": "-2, false",
+      "answer": "3, true",
       "answer_type": "tuple",
       "accepted_answer_types": [
         "tuple",
@@ -147,14 +149,15 @@
       "standard_num": "3",
       "standard": "8.F.A.3",
       "tag": "socratic original problem",
-      "id": "8.F.A.3-307-0"
+      "id": "8.F.A.3-307-0",
+      "review_note": "wrong answer (y = 3; 2(3) - 5 = 1)"
     }
   ],
   [
     {
       "statement": "Consider the linear function defined by the equation y = 2x - 5. If x is increased by 3 units to become x + 3, what is the exact value of the new y-value in terms of the original y? Specifically, calculate the difference between the new y-value and the original y-value.",
-      "new_symbolic_struct": "[[var m = 2]]\n[[var b = -5]]\n[[var x1 = \"x\"]]\n[[var y1_expr = \"m*x1 + b\"]]\n[[var x2_expr = \"x1 + 3\"]]\n[[var y2_expr = \"m*x2_expr + b\"]]\n[[var diff_expr = \"y2_expr - y1_expr\"]]",
-      "answer": "-1",
+      "new_symbolic_struct": "[[var d = 2*3]]\n[[question result = ['d']]]",
+      "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
         "-1",
@@ -168,12 +171,13 @@
       "standard_num": "3",
       "standard": "8.F.A.3",
       "tag": "socratic original problem",
-      "id": "8.F.A.3-308-0"
+      "id": "8.F.A.3-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Consider the linear equation y = -2x + 5. This equation defines a function where the input is x and the output is y. \n\n1. Create a table of values for this function using the inputs x = 0, x = 1, and x = 2.\n2. Plot these three points on a coordinate plane.\n3. Draw a straight line through these points to represent the function's graph.\n4. Explain why this specific equation represents a linear function based on the graph you drew.",
+      "statement": "Consider the linear equation y = -2x + 5. This equation defines a function where the input is x and the output is y. 1. Create a table of values for this function using the inputs x = 0, x = 1, and x = 2. 2. Describe the shape of the graph through these points. 3. Explain why this equation represents a linear function.",
       "new_symbolic_struct": "[[var m = -2]]\n[[var b = 5]]\n[[var y1 = m * 0 + b]]\n[[var y2 = m * 1 + b]]\n[[var y3 = m * 2 + b]]",
       "answer": "The graph is a straight line because the rate of change (slope) between any two points is constant (-2), which is the defining characteristic of a linear function.",
       "answer_type": "string",
@@ -186,7 +190,8 @@
       "standard_num": "3",
       "standard": "8.F.A.3",
       "tag": "socratic original problem",
-      "id": "8.F.A.3-309-0"
+      "id": "8.F.A.3-309-0",
+      "review_note": "asked the student to draw a graph"
     }
   ],
   [

@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Triangle ABC has angles measuring 40 degrees and 60 degrees. Triangle DEF is similar to triangle ABC. If angle D in triangle DEF measures 40 degrees, what must be the measure of angle F?",
+    "statement": "In triangle ABC, angle A measures 40 degrees and angle B measures 60 degrees. Triangle DEF is similar to triangle ABC. If angle D in triangle DEF measures 40 degrees, what must be the measure of angle F?",
     "new_symbolic_struct": "[[var angle_A = 40]]\n[[var angle_B = 60]]\n[[var angle_D = 40]]\n[[var sum_angles_triangle = 180]]\n[[var angle_F = sum_angles_triangle - (angle_A + angle_B)]]\n[[question result = ['angle_F']]]",
     "answer": "80",
     "answer_type": "integer",
@@ -16,6 +16,7 @@
     "id": "8.G.A.5-300-0",
     "original_new_symbolic_struct": "[[var angle_A = 40]]\n[[var angle_B = 60]]\n[[var angle_D = 40]]\n[[var sum_angles_triangle = 180]]\n[[var angle_F = sum_angles_triangle - (angle_A + angle_B)]]\n[[question angle_F = ['angle_A', 'angle_B']]]",
     "repair_note": "answer variable set to 'angle_F' (source format: directive)",
+    "review_note": "did not say which angle is which",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -84,6 +85,7 @@
     "id": "8.G.A.5-301-0",
     "original_new_symbolic_struct": "[[var x = 180]]\n[[var y = 72]]\n[[var z = x - y]]\n[[question z = ['x', 'y']]]",
     "repair_note": "answer variable set to 'z' (source format: directive)",
+    "review_note": null,
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -128,7 +130,7 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has an exterior angle at vertex C measuring 120 degrees. If one of the interior angles adjacent to this exterior angle measures 50 degrees, what is the measure of the third interior angle of the triangle?",
+    "statement": "Triangle ABC has an exterior angle at vertex C measuring 120 degrees. One of the two interior angles that are not next to this exterior angle measures 50 degrees. What is the measure of the other one?",
     "new_symbolic_struct": "[[var ext_angle = 120]]\n[[var adj_int_angle = 50]]\n[[var non_adj_int_angle = ext_angle - adj_int_angle]]\n[[question result = ['non_adj_int_angle']]]",
     "answer": "70",
     "answer_type": "integer",
@@ -144,6 +146,7 @@
     "id": "8.G.A.5-302-0",
     "original_new_symbolic_struct": "[[var ext_angle = 120]]\n[[var adj_int_angle = 50]]\n[[var non_adj_int_angle = ext_angle - adj_int_angle]]\n[[question non_adj_int_angle = ['ext_angle', 'adj_int_angle']]]",
     "repair_note": "answer variable set to 'non_adj_int_angle' (source format: directive)",
+    "review_note": "unclear wording",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -204,6 +207,7 @@
     "id": "8.G.A.5-303-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
+    "review_note": null,
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -244,8 +248,8 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has interior angles measuring 50 degrees, 60 degrees, and an unknown angle x. If line segment DE is drawn parallel to side BC, intersecting AB at D and AC at E, forming Triangle ADE, what is the measure of angle AED in degrees? Explain your reasoning using the properties of angles created when parallel lines are cut by a transversal.",
-    "new_symbolic_struct": "[[var angle_A = 50]]\n[[var angle_B = 60]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_AED = angle_B]]\n[[question result = ['angle_AED']]]",
+    "statement": "In triangle ABC, angle A measures 70 degrees, angle B measures 50 degrees, and angle C measures 60 degrees. Line segment DE is drawn parallel to side BC, intersecting AB at D and AC at E, forming triangle ADE. What is the measure of angle AED in degrees? Explain your reasoning using the properties of angles created when parallel lines are cut by a transversal.",
+    "new_symbolic_struct": "[[var a = 180 - 70 - 50]]\n[[question result = ['a']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -260,6 +264,7 @@
     "id": "8.G.A.5-304-0",
     "original_new_symbolic_struct": "[[var angle_A = 50]]\n[[var angle_B = 60]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_AED = angle_B]]\n[[question angle_AED = ['angle_A', 'angle_B']]]",
     "repair_note": "answer variable set to 'angle_AED' (source format: directive)",
+    "review_note": "did not say which angle is which",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -267,35 +272,23 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle_A = 50]]\n[[var angle_B = 60]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_AED = angle_B]]\n[[question result = ['angle_AED']]]",
+    "symbolic_struct_source": "[[var a = 180 - 70 - 50]]\n[[question result = ['a']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle_A",
-          "expression": "50"
-        },
-        {
-          "name": "angle_B",
-          "expression": "60"
-        },
-        {
-          "name": "angle_C",
-          "expression": "180 - (angle_A + angle_B)"
-        },
-        {
-          "name": "angle_AED",
-          "expression": "angle_B"
+          "name": "a",
+          "expression": "180 - 70 - 50"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "angle_AED"
+          "a"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle_A\", \"expression\": \"50\"}, {\"name\": \"angle_B\", \"expression\": \"60\"}, {\"name\": \"angle_C\", \"expression\": \"180 - (angle_A + angle_B)\"}, {\"name\": \"angle_AED\", \"expression\": \"angle_B\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_AED\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"180 - 70 - 50\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
     "computed_answer_sympy": "60",
     "computed_answer": "60",
     "computed_answer_fraction": "60",
@@ -308,8 +301,8 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has interior angles measuring 60 degrees, 70 degrees, and an unknown angle x. A line parallel to side AB intersects sides AC and BC, creating a smaller triangle inside ABC that shares angle C with the original triangle. The smaller triangle has one interior angle measuring 70 degrees and another measuring y degrees. If the two triangles are similar by the Angle-Angle criterion, what is the measure of angle y in degrees?",
-    "new_symbolic_struct": "[[var angle_A = 60]]\n[[var angle_B = 70]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_y = angle_A]]\n[[question result = ['angle_y']]]",
+    "statement": "In triangle ABC, angle A measures 60 degrees and angle B measures 70 degrees. A line parallel to side AB intersects side AC at D and side BC at E, forming a smaller triangle CDE. The two triangles are similar by the Angle-Angle criterion. What is the measure of angle CDE in degrees?",
+    "new_symbolic_struct": "[[var a = 60]]\n[[question result = ['a']]]",
     "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -325,6 +318,7 @@
     "id": "8.G.A.5-305-0",
     "original_new_symbolic_struct": "[[var angle_A = 60]]\n[[var angle_B = 70]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_y = angle_A]]\n[[question y = ['angle_C', 'angle_y']]]",
     "repair_note": "answer variable set to 'angle_y' (source format: directive)",
+    "review_note": "answer was not unique",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -332,35 +326,23 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle_A = 60]]\n[[var angle_B = 70]]\n[[var angle_C = 180 - (angle_A + angle_B)]]\n[[var angle_y = angle_A]]\n[[question result = ['angle_y']]]",
+    "symbolic_struct_source": "[[var a = 60]]\n[[question result = ['a']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle_A",
+          "name": "a",
           "expression": "60"
-        },
-        {
-          "name": "angle_B",
-          "expression": "70"
-        },
-        {
-          "name": "angle_C",
-          "expression": "180 - (angle_A + angle_B)"
-        },
-        {
-          "name": "angle_y",
-          "expression": "angle_A"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "angle_y"
+          "a"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle_A\", \"expression\": \"60\"}, {\"name\": \"angle_B\", \"expression\": \"70\"}, {\"name\": \"angle_C\", \"expression\": \"180 - (angle_A + angle_B)\"}, {\"name\": \"angle_y\", \"expression\": \"angle_A\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"angle_y\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"60\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
     "computed_answer_sympy": "60",
     "computed_answer": "60",
     "computed_answer_fraction": "60",
@@ -389,6 +371,7 @@
     "id": "8.G.A.5-306-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
+    "review_note": null,
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -428,6 +411,7 @@
     "id": "8.G.A.5-307-0",
     "original_new_symbolic_struct": "[[var angle1 = 65]]\n[[var angle2 = angle1]]\n[[question target = 'angle2', dependencies = ['angle1']]]",
     "repair_note": "answer variable set to 'angle2' (source format: directive)",
+    "review_note": null,
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -468,9 +452,9 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle PQR has interior angles measuring 50 degrees, 60 degrees, and 70 degrees. A line is drawn parallel to side QR that intersects sides PQ and PR at points S and T respectively, forming triangle PST. If the angle at vertex T measures 70 degrees, what is the measure of the exterior angle of triangle PST at vertex S?",
-    "new_symbolic_struct": "[]",
-    "answer": "110",
+    "statement": "Triangle PQR has angle P = 50 degrees, angle Q = 60 degrees, and angle R = 70 degrees. A line is drawn parallel to side QR that intersects sides PQ and PR at points S and T respectively, forming triangle PST. If the angle at vertex T measures 70 degrees, what is the measure of the exterior angle of triangle PST at vertex S?",
+    "new_symbolic_struct": "[[var e = 180 - 60]]\n[[question result = ['e']]]",
+    "answer": "120",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -485,6 +469,7 @@
     "id": "8.G.A.5-308-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
+    "review_note": "wrong answer; did not say which angle is which",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -492,15 +477,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '[]'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var e = 180 - 60]]\n[[question result = ['e']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "e",
+          "expression": "180 - 60"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "e"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"e\", \"expression\": \"180 - 60\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"e\"]}}",
+    "computed_answer_sympy": "120",
+    "computed_answer": "120",
+    "computed_answer_fraction": "120",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -523,6 +522,7 @@
     "id": "8.G.A.5-309-0",
     "original_new_symbolic_struct": "[[var angleA = 50]]\n[[var angleB = 60]]\n[[var sumKnown = angleA + angleB]]\n[[var thirdAngle = 180 - sumKnown]]\n[[question thirdAngle = ['sumKnown']]]",
     "repair_note": "answer variable set to 'thirdAngle' (source format: directive)",
+    "review_note": null,
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -571,9 +571,9 @@
     "equation_count": 0
   },
   {
-    "statement": "Two lines are parallel. A transversal intersects these lines, forming a pair of corresponding angles. If one of these corresponding angles measures 110 degrees, what is the measure of its corresponding angle on the other intersection?",
-    "new_symbolic_struct": "[[var angle1 = 110]]\n[[var angle2 = angle1]]\n[[question target = angle2]]",
-    "answer": "110",
+    "statement": "Two parallel lines are cut by a transversal. One of the alternate interior angles measures 125 degrees. What is the measure of the other alternate interior angle?",
+    "new_symbolic_struct": "[[var a = 125]]\n[[question result = ['a']]]",
+    "answer": "125",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -589,37 +589,34 @@
     "id": "8.G.A.5-310-0",
     "original_new_symbolic_struct": null,
     "repair_note": null,
+    "review_note": "duplicate of 303",
     "standard_full": "8.G.A.5",
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var angle1 = 110]]\n[[var angle2 = angle1]]\n[[question target = angle2]]",
+    "symbolic_struct_source": "[[var a = 125]]\n[[question result = ['a']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "angle1",
-          "expression": "110"
-        },
-        {
-          "name": "angle2",
-          "expression": "angle1"
+          "name": "a",
+          "expression": "125"
         }
       ],
       "equations": [],
       "question": {
-        "target": "target",
+        "target": "result",
         "depends_on": [
-          "angle2"
+          "a"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"angle1\", \"expression\": \"110\"}, {\"name\": \"angle2\", \"expression\": \"angle1\"}], \"equations\": [], \"question\": {\"target\": \"target\", \"depends_on\": [\"angle2\"]}}",
-    "computed_answer_sympy": "110",
-    "computed_answer": "110",
-    "computed_answer_fraction": "110",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"125\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"a\"]}}",
+    "computed_answer_sympy": "125",
+    "computed_answer": "125",
+    "computed_answer_fraction": "125",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",

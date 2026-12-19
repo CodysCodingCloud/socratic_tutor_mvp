@@ -2,9 +2,9 @@
   [
     {
       "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this equivalent fraction to add it to 25/100 and find the sum.",
-      "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_denom_10 = 10]]\n[[var f2_num = 25]]\n[[var f2_denom_100 = 100]]\n[[var f1_equiv_num = f1_num * 10]]\n[[var f1_equiv_denom = 100]]\n[[var sum_num = f1_equiv_num + f2_num]]\n[[var sum_denom = f1_equiv_denom]]\n[[question answer = sum_num / sum_denom]]",
-      "answer": "0.56",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "55/100",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "decimal"
@@ -15,12 +15,13 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-300-0"
+      "id": "4.NF.C.5-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A student has a fraction representing a part of a whole where the denominator is 10, specifically 3/10. The student wants to express this as an equivalent fraction with a denominator of 100 so it can be added to another fraction. Express 3/10 as an equivalent fraction with a denominator of 100.",
+      "statement": "A student wants to write 3/10 as an equivalent fraction with a denominator of 100. What is the numerator of the new fraction?",
       "new_symbolic_struct": "[[var num = 3]]\n[[var den1 = 10]]\n[[var den2 = 100]]\n[[var factor = den2 / den1]]\n[[var new_num = num * factor]]\n[[question answer = new_num]]",
       "answer": "30",
       "answer_type": "integer",
@@ -33,14 +34,15 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-301-0"
+      "id": "4.NF.C.5-301-0",
+      "review_note": "answer was the numerator, but the question asked for the fraction"
     }
   ],
   [
     {
-      "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, add this new fraction to 25/100 and write the result as a single fraction.",
-      "new_symbolic_struct": "[[var f1 = 3]]\n[[var d1 = 10]]\n[[var target_d = 100]]\n[[var factor = target_d / d1]]\n[[var num_new = f1 * factor]]\n[[var n2 = 25]]\n[[var d2 = 100]]\n[[var sum_num = num_new + n2]]\n[[var sum_den = d2]]\n[[question result = ['sum_num', 'sum_den']]]",
-      "answer": "28/100",
+      "statement": "Express the fraction 4/10 as an equivalent fraction with a denominator of 100. Then, add this new fraction to 25/100 and write the result as a single fraction.",
+      "new_symbolic_struct": "[[var a = 4/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "65/100",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -52,12 +54,13 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-302-0"
+      "id": "4.NF.C.5-302-0",
+      "review_note": "wrong answer; duplicate numbers"
     }
   ],
   [
     {
-      "statement": "Express the fraction \\(\\frac{3}{10}\\) as an equivalent fraction with a denominator of 100. Then, use this result to add \\(\\frac{3}{10}\\) and \\(\\frac{45}{100}\\). What is the sum written as a single fraction with a denominator of 100?",
+      "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this result to add 3/10 and 45/100. What is the sum written as a single fraction with a denominator of 100?",
       "new_symbolic_struct": "[[var equiv_num = 3 * 10]]\n[[var sum_num = equiv_num + 45]]\n[[var sum = sum_num / 100]]\n[[question result = ['sum']]]",
       "answer": "75/100",
       "answer_type": "fraction",
@@ -72,14 +75,15 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-303-0"
+      "id": "4.NF.C.5-303-0",
+      "review_note": "LaTeX code in the statement"
     }
   ],
   [
     {
       "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this technique to add 3/10 and 42/100. What is the sum expressed as a single fraction with a denominator of 100?",
-      "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 42]]\n[[var f2_den = 100]]\n[[var conv_f1_num = f1_num * 10]]\n[[var conv_f1_den = f1_den * 10]]\n[[var sum_num = conv_f1_num + f2_num]]\n[[var sum_den = conv_f1_den]]\n[[question answer_val = ['sum_num', 'sum_den']]]",
-      "answer": "75/100",
+      "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 42/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "72/100",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -91,15 +95,16 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-304-0"
+      "id": "4.NF.C.5-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this technique to add 3/10 and 4/100.",
-      "new_symbolic_struct": "",
-      "answer": "74/100",
-      "answer_type": "string",
+      "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 4/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "34/100",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "string",
         "fraction"
@@ -110,14 +115,15 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-305-0"
+      "id": "4.NF.C.5-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Express the fraction with denominator 10 as an equivalent fraction with a denominator of 100 by adding a zero to the denominator and multiplying the numerator by 10. Then, use this technique to add two fractions: one with a denominator of 10 and one with a denominator of 100. Specifically, find the sum of 3/10 and 25/100.",
-      "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 25]]\n[[var f2_den = 100]]\n[[var converted_f1_den = f1_den * 10]]\n[[var converted_f1_num = f1_num * 10]]\n[[var sum_num = converted_f1_num + f2_num]]\n[[var sum_den = converted_f1_den]]",
-      "answer": "58/100",
+      "statement": "Express a fraction with denominator 10 as an equivalent fraction with denominator 100 by multiplying the numerator and the denominator by 10. Then, use this method to find the sum of 7/10 and 12/100.",
+      "new_symbolic_struct": "[[var a = 7/10]]\n[[var b = 12/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "82/100",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -129,14 +135,15 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-306-0"
+      "id": "4.NF.C.5-306-0",
+      "review_note": "wrong answer; duplicate numbers"
     }
   ],
   [
     {
-      "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this new fraction to add it to 2/5 (expressed with a denominator of 100) and find the total sum.",
-      "new_symbolic_struct": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var f1_denom_100 = f1_denom_10 * 10]][[var f1_equiv_num = f1_num * 10]][[var f2_original_denom_10 = 5]][[var f2_equiv_denom_100 = f2_original_denom_10 * 10]][[var f2_equiv_num = 2 * f2_equiv_denom_100 / f2_original_denom_10]][[var sum_denominator = f1_denom_100]][[var sum_numerator = f1_equiv_num + f2_equiv_num]][[question sum_fraction = ['f1_equiv_num', 'sum_denominator']]]",
-      "answer": "46/100",
+      "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, add it to 40/100 and find the total sum.",
+      "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 40/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "70/100",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -148,17 +155,18 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-307-0"
+      "id": "4.NF.C.5-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this equivalent fraction to add it to 45/100. What is the sum written as a fraction with a denominator of 100?",
-      "new_symbolic_struct": "[[var f1_num = 3]][[var f1_den = 10]][[var f2_num = 45]][[var f2_den = 100]][[var eq_f1_num = f1_num * 10]][[var eq_f1_den = 100]][[var sum_num = eq_f1_num + f2_num]][[var sum_den = 100]][[question sum_num = ['eq_f1_num', 'f2_num']]]",
-      "answer": "78",
-      "answer_type": "integer",
+      "statement": "Express the fraction 6/10 as an equivalent fraction with a denominator of 100. Then, add it to 25/100. What is the sum written as a fraction with a denominator of 100?",
+      "new_symbolic_struct": "[[var a = 6/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "85/100",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer"
+        "fraction"
       ],
       "grade": "4",
       "domain": "NF",
@@ -166,14 +174,15 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-308-0"
+      "id": "4.NF.C.5-308-0",
+      "review_note": "wrong answer; duplicate numbers"
     }
   ],
   [
     {
-      "statement": "Express the fraction with denominator 10 as an equivalent fraction with denominator 100, then add it to the given fraction with denominator 100. First, find a fraction equivalent to 3/10 that has a denominator of 100. Next, add this new fraction to 25/100. What is the sum?",
-      "new_symbolic_struct": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var multiplier = 10]][[var f1_denom_100 = f1_denom_10 * multiplier]][[var f1_new_num = f1_num * multiplier]][[var f2_num = 25]][[var f2_denom_100 = 100]][[var sum_num = f1_new_num + f2_num]][[var sum_denom = f2_denom_100]][[question result = ['sum_num', 'sum_denom']]]",
-      "answer": "5/10",
+      "statement": "First, find a fraction equivalent to 2/10 that has a denominator of 100. Next, add this new fraction to 36/100. What is the sum?",
+      "new_symbolic_struct": "[[var a = 2/10]]\n[[var b = 36/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "56/100",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -185,7 +194,8 @@
       "standard_num": "5",
       "standard": "4.NF.C.5",
       "tag": "socratic original problem",
-      "id": "4.NF.C.5-309-0"
+      "id": "4.NF.C.5-309-0",
+      "review_note": "wrong answer; duplicate numbers"
     }
   ],
   [

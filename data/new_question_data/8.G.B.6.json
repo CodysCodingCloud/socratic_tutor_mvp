@@ -19,7 +19,7 @@
   ],
   [
     {
-      "statement": "A right triangle has legs with lengths of 3 units and 4 units. Using the Pythagorean Theorem ($a^2 + b^2 = c^2$), calculate the length of the hypotenuse.",
+      "statement": "A right triangle has legs with lengths of 3 units and 4 units. Using the Pythagorean Theorem (a^2 + b^2 = c^2), calculate the length of the hypotenuse.",
       "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a**2 + b**2]]\n[[var c = (c_sq)**0.5]]\n[[question result = ['c']]]",
       "answer": "5",
       "answer_type": "number",
@@ -42,7 +42,7 @@
   ],
   [
     {
-      "statement": "Triangle XYZ has side lengths $XY = 6$, $YZ = 8$, and $XZ = 10$. Use the Pythagorean Theorem to determine if Triangle XYZ is a right triangle. If it is, identify which angle is the right angle.",
+      "statement": "Triangle XYZ has side lengths XY = 6, YZ = 8, and XZ = 10. Use the Pythagorean Theorem to determine if Triangle XYZ is a right triangle. If it is, identify which angle is the right angle.",
       "new_symbolic_struct": "[[var a = 6]]\n[[var b = 8]]\n[[var c = 10]]\n[[var a_sq = a**2]]\n[[var b_sq = b**2]]\n[[var c_sq = c**2]]\n[[var sum_legs = a_sq + b_sq]]\n[[question is_right = (sum_legs == c_sq) & angle = 'Y' if is_right else 'X']]]",
       "answer": "right triangle, angle Y",
       "answer_type": "string",
@@ -60,9 +60,9 @@
   ],
   [
     {
-      "statement": "Consider a right triangle where one leg has length 3 units and the other leg has length 4 units. Let $c$ be the length of the hypotenuse. Calculate the value of $c^2$ using the Pythagorean Theorem ($a^2 + b^2 = c^2$).",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question result = ['c_squared']]]",
-      "answer": "25",
+      "statement": "Consider a right triangle where one leg has length 5 units and the other leg has length 12 units. Let c be the length of the hypotenuse. Calculate the value of c² using the Pythagorean Theorem (a² + b² = c²).",
+      "new_symbolic_struct": "[[var c2 = 5**2 + 12**2]]\n[[question result = ['c2']]]",
+      "answer": "169",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -76,17 +76,18 @@
       "tag": "socratic original problem",
       "id": "8.G.B.6-303-0",
       "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[question c_squared = ['a', 'b']]]",
-      "repair_note": "answer variable set to 'c_squared' (source format: directive)"
+      "repair_note": "answer variable set to 'c_squared' (source format: directive)",
+      "review_note": "duplicate of 301"
     }
   ],
   [
     {
       "statement": "Triangle RST has side lengths RS = 6 inches, ST = 8 inches, and RT = 10 inches. Use the Pythagorean Theorem to determine if Triangle RST is a right triangle. If it is right-angled, identify which angle is the right angle.",
-      "new_symbolic_struct": "[[var rs = 6]]\n[[var st = 8]]\n[[var rt = 10]]\n[[var rs_sq = rs * rs]]\n[[var st_sq = st * st]]\n[[var rt_sq = rt * rt]]\n[[var sum_legs = rs_sq + st_sq]]\n[[question is_right_angle = 'sum_legs == rt_sq', angle = 'rt']]",
-      "answer": "false",
-      "answer_type": "boolean",
+      "new_symbolic_struct": "",
+      "answer": "true; angle S is the right angle",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "boolean"
+        "string"
       ],
       "grade": "8",
       "domain": "G",
@@ -94,15 +95,16 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-304-0"
+      "id": "8.G.B.6-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse, $c$, rounded to two decimal places if necessary. Then, verify your result by checking if the converse of the Pythagorean Theorem holds true for a triangle with side lengths 3, 4, and your calculated $c$.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question result = ['c']]]",
-      "answer": "5",
-      "answer_type": "number",
+      "statement": "Consider a right triangle with leg lengths of 8 units and 15 units. Use the Pythagorean Theorem to calculate the length of the hypotenuse, c. Then verify your result with the converse of the Pythagorean Theorem for a triangle with side lengths 8, 15, and c.",
+      "new_symbolic_struct": "[[var c = (8**2 + 15**2)**(1/2)]]\n[[question result = ['c']]]",
+      "answer": "17",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "float",
@@ -116,14 +118,15 @@
       "tag": "socratic original problem",
       "id": "8.G.B.6-305-0",
       "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_squared = a**2 + b**2]]\n[[var c = (c_squared)**0.5]]\n[[question c = ['a', 'b']]]",
-      "repair_note": "answer variable set to 'c' (source format: directive)"
+      "repair_note": "answer variable set to 'c' (source format: directive)",
+      "review_note": "duplicate of 301"
     }
   ],
   [
     {
-      "statement": "A square has a side length of $s$. Four congruent right triangles are arranged around this square to form a larger square with side length $h$, such that the legs of each right triangle are $a$ and $b$. If the area of the inner square is 144 and the area of one right triangle is 50, find the value of $h^2$ given that $h = a + b$.",
-      "new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question result = ['h_sq_expr']]]",
-      "answer": "344",
+      "statement": "A square has a side length of c. Four congruent right triangles are arranged around this square to form a larger square with side length h, such that the legs of each right triangle are a and b. If the area of the inner square is 100 and the area of one right triangle is 24, find the value of h² given that h = a + b.",
+      "new_symbolic_struct": "[[var h2 = 100 + 4*24]]\n[[question result = ['h2']]]",
+      "answer": "196",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -136,7 +139,8 @@
       "tag": "socratic original problem",
       "id": "8.G.B.6-306-0",
       "original_new_symbolic_struct": "[[var inner_area = 144]]\n[[var triangle_area = 50]]\n[[var h_sq_expr = (inner_area + 4 * triangle_area)]]\n[[question h_sq_expr = ['inner_area', 'triangle_area']]]",
-      "repair_note": "answer variable set to 'h_sq_expr' (source format: directive)"
+      "repair_note": "answer variable set to 'h_sq_expr' (source format: directive)",
+      "review_note": "numbers were not possible (a² + b² cannot be less than 2ab)"
     }
   ],
   [
@@ -161,9 +165,9 @@
   ],
   [
     {
-      "statement": "Consider a right triangle with leg lengths of 3 units and 4 units. Let x represent the length of the hypotenuse. Using the Pythagorean Theorem (a² + b² = c²), find the value of x. Then, verify your result by showing that if you take a triangle with sides 3, 4, and your calculated x, it must be a right triangle based on the converse of the Pythagorean Theorem.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question result = ['c']]]",
-      "answer": "5",
+      "statement": "Consider a right triangle with leg lengths of 7 units and 24 units. Let x represent the length of the hypotenuse. Using the Pythagorean Theorem (a² + b² = c²), find the value of x. Then show that a triangle with sides 7, 24, and x must be a right triangle by the converse of the Pythagorean Theorem.",
+      "new_symbolic_struct": "[[var x = (7**2 + 24**2)**(1/2)]]\n[[question result = ['x']]]",
+      "answer": "25",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -176,14 +180,15 @@
       "tag": "socratic original problem",
       "id": "8.G.B.6-308-0",
       "original_new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var c_sq = a*a + b*b]]\n[[var c = sqrt(c_sq)]]\n[[question c = ['a', 'b']]]",
-      "repair_note": "answer variable set to 'c' (source format: directive)"
+      "repair_note": "answer variable set to 'c' (source format: directive)",
+      "review_note": "duplicate of 301"
     }
   ],
   [
     {
-      "statement": "Consider two squares built on the legs of a right triangle with side lengths $a=3$ and $b=4$. The area of the square on leg $a$ is $A = a^2$, and the area of the square on leg $b$ is $B = b^2$. If $c$ represents the length of the hypotenuse, calculate the value of $c^2$ using the Pythagorean relationship $c^2 = A + B$. Then, find the integer value of $c$ by taking the square root of your result.",
-      "new_symbolic_struct": "[[var a = 3]]\n[[var b = 4]]\n[[var A = pow(a, 2)]]\n[[var B = pow(b, 2)]]\n[[var c_squared = A + B]]\n[[var c = sqrt(c_squared)]]\n[[var question_target = c]]\n[[question result = ['question_target']]]",
-      "answer": "5",
+      "statement": "Consider two squares built on the legs of a right triangle with side lengths a = 9 and b = 12. The area of the square on leg a is A = a², and the area of the square on leg b is B = b². If c represents the length of the hypotenuse, calculate c² using c² = A + B. Then find the value of c.",
+      "new_symbolic_struct": "[[var c = (9**2 + 12**2)**(1/2)]]\n[[question result = ['c']]]",
+      "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -197,17 +202,18 @@
       "tag": "socratic original problem",
       "id": "8.G.B.6-309-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"a\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"b\",\n      \"expression\": \"4\"\n    },\n    {\n      \"name\": \"A\",\n      \"expression\": \"pow(a, 2)\"\n    },\n    {\n      \"name\": \"B\",\n      \"expression\": \"pow(b, 2)\"\n    },\n    {\n      \"name\": \"c_squared\",\n      \"expression\": \"A + B\"\n    },\n    {\n      \"name\": \"c\",\n      \"expression\": \"sqrt(c_squared)\"\n    }\n  ],\n  \"question_target\": \"c\"\n}",
-      "repair_note": "answer variable set to 'question_target' (source format: json)"
+      "repair_note": "answer variable set to 'question_target' (source format: json)",
+      "review_note": "duplicate of 301"
     }
   ],
   [
     {
       "statement": "A triangle has side lengths of 3 units, 4 units, and 5 units. Determine whether this triangle is a right triangle by calculating the square of each side length. Then, explain how the relationship between these squared values proves or disproves that the triangle contains a right angle.",
       "new_symbolic_struct": "",
-      "answer": "",
-      "answer_type": "",
+      "answer": "Yes. 3² + 4² = 9 + 16 = 25 = 5², so the triangle is a right triangle.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        ""
+        "string"
       ],
       "grade": "8",
       "domain": "G",
@@ -215,7 +221,8 @@
       "standard_num": "6",
       "standard": "8.G.B.6",
       "tag": "socratic original problem",
-      "id": "8.G.B.6-310-0"
+      "id": "8.G.B.6-310-0",
+      "review_note": "answer was empty"
     }
   ]
 ]

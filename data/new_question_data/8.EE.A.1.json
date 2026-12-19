@@ -1,14 +1,12 @@
 [
   [
     {
-      "statement": "Simplify the expression $5^3 \\times 5^{-4}$ by applying the properties of integer exponents. Express your final answer as a single fraction.",
-      "new_symbolic_struct": "[[var base = 5]]\n[[var pos_exp = 3]]\n[[var neg_exp = -4]]\n[[var combined_exp = pos_exp + neg_exp]]\n[[var result_denom = base * -combined_exp]]\n[[var final_answer = 1 / result_denom]]",
-      "answer": "-5",
-      "answer_type": "integer",
+      "statement": "Simplify the expression 5^3 × 5^(-4) by applying the properties of integer exponents. Express your final answer as a single fraction.",
+      "new_symbolic_struct": "[[var v = 5**3*5**(-4)]]\n[[question result = ['v']]]",
+      "answer": "1/5",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "-5",
-        "1/-5",
-        "integer"
+        "fraction"
       ],
       "grade": "8",
       "domain": "EE",
@@ -16,14 +14,15 @@
       "standard_num": "1",
       "standard": "8.EE.A.1",
       "tag": "socratic original problem",
-      "id": "8.EE.A.1-300-0"
+      "id": "8.EE.A.1-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression $2^{-3} \\times 2^5$. Write your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var base = 2]]",
-      "answer": "4",
+      "statement": "Evaluate the expression 3^(-2) × 3^5. Write your answer as an integer.",
+      "new_symbolic_struct": "[[var v = 3**(-2)*3**5]]\n[[question result = ['v']]]",
+      "answer": "27",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -35,12 +34,13 @@
       "standard_num": "1",
       "standard": "8.EE.A.1",
       "tag": "socratic original problem",
-      "id": "8.EE.A.1-301-0"
+      "id": "8.EE.A.1-301-0",
+      "review_note": "duplicate"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $2^4 \\cdot 2^{-3}$ by applying the properties of integer exponents. Write your final answer as a single fraction or integer.",
+      "statement": "Simplify the expression 2^4 · 2^(-3) by applying the properties of integer exponents. Write your final answer as a single fraction or integer.",
       "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 4]]\n[[var exp2 = -3]]\n[[var total_exp = exp1 + exp2]]\n[[var result = pow(base, total_exp)]]\n[[question result = ['result']]]",
       "answer": "2",
       "answer_type": "integer",
@@ -61,9 +61,9 @@
   ],
   [
     {
-      "statement": "Evaluate the expression $2^{-3} \times 2^4$. Write your answer as a simplified fraction or integer.",
-      "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = -3]]\n[[var exp2 = 4]]\n[[var result_exp = exp1 + exp2]]\n[[var final_answer = pow(base, result_exp)]]\n[[question result = ['final_answer']]]",
-      "answer": "2",
+      "statement": "Evaluate the expression 10^(-3) × 10^5. Write your answer as an integer.",
+      "new_symbolic_struct": "[[var v = 10**(-3)*10**5]]\n[[question result = ['v']]]",
+      "answer": "100",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -78,12 +78,13 @@
       "tag": "socratic original problem",
       "id": "8.EE.A.1-303-0",
       "original_new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = -3]]\n[[var exp2 = 4]]\n[[var result_exp = exp1 + exp2]]\n[[var final_answer = pow(base, result_exp)]]\n[[question final_answer = ['base', 'exp1', 'exp2']]]",
-      "repair_note": "answer variable set to 'final_answer' (source format: directive)"
+      "repair_note": "answer variable set to 'final_answer' (source format: directive)",
+      "review_note": "duplicate; broken LaTeX"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $2^5 \\times 2^{-3}$. Write your answer as a single fraction or whole number.",
+      "statement": "Simplify the expression 2^5 × 2^(-3). Write your answer as a single fraction or whole number.",
       "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 5]]\n[[var exp2 = -3]]\n[[var combined_exp = exp1 + exp2]]\n[[var numerator = base ** combined_exp]]\n[[question result = ['numerator']]]",
       "answer": "4",
       "answer_type": "integer",
@@ -103,9 +104,9 @@
   ],
   [
     {
-      "statement": "Evaluate the expression $(-2)^3 \\times (-2)^{-4}$. Express your final answer as a simplified fraction or decimal.",
-      "new_symbolic_struct": "[[var base = -2]]\n[[var exp1 = 3]]\n[[var exp2 = -4]]\n[[var total_exp = exp1 + exp2]]\n[[var result = pow(base, total_exp)]]\n[[question result = ['base', 'exp1', 'exp2']]]",
-      "answer": "-1/4",
+      "statement": "Evaluate the expression (-2)^3 × (-2)^(-4). Express your final answer as a simplified fraction or decimal.",
+      "new_symbolic_struct": "[[var v = (-2)**3*(-2)**(-4)]]\n[[question result = ['v']]]",
+      "answer": "-1/2",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "-0.25",
@@ -117,15 +118,16 @@
       "standard_num": "1",
       "standard": "8.EE.A.1",
       "tag": "socratic original problem",
-      "id": "8.EE.A.1-305-0"
+      "id": "8.EE.A.1-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression $2^4 \\cdot 2^{-3}$. Write your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 4]]\n[[var exp2 = -3]]\n[[var total_exp = exp1 + exp2]]\n[[var final_answer = (base ** total_exp)]]\n[[question result = ['final_answer']]]",
-      "answer": "2",
-      "answer_type": "integer",
+      "statement": "Evaluate the expression 3^4 × 3^(-6). Write your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var v = 3**4*3**(-6)]]\n[[question result = ['v']]]",
+      "answer": "1/9",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "integer",
         "fraction"
@@ -138,12 +140,13 @@
       "tag": "socratic original problem",
       "id": "8.EE.A.1-306-0",
       "original_new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 4]]\n[[var exp2 = -3]]\n[[var total_exp = exp1 + exp2]]\n[[var final_answer = (base ** total_exp)]]\n[[question final_answer = ['base', 'exp1', 'exp2']]]",
-      "repair_note": "answer variable set to 'final_answer' (source format: directive)"
+      "repair_note": "answer variable set to 'final_answer' (source format: directive)",
+      "review_note": "duplicate"
     }
   ],
   [
     {
-      "statement": "Evaluate the expression $5^3 \\times 5^{-2}$. Express your final answer as a simplified fraction or whole number.",
+      "statement": "Evaluate the expression 5^3 × 5^(-2). Express your final answer as a simplified fraction or whole number.",
       "new_symbolic_struct": "[[var base = 5]]\n[[var exp1 = 3]]\n[[var exp2 = -2]]\n[[var sum_exponents = exp1 + exp2]]\n[[var numerator = 1]]\n[[var denominator = pow(base, -sum_exponents)]]\n[[var result = pow(base, sum_exponents)]]\n[[question result = ['result']]]",
       "answer": "5",
       "answer_type": "number",
@@ -163,7 +166,7 @@
   ],
   [
     {
-      "statement": "Calculate the value of the expression: $2^3 \\times 2^{-4}$. Express your final answer as a simplified fraction.",
+      "statement": "Calculate the value of the expression: 2^3 × 2^(-4). Express your final answer as a simplified fraction.",
       "new_symbolic_struct": "[[var value = 2**3 * 2**(-4)]]\n[[question result = ['value']]]",
       "answer": "1/2",
       "answer_type": "proper_fraction",
@@ -183,15 +186,12 @@
   ],
   [
     {
-      "statement": "Evaluate the expression $2^3 \\cdot 2^{-4}$. Write your answer as a fraction.",
-      "new_symbolic_struct": "[[var base = 2]][[var p1 = 3]][[var p2 = -4]][[var exp_sum = p1 + p2]][[var final_answer = pow(base, exp_sum)]]",
-      "answer": "-0.5",
-      "answer_type": "number",
+      "statement": "Evaluate the expression (5^2)^(-1). Write your answer as a fraction.",
+      "new_symbolic_struct": "[[var v = (5**2)**(-1)]]\n[[question result = ['v']]]",
+      "answer": "1/25",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "-0.5",
-        "-1/2",
-        "-1/2.",
-        "number"
+        "fraction"
       ],
       "grade": "8",
       "domain": "EE",
@@ -199,18 +199,18 @@
       "standard_num": "1",
       "standard": "8.EE.A.1",
       "tag": "socratic original problem",
-      "id": "8.EE.A.1-309-0"
+      "id": "8.EE.A.1-309-0",
+      "review_note": "duplicate; wrong answer"
     }
   ],
   [
     {
-      "statement": "Simplify the expression $2^5 \\cdot 2^{-3}$. Express your final answer as a single number.",
-      "new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 5]]\n[[var exp2 = -3]]\n[[var num_exp = exp1 + exp2]]\n[[var result = pow(base, num_exp)]]\n[[question result = ['result']]]",
-      "answer": "4",
-      "answer_type": "integer",
+      "statement": "Simplify the expression 6^(-3) × 6^2. Write your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var v = 6**(-3)*6**2]]\n[[question result = ['v']]]",
+      "answer": "1/6",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer",
-        "float"
+        "fraction"
       ],
       "grade": "8",
       "domain": "EE",
@@ -220,7 +220,8 @@
       "tag": "socratic original problem",
       "id": "8.EE.A.1-310-0",
       "original_new_symbolic_struct": "[[var base = 2]]\n[[var exp1 = 5]]\n[[var exp2 = -3]]\n[[var num_exp = exp1 + exp2]]\n[[var result = pow(base, num_exp)]]\n[[question result = ['base', 'exp1', 'exp2']]]",
-      "repair_note": "answer variable set to 'result' (source format: directive)"
+      "repair_note": "answer variable set to 'result' (source format: directive)",
+      "review_note": "duplicate"
     }
   ]
 ]

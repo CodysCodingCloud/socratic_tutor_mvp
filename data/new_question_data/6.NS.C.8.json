@@ -60,10 +60,10 @@
   ],
   [
     {
-      "statement": "Point A is located at coordinates (3, 4) on a coordinate plane. Point B is located directly below Point A at coordinates (3, -2). What is the distance between Point A and Point B?",
-      "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 3]]\n[[var y2 = -2]]\n[[var dist = abs(y1 - y2)]]\n[[question result = ['dist']]]",
-      "answer": "6",
-      "answer_type": "number",
+      "statement": "Point A is located at coordinates (5, -3) on a coordinate plane. Point B is located at coordinates (-7, -3). What is the distance between Point A and Point B?",
+      "new_symbolic_struct": "[[var v = 5 - (-7)]]\n[[question result = ['v']]]",
+      "answer": "12",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "decimal",
@@ -77,7 +77,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.C.8-303-0",
       "original_new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 3]]\n[[var y2 = -2]]\n[[var dist = abs(y1 - y2)]]\n[[question dist = ['y1', 'y2']]]",
-      "repair_note": "answer variable set to 'dist' (source format: directive)"
+      "repair_note": "answer variable set to 'dist' (source format: directive)",
+      "review_note": "duplicate of 6.NS.C.8-301"
     }
   ],
   [
@@ -103,9 +104,9 @@
   ],
   [
     {
-      "statement": "Point A is located at (3, 5) on a coordinate plane. Point B is located at (3, -2). Since both points have the same first coordinate, the distance between them is found by counting the units on the vertical line connecting them. What is the distance between Point A and Point B?",
-      "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"x\", \"expr\": \"3\" }, { \"name\": \"y1\", \"expr\": \"5\" }, { \"name\": \"y2\", \"expr\": \"-2\" } ], \"question_target\": { \"target_expr\": \"abs(y1 - y2)\", \"dependencies\": [ \"y1\", \"y2\" ] } }",
-      "answer": "7",
+      "statement": "Point A is located at (3, 5) on a coordinate plane. Point B is located at (3, -6). Since both points have the same first coordinate, the distance between them is found by counting the units on the vertical line connecting them. What is the distance between Point A and Point B?",
+      "new_symbolic_struct": "[[var v = 5 - (-6)]]\n[[question result = ['v']]]",
+      "answer": "11",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -116,7 +117,8 @@
       "standard_num": "8",
       "standard": "6.NS.C.8",
       "tag": "socratic original problem",
-      "id": "6.NS.C.8-305-0"
+      "id": "6.NS.C.8-305-0",
+      "review_note": "6 problems used the same distance of 7"
     }
   ],
   [
@@ -141,9 +143,9 @@
   ],
   [
     {
-      "statement": "On a coordinate plane, point A is located at (3, 5) and point B is located at (3, -2). Both points lie on the same vertical line. What is the distance between point A and point B?",
-      "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[question answer = ['diff']]]",
-      "answer": "7",
+      "statement": "On a coordinate plane, point A is located at (-4, 2) and point B is located at (5, 2). Both points lie on the same horizontal line. What is the distance between point A and point B?",
+      "new_symbolic_struct": "[[var v = 5 - (-4)]]\n[[question result = ['v']]]",
+      "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -155,14 +157,15 @@
       "standard_num": "8",
       "standard": "6.NS.C.8",
       "tag": "socratic original problem",
-      "id": "6.NS.C.8-307-0"
+      "id": "6.NS.C.8-307-0",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "Two points on a coordinate plane are A(3, -5) and B(3, 2). What is the distance between point A and point B?",
-      "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = -5]]\n[[var y2 = 2]]\n[[var distance = y2 - y1]]\n[[question result = ['distance']]]",
-      "answer": "7",
+      "statement": "Two points on a coordinate plane are A(-6, -1) and B(-6, 9). What is the distance between point A and point B?",
+      "new_symbolic_struct": "[[var v = 9 - (-1)]]\n[[question result = ['v']]]",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "fraction",
@@ -177,7 +180,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.C.8-308-0",
       "original_new_symbolic_struct": "[[var x = 3]]\n[[var y1 = -5]]\n[[var y2 = 2]]\n[[var distance = y2 - y1]]\n[[question distance = ['y1', 'y2']]]",
-      "repair_note": "answer variable set to 'distance' (source format: directive)"
+      "repair_note": "answer variable set to 'distance' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
@@ -202,9 +206,9 @@
   ],
   [
     {
-      "statement": "In a coordinate plane, point A is located at (3, 5) and point B is located at (3, -2). Since both points have the same x-coordinate (3), the distance between them can be found by calculating the absolute value of the difference in their y-coordinates. What is the distance between point A and point B?",
-      "new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question result = ['distance']]]",
-      "answer": "7",
+      "statement": "In a coordinate plane, point A is located at (2, -7) and point B is located at (2, 1). Since both points have the same x-coordinate, the distance between them is the absolute value of the difference in their y-coordinates. What is the distance between point A and point B?",
+      "new_symbolic_struct": "[[var v = 1 - (-7)]]\n[[question result = ['v']]]",
+      "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -218,7 +222,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.C.8-310-0",
       "original_new_symbolic_struct": "[[var x = 3]]\n[[var y1 = 5]]\n[[var y2 = -2]]\n[[var diff = y1 - y2]]\n[[var distance = abs(diff)]]\n[[question distance = ['x', 'y1', 'y2']]]",
-      "repair_note": "answer variable set to 'distance' (source format: directive)"
+      "repair_note": "answer variable set to 'distance' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ]
 ]

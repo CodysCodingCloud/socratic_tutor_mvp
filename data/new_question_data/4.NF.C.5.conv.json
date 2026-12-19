@@ -1,9 +1,9 @@
 [
   {
     "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this equivalent fraction to add it to 25/100 and find the sum.",
-    "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_denom_10 = 10]]\n[[var f2_num = 25]]\n[[var f2_denom_100 = 100]]\n[[var f1_equiv_num = f1_num * 10]]\n[[var f1_equiv_denom = 100]]\n[[var sum_num = f1_equiv_num + f2_num]]\n[[var sum_denom = f1_equiv_denom]]\n[[question answer = sum_num / sum_denom]]",
-    "answer": "0.56",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "55/100",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
       "decimal"
@@ -15,6 +15,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-300-0",
+    "review_note": "wrong answer",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,22 +23,44 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]]\n[[var f1_denom_10 = 10]]\n[[var f2_num = 25]]\n[[var f2_denom_100 = 100]]\n[[var f1_equiv_num = f1_num * 10]]\n[[var f1_equiv_denom = 100]]\n[[var sum_num = f1_equiv_num + f2_num]]\n[[var sum_denom = f1_equiv_denom]]\n[[question answer = sum_num / sum_denom]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: answer = sum_num / sum_denom",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 3/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "3/10"
+        },
+        {
+          "name": "b",
+          "expression": "25/100"
+        },
+        {
+          "name": "t",
+          "expression": "a + b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3/10\"}, {\"name\": \"b\", \"expression\": \"25/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "11/20",
+    "computed_answer": "11/20",
+    "computed_answer_fraction": "11/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "A student has a fraction representing a part of a whole where the denominator is 10, specifically 3/10. The student wants to express this as an equivalent fraction with a denominator of 100 so it can be added to another fraction. Express 3/10 as an equivalent fraction with a denominator of 100.",
+    "statement": "A student wants to write 3/10 as an equivalent fraction with a denominator of 100. What is the numerator of the new fraction?",
     "new_symbolic_struct": "[[var num = 3]]\n[[var den1 = 10]]\n[[var den2 = 100]]\n[[var factor = den2 / den1]]\n[[var new_num = num * factor]]\n[[question answer = new_num]]",
     "answer": "30",
     "answer_type": "integer",
@@ -51,6 +74,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-301-0",
+    "review_note": "answer was the numerator, but the question asked for the fraction",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -103,9 +127,9 @@
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, add this new fraction to 25/100 and write the result as a single fraction.",
-    "new_symbolic_struct": "[[var f1 = 3]]\n[[var d1 = 10]]\n[[var target_d = 100]]\n[[var factor = target_d / d1]]\n[[var num_new = f1 * factor]]\n[[var n2 = 25]]\n[[var d2 = 100]]\n[[var sum_num = num_new + n2]]\n[[var sum_den = d2]]\n[[question result = ['sum_num', 'sum_den']]]",
-    "answer": "28/100",
+    "statement": "Express the fraction 4/10 as an equivalent fraction with a denominator of 100. Then, add this new fraction to 25/100 and write the result as a single fraction.",
+    "new_symbolic_struct": "[[var a = 4/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "65/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -118,6 +142,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-302-0",
+    "review_note": "wrong answer; duplicate numbers",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -125,69 +150,44 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1 = 3]]\n[[var d1 = 10]]\n[[var target_d = 100]]\n[[var factor = target_d / d1]]\n[[var num_new = f1 * factor]]\n[[var n2 = 25]]\n[[var d2 = 100]]\n[[var sum_num = num_new + n2]]\n[[var sum_den = d2]]\n[[question result = ['sum_num', 'sum_den']]]",
+    "symbolic_struct_source": "[[var a = 4/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1",
-          "expression": "3"
+          "name": "a",
+          "expression": "4/10"
         },
         {
-          "name": "d1",
-          "expression": "10"
+          "name": "b",
+          "expression": "25/100"
         },
         {
-          "name": "target_d",
-          "expression": "100"
-        },
-        {
-          "name": "factor",
-          "expression": "target_d / d1"
-        },
-        {
-          "name": "num_new",
-          "expression": "f1 * factor"
-        },
-        {
-          "name": "n2",
-          "expression": "25"
-        },
-        {
-          "name": "d2",
-          "expression": "100"
-        },
-        {
-          "name": "sum_num",
-          "expression": "num_new + n2"
-        },
-        {
-          "name": "sum_den",
-          "expression": "d2"
+          "name": "t",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "sum_num",
-          "sum_den"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1\", \"expression\": \"3\"}, {\"name\": \"d1\", \"expression\": \"10\"}, {\"name\": \"target_d\", \"expression\": \"100\"}, {\"name\": \"factor\", \"expression\": \"target_d / d1\"}, {\"name\": \"num_new\", \"expression\": \"f1 * factor\"}, {\"name\": \"n2\", \"expression\": \"25\"}, {\"name\": \"d2\", \"expression\": \"100\"}, {\"name\": \"sum_num\", \"expression\": \"num_new + n2\"}, {\"name\": \"sum_den\", \"expression\": \"d2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum_num\", \"sum_den\"]}}",
-    "computed_answer_sympy": "{'sum_num': 55, 'sum_den': 100}",
-    "computed_answer": "{'sum_num': '55', 'sum_den': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"4/10\"}, {\"name\": \"b\", \"expression\": \"25/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "13/20",
+    "computed_answer": "13/20",
+    "computed_answer_fraction": "13/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction \\(\\frac{3}{10}\\) as an equivalent fraction with a denominator of 100. Then, use this result to add \\(\\frac{3}{10}\\) and \\(\\frac{45}{100}\\). What is the sum written as a single fraction with a denominator of 100?",
+    "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this result to add 3/10 and 45/100. What is the sum written as a single fraction with a denominator of 100?",
     "new_symbolic_struct": "[[var equiv_num = 3 * 10]]\n[[var sum_num = equiv_num + 45]]\n[[var sum = sum_num / 100]]\n[[question result = ['sum']]]",
     "answer": "75/100",
     "answer_type": "fraction",
@@ -203,6 +203,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-303-0",
+    "review_note": "LaTeX code in the statement",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -248,8 +249,8 @@
   },
   {
     "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this technique to add 3/10 and 42/100. What is the sum expressed as a single fraction with a denominator of 100?",
-    "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 42]]\n[[var f2_den = 100]]\n[[var conv_f1_num = f1_num * 10]]\n[[var conv_f1_den = f1_den * 10]]\n[[var sum_num = conv_f1_num + f2_num]]\n[[var sum_den = conv_f1_den]]\n[[question answer_val = ['sum_num', 'sum_den']]]",
-    "answer": "75/100",
+    "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 42/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "72/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -262,6 +263,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-304-0",
+    "review_note": "wrong answer",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -269,58 +271,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 42]]\n[[var f2_den = 100]]\n[[var conv_f1_num = f1_num * 10]]\n[[var conv_f1_den = f1_den * 10]]\n[[var sum_num = conv_f1_num + f2_num]]\n[[var sum_den = conv_f1_den]]\n[[question answer_val = ['sum_num', 'sum_den']]]",
+    "symbolic_struct_source": "[[var a = 3/10]]\n[[var b = 42/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1_num",
-          "expression": "3"
+          "name": "a",
+          "expression": "3/10"
         },
         {
-          "name": "f1_den",
-          "expression": "10"
+          "name": "b",
+          "expression": "42/100"
         },
         {
-          "name": "f2_num",
-          "expression": "42"
-        },
-        {
-          "name": "f2_den",
-          "expression": "100"
-        },
-        {
-          "name": "conv_f1_num",
-          "expression": "f1_num * 10"
-        },
-        {
-          "name": "conv_f1_den",
-          "expression": "f1_den * 10"
-        },
-        {
-          "name": "sum_num",
-          "expression": "conv_f1_num + f2_num"
-        },
-        {
-          "name": "sum_den",
-          "expression": "conv_f1_den"
+          "name": "t",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer_val",
+        "target": "result",
         "depends_on": [
-          "sum_num",
-          "sum_den"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1_num\", \"expression\": \"3\"}, {\"name\": \"f1_den\", \"expression\": \"10\"}, {\"name\": \"f2_num\", \"expression\": \"42\"}, {\"name\": \"f2_den\", \"expression\": \"100\"}, {\"name\": \"conv_f1_num\", \"expression\": \"f1_num * 10\"}, {\"name\": \"conv_f1_den\", \"expression\": \"f1_den * 10\"}, {\"name\": \"sum_num\", \"expression\": \"conv_f1_num + f2_num\"}, {\"name\": \"sum_den\", \"expression\": \"conv_f1_den\"}], \"equations\": [], \"question\": {\"target\": \"answer_val\", \"depends_on\": [\"sum_num\", \"sum_den\"]}}",
-    "computed_answer_sympy": "{'sum_num': 72, 'sum_den': 100}",
-    "computed_answer": "{'sum_num': '72', 'sum_den': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3/10\"}, {\"name\": \"b\", \"expression\": \"42/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "18/25",
+    "computed_answer": "18/25",
+    "computed_answer_fraction": "18/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -328,9 +309,9 @@
   },
   {
     "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this technique to add 3/10 and 4/100.",
-    "new_symbolic_struct": "",
-    "answer": "74/100",
-    "answer_type": "string",
+    "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 4/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "34/100",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "string",
       "fraction"
@@ -342,6 +323,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-305-0",
+    "review_note": "wrong answer",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -349,24 +331,46 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": null,
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Empty symbolic structure",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 3/10]]\n[[var b = 4/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "3/10"
+        },
+        {
+          "name": "b",
+          "expression": "4/100"
+        },
+        {
+          "name": "t",
+          "expression": "a + b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3/10\"}, {\"name\": \"b\", \"expression\": \"4/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "17/50",
+    "computed_answer": "17/50",
+    "computed_answer_fraction": "17/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction with denominator 10 as an equivalent fraction with a denominator of 100 by adding a zero to the denominator and multiplying the numerator by 10. Then, use this technique to add two fractions: one with a denominator of 10 and one with a denominator of 100. Specifically, find the sum of 3/10 and 25/100.",
-    "new_symbolic_struct": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 25]]\n[[var f2_den = 100]]\n[[var converted_f1_den = f1_den * 10]]\n[[var converted_f1_num = f1_num * 10]]\n[[var sum_num = converted_f1_num + f2_num]]\n[[var sum_den = converted_f1_den]]",
-    "answer": "58/100",
+    "statement": "Express a fraction with denominator 10 as an equivalent fraction with denominator 100 by multiplying the numerator and the denominator by 10. Then, use this method to find the sum of 7/10 and 12/100.",
+    "new_symbolic_struct": "[[var a = 7/10]]\n[[var b = 12/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "82/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -379,6 +383,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-306-0",
+    "review_note": "wrong answer; duplicate numbers",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -386,24 +391,46 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]]\n[[var f1_den = 10]]\n[[var f2_num = 25]]\n[[var f2_den = 100]]\n[[var converted_f1_den = f1_den * 10]]\n[[var converted_f1_num = f1_num * 10]]\n[[var sum_num = converted_f1_num + f2_num]]\n[[var sum_den = converted_f1_den]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var a = 7/10]]\n[[var b = 12/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "7/10"
+        },
+        {
+          "name": "b",
+          "expression": "12/100"
+        },
+        {
+          "name": "t",
+          "expression": "a + b"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "t"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"7/10\"}, {\"name\": \"b\", \"expression\": \"12/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "41/50",
+    "computed_answer": "41/50",
+    "computed_answer_fraction": "41/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this new fraction to add it to 2/5 (expressed with a denominator of 100) and find the total sum.",
-    "new_symbolic_struct": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var f1_denom_100 = f1_denom_10 * 10]][[var f1_equiv_num = f1_num * 10]][[var f2_original_denom_10 = 5]][[var f2_equiv_denom_100 = f2_original_denom_10 * 10]][[var f2_equiv_num = 2 * f2_equiv_denom_100 / f2_original_denom_10]][[var sum_denominator = f1_denom_100]][[var sum_numerator = f1_equiv_num + f2_equiv_num]][[question sum_fraction = ['f1_equiv_num', 'sum_denominator']]]",
-    "answer": "46/100",
+    "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, add it to 40/100 and find the total sum.",
+    "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 40/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "70/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -416,6 +443,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-307-0",
+    "review_note": "wrong answer",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -423,74 +451,49 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var f1_denom_100 = f1_denom_10 * 10]][[var f1_equiv_num = f1_num * 10]][[var f2_original_denom_10 = 5]][[var f2_equiv_denom_100 = f2_original_denom_10 * 10]][[var f2_equiv_num = 2 * f2_equiv_denom_100 / f2_original_denom_10]][[var sum_denominator = f1_denom_100]][[var sum_numerator = f1_equiv_num + f2_equiv_num]][[question sum_fraction = ['f1_equiv_num', 'sum_denominator']]]",
+    "symbolic_struct_source": "[[var a = 3/10]]\n[[var b = 40/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1_num",
-          "expression": "3"
+          "name": "a",
+          "expression": "3/10"
         },
         {
-          "name": "f1_denom_10",
-          "expression": "10"
+          "name": "b",
+          "expression": "40/100"
         },
         {
-          "name": "f1_denom_100",
-          "expression": "f1_denom_10 * 10"
-        },
-        {
-          "name": "f1_equiv_num",
-          "expression": "f1_num * 10"
-        },
-        {
-          "name": "f2_original_denom_10",
-          "expression": "5"
-        },
-        {
-          "name": "f2_equiv_denom_100",
-          "expression": "f2_original_denom_10 * 10"
-        },
-        {
-          "name": "f2_equiv_num",
-          "expression": "2 * f2_equiv_denom_100 / f2_original_denom_10"
-        },
-        {
-          "name": "sum_denominator",
-          "expression": "f1_denom_100"
-        },
-        {
-          "name": "sum_numerator",
-          "expression": "f1_equiv_num + f2_equiv_num"
+          "name": "t",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
-        "target": "sum_fraction",
+        "target": "result",
         "depends_on": [
-          "f1_equiv_num",
-          "sum_denominator"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1_num\", \"expression\": \"3\"}, {\"name\": \"f1_denom_10\", \"expression\": \"10\"}, {\"name\": \"f1_denom_100\", \"expression\": \"f1_denom_10 * 10\"}, {\"name\": \"f1_equiv_num\", \"expression\": \"f1_num * 10\"}, {\"name\": \"f2_original_denom_10\", \"expression\": \"5\"}, {\"name\": \"f2_equiv_denom_100\", \"expression\": \"f2_original_denom_10 * 10\"}, {\"name\": \"f2_equiv_num\", \"expression\": \"2 * f2_equiv_denom_100 / f2_original_denom_10\"}, {\"name\": \"sum_denominator\", \"expression\": \"f1_denom_100\"}, {\"name\": \"sum_numerator\", \"expression\": \"f1_equiv_num + f2_equiv_num\"}], \"equations\": [], \"question\": {\"target\": \"sum_fraction\", \"depends_on\": [\"f1_equiv_num\", \"sum_denominator\"]}}",
-    "computed_answer_sympy": "{'f1_equiv_num': 30, 'sum_denominator': 100}",
-    "computed_answer": "{'f1_equiv_num': '30', 'sum_denominator': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"3/10\"}, {\"name\": \"b\", \"expression\": \"40/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "7/10",
+    "computed_answer": "7/10",
+    "computed_answer_fraction": "7/10",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction 3/10 as an equivalent fraction with a denominator of 100. Then, use this equivalent fraction to add it to 45/100. What is the sum written as a fraction with a denominator of 100?",
-    "new_symbolic_struct": "[[var f1_num = 3]][[var f1_den = 10]][[var f2_num = 45]][[var f2_den = 100]][[var eq_f1_num = f1_num * 10]][[var eq_f1_den = 100]][[var sum_num = eq_f1_num + f2_num]][[var sum_den = 100]][[question sum_num = ['eq_f1_num', 'f2_num']]]",
-    "answer": "78",
-    "answer_type": "integer",
+    "statement": "Express the fraction 6/10 as an equivalent fraction with a denominator of 100. Then, add it to 25/100. What is the sum written as a fraction with a denominator of 100?",
+    "new_symbolic_struct": "[[var a = 6/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "85/100",
+    "answer_type": "fraction",
     "accepted_answer_types": [
-      "integer"
+      "fraction"
     ],
     "grade": "4",
     "domain": "NF",
@@ -499,6 +502,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-308-0",
+    "review_note": "wrong answer; duplicate numbers",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -506,67 +510,46 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]][[var f1_den = 10]][[var f2_num = 45]][[var f2_den = 100]][[var eq_f1_num = f1_num * 10]][[var eq_f1_den = 100]][[var sum_num = eq_f1_num + f2_num]][[var sum_den = 100]][[question sum_num = ['eq_f1_num', 'f2_num']]]",
+    "symbolic_struct_source": "[[var a = 6/10]]\n[[var b = 25/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1_num",
-          "expression": "3"
+          "name": "a",
+          "expression": "6/10"
         },
         {
-          "name": "f1_den",
-          "expression": "10"
+          "name": "b",
+          "expression": "25/100"
         },
         {
-          "name": "f2_num",
-          "expression": "45"
-        },
-        {
-          "name": "f2_den",
-          "expression": "100"
-        },
-        {
-          "name": "eq_f1_num",
-          "expression": "f1_num * 10"
-        },
-        {
-          "name": "eq_f1_den",
-          "expression": "100"
-        },
-        {
-          "name": "sum_num",
-          "expression": "eq_f1_num + f2_num"
-        },
-        {
-          "name": "sum_den",
-          "expression": "100"
+          "name": "t",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
-        "target": "sum_num",
+        "target": "result",
         "depends_on": [
-          "eq_f1_num",
-          "f2_num"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1_num\", \"expression\": \"3\"}, {\"name\": \"f1_den\", \"expression\": \"10\"}, {\"name\": \"f2_num\", \"expression\": \"45\"}, {\"name\": \"f2_den\", \"expression\": \"100\"}, {\"name\": \"eq_f1_num\", \"expression\": \"f1_num * 10\"}, {\"name\": \"eq_f1_den\", \"expression\": \"100\"}, {\"name\": \"sum_num\", \"expression\": \"eq_f1_num + f2_num\"}, {\"name\": \"sum_den\", \"expression\": \"100\"}], \"equations\": [], \"question\": {\"target\": \"sum_num\", \"depends_on\": [\"eq_f1_num\", \"f2_num\"]}}",
-    "computed_answer_sympy": "{'eq_f1_num': 30, 'f2_num': 45}",
-    "computed_answer": "{'eq_f1_num': '30', 'f2_num': '45'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"6/10\"}, {\"name\": \"b\", \"expression\": \"25/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "17/20",
+    "computed_answer": "17/20",
+    "computed_answer_fraction": "17/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "Express the fraction with denominator 10 as an equivalent fraction with denominator 100, then add it to the given fraction with denominator 100. First, find a fraction equivalent to 3/10 that has a denominator of 100. Next, add this new fraction to 25/100. What is the sum?",
-    "new_symbolic_struct": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var multiplier = 10]][[var f1_denom_100 = f1_denom_10 * multiplier]][[var f1_new_num = f1_num * multiplier]][[var f2_num = 25]][[var f2_denom_100 = 100]][[var sum_num = f1_new_num + f2_num]][[var sum_denom = f2_denom_100]][[question result = ['sum_num', 'sum_denom']]]",
-    "answer": "5/10",
+    "statement": "First, find a fraction equivalent to 2/10 that has a denominator of 100. Next, add this new fraction to 36/100. What is the sum?",
+    "new_symbolic_struct": "[[var a = 2/10]]\n[[var b = 36/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+    "answer": "56/100",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -579,6 +562,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-309-0",
+    "review_note": "wrong answer; duplicate numbers",
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -586,62 +570,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var f1_num = 3]][[var f1_denom_10 = 10]][[var multiplier = 10]][[var f1_denom_100 = f1_denom_10 * multiplier]][[var f1_new_num = f1_num * multiplier]][[var f2_num = 25]][[var f2_denom_100 = 100]][[var sum_num = f1_new_num + f2_num]][[var sum_denom = f2_denom_100]][[question result = ['sum_num', 'sum_denom']]]",
+    "symbolic_struct_source": "[[var a = 2/10]]\n[[var b = 36/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "f1_num",
-          "expression": "3"
+          "name": "a",
+          "expression": "2/10"
         },
         {
-          "name": "f1_denom_10",
-          "expression": "10"
+          "name": "b",
+          "expression": "36/100"
         },
         {
-          "name": "multiplier",
-          "expression": "10"
-        },
-        {
-          "name": "f1_denom_100",
-          "expression": "f1_denom_10 * multiplier"
-        },
-        {
-          "name": "f1_new_num",
-          "expression": "f1_num * multiplier"
-        },
-        {
-          "name": "f2_num",
-          "expression": "25"
-        },
-        {
-          "name": "f2_denom_100",
-          "expression": "100"
-        },
-        {
-          "name": "sum_num",
-          "expression": "f1_new_num + f2_num"
-        },
-        {
-          "name": "sum_denom",
-          "expression": "f2_denom_100"
+          "name": "t",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "sum_num",
-          "sum_denom"
+          "t"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f1_num\", \"expression\": \"3\"}, {\"name\": \"f1_denom_10\", \"expression\": \"10\"}, {\"name\": \"multiplier\", \"expression\": \"10\"}, {\"name\": \"f1_denom_100\", \"expression\": \"f1_denom_10 * multiplier\"}, {\"name\": \"f1_new_num\", \"expression\": \"f1_num * multiplier\"}, {\"name\": \"f2_num\", \"expression\": \"25\"}, {\"name\": \"f2_denom_100\", \"expression\": \"100\"}, {\"name\": \"sum_num\", \"expression\": \"f1_new_num + f2_num\"}, {\"name\": \"sum_denom\", \"expression\": \"f2_denom_100\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"sum_num\", \"sum_denom\"]}}",
-    "computed_answer_sympy": "{'sum_num': 55, 'sum_denom': 100}",
-    "computed_answer": "{'sum_num': '55', 'sum_denom': '100'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"2/10\"}, {\"name\": \"b\", \"expression\": \"36/100\"}, {\"name\": \"t\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"t\"]}}",
+    "computed_answer_sympy": "14/25",
+    "computed_answer": "14/25",
+    "computed_answer_fraction": "14/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -662,6 +621,7 @@
     "standard": "4.NF.C.5",
     "tag": "socratic original problem",
     "id": "4.NF.C.5-310-0",
+    "review_note": null,
     "standard_full": "4.NF.C.5",
     "question_sub_num_id": 310,
     "question_order": 0,

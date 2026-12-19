@@ -62,12 +62,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "The table below shows the number of hours spent studying (x) and the score on a quiz (y) for five students. For each pair, calculate the difference between the study time and the quiz score: Study Time - Quiz Score.\n\n| Student | Study Hours (x) | Quiz Score (y) |\n| :--- | :--- | :--- |\n| A | 2 | 5 |\n| B | 3 | 6 |\n| C | 4 | 8 |\n| D | 5 | 9 |\n| E | 6 | 10 |\n\nIf a straight line is drawn through these points such that the difference (Study Hours - Quiz Score) is constant for every student, what is the value of this constant difference?",
-    "new_symbolic_struct": "[[var x_A = 2]]\n[[var y_A = 5]]\n[[var d_A = x_A - y_A]]\n[[var x_B = 3]]\n[[var y_B = 6]]\n[[var d_B = x_B - y_B]]\n[[var x_C = 4]]\n[[var y_C = 8]]\n[[var d_C = x_C - y_C]]\n[[var x_D = 5]]\n[[var y_D = 9]]\n[[var d_D = x_D - y_D]]\n[[var x_E = 6]]\n[[var y_E = 10]]\n[[var d_E = x_E - y_E]]\n[[question answer = ['d_A', 'd_B', 'd_C', 'd_D', 'd_E']]]",
-    "answer": "-3",
+    "statement": "The table below shows the number of hours spent studying (x) and the score on a quiz (y) for five students. | Student | Study Hours (x) | Quiz Score (y) | | :--- | :--- | :--- | | A | 2 | 5 | | B | 3 | 6 | | C | 4 | 8 | | D | 5 | 9 | | E | 6 | 10 | A student draws the line y = x + 4 to model the data. For how many students is the actual quiz score exactly equal to the score predicted by the line?",
+    "new_symbolic_struct": "[[var n = 3]]\n[[question result = ['n']]]",
+    "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
       "-3",
@@ -89,93 +90,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_A = 2]]\n[[var y_A = 5]]\n[[var d_A = x_A - y_A]]\n[[var x_B = 3]]\n[[var y_B = 6]]\n[[var d_B = x_B - y_B]]\n[[var x_C = 4]]\n[[var y_C = 8]]\n[[var d_C = x_C - y_C]]\n[[var x_D = 5]]\n[[var y_D = 9]]\n[[var d_D = x_D - y_D]]\n[[var x_E = 6]]\n[[var y_E = 10]]\n[[var d_E = x_E - y_E]]\n[[question answer = ['d_A', 'd_B', 'd_C', 'd_D', 'd_E']]]",
+    "symbolic_struct_source": "[[var n = 3]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x_A",
-          "expression": "2"
-        },
-        {
-          "name": "y_A",
-          "expression": "5"
-        },
-        {
-          "name": "d_A",
-          "expression": "x_A - y_A"
-        },
-        {
-          "name": "x_B",
+          "name": "n",
           "expression": "3"
-        },
-        {
-          "name": "y_B",
-          "expression": "6"
-        },
-        {
-          "name": "d_B",
-          "expression": "x_B - y_B"
-        },
-        {
-          "name": "x_C",
-          "expression": "4"
-        },
-        {
-          "name": "y_C",
-          "expression": "8"
-        },
-        {
-          "name": "d_C",
-          "expression": "x_C - y_C"
-        },
-        {
-          "name": "x_D",
-          "expression": "5"
-        },
-        {
-          "name": "y_D",
-          "expression": "9"
-        },
-        {
-          "name": "d_D",
-          "expression": "x_D - y_D"
-        },
-        {
-          "name": "x_E",
-          "expression": "6"
-        },
-        {
-          "name": "y_E",
-          "expression": "10"
-        },
-        {
-          "name": "d_E",
-          "expression": "x_E - y_E"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "d_A",
-          "d_B",
-          "d_C",
-          "d_D",
-          "d_E"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_A\", \"expression\": \"2\"}, {\"name\": \"y_A\", \"expression\": \"5\"}, {\"name\": \"d_A\", \"expression\": \"x_A - y_A\"}, {\"name\": \"x_B\", \"expression\": \"3\"}, {\"name\": \"y_B\", \"expression\": \"6\"}, {\"name\": \"d_B\", \"expression\": \"x_B - y_B\"}, {\"name\": \"x_C\", \"expression\": \"4\"}, {\"name\": \"y_C\", \"expression\": \"8\"}, {\"name\": \"d_C\", \"expression\": \"x_C - y_C\"}, {\"name\": \"x_D\", \"expression\": \"5\"}, {\"name\": \"y_D\", \"expression\": \"9\"}, {\"name\": \"d_D\", \"expression\": \"x_D - y_D\"}, {\"name\": \"x_E\", \"expression\": \"6\"}, {\"name\": \"y_E\", \"expression\": \"10\"}, {\"name\": \"d_E\", \"expression\": \"x_E - y_E\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"d_A\", \"d_B\", \"d_C\", \"d_D\", \"d_E\"]}}",
-    "computed_answer_sympy": "{'d_A': -3, 'd_B': -3, 'd_C': -4, 'd_D': -4, 'd_E': -4}",
-    "computed_answer": "{'d_A': '-3', 'd_B': '-3', 'd_C': '-4', 'd_D': '-4', 'd_E': '-4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "the difference was not constant as the statement said"
   },
   {
     "statement": "The table below shows the height (in inches) and shoe size for five students in a class.\n\nStudent A: Height 64, Shoe Size 8\nStudent B: Height 65, Shoe Size 8\nStudent C: Height 66, Shoe Size 9\nStudent D: Height 67, Shoe Size 9\nStudent E: Height 68, Shoe Size 10\n\nA straight line is drawn through the data points to model the relationship between height and shoe size. Student F has a height of 65 inches. Based on the pattern shown by the other students, which shoe size would you expect for Student F? Explain your reasoning using the closeness of the data points to the linear trend.",
@@ -263,7 +205,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The table below shows the number of hours spent studying (x) and the test score (y) for five students in a math class.\n\nHours Studied (x): 1, 2, 3, 4, 5\nTest Score (y): 65, 70, 75, 80, 85\n\nA student draws a straight line to model the relationship between study hours and test scores. If this line passes exactly through the points where x=1, y=65 and x=5, y=85, what is the predicted test score for a student who studies 3 hours?",
@@ -340,7 +283,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The table below shows the number of hours spent studying (h) and the test scores (s) for five students in a class.\n\nStudent | Hours Studied (h) | Test Score (s)\n---|---|---\nA | 1 | 60\nB | 2 | 75\nC | 3 | 85\nD | 4 | 90\nE | 5 | 100\n\nImagine you want to draw a straight line on a scatter plot of these points to model the relationship between study time and test scores. If you draw a line that passes exactly through Student A's point (1, 60) and Student E's point (5, 100), calculate the 'error' for Student C. The error is defined as the difference between the actual score of Student C and the score predicted by this straight line at 3 hours of study.",
@@ -424,7 +368,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A farmer records the number of hours spent watering plants (h) and the resulting growth in inches (g). The data collected is: (2, 1), (4, 2), (6, 3), and (8, 4). If a straight line models this linear relationship, what is the predicted growth in inches for 10 hours of watering?",
@@ -464,10 +409,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A scientist measures the temperature (in degrees Celsius) of a cup of coffee at several different times after pouring it into a mug. The data points $(t, T)$ representing time $t$ in minutes and temperature $T$ are: $(0, 95), (2, 84), (4, 73), (6, 64), (8, 55)$. If the scientist wants to informally fit a straight line to model this relationship, which of these lines would be the best informal fit based on the closeness of the data points to the line? \nA. $T = -5t + 90$\nB. $T = -4.5t + 92.5$\nC. $T = -6t + 88$\nD. $T = -3t + 100$",
+    "statement": "A scientist measures the temperature (in degrees Celsius) of a cup of coffee at several different times after pouring it into a mug. The data points (t, T) representing time t in minutes and temperature T are: (0, 95), (2, 84), (4, 73), (6, 64), (8, 55). If the scientist wants to informally fit a straight line to model this relationship, which of these lines would be the best informal fit based on the closeness of the data points to the line? \nA. T = -5t + 90\nB. T = -4.5t + 92.5\nC. T = -6t + 88\nD. T = -3t + 100",
     "new_symbolic_struct": "",
     "answer": "B",
     "answer_type": "string",
@@ -502,12 +448,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "The table below shows the number of hours students in a class spent studying for a test and their corresponding test scores.\n\nHours Studied: 1, 2, 3, 4, 5\nTest Scores: 65, 70, 75, 82, 90\n\nOn a scatter plot of this data, draw an informal straight line that models the relationship between study hours and test scores. Describe how you would assess whether this line is a good fit for the data points.",
-    "new_symbolic_struct": "[[var hours = [1, 2, 3, 4, 5]]]\n[[var scores = [65, 70, 75, 82, 90]]]\n[[question answer_type = 'string', accepted_answer_types = ['string']]]",
-    "answer": "A good fit line would pass close to the points (1, 65), (3, 75), and (5, 90) while having a slight bend or gap at x=4 where the score is 82, indicating it might be slightly below the general trend. The assessment involves checking if most points lie near the line rather than far from it.",
+    "statement": "The table below shows the number of hours students in a class spent studying for a test and their test scores. Hours Studied: 1, 2, 3, 4, 5 Test Scores: 65, 70, 75, 82, 90 Suppose an informal straight line is drawn on a scatter plot of this data to model the relationship between study hours and test scores. Describe how you would assess whether this line is a good fit for the data points.",
+    "new_symbolic_struct": "",
+    "answer": "Check that the points lie close to the line, that about the same number of points are above and below the line, and that the points do not show a curved pattern.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -528,42 +475,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var hours = [1, 2, 3, 4, 5]]]\n[[var scores = [65, 70, 75, 82, 90]]]\n[[question answer_type = 'string', accepted_answer_types = ['string']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "hours",
-          "expression": "[1, 2, 3, 4, 5]"
-        },
-        {
-          "name": "scores",
-          "expression": "[65, 70, 75, 82, 90]"
-        }
-      ],
-      "equations": [
-        {
-          "lhs": "answer_type",
-          "rhs": "'string', accepted_answer_types"
-        }
-      ],
-      "question": {
-        "target": "answer_type",
-        "depends_on": [
-          "string"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"hours\", \"expression\": \"[1, 2, 3, 4, 5]\"}, {\"name\": \"scores\", \"expression\": \"[65, 70, 75, 82, 90]\"}], \"equations\": [{\"lhs\": \"answer_type\", \"rhs\": \"'string', accepted_answer_types\"}], \"question\": {\"target\": \"answer_type\", \"depends_on\": [\"string\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "answer was not clear; asked the student to draw"
   },
   {
     "statement": "A researcher is studying the relationship between the number of hours a student studies per week (x) and their test score (y). Based on data collected, the researcher fits a straight line to the scatter plot of the points. The fitted line has the equation y = 5x + 60.\n\nCalculate the predicted test score for a student who studies for 8 hours in a week.",
@@ -628,12 +553,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "The table below shows the number of hours spent studying (x) and the corresponding test scores (y) for five students in a math class.\n\nStudent A: Studied 1 hour, Scored 65 points.\nStudent B: Studied 2 hours, Scored 70 points.\nStudent C: Studied 3 hours, Scored 80 points.\nStudent D: Studied 4 hours, Scored 85 points.\nStudent E: Studied 5 hours, Scored 95 points.\n\nImagine a straight line drawn through these data points to model the relationship between study time and test scores. Calculate the total number of points by which Student C's actual score deviates from the line if the line passes exactly through Student A (1, 65) and Student E (5, 95). Specifically, find the value of (Actual Score of Student C) - (Predicted Score of Student C based on the line connecting A and E).",
-    "new_symbolic_struct": "[[var x_A = 1]]\n[[var y_A = 65]]\n[[var x_E = 5]]\n[[var y_E = 95]]\n[[var slope = (y_E - y_A) / (x_E - x_A)]]\n[[var predicted_y_C = y_A + slope * (3 - x_A)]]\n[[var actual_y_C = 80]]\n[[var deviation = actual_y_C - predicted_y_C]]\n[[question deviation = ['slope', 'predicted_y_C']]]",
-    "answer": "-5",
+    "new_symbolic_struct": "[[var d = 80 - (65 + (95 - 65)/(5 - 1)*(3 - 1))]]\n[[question result = ['d']]]",
+    "answer": "0",
     "answer_type": "integer",
     "accepted_answer_types": [
       "-5",
@@ -655,62 +581,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x_A = 1]]\n[[var y_A = 65]]\n[[var x_E = 5]]\n[[var y_E = 95]]\n[[var slope = (y_E - y_A) / (x_E - x_A)]]\n[[var predicted_y_C = y_A + slope * (3 - x_A)]]\n[[var actual_y_C = 80]]\n[[var deviation = actual_y_C - predicted_y_C]]\n[[question deviation = ['slope', 'predicted_y_C']]]",
+    "symbolic_struct_source": "[[var d = 80 - (65 + (95 - 65)/(5 - 1)*(3 - 1))]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "x_A",
-          "expression": "1"
-        },
-        {
-          "name": "y_A",
-          "expression": "65"
-        },
-        {
-          "name": "x_E",
-          "expression": "5"
-        },
-        {
-          "name": "y_E",
-          "expression": "95"
-        },
-        {
-          "name": "slope",
-          "expression": "(y_E - y_A) / (x_E - x_A)"
-        },
-        {
-          "name": "predicted_y_C",
-          "expression": "y_A + slope * (3 - x_A)"
-        },
-        {
-          "name": "actual_y_C",
-          "expression": "80"
-        },
-        {
-          "name": "deviation",
-          "expression": "actual_y_C - predicted_y_C"
+          "name": "d",
+          "expression": "80 - (65 + (95 - 65)/(5 - 1)*(3 - 1))"
         }
       ],
       "equations": [],
       "question": {
-        "target": "deviation",
+        "target": "result",
         "depends_on": [
-          "slope",
-          "predicted_y_C"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"x_A\", \"expression\": \"1\"}, {\"name\": \"y_A\", \"expression\": \"65\"}, {\"name\": \"x_E\", \"expression\": \"5\"}, {\"name\": \"y_E\", \"expression\": \"95\"}, {\"name\": \"slope\", \"expression\": \"(y_E - y_A) / (x_E - x_A)\"}, {\"name\": \"predicted_y_C\", \"expression\": \"y_A + slope * (3 - x_A)\"}, {\"name\": \"actual_y_C\", \"expression\": \"80\"}, {\"name\": \"deviation\", \"expression\": \"actual_y_C - predicted_y_C\"}], \"equations\": [], \"question\": {\"target\": \"deviation\", \"depends_on\": [\"slope\", \"predicted_y_C\"]}}",
-    "computed_answer_sympy": "{'slope': 15/2, 'predicted_y_C': 80}",
-    "computed_answer": "{'slope': '15/2', 'predicted_y_C': '80'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"d\", \"expression\": \"80 - (65 + (95 - 65)/(5 - 1)*(3 - 1))\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "0",
+    "computed_answer": "0",
+    "computed_answer_fraction": "0",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "A scientist plotted a scatter plot of hours spent studying (x) versus test scores (y) for a class of students. The relationship appears linear.\n\nThe scientist drew a straight line through the data points to model this relationship.\nPoint A is at (2, 50). Point B is at (6, 90).\n\nCalculate the slope (m) of this straight line using the coordinates of Point A and Point B. Round your answer to two decimal places if necessary.",
@@ -779,6 +677,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

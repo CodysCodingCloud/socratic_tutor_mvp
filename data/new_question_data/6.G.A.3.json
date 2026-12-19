@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "A rectangular garden has a top-left corner at point $(-3, 4)$ and a bottom-right corner at point $(5, -2)$. If the sides of the rectangle are parallel to the x-axis and y-axis, what is the length of the vertical side of this garden?",
+      "statement": "A rectangular garden has a top-left corner at point (-3, 4) and a bottom-right corner at point (5, -2). If the sides of the rectangle are parallel to the x-axis and y-axis, what is the length of the vertical side of this garden?",
       "new_symbolic_struct": "[[var x1 = -3]]\n[[var x2 = 5]]\n[[var y1 = 4]]\n[[var y2 = -2]]\n[[var height = y1 - y2]]\n[[question result = ['height']]]",
       "answer": "6",
       "answer_type": "Integer",
@@ -103,9 +103,9 @@
   ],
   [
     {
-      "statement": "A rectangular garden plot has corners located at coordinates (2, 5), (8, 5), (8, 10), and (2, 10) on a coordinate grid where each unit represents one foot. Determine the area of this garden in square feet.",
-      "new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]\n[[question result = ['area']]]",
-      "answer": "30",
+      "statement": "A rectangular garden plot has corners at coordinates (1, 2), (9, 2), (9, 6), and (1, 6) on a coordinate grid where each unit represents one foot. Determine the area of this garden in square feet.",
+      "new_symbolic_struct": "[[var l = 9 - 1]]\n[[var w = 6 - 2]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+      "answer": "32",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -118,7 +118,8 @@
       "tag": "socratic original problem",
       "id": "6.G.A.3-305-0",
       "original_new_symbolic_struct": "[[var x1 = 2]]\n[[var y1 = 5]]\n[[var x2 = 8]]\n[[var y2 = 10]]\n[[var length = x2 - x1]]\n[[var width = y2 - y1]]\n[[var area = length * width]]",
-      "repair_note": "answer variable set to 'area' (source format: directive)"
+      "repair_note": "answer variable set to 'area' (source format: directive)",
+      "review_note": "duplicate of 6.G.A.3-304"
     }
   ],
   [
@@ -162,9 +163,9 @@
   ],
   [
     {
-      "statement": "A rectangular garden has corners at coordinates (2, 5), (8, 5), (8, 10), and (2, 10) on a coordinate grid where each unit represents 1 foot. What is the area of this garden in square feet?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"x1\", \"value\": \"2\"},\n    {\"name\": \"y1\", \"value\": \"5\"},\n    {\"name\": \"x2\", \"value\": \"8\"},\n    {\"name\": \"y2\", \"value\": \"10\"}\n  ],\n  \"question_target\": \"area\"\n}",
-      "answer": "30",
+      "statement": "A rectangular garden has corners at coordinates (3, 1), (10, 1), (10, 5), and (3, 5) on a coordinate grid where each unit represents 1 foot. What is the area of this garden in square feet?",
+      "new_symbolic_struct": "[[var l = 10 - 3]]\n[[var w = 5 - 1]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+      "answer": "28",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -175,7 +176,8 @@
       "standard_num": "3",
       "standard": "6.G.A.3",
       "tag": "socratic original problem",
-      "id": "6.G.A.3-308-0"
+      "id": "6.G.A.3-308-0",
+      "review_note": "duplicate of 6.G.A.3-304"
     }
   ],
   [

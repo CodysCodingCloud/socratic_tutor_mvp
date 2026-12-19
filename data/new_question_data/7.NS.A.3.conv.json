@@ -60,7 +60,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A diver is at an elevation of -12.5 meters below sea level. He then descends another 4.75 meters to reach a fish. What is the diver's new elevation in meters?",
@@ -124,12 +125,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A baker buys 3.5 pounds of flour for $4.20 per pound. She also buys a bag of sugar that costs -$1.75 (representing a credit or refund from the store). If she then sells some baked goods and receives a total payment of $68.10, what is her final net balance in dollars? Round your answer to the nearest cent.",
-    "new_symbolic_struct": "[[var flour_pounds = 3.5]]\n[[var cost_per_pound = 4.20]]\n[[var sugar_credit = -1.75]]\n[[var revenue = 68.10]]\n[[var flour_cost = flour_pounds * cost_per_pound]]\n[[var total_expenses = flour_cost + sugar_credit]]\n[[var final_balance = revenue - total_expenses]]",
-    "answer": "59.45",
+    "statement": "A baker buys 3.5 pounds of flour for $4.20 per pound. She gets a refund of $1.75 from the store. Then she sells baked goods and receives $68.10. Show money spent as negative and money received as positive. What is her final net balance in dollars?",
+    "new_symbolic_struct": "[[var v = -3.5 * 4.20 + 1.75 + 68.10]]\n[[question result = ['v']]]",
+    "answer": "55.15",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "decimal"
@@ -150,19 +152,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour_pounds = 3.5]]\n[[var cost_per_pound = 4.20]]\n[[var sugar_credit = -1.75]]\n[[var revenue = 68.10]]\n[[var flour_cost = flour_pounds * cost_per_pound]]\n[[var total_expenses = flour_cost + sugar_credit]]\n[[var final_balance = revenue - total_expenses]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var v = -3.5 * 4.20 + 1.75 + 68.10]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "-3.5 * 4.20 + 1.75 + 68.10"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"-3.5 * 4.20 + 1.75 + 68.10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1103/20",
+    "computed_answer": "55.15",
+    "computed_answer_fraction": "1103/20",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer; confusing signs"
   },
   {
     "statement": "A bakery uses 3/4 cup of sugar for every batch of cookies. The baker makes 5 batches on Monday and 2 batches on Tuesday. How much total sugar did the baker use?",
@@ -240,7 +257,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school fundraiser collected $145.50 in donations and spent $89.25 on supplies. How much money does the school have left?",
@@ -303,19 +321,16 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Liam needs to calculate his total spending for the week. He bought a video game for -$45.50 (representing a cost), spent $12.75 on snacks, and spent $8.25 on a soda. What is the sum of these three amounts?",
-    "new_symbolic_struct": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
-    "answer": "-24.50",
+    "statement": "Liam shows each cost as a negative number. He spent $45.50 on a video game, $12.75 on snacks, and $8.25 on a soda. What is the sum of these three amounts?",
+    "new_symbolic_struct": "[[var v = -45.50 - 12.75 - 8.25]]\n[[question result = ['v']]]",
+    "answer": "-66.50",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "-24.5",
-      "-24.50",
-      "-24\\frac{1}{2}",
-      "-24 \\frac{1}{2}",
-      "number"
+      "decimal"
     ],
     "grade": "7",
     "domain": "NS",
@@ -330,51 +345,40 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_game = -45.50]]\n[[var cost_snacks = 12.75]]\n[[var cost_soda = 8.25]]\n[[var total_spending = cost_game + cost_snacks + cost_soda]]\n[[question result = ['total_spending']]]",
+    "symbolic_struct_source": "[[var v = -45.50 - 12.75 - 8.25]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "cost_game",
-          "expression": "-45.50"
-        },
-        {
-          "name": "cost_snacks",
-          "expression": "12.75"
-        },
-        {
-          "name": "cost_soda",
-          "expression": "8.25"
-        },
-        {
-          "name": "total_spending",
-          "expression": "cost_game + cost_snacks + cost_soda"
+          "name": "v",
+          "expression": "-45.50 - 12.75 - 8.25"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_spending"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_game\", \"expression\": \"-45.50\"}, {\"name\": \"cost_snacks\", \"expression\": \"12.75\"}, {\"name\": \"cost_soda\", \"expression\": \"8.25\"}, {\"name\": \"total_spending\", \"expression\": \"cost_game + cost_snacks + cost_soda\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_spending\"]}}",
-    "computed_answer_sympy": "-49/2",
-    "computed_answer": "-24.5",
-    "computed_answer_fraction": "-49/2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"-45.50 - 12.75 - 8.25\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-133/2",
+    "computed_answer": "-66.5",
+    "computed_answer_fraction": "-133/2",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "mixed signs for the same kind of spending"
   },
   {
-    "statement": "A company has a budget of -$450 for quarterly expenses. They spent $120 on supplies, $85 on travel, and $95 on software subscriptions. What is the company's remaining budget balance after these transactions?",
+    "statement": "A company's account balance is -$450. It then pays $120 for supplies, $85 for travel, and $95 for software. What is the company's new account balance?",
     "new_symbolic_struct": "[[var start_budget = -450]]\n[[var expense_supplies = 120]]\n[[var expense_travel = 85]]\n[[var expense_software = 95]]\n[[var total_expenses = expense_supplies + expense_travel + expense_software]]\n[[var remaining_budget = start_budget - total_expenses]]\n[[question result = ['remaining_budget']]]",
     "answer": "-750",
     "answer_type": "integer",
@@ -445,12 +449,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "'a budget of -$450' has no meaning"
   },
   {
-    "statement": "A student owes $150 to a friend. The student then receives a gift card worth $45 and deposits it into their bank account, but immediately spends $60 on supplies. Finally, the student pays off $80 of the debt. If we represent money owed as negative values and money possessed as positive values, what is the student's final balance?",
-    "new_symbolic_struct": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
-    "answer": "-245",
+    "statement": "A student has a balance of -$150 (money owed). The student receives $45, then spends $60, and then earns $80 from a job. What is the student's final balance?",
+    "new_symbolic_struct": "[[var v = -150 + 45 - 60 + 80]]\n[[question result = ['v']]]",
+    "answer": "-85",
     "answer_type": "integer",
     "accepted_answer_types": [
       "-245",
@@ -473,53 +478,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_debt = -150]]\n[[var gift_card = 45]]\n[[var supplies = -60]]\n[[var payment = -80]]\n[[var total_change = gift_card + supplies + payment]]\n[[var final_balance = initial_debt + total_change]]\n[[question result = ['final_balance']]]",
+    "symbolic_struct_source": "[[var v = -150 + 45 - 60 + 80]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_debt",
-          "expression": "-150"
-        },
-        {
-          "name": "gift_card",
-          "expression": "45"
-        },
-        {
-          "name": "supplies",
-          "expression": "-60"
-        },
-        {
-          "name": "payment",
-          "expression": "-80"
-        },
-        {
-          "name": "total_change",
-          "expression": "gift_card + supplies + payment"
-        },
-        {
-          "name": "final_balance",
-          "expression": "initial_debt + total_change"
+          "name": "v",
+          "expression": "-150 + 45 - 60 + 80"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "final_balance"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_debt\", \"expression\": \"-150\"}, {\"name\": \"gift_card\", \"expression\": \"45\"}, {\"name\": \"supplies\", \"expression\": \"-60\"}, {\"name\": \"payment\", \"expression\": \"-80\"}, {\"name\": \"total_change\", \"expression\": \"gift_card + supplies + payment\"}, {\"name\": \"final_balance\", \"expression\": \"initial_debt + total_change\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_balance\"]}}",
-    "computed_answer_sympy": "-245",
-    "computed_answer": "-245",
-    "computed_answer_fraction": "-245",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"-150 + 45 - 60 + 80\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-85",
+    "computed_answer": "-85",
+    "computed_answer_fraction": "-85",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "confusing signs (paying off debt lowered the balance)"
   },
   {
     "statement": "A scuba diver is at an elevation of -18.5 meters below sea level. The diver then ascends to a position that is 12.75 meters higher than their starting point. What is the diver's new elevation?",
@@ -581,7 +567,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine dives down 150 feet below sea level, which is represented by -150. Then, it ascends 42 feet. Write an expression to represent the change in the submarine's position and calculate its final depth relative to sea level.",
@@ -642,7 +629,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine starts at a depth of -40 meters below sea level. It then ascends 25 meters, descends 18 meters, and finally ascends another 32 meters. What is the submarine's final position relative to sea level?",
@@ -711,6 +699,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

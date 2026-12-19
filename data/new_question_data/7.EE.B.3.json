@@ -104,7 +104,7 @@
   ],
   [
     {
-      "statement": "Elena bought a video game for $-15.50$ (representing a debt or credit card charge) and then received a refund of $8.25$. She also spent $4.75$ on extra accessories. What is the total change in her account balance? Express your answer as a decimal.",
+      "statement": "Elena's account balance changed by -$15.50 when she bought a video game. She then received a refund of $8.25 and spent $4.75 on accessories. What is the total change in her account balance? Express your answer as a decimal.",
       "new_symbolic_struct": "[[var cost_game = -15.50]]\n[[var refund = 8.25]]\n[[var accessories = 4.75]]\n[[var total_change = cost_game + refund - accessories]]\n[[question result = ['total_change']]]",
       "answer": "-12.0",
       "answer_type": "decimal",
@@ -120,7 +120,8 @@
       "tag": "socratic original problem",
       "id": "7.EE.B.3-305-0",
       "original_new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
-      "repair_note": "answer variable set to 'total_change' (source format: directive)"
+      "repair_note": "answer variable set to 'total_change' (source format: directive)",
+      "review_note": "'bought a game for -$15.50' was confusing"
     }
   ],
   [
@@ -167,9 +168,9 @@
   ],
   [
     {
-      "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 20 more meters to reach the surface. What is her final position relative to sea level?",
+      "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 4 more meters to reach the surface. What is her final position relative to sea level?",
       "new_symbolic_struct": "[[var start = -15]]\n[[var step1 = -8]]\n[[var intermediate1 = start + step1]]\n[[var step2 = -4]]\n[[var intermediate2 = intermediate1 - step2]]\n[[var step3 = 20]]\n[[var final_pos = intermediate2 + step3]]\n[[question final_pos = ['start', 'step1', 'step2', 'step3']]]",
-      "answer": "7",
+      "answer": "0",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -181,7 +182,8 @@
       "standard_num": "3",
       "standard": "7.EE.B.3",
       "tag": "socratic original problem",
-      "id": "7.EE.B.3-308-0"
+      "id": "7.EE.B.3-308-0",
+      "review_note": "the final position contradicted 'reach the surface'"
     }
   ],
   [

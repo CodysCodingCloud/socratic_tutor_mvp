@@ -1,8 +1,8 @@
 [
   {
-    "statement": "A library has 48 books on a shelf. Another shelf has 6 fewer books than the first shelf. If we have 3 such pairs of shelves, each with the same number of books as described, how many total books are there? First, determine the relationship between the number of books on the two shelves in one pair by interpreting the difference as a comparison.",
-    "new_symbolic_struct": "[[var shelf1 = 48]][[var shelf2 = shelf1 - 6]][[var diff = shelf1 - shelf2]][[var total_per_pair = shelf1 + shelf2]][[var num_pairs = 3]][[var total_books = num_pairs * total_per_pair]][[question total_books = ['shelf1', 'shelf2']]]",
-    "answer": "198",
+    "statement": "A shelf has 8 books. Another shelf has 6 times as many books as the first shelf. How many books are on the second shelf? Write an equation for this comparison.",
+    "new_symbolic_struct": "[[var first = 8]]\n[[var second = 6 * first]]\n[[question result = ['second']]]",
+    "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -14,6 +14,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-300-0",
+    "review_note": "wrong answer and confusing statement",
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,50 +22,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var shelf1 = 48]][[var shelf2 = shelf1 - 6]][[var diff = shelf1 - shelf2]][[var total_per_pair = shelf1 + shelf2]][[var num_pairs = 3]][[var total_books = num_pairs * total_per_pair]][[question total_books = ['shelf1', 'shelf2']]]",
+    "symbolic_struct_source": "[[var first = 8]]\n[[var second = 6 * first]]\n[[question result = ['second']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "shelf1",
-          "expression": "48"
+          "name": "first",
+          "expression": "8"
         },
         {
-          "name": "shelf2",
-          "expression": "shelf1 - 6"
-        },
-        {
-          "name": "diff",
-          "expression": "shelf1 - shelf2"
-        },
-        {
-          "name": "total_per_pair",
-          "expression": "shelf1 + shelf2"
-        },
-        {
-          "name": "num_pairs",
-          "expression": "3"
-        },
-        {
-          "name": "total_books",
-          "expression": "num_pairs * total_per_pair"
+          "name": "second",
+          "expression": "6 * first"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total_books",
+        "target": "result",
         "depends_on": [
-          "shelf1",
-          "shelf2"
+          "second"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"shelf1\", \"expression\": \"48\"}, {\"name\": \"shelf2\", \"expression\": \"shelf1 - 6\"}, {\"name\": \"diff\", \"expression\": \"shelf1 - shelf2\"}, {\"name\": \"total_per_pair\", \"expression\": \"shelf1 + shelf2\"}, {\"name\": \"num_pairs\", \"expression\": \"3\"}, {\"name\": \"total_books\", \"expression\": \"num_pairs * total_per_pair\"}], \"equations\": [], \"question\": {\"target\": \"total_books\", \"depends_on\": [\"shelf1\", \"shelf2\"]}}",
-    "computed_answer_sympy": "{'shelf1': 48, 'shelf2': 42}",
-    "computed_answer": "{'shelf1': '48', 'shelf2': '42'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"first\", \"expression\": \"8\"}, {\"name\": \"second\", \"expression\": \"6 * first\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"second\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -73,8 +57,8 @@
     "repair_note": null
   },
   {
-    "statement": "A jar contains 48 marbles. The number of marbles in a smaller bag is 6 times the number of marbles in the jar divided by 2. How many marbles are in the bag?",
-    "new_symbolic_struct": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question result = ['bag_count']]]",
+    "statement": "A jar contains 48 marbles. A box contains 3 times as many marbles as the jar. How many marbles are in the box?",
+    "new_symbolic_struct": "[[var jar = 48]]\n[[var box = 3 * jar]]\n[[question result = ['box']]]",
     "answer": "144",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -87,6 +71,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-301-0",
+    "review_note": "confusing statement ('smaller bag' with more marbles)",
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -94,39 +79,27 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var jar_count = 48]]\n[[var divisor = 2]]\n[[var multiplier = 6]]\n[[var intermediate = jar_count / divisor]]\n[[var bag_count = multiplier * intermediate]]\n[[question result = ['bag_count']]]",
+    "symbolic_struct_source": "[[var jar = 48]]\n[[var box = 3 * jar]]\n[[question result = ['box']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "jar_count",
+          "name": "jar",
           "expression": "48"
         },
         {
-          "name": "divisor",
-          "expression": "2"
-        },
-        {
-          "name": "multiplier",
-          "expression": "6"
-        },
-        {
-          "name": "intermediate",
-          "expression": "jar_count / divisor"
-        },
-        {
-          "name": "bag_count",
-          "expression": "multiplier * intermediate"
+          "name": "box",
+          "expression": "3 * jar"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "bag_count"
+          "box"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"jar_count\", \"expression\": \"48\"}, {\"name\": \"divisor\", \"expression\": \"2\"}, {\"name\": \"multiplier\", \"expression\": \"6\"}, {\"name\": \"intermediate\", \"expression\": \"jar_count / divisor\"}, {\"name\": \"bag_count\", \"expression\": \"multiplier * intermediate\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"bag_count\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"jar\", \"expression\": \"48\"}, {\"name\": \"box\", \"expression\": \"3 * jar\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"box\"]}}",
     "computed_answer_sympy": "144",
     "computed_answer": "144",
     "computed_answer_fraction": "144",
@@ -155,6 +128,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-302-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -222,6 +196,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-303-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -282,6 +257,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-304-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -343,6 +319,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-305-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -404,6 +381,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-306-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -466,6 +444,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-307-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -514,7 +493,7 @@
   {
     "statement": "Sarah has 3 boxes of crayons. Each box contains 4 crayons. If she puts all the crayons into one long row, how many times as many crayons does she have in 3 boxes compared to just 1 box? Write your answer as a multiplication equation.",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"boxes\",\n      \"value\": \"3\"\n    },\n    {\n      \"name\": \"crayons_per_box\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"total_crayons\",\n      \"expression\": \"boxes * crayons_per_box\"\n    }\n  ],\n  \"question\": [\n    \"total_crayons / crayons_per_box = ?\",\n    \"? = boxes times as many as 1 box\"\n  ]\n}",
-    "answer": "35 = 5 x 7",
+    "answer": "12 = 3 × 4; she has 3 times as many crayons",
     "answer_type": "string",
     "accepted_answer_types": [
       "equation",
@@ -527,6 +506,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-308-0",
+    "review_note": "wrong answer",
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -566,6 +546,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-309-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -631,6 +612,7 @@
     "standard": "4.OA.A.1",
     "tag": "socratic original problem",
     "id": "4.OA.A.1-310-0",
+    "review_note": null,
     "standard_full": "4.OA.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,

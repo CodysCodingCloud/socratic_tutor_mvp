@@ -1,12 +1,12 @@
 [
   [
     {
-      "statement": "The table below shows the heights (in inches) of students in Grade 6 and Grade 7 at a middle school.\n\nGrade 6 Heights: {54, 56, 55, 58, 57, 60, 59, 53, 56, 55}\nGrade 7 Heights: {62, 64, 63, 66, 65, 68, 67, 61, 64, 63}\n\nCalculate the mean height for each grade. Based on these measures of center and variability (range), which statement best describes a comparison between the two populations? Select the option that accurately compares the central tendencies and spread of the data.",
+      "statement": "The table below shows the heights (in inches) of students in Grade 6 and Grade 7 at a middle school. Grade 6 Heights: {54, 56, 55, 58, 57, 60, 59, 53, 56, 55} Grade 7 Heights: {62, 64, 63, 66, 65, 68, 67, 61, 64, 63} Calculate the mean height for each grade. Then find the range for each grade. Write a statement that compares the centers and spreads of the two data sets.",
       "new_symbolic_struct": "[[var g6_data = [54, 56, 55, 58, 57, 60, 59, 53, 56, 55]]]",
-      "answer": "The mean height for Grade 6 is 56.2 inches and the range is 7 inches (53 to 60). The mean height for Grade 7 is 64.4 inches and the range is 7 inches (61 to 68). A valid comparison statement is: 'The average height of Grade 7 students is greater than the average height of Grade 6 students, and the variability (range) in height is approximately the same for both grades.'",
-      "answer_type": "text",
+      "answer": "The mean height for Grade 6 is 56.3 inches and the range is 7 inches (53 to 60). The mean height for Grade 7 is 64.3 inches and the range is 7 inches (61 to 68). Grade 7 students are taller on average, and the spread (range) is the same for both grades.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "text"
+        "string"
       ],
       "grade": "7",
       "domain": "SP",
@@ -14,14 +14,15 @@
       "standard_num": "4",
       "standard": "7.SP.B.4",
       "tag": "socratic original problem",
-      "id": "7.SP.B.4-300-0"
+      "id": "7.SP.B.4-300-0",
+      "review_note": "wrong means; asked to select an option but gave none"
     }
   ],
   [
     {
       "statement": "Two seventh-grade classes, Class A and Class B, measured their heart rates while resting. The average (mean) heart rate for Class A was 68 beats per minute with a mean absolute deviation (MAD) of 5 beats per minute. The average (mean) heart rate for Class B was 72 beats per minute with a MAD of 4 beats per minute. Based on these measures, do the two classes have similar resting heart rates? Explain your reasoning using both the difference in means and the variability.",
       "new_symbolic_struct": "",
-      "answer": "No, the classes likely do not have similar resting heart rates because the mean of Class B (72) is greater than the mean of Class A (68), and the difference of 4 beats per minute is larger than or comparable to the variability (MADs) of both groups.",
+      "answer": "The means differ by 4 beats per minute, which is about the same size as the MADs (5 and 4). The two data sets overlap a lot, so the classes have fairly similar resting heart rates. Class B is slightly higher on average.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -32,12 +33,13 @@
       "standard_num": "4",
       "standard": "7.SP.B.4",
       "tag": "socratic original problem",
-      "id": "7.SP.B.4-301-0"
+      "id": "7.SP.B.4-301-0",
+      "review_note": "conclusion did not match the data"
     }
   ],
   [
     {
-      "statement": "Two different classes, Class A and Class B, took a math quiz. The mean score for Class A is 82 points with a standard deviation of 4 points. The mean score for Class B is 79 points with a standard deviation of 6 points. Without doing any calculations, compare the two populations. Which statement best describes the difference between the two classes based on these statistics?",
+      "statement": "Two different classes, Class A and Class B, took a math quiz. The mean score for Class A is 82 points with a mean absolute deviation (MAD) of 4 points. The mean score for Class B is 79 points with a MAD of 6 points. Without doing any calculations, compare the two populations. Which statement best describes the difference between the two classes based on these statistics?",
       "new_symbolic_struct": "",
       "answer": "Class A has a higher average but less variability than Class B.",
       "answer_type": "string",
@@ -51,17 +53,18 @@
       "standard_num": "4",
       "standard": "7.SP.B.4",
       "tag": "socratic original problem",
-      "id": "7.SP.B.4-302-0"
+      "id": "7.SP.B.4-302-0",
+      "review_note": "standard deviation is not grade 7; use MAD"
     }
   ],
   [
     {
       "statement": "A school collected data on the number of hours per week that students in two different clubs spent studying. \n\nClub A (Math Club): The sample data shows a mean of 4.5 hours and a Mean Absolute Deviation (MAD) of 1.2 hours.\nClub B (Robotics Club): The sample data shows a mean of 3.8 hours and a MAD of 0.9 hours.\n\nCompare the two datasets. Which club's study time is more consistent among its members, and by how much is the average study time higher for the club with the higher average?",
-      "new_symbolic_struct": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]\n[[question result = ['diff_means']]]",
-      "answer": "0.7",
-      "answer_type": "number",
+      "new_symbolic_struct": "",
+      "answer": "Club B is more consistent because its MAD is smaller (0.9 < 1.2). Club A has the higher average, by 0.7 hours.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number"
+        "string"
       ],
       "grade": "7",
       "domain": "SP",
@@ -71,7 +74,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.B.4-303-0",
       "original_new_symbolic_struct": "[[var mean_A = 4.5]]\n[[var mad_A = 1.2]]\n[[var mean_B = 3.8]]\n[[var mad_B = 0.9]]\n[[var diff_means = mean_A - mean_B]]",
-      "repair_note": "answer variable set to 'diff_means' (source format: directive)"
+      "repair_note": "answer variable set to 'diff_means' (source format: directive)",
+      "review_note": "answer did not answer both parts"
     }
   ],
   [
@@ -130,12 +134,12 @@
   ],
   [
     {
-      "statement": "A middle school principal collected survey data from two different classes to estimate the average number of hours students spend on homework each night. Class A has a mean of 1.5 hours with a standard deviation of 0.2 hours. Class B has a mean of 1.75 hours with a standard deviation of 0.4 hours.\n\nIf the distribution of homework times for both classes is approximately symmetric and bell-shaped, which measure would be most appropriate to compare the typical amount of homework between the two classes, and why? Additionally, if you wanted to determine which class has students who are more consistent in their homework habits (less spread out), which measure should you use?\n\nCalculate the difference in the means. Then, explain how the standard deviations affect your interpretation of the data.",
+      "statement": "A middle school principal collected survey data from two different classes to estimate the average number of hours students spend on homework each night. Class A has a mean of 1.5 hours with a mean absolute deviation (MAD) of 0.2 hours. Class B has a mean of 1.75 hours with a MAD of 0.4 hours. Calculate the difference in the means. Then explain which class has students who are more consistent in their homework habits.",
       "new_symbolic_struct": "",
-      "answer": "0.25",
-      "answer_type": "number",
+      "answer": "The difference in the means is 0.25 hours. Class A is more consistent because its MAD (0.2) is smaller than the MAD of Class B (0.4).",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "number"
+        "string"
       ],
       "grade": "7",
       "domain": "SP",
@@ -143,7 +147,8 @@
       "standard_num": "4",
       "standard": "7.SP.B.4",
       "tag": "socratic original problem",
-      "id": "7.SP.B.4-307-0"
+      "id": "7.SP.B.4-307-0",
+      "review_note": "standard deviation is not grade 7; answer did not answer all parts"
     }
   ],
   [
@@ -186,7 +191,7 @@
     {
       "statement": "A school principal wants to compare the average test scores of two different classes. In Class A, a random sample of 10 students had an average score of 82 points with a mean absolute deviation (MAD) of 5 points. In Class B, a random sample of 10 students had an average score of 79 points with a MAD of 10 points. Based on these measures of center and variability, which population is likely to have higher scores overall, and which class shows more consistency in student performance?",
       "new_symbolic_struct": "",
-      "answer": "Class A has higher average scores (82 > 79) and Class B shows less consistency (10 > 5)",
+      "answer": "Class A probably has higher scores overall (82 > 79). Class A also shows more consistency because its MAD is smaller (5 < 10).",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -197,7 +202,8 @@
       "standard_num": "4",
       "standard": "7.SP.B.4",
       "tag": "socratic original problem",
-      "id": "7.SP.B.4-310-0"
+      "id": "7.SP.B.4-310-0",
+      "review_note": "answer named the wrong class for consistency"
     }
   ]
 ]

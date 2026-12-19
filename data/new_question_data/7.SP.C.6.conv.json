@@ -63,7 +63,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 20 times, about how many times would you expect it to land on section A? (Use a probability of 1/4 for landing on any single section.)",
@@ -124,7 +125,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spinner with 10 equal sections is spun 50 times. It lands on red 12 times. Based on this data, what is the approximate probability of landing on red? Express your answer as a decimal rounded to the nearest hundredth.",
@@ -185,7 +187,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spinner is divided into 10 equal sections labeled 1 through 10. If the spinner is spun once, what is the approximate probability that it will land on a number less than 5? Express your answer as a decimal.",
@@ -246,7 +249,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spinner has four sections of equal size: Red, Blue, Green, and Yellow. If you spin the spinner once, what is the approximate probability that it will land on Red? Express your answer as a fraction.",
@@ -309,7 +313,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A bag contains 5 red marbles and 10 blue marbles. A marble is drawn at random, its color is recorded, and then it is replaced in the bag. This process is repeated 20 times. If you want to predict the approximate number of times a red marble will be drawn based on the theoretical probability, how many times would you expect a red marble to be drawn?",
@@ -383,12 +388,13 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 12 times. Based on this data, what is the approximate probability of landing on section B?",
-    "new_symbolic_struct": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
-    "answer": "0.24",
+    "statement": "A spinner is divided into 4 equal sections labeled A, B, C, and D. Alex spins the spinner 50 times and records that the arrow lands on section B exactly 14 times. Based on this data, what is the approximate probability of landing on section B?",
+    "new_symbolic_struct": "[[var p = 14/50]]\n[[question result = ['p']]]",
+    "answer": "0.28",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "fraction",
@@ -410,41 +416,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_spins = 50]]\n[[var favorable_outcomes = 12]]\n[[var approx_prob = favorable_outcomes / total_spins]]\n[[question result = ['approx_prob']]]",
+    "symbolic_struct_source": "[[var p = 14/50]]\n[[question result = ['p']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_spins",
-          "expression": "50"
-        },
-        {
-          "name": "favorable_outcomes",
-          "expression": "12"
-        },
-        {
-          "name": "approx_prob",
-          "expression": "favorable_outcomes / total_spins"
+          "name": "p",
+          "expression": "14/50"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "approx_prob"
+          "p"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_spins\", \"expression\": \"50\"}, {\"name\": \"favorable_outcomes\", \"expression\": \"12\"}, {\"name\": \"approx_prob\", \"expression\": \"favorable_outcomes / total_spins\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"approx_prob\"]}}",
-    "computed_answer_sympy": "6/25",
-    "computed_answer": "0.24",
-    "computed_answer_fraction": "6/25",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p\", \"expression\": \"14/50\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"p\"]}}",
+    "computed_answer_sympy": "7/25",
+    "computed_answer": "0.28",
+    "computed_answer_fraction": "7/25",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 302"
   },
   {
     "statement": "A spinner has four equal sections colored Red, Blue, Green, and Yellow. A student spins the spinner 200 times and records the results: Red 48, Blue 52, Green 51, and Yellow 49. Approximate the theoretical probability of landing on Green based on these results, and predict how many times the spinner would land on Green if it were spun 100 times.",
@@ -509,7 +508,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A spinner has four equal sections labeled A, B, C, and D. If you spin the spinner 200 times, about how many times would you expect it to land on section B? Round your answer to the nearest whole number.",
@@ -573,12 +573,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A bag contains 5 red marbles and 7 blue marbles. If you draw one marble at random, record its color, and return it to the bag, repeat this process 20 times. Based on the theoretical probability of drawing a blue marble, predict how many of those 20 trials should result in drawing a blue marble.",
-    "new_symbolic_struct": "[[var red = 5]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[var prob_blue = blue / total]]\n[[var trials = 20]]\n[[var expected_blue = prob_blue * trials]]\n[[question expected_blue = ['red', 'blue', 'trials']]]",
-    "answer": "14",
+    "statement": "A bag contains 5 red marbles and 7 blue marbles. You draw one marble at random, record its color, and return it to the bag. You repeat this 20 times. Based on the theoretical probability of drawing a blue marble, predict how many of the 20 trials should result in a blue marble. Round your answer to the nearest whole number.",
+    "new_symbolic_struct": "[[var n = floor(7/12*20 + 1/2)]]\n[[question result = ['n']]]",
+    "answer": "12",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -600,55 +601,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red = 5]]\n[[var blue = 7]]\n[[var total = red + blue]]\n[[var prob_blue = blue / total]]\n[[var trials = 20]]\n[[var expected_blue = prob_blue * trials]]\n[[question expected_blue = ['red', 'blue', 'trials']]]",
+    "symbolic_struct_source": "[[var n = floor(7/12*20 + 1/2)]]\n[[question result = ['n']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "red",
-          "expression": "5"
-        },
-        {
-          "name": "blue",
-          "expression": "7"
-        },
-        {
-          "name": "total",
-          "expression": "red + blue"
-        },
-        {
-          "name": "prob_blue",
-          "expression": "blue / total"
-        },
-        {
-          "name": "trials",
-          "expression": "20"
-        },
-        {
-          "name": "expected_blue",
-          "expression": "prob_blue * trials"
+          "name": "n",
+          "expression": "floor(7/12*20 + 1/2)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "expected_blue",
+        "target": "result",
         "depends_on": [
-          "red",
-          "blue",
-          "trials"
+          "n"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"5\"}, {\"name\": \"blue\", \"expression\": \"7\"}, {\"name\": \"total\", \"expression\": \"red + blue\"}, {\"name\": \"prob_blue\", \"expression\": \"blue / total\"}, {\"name\": \"trials\", \"expression\": \"20\"}, {\"name\": \"expected_blue\", \"expression\": \"prob_blue * trials\"}], \"equations\": [], \"question\": {\"target\": \"expected_blue\", \"depends_on\": [\"red\", \"blue\", \"trials\"]}}",
-    "computed_answer_sympy": "{'red': 5, 'blue': 7, 'trials': 20}",
-    "computed_answer": "{'red': '5', 'blue': '7', 'trials': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"n\", \"expression\": \"floor(7/12*20 + 1/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"n\"]}}",
+    "computed_answer_sympy": "12",
+    "computed_answer": "12",
+    "computed_answer_fraction": "12",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer (7/12 × 20 ≈ 11.67)"
   },
   {
     "statement": "A bag contains 12 red marbles and 18 blue marbles. You draw one marble at random, record its color, and then return it to the bag. If you repeat this process many times, what is the approximate probability that a red marble will be drawn? Express your answer as a simplified fraction.",
@@ -715,6 +695,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

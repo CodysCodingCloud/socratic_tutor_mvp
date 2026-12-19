@@ -60,10 +60,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "A circle is divided into two equal shares. Each share is called a half. A rectangle is divided into three equal shares. Each share is called a third. If you combine one half of the circle with one third of the rectangle, how many total pieces do you have?",
+    "statement": "A circle is divided into two equal shares. Each share is called a half. A rectangle is divided into three equal shares. Each share is called a third. How many equal shares are there in the circle and the rectangle together?",
     "new_symbolic_struct": "[[var circle_pieces = 2]]\n[[var rect_pieces = 3]]\n[[var total_pieces = circle_pieces + rect_pieces]]\n[[question result = ['total_pieces']]]",
     "answer": "5",
     "answer_type": "integer",
@@ -120,7 +121,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var circle_pieces = 2]][[var rect_pieces = 3]][[var total_pieces = circle_pieces + rect_pieces]][[question total_pieces = ['circle_pieces', 'rect_pieces']]]",
-    "repair_note": "answer variable set to 'total_pieces' (source format: directive)"
+    "repair_note": "answer variable set to 'total_pieces' (source format: directive)",
+    "review_note": "combining one half and one third does not give 5 pieces"
   },
   {
     "statement": "A rectangle is divided into four equal shares. One share is shaded. What fraction of the rectangle is shaded? Use the words 'one-fourth' or 'fourths' in your answer.",
@@ -162,7 +164,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A circle is divided into four equal shares. Each share is called a quarter. If you take one of these shares, what fraction of the whole circle do you have?",
@@ -229,7 +232,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Sarah has a circle divided into two equal parts. She colors one part red and leaves the other part white. What fraction of the circle is red?",
@@ -291,10 +295,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var shape = \"circle\"]][[var total_parts = 2]][[var colored_parts = 1]][[var fraction = colored_parts / total_parts]][[question fraction = ['colored_parts', 'total_parts']]]",
-    "repair_note": "answer variable set to 'fraction' (question target; source format: directive)"
+    "repair_note": "answer variable set to 'fraction' (question target; source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "A circle is divided into two equal shares. Each share represents a half. If you take one of these halves and add another half, what whole shape do you create?",
+    "statement": "A circle is divided into two equal shares. Each share represents a half. If you put one half together with the other half, how many whole circles do you have?",
     "new_symbolic_struct": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question result = ['whole']]]",
     "answer": "1",
     "answer_type": "integer",
@@ -351,12 +356,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var half1 = 0.5]]\n[[var half2 = 0.5]]\n[[var whole = half1 + half2]]\n[[question whole = ['half1', 'half2']]]",
-    "repair_note": "answer variable set to 'whole' (source format: directive)"
+    "repair_note": "answer variable set to 'whole' (source format: directive)",
+    "review_note": "asked for a shape, answer was a number"
   },
   {
     "statement": "A pizza is divided into two equal shares. If one share represents a half, what fraction of the entire pizza does the other share represent? Express your answer as a fraction.",
     "new_symbolic_struct": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question result = ['part2']]]",
-    "answer": "0.5",
+    "answer": "1/2",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "fraction",
@@ -412,7 +418,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var whole = 1]]\n[[var part1 = 0.5]]\n[[var part2 = 1 - 0.5]]\n[[question part2 = ['whole', 'part1']]]",
-    "repair_note": "answer variable set to 'part2' (source format: directive)"
+    "repair_note": "answer variable set to 'part2' (source format: directive)",
+    "review_note": "asked for a fraction, answer was a decimal"
   },
   {
     "statement": "A circle is divided into three equal shares. What fraction of the whole circle does one share represent?",
@@ -468,7 +475,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A circle is divided into 4 equal shares. If you take 1 of those shares, what fraction of the whole circle do you have?",
@@ -509,7 +517,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A circle is divided into two equal shares. Each share is called a half. If you have one whole circle and divide it into two halves, how many halves do you have in total?",
@@ -570,7 +579,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var whole = 1]][[var parts_per_half = 2]][[var total_halves = whole * parts_per_half]][[question total_halves = ['whole', 'parts_per_half']]]",
-    "repair_note": "answer variable set to 'total_halves' (source format: directive)"
+    "repair_note": "answer variable set to 'total_halves' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A circle is divided into two equal parts. What fraction of the whole circle does one part represent? Use the word 'halves' in your answer.",
@@ -609,6 +619,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   }
 ]

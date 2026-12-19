@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "You have two square tiles that are each 1 unit by 1 unit. If you place them side-by-side to form a rectangle, what is the total area of the new shape? Express your answer as a whole number.",
@@ -117,7 +118,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A student has two identical squares. Each square has a side length of 3 units. The student places the two squares together so they share one full side to form a rectangle. What is the perimeter of this new composite rectangle?",
@@ -182,12 +184,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A student starts with a square made of 4 unit squares. She cuts out one corner to make an L-shape (which is a composite shape). Then, she adds two more unit squares to the open side of the L-shape to form a new rectangle. How many unit squares are in the final rectangle?",
-    "new_symbolic_struct": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question result = ['final_total']]]",
-    "answer": "5",
+    "statement": "A student starts with a square made of 4 unit squares. She removes one unit square from a corner to make an L-shape. Then she adds 3 unit squares to make a rectangle that is 2 squares tall and 3 squares wide. How many unit squares are in the final rectangle?",
+    "new_symbolic_struct": "[[var start_squares = 4]]\n[[var removed = 1]]\n[[var added = 3]]\n[[var final_total = start_squares - removed + added]]\n[[question result = ['final_total']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -209,7 +212,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start_squares = 4]]\n[[var cut_square = 1]]\n[[var added_squares = 2]]\n[[var final_total = start_squares - cut_square + added_squares]]\n[[question result = ['final_total']]]",
+    "symbolic_struct_source": "[[var start_squares = 4]]\n[[var removed = 1]]\n[[var added = 3]]\n[[var final_total = start_squares - removed + added]]\n[[question result = ['final_total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -217,16 +220,16 @@
           "expression": "4"
         },
         {
-          "name": "cut_square",
+          "name": "removed",
           "expression": "1"
         },
         {
-          "name": "added_squares",
-          "expression": "2"
+          "name": "added",
+          "expression": "3"
         },
         {
           "name": "final_total",
-          "expression": "start_squares - cut_square + added_squares"
+          "expression": "start_squares - removed + added"
         }
       ],
       "equations": [],
@@ -237,17 +240,18 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_squares\", \"expression\": \"4\"}, {\"name\": \"cut_square\", \"expression\": \"1\"}, {\"name\": \"added_squares\", \"expression\": \"2\"}, {\"name\": \"final_total\", \"expression\": \"start_squares - cut_square + added_squares\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_total\"]}}",
-    "computed_answer_sympy": "5",
-    "computed_answer": "5",
-    "computed_answer_fraction": "5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start_squares\", \"expression\": \"4\"}, {\"name\": \"removed\", \"expression\": \"1\"}, {\"name\": \"added\", \"expression\": \"3\"}, {\"name\": \"final_total\", \"expression\": \"start_squares - removed + added\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"final_total\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "3 + 2 squares cannot make a rectangle from that L-shape"
   },
   {
     "statement": "A student creates a composite shape by joining two squares, each with a side length of 2 units, to form a rectangle. What is the total area of this new composite rectangle?",
@@ -315,7 +319,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A large rectangle is made by joining two smaller rectangles together. The first small rectangle has a length of 3 units and a width of 2 units. The second small rectangle has a length of 4 units and a width of 2 units. They are joined along their 2-unit sides to form a larger shape. What is the total area of the new composite shape in square units?",
@@ -393,7 +398,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Rosa has a large square tile that is made by joining four smaller identical square tiles together to form a larger square. She then separates this large square back into its four smaller pieces. How many small square tiles did she have in total?",
@@ -450,7 +456,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A composite shape is made by joining two rectangles together. One rectangle has a length of 3 units and a width of 2 units. The other rectangle has a length of 4 units and a width of 1 unit. What is the total area of the composite shape in square units?",
@@ -527,7 +534,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A square has a side length of 3 units. A rectangle has a width of 2 units and a length of 4 units. If you place these two shapes together to form one larger composite shape without overlapping, what is the total area of the new composite shape in square units?",
@@ -600,12 +608,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A student arranges two identical square tiles to form a rectangle. The side length of each square tile is 3 units. What is the perimeter of the resulting rectangular shape?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"s\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"l\",\n      \"expression\": \"2 * s\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"s\"\n    },\n    {\n      \"name\": \"P\",\n      \"expression\": \"2 * (l + w)\"\n    }\n  ],\n  \"question_target\": [\n    \"P\"\n  ]\n}",
-    "answer": "12",
+    "statement": "A student puts two identical square tiles side by side to form a rectangle. The side length of each square tile is 4 units. What is the perimeter of the rectangle?",
+    "new_symbolic_struct": "[[var side = 4]]\n[[var perimeter = 6 * side]]\n[[question result = ['perimeter']]]",
+    "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -626,19 +635,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"s\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"l\",\n      \"expression\": \"2 * s\"\n    },\n    {\n      \"name\": \"w\",\n      \"expression\": \"s\"\n    },\n    {\n      \"name\": \"P\",\n      \"expression\": \"2 * (l + w)\"\n    }\n  ],\n  \"question_target\": [\n    \"P\"\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"s\",\\n      \"expression\": \"3\"\\n    },\\n    {\\n      \"name\": \"l\",\\n      \"expression\": \"2 * s\"\\n    },\\n    {\\n      \"name\": \"w\",\\n      \"expression\": \"s\"\\n    },\\n    {\\n      \"name\": \"P\",\\n      \"expression\": \"2 * (l + w)\"\\n    }\\n  ],\\n  \"question_target\": [\\n    \"P\"\\n  ]\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var side = 4]]\n[[var perimeter = 6 * side]]\n[[question result = ['perimeter']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "side",
+          "expression": "4"
+        },
+        {
+          "name": "perimeter",
+          "expression": "6 * side"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "perimeter"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"side\", \"expression\": \"4\"}, {\"name\": \"perimeter\", \"expression\": \"6 * side\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"perimeter\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer (12 instead of 18); also changed numbers so it is not a duplicate of 1.G.A.2-302"
   },
   {
     "statement": "A student creates a composite shape by joining two identical squares together to form a rectangle. The side length of each square is 2 units. If the student then adds another identical square to one end of this rectangle, how many squares were used in total to create the new larger rectangle?",
@@ -699,6 +727,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

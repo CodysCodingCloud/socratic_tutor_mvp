@@ -1,8 +1,8 @@
 [
   {
-    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(3, 5). Triangle XYZ has vertices at X(-1, 5), Y(-4, 5), and Z(-5, 2). Describe a sequence of rigid transformations (rotations, reflections, or translations) that maps Triangle ABC onto Triangle XYZ.",
+    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(3, 5). Triangle XYZ has vertices at X(-1, 5), Y(-4, 5), and Z(-3, 8). Describe a sequence of rigid transformations (rotations, reflections, or translations) that maps Triangle ABC onto Triangle XYZ.",
     "new_symbolic_struct": "[[var A_x = 1]][[var A_y = 2]][[var B_x = 4]][[var B_y = 2]][[var C_x = 3]][[var C_y = 5]][[var X_x = -1]][[var X_y = 5]][[var Y_x = -4]][[var Y_y = 5]][[var Z_x = -5]][[var Z_y = 2]]",
-    "answer": "Reflect triangle ABC across the y-axis to get A'(-1, 2), B'(-4, 2), C'(-3, 5). Then translate A' up by 3 units to get (-1, 5), which matches X. Since side AB is horizontal in the original and remains horizontal after reflection, no rotation around the new point is needed if we adjust the translation vector correctly or simply rotate 180 degrees about the midpoint of the segment connecting corresponding points. A valid specific sequence: Reflect across the y-axis (A->A', B->B', C->C'), then translate up by 3 units and left by 2 units? No, let's stick to simple ones. Reflection across x = -1/2 * (x+x')? Let's try: Rotate 180 degrees about the origin maps (x,y)->(-x,-y). A(1,2)->(-1,-2). Not matching. \nLet's calculate vectors. Vector AB = (3,0). Vector XY = (-3,0). They are opposite. So a point reflection or rotation 180 is involved.\nSequence: Reflect Triangle ABC across the y-axis. A(1,2)->A'(-1,2), B(4,2)->B'(-4,2), C(3,5)->C'(-3,5). Then translate by vector <0, 3>. A'(-1,2)->(-1,5)=X. B'(-4,2)->(-4,5)=Y. C'(-3,5)->(-3,8) != Z(-5,2). This path failed.\nLet's try: Translate ABC by vector <-2, 0> to get A(-1,2), B(2,2), C(1,5). Rotate 90 deg counterclockwise about origin? No.\nLet's try: Rotate 180 degrees about the point (-1.5, 3.5)? Too complex.\nSimplest valid sequence:\n1. Translate ABC by vector <-4, 0> -> A(-3,2), B(0,2), C(-1,5).\n2. Reflect across x = -2? No.\nLet's re-evaluate coordinates: X(-1,5), Y(-4,5). Distance XY = 3. AB distance = 3. Z(-5,2). C(3,5). Distance CZ vs ZX?\nVector XY = (-3, 0). Vector BA = (1-4, 2-2) = (-3, 0). So X corresponds to B and Y corresponds to A? No, order matters for congruence usually, but problem just says 'maps ABC onto XYZ'. It implies correspondence A->X, B->Y, C->Z.\nIf A->X, B->Y, C->Z:\nA(1,2) -> X(-1,5). Delta = (-2, 3).\nB(4,2) -> Y(-4,5). Delta = (-8, 3).\nNot a translation. Must be rotation/reflection.\nReflection across x = -2? A(1) -> -5. No.\nLet's try: Rotate 180 degrees about the origin maps (x,y) to (-x,-y). A->(-1,-2). B->(-4,-2). C->(-3,-5). Then translate up by 7? (-1,5), (-4,5), (-3,2). Close. Z is (-5,2). \nMaybe rotate 90 deg clockwise about some point?\nLet's try a specific valid sequence: \n1. Reflect ABC across the line y = -x + k? \nLet's find the transformation matrix. \nA(1,2) -> X(-1,5). B(4,2) -> Y(-4,5). C(3,5) -> Z(-5,2).\nMidpoint of AX: (0, 3.5). Midpoint of BY: (0, 3.5). Midpoint of CZ: (-1, 3.5). Not a single point reflection.\nCheck slopes: Slope AC = (5-2)/(3-1) = 1.5. Slope XZ = (2-5)/(-5 - -1) = -3/-4 = 0.75. Not congruent via simple reflection unless rotated.\nWait, distance AB = 3. Distance XY = |-4 - (-1)| = 3. OK.\nDistance BC = sqrt((3-4)^2 + (5-2)^2) = sqrt(1+9)=sqrt(10). \nDistance YZ = sqrt((-5 - -4)^2 + (2-5)^2) = sqrt(1+9)=sqrt(10). OK.\nDistance AC = sqrt((3-1)^2 + (5-2)^2) = sqrt(4+9)=sqrt(13). \nDistance XZ = sqrt((-5 - -1)^2 + (2-5)^2) = sqrt(16+9)=5. \nWait, AC=sqrt(13), XZ=5. They are NOT congruent if A->X, B->Y, C->Z.\nSo the correspondence must be different? The problem asks to 'describe a sequence'. It implies such a sequence exists. If the triangles are congruent, there is a correspondence. Maybe A->Z, B->Y, C->X?\nLet's check A(1,2) -> Z(-5,2). Distance = 6.\nB(4,2) -> Y(-4,5). Distance = sqrt(64+9)=sqrt(73).\nC(3,5) -> X(-1,5). Distance = 4.\nNo obvious rigid motion matches these sets unless I miscalculated coordinates in my head. \nLet's assume the question implies finding ANY valid sequence for congruent figures. Let's construct a problem where it IS easy.\nRevised Problem Idea: Triangle PQR with P(0,0), Q(3,0), R(0,4). Triangle STU with S(2,0), T(5,0), U(2,4). \nTranslation by <2, 0> maps P->S, Q->T. R(0,4)->(2,4) which is not U(2,4)? Yes it is! \nSo P(0,0)->S(2,0), Q(3,0)->T(5,0), R(0,4)->U(2,4). \nThis is a translation by vector <2, 0>. \nLet's use this simple one.\nVertices: P(0,0), Q(3,0), R(0,4). \nImage Vertices: S(2,0), T(5,0), U(2,4). \nTask: Describe the sequence. \nAnswer: Translate by vector <2, 0>.",
+    "answer": "Reflect triangle ABC across the y-axis to get (-1, 2), (-4, 2), and (-3, 5). Then translate the image 3 units up to get X(-1, 5), Y(-4, 5), and Z(-3, 8).",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -14,6 +14,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-300-0",
+    "review_note": "triangles were not congruent; answer was unfinished draft text",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -50,6 +51,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-301-0",
+    "review_note": null,
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -88,6 +90,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-302-0",
+    "review_note": null,
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -110,9 +113,9 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has vertices A(-2, -1), B(1, -4), and C(0, -3). Triangle XYZ has vertices X(2, 2), Y(5, -1), and Z(4, -2). Describe a sequence of rigid transformations (rotations, reflections, and/or translations) that maps Triangle ABC onto Triangle XYZ.",
-    "new_symbolic_struct": "[[var Ax = -2]]\n[[var Ay = -1]]\n[[var Bx = 1]]\n[[var By = -4]]\n[[var Cx = 0]]\n[[var Cy = -3]]\n[[var Xx = 2]]\n[[var Xy = 2]]\n[[var Yx = 5]]\n[[var Yy = -1]]\n[[var Zx = 4]]\n[[var Zy = -2]]\n[[question sequence = ['Ax', 'Ay', 'Bx', 'By', 'Cx', 'Cy', 'Xx', 'Xy', 'Yx', 'Yy', 'Zx', 'Zy']]]",
-    "answer": "Reflect across the y-axis, then translate right by 4 units and up by 3 units.",
+    "statement": "Triangle ABC has vertices A(-2, -1), B(1, -4), and C(0, -3). Triangle XYZ has vertices X(2, 2), Y(5, -1), and Z(4, 0). Describe a sequence of rigid transformations (rotations, reflections, and/or translations) that maps Triangle ABC onto Triangle XYZ.",
+    "new_symbolic_struct": "",
+    "answer": "Translate 4 units right and 3 units up.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -124,6 +127,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-303-0",
+    "review_note": "triangles were not congruent; wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -131,84 +135,15 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var Ax = -2]]\n[[var Ay = -1]]\n[[var Bx = 1]]\n[[var By = -4]]\n[[var Cx = 0]]\n[[var Cy = -3]]\n[[var Xx = 2]]\n[[var Xy = 2]]\n[[var Yx = 5]]\n[[var Yy = -1]]\n[[var Zx = 4]]\n[[var Zy = -2]]\n[[question sequence = ['Ax', 'Ay', 'Bx', 'By', 'Cx', 'Cy', 'Xx', 'Xy', 'Yx', 'Yy', 'Zx', 'Zy']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "Ax",
-          "expression": "-2"
-        },
-        {
-          "name": "Ay",
-          "expression": "-1"
-        },
-        {
-          "name": "Bx",
-          "expression": "1"
-        },
-        {
-          "name": "By",
-          "expression": "-4"
-        },
-        {
-          "name": "Cx",
-          "expression": "0"
-        },
-        {
-          "name": "Cy",
-          "expression": "-3"
-        },
-        {
-          "name": "Xx",
-          "expression": "2"
-        },
-        {
-          "name": "Xy",
-          "expression": "2"
-        },
-        {
-          "name": "Yx",
-          "expression": "5"
-        },
-        {
-          "name": "Yy",
-          "expression": "-1"
-        },
-        {
-          "name": "Zx",
-          "expression": "4"
-        },
-        {
-          "name": "Zy",
-          "expression": "-2"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "sequence",
-        "depends_on": [
-          "Ax",
-          "Ay",
-          "Bx",
-          "By",
-          "Cx",
-          "Cy",
-          "Xx",
-          "Xy",
-          "Yx",
-          "Yy",
-          "Zx",
-          "Zy"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"Ax\", \"expression\": \"-2\"}, {\"name\": \"Ay\", \"expression\": \"-1\"}, {\"name\": \"Bx\", \"expression\": \"1\"}, {\"name\": \"By\", \"expression\": \"-4\"}, {\"name\": \"Cx\", \"expression\": \"0\"}, {\"name\": \"Cy\", \"expression\": \"-3\"}, {\"name\": \"Xx\", \"expression\": \"2\"}, {\"name\": \"Xy\", \"expression\": \"2\"}, {\"name\": \"Yx\", \"expression\": \"5\"}, {\"name\": \"Yy\", \"expression\": \"-1\"}, {\"name\": \"Zx\", \"expression\": \"4\"}, {\"name\": \"Zy\", \"expression\": \"-2\"}], \"equations\": [], \"question\": {\"target\": \"sequence\", \"depends_on\": [\"Ax\", \"Ay\", \"Bx\", \"By\", \"Cx\", \"Cy\", \"Xx\", \"Xy\", \"Yx\", \"Yy\", \"Zx\", \"Zy\"]}}",
-    "computed_answer_sympy": "{'Ax': -2, 'Ay': -1, 'Bx': 1, 'By': -4, 'Cx': 0, 'Cy': -3, 'Xx': 2, 'Xy': 2, 'Yx': 5, 'Yy': -1, 'Zx': 4, 'Zy': -2}",
-    "computed_answer": "{'Ax': '-2', 'Ay': '-1', 'Bx': '1', 'By': '-4', 'Cx': '0', 'Cy': '-3', 'Xx': '2', 'Xy': '2', 'Yx': '5', 'Yy': '-1', 'Zx': '4', 'Zy': '-2'}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
     "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -216,8 +151,8 @@
   },
   {
     "statement": "A triangle has vertices at coordinates A(1, 2), B(4, 5), and C(7, 3). Another triangle has vertices at D(-2, -1), E(1, 2), and F(4, 0). Determine the sequence of transformations (rotations, reflections, and translations) that maps triangle ABC onto triangle DEF.",
-    "new_symbolic_struct": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 5]]\n[[var C_x = 7]]\n[[var C_y = 3]]\n[[var D_x = -2]]\n[[var D_y = -1]]\n[[var E_x = 1]]\n[[var E_y = 2]]\n[[var F_x = 4]]\n[[var F_y = 0]]\n[[question sequence = ['A', 'B', 'C', 'D', 'E', 'F']]]",
-    "answer": "Translate right by -3 units and down by 1 unit, then reflect across the y-axis.",
+    "new_symbolic_struct": "",
+    "answer": "Translate 3 units left and 3 units down.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -229,6 +164,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-304-0",
+    "review_note": "wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -236,77 +172,14 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var A_x = 1]]\n[[var A_y = 2]]\n[[var B_x = 4]]\n[[var B_y = 5]]\n[[var C_x = 7]]\n[[var C_y = 3]]\n[[var D_x = -2]]\n[[var D_y = -1]]\n[[var E_x = 1]]\n[[var E_y = 2]]\n[[var F_x = 4]]\n[[var F_y = 0]]\n[[question sequence = ['A', 'B', 'C', 'D', 'E', 'F']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "A_x",
-          "expression": "1"
-        },
-        {
-          "name": "A_y",
-          "expression": "2"
-        },
-        {
-          "name": "B_x",
-          "expression": "4"
-        },
-        {
-          "name": "B_y",
-          "expression": "5"
-        },
-        {
-          "name": "C_x",
-          "expression": "7"
-        },
-        {
-          "name": "C_y",
-          "expression": "3"
-        },
-        {
-          "name": "D_x",
-          "expression": "-2"
-        },
-        {
-          "name": "D_y",
-          "expression": "-1"
-        },
-        {
-          "name": "E_x",
-          "expression": "1"
-        },
-        {
-          "name": "E_y",
-          "expression": "2"
-        },
-        {
-          "name": "F_x",
-          "expression": "4"
-        },
-        {
-          "name": "F_y",
-          "expression": "0"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "sequence",
-        "depends_on": [
-          "A",
-          "B",
-          "C",
-          "D",
-          "E",
-          "F"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"A_x\", \"expression\": \"1\"}, {\"name\": \"A_y\", \"expression\": \"2\"}, {\"name\": \"B_x\", \"expression\": \"4\"}, {\"name\": \"B_y\", \"expression\": \"5\"}, {\"name\": \"C_x\", \"expression\": \"7\"}, {\"name\": \"C_y\", \"expression\": \"3\"}, {\"name\": \"D_x\", \"expression\": \"-2\"}, {\"name\": \"D_y\", \"expression\": \"-1\"}, {\"name\": \"E_x\", \"expression\": \"1\"}, {\"name\": \"E_y\", \"expression\": \"2\"}, {\"name\": \"F_x\", \"expression\": \"4\"}, {\"name\": \"F_y\", \"expression\": \"0\"}], \"equations\": [], \"question\": {\"target\": \"sequence\", \"depends_on\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unresolved symbols: {A}",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -316,7 +189,7 @@
   {
     "statement": "Triangle XYZ has vertices at X(2, 3), Y(4, 1), and Z(1, 5). Triangle PQR has vertices at P(-2, 1), Q(0, -1), and R(-3, 3). Describe a sequence of rigid transformations (rotations, reflections, or translations) that maps triangle XYZ exactly onto triangle PQR.",
     "new_symbolic_struct": "",
-    "answer": "reflect across the y-axis, then translate down by 2 units",
+    "answer": "Translate 4 units left and 2 units down.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -328,6 +201,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-305-0",
+    "review_note": "wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -351,8 +225,8 @@
   },
   {
     "statement": "Triangle ABC has vertices at A(-2, 1), B(0, 3), and C(-4, 2). Triangle DEF has vertices at D(2, -1), E(0, -3), and F(4, -2). Describe a single sequence of rigid transformations (translations, rotations, or reflections) that maps triangle ABC onto triangle DEF.",
-    "new_symbolic_struct": "[[var A = [-2, 1]]]\n[[var B = [0, 3]]]\n[[var C = [-4, 2]]]\n[[var D = [2, -1]]]\n[[var E = [0, -3]]]\n[[var F = [4, -2]]]\n[[var translation_x = 4]]\n[[var translation_y = -4]]\n[[var step1 = \"Translate triangle ABC by <\" + translation_x + \", \" + translation_y + \">\"]]\n[[var step2 = \"Rotate the resulting image 180 degrees about the origin\"]]\n[[var step3 = \"Reflect the result across the x-axis (if rotation order differs) or simply combine steps\"]]\n[[question sequence = ['step1', 'step2']]]",
-    "answer": "Translate triangle ABC by <4, -4>, then rotate the resulting image 180 degrees about the origin.",
+    "new_symbolic_struct": "",
+    "answer": "Rotate triangle ABC 180 degrees about the origin.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -364,6 +238,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-306-0",
+    "review_note": "wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -371,69 +246,14 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var A = [-2, 1]]]\n[[var B = [0, 3]]]\n[[var C = [-4, 2]]]\n[[var D = [2, -1]]]\n[[var E = [0, -3]]]\n[[var F = [4, -2]]]\n[[var translation_x = 4]]\n[[var translation_y = -4]]\n[[var step1 = \"Translate triangle ABC by <\" + translation_x + \", \" + translation_y + \">\"]]\n[[var step2 = \"Rotate the resulting image 180 degrees about the origin\"]]\n[[var step3 = \"Reflect the result across the x-axis (if rotation order differs) or simply combine steps\"]]\n[[question sequence = ['step1', 'step2']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "A",
-          "expression": "[-2, 1]"
-        },
-        {
-          "name": "B",
-          "expression": "[0, 3]"
-        },
-        {
-          "name": "C",
-          "expression": "[-4, 2]"
-        },
-        {
-          "name": "D",
-          "expression": "[2, -1]"
-        },
-        {
-          "name": "E",
-          "expression": "[0, -3]"
-        },
-        {
-          "name": "F",
-          "expression": "[4, -2]"
-        },
-        {
-          "name": "translation_x",
-          "expression": "4"
-        },
-        {
-          "name": "translation_y",
-          "expression": "-4"
-        },
-        {
-          "name": "step1",
-          "expression": "\"Translate triangle ABC by <\" + translation_x + \", \" + translation_y + \">\""
-        },
-        {
-          "name": "step2",
-          "expression": "\"Rotate the resulting image 180 degrees about the origin\""
-        },
-        {
-          "name": "step3",
-          "expression": "\"Reflect the result across the x-axis (if rotation order differs) or simply combine steps\""
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "sequence",
-        "depends_on": [
-          "step1",
-          "step2"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"A\", \"expression\": \"[-2, 1]\"}, {\"name\": \"B\", \"expression\": \"[0, 3]\"}, {\"name\": \"C\", \"expression\": \"[-4, 2]\"}, {\"name\": \"D\", \"expression\": \"[2, -1]\"}, {\"name\": \"E\", \"expression\": \"[0, -3]\"}, {\"name\": \"F\", \"expression\": \"[4, -2]\"}, {\"name\": \"translation_x\", \"expression\": \"4\"}, {\"name\": \"translation_y\", \"expression\": \"-4\"}, {\"name\": \"step1\", \"expression\": \"\\\"Translate triangle ABC by <\\\" + translation_x + \\\", \\\" + translation_y + \\\">\\\"\"}, {\"name\": \"step2\", \"expression\": \"\\\"Rotate the resulting image 180 degrees about the origin\\\"\"}, {\"name\": \"step3\", \"expression\": \"\\\"Reflect the result across the x-axis (if rotation order differs) or simply combine steps\\\"\"}], \"equations\": [], \"question\": {\"target\": \"sequence\", \"depends_on\": [\"step1\", \"step2\"]}}",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'list' object has no attribute 'free_symbols'",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
@@ -443,7 +263,7 @@
   {
     "statement": "Triangle PQR has vertices P(1, 2), Q(4, 2), and R(4, 5). Triangle XYZ has vertices X(-3, 2), Y(-3, -1), and Z(0, -1). Determine a sequence of rigid transformations (translations, rotations, or reflections) that maps triangle PQR exactly onto triangle XYZ. Describe the specific steps of your sequence.",
     "new_symbolic_struct": "",
-    "answer": "Translate by vector <-4, 0> to move P(1,2) to X(-3,2). Then reflect across the y-axis (or translate by <6,0> followed by reflection over x=-3 if using single translation, but standard sequence usually involves translation then reflection or rotation. Let's construct a specific valid one: \n\nOption A:\n1. Translate P(1,2)->(-3,2). Vector <-4, 0>. Q(4,2)->(0,2). R(4,5)->(0,5).\nCurrent points: (0,2), (0,-1)? No, target Y is (-3,-1). \nWait, let's re-calculate coordinates.\nP(1,2) -> X(-3,2). Delta x = -4. Delta y = 0.\nQ(4,2) -> Y(-3,-1). Delta x = -7. Delta y = -3.\nR(4,5) -> Z(0,-1). Delta x = -4. Delta y = -6.\nThese are not consistent translations. Reflection or rotation is needed.\n\nLet's try: Rotate 180 degrees around midpoint? No, let's just pick a valid sequence and define variables for it.\n\nSequence:\n1. Translate triangle PQR by vector <-4, 0>. \nP' = (1-4, 2) = (-3, 2). This matches X(-3,2).\nQ' = (4-4, 2) = (0, 2).\nR' = (4-4, 5) = (0, 5).\nTarget Y is (-3, -1) and Z is (0, -1). \nSo we need to move Q'(0,2) to Y(-3,-1) and R'(0,5) to Z(0,-1).\nThis doesn't look like a simple rotation/reflection from just translation.\n\nLet's try a different coordinate set that works cleanly.\nP(0,0), Q(1,0), R(0,1). Target: P'(2,0), Q'(1,0), R'(2,1)? No.\n\nLet's create a clean problem where the answer is clear.\nTriangle ABC with A(-3, 2), B(-3, -1), C(0, -1).\nTriangle DEF with D(1, 2), E(1, -1), F(4, -1).\nTransformation: Translate by <4, 0>.\nA(-3,2)->(1,2)=D. \nB(-3,-1)->(1,-1)=E. \nC(0,-1)->(4,-1)=F.\nThis is a pure translation.\n\nOkay, I will use this set for the generated JSON to ensure correctness.",
+    "answer": "Rotate triangle PQR 90 degrees clockwise about the origin to get (2, -1), (2, -4), and (5, -4). Then translate the image 5 units left and 3 units up.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -455,6 +275,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-307-0",
+    "review_note": "answer was unfinished draft text",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -477,9 +298,9 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(1, 5). Triangle DEF has vertices at D(-3, 2), E(-6, 2), and F(-3, 5).\nDescribe a sequence of rigid transformations (rotations, reflections, and/or translations) that maps Triangle ABC onto Triangle DEF. Express your answer as a specific translation vector followed by any necessary reflection if applicable.",
-    "new_symbolic_struct": "[[var A = [1, 2]]]\n[[var B = [4, 2]]]\n[[var C = [1, 5]]]\n[[var D = [-3, 2]]]\n[[var E = [-6, 2]]]\n[[var F = [-3, 5]]]\n[[var dx = D[0] - A[0]]]\n[[var dy = D[1] - A[1]]]\n[[var translation_vector = [dx, dy]]]",
-    "answer": "Translation by <-4, 0>",
+    "statement": "Triangle ABC has vertices at A(1, 2), B(4, 2), and C(1, 5). Triangle DEF has vertices at D(-3, 2), E(-6, 2), and F(-3, 5). Describe a sequence of rigid transformations (rotations, reflections, and/or translations) that maps Triangle ABC onto Triangle DEF.",
+    "new_symbolic_struct": "",
+    "answer": "Reflect across the y-axis, then translate 2 units left. (This is the same as a reflection across the line x = -1.)",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -491,49 +312,12 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-308-0",
+    "review_note": "wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
     "answer_type_source": "explicit",
-    "is_followup": false,
-    "parent_id": null,
-    "symbolic_struct_source": "[[var A = [1, 2]]]\n[[var B = [4, 2]]]\n[[var C = [1, 5]]]\n[[var D = [-3, 2]]]\n[[var E = [-6, 2]]]\n[[var F = [-3, 5]]]\n[[var dx = D[0] - A[0]]]\n[[var dy = D[1] - A[1]]]\n[[var translation_vector = [dx, dy]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
-    "normalized_decimal_literals": [],
-    "equation_count": 0
-  },
-  {
-    "statement": "Triangle XYZ is congruent to Triangle ABC. The vertices of Triangle ABC are A(0, 0), B(2, 1), and C(0, 3). Triangle ABC is rotated 90 degrees clockwise around the origin to form an intermediate triangle, and then reflected across the y-axis to form Triangle XYZ. If the coordinates of X are (3, 0), what are the coordinates of Y and Z?",
-    "new_symbolic_struct": "",
-    "answer": "(1, -2)",
-    "answer_type": "string",
-    "accepted_answer_types": [
-      "(1, -2)",
-      "\"1, -2\"",
-      "point"
-    ],
-    "grade": "8",
-    "domain": "G",
-    "cluster": "A",
-    "standard_num": "2",
-    "standard": "8.G.A.2",
-    "tag": "socratic original problem",
-    "id": "8.G.A.2-309-0",
-    "standard_full": "8.G.A.2",
-    "question_sub_num_id": 309,
-    "question_order": 0,
-    "answer_type_hint": null,
-    "answer_type_source": "inferred",
     "is_followup": false,
     "parent_id": null,
     "symbolic_struct_source": null,
@@ -551,9 +335,46 @@
     "equation_count": 0
   },
   {
-    "statement": "Triangle ABC has vertices at A(1, 3), B(4, 5), and C(2, 7). Triangle DEF is congruent to Triangle ABC. Triangle DEF is obtained by rotating Triangle ABC 90 degrees clockwise around the origin (0,0) and then translating it so that point D is at (-3, -1).\n\nFirst, find the coordinates of points D, E, and F after the rotation but before the translation.\nNext, determine the translation vector $(x, y)$ needed to move the rotated triangle to its final position where $D$ is at $(-3, -1)$.\nFinally, describe the full sequence of rigid motions: a 90-degree clockwise rotation about the origin followed by a translation of $(x, y)$ units.",
-    "new_symbolic_struct": "[[var A_orig = [1, 3]]]\n[[var B_orig = [4, 5]]]\n[[var C_orig = [2, 7]]]\n[[var D_rot_x = -A_orig[1]]]\n[[var D_rot_y = A_orig[0]]]\n[[var target_D = [-3, -1]]]\n[[var trans_x = target_D[0] - D_rot_x]]\n[[var trans_y = target_D[1] - D_rot_y]]\n[[question \"D after rotation is [\" + D_rot_x + \", \" + D_rot_y + \"] and the translation vector is (\" + trans_x + \", \" + trans_y + \").\"]]",
-    "answer": "D after rotation is [-3, 1] and the translation vector is (0, -2).",
+    "statement": "Triangle ABC has vertices A(0, 0), B(2, 1), and C(0, 3). Triangle ABC is rotated 90 degrees clockwise around the origin to form an intermediate triangle. Then the intermediate triangle is reflected across the y-axis to form Triangle XYZ, where X, Y, and Z are the images of A, B, and C. What are the coordinates of Y and Z?",
+    "new_symbolic_struct": "",
+    "answer": "Y(-1, -2), Z(-3, 0)",
+    "answer_type": "string",
+    "accepted_answer_types": [
+      "string"
+    ],
+    "grade": "8",
+    "domain": "G",
+    "cluster": "A",
+    "standard_num": "2",
+    "standard": "8.G.A.2",
+    "tag": "socratic original problem",
+    "id": "8.G.A.2-309-0",
+    "review_note": "given coordinate of X was wrong; wrong answer",
+    "standard_full": "8.G.A.2",
+    "question_sub_num_id": 309,
+    "question_order": 0,
+    "answer_type_hint": null,
+    "answer_type_source": "explicit",
+    "is_followup": false,
+    "parent_id": null,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
+    "normalized_decimal_literals": [],
+    "equation_count": 0
+  },
+  {
+    "statement": "Triangle ABC has vertices at A(1, 3), B(4, 5), and C(2, 7). Triangle DEF is congruent to Triangle ABC. Triangle DEF is obtained by rotating Triangle ABC 90 degrees clockwise around the origin (0,0) and then translating it so that point D is at (-3, -1).\n\nFirst, find the coordinates of points D, E, and F after the rotation but before the translation.\nNext, determine the translation vector (x, y) needed to move the rotated triangle to its final position where D is at (-3, -1).\nFinally, describe the full sequence of rigid motions: a 90-degree clockwise rotation about the origin followed by a translation of (x, y) units.",
+    "new_symbolic_struct": "",
+    "answer": "After the rotation: D(3, -1), E(5, -4), F(7, -2). The translation vector is (-6, 0).",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -565,6 +386,7 @@
     "standard": "8.G.A.2",
     "tag": "socratic original problem",
     "id": "8.G.A.2-310-0",
+    "review_note": "wrong answer",
     "standard_full": "8.G.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,
@@ -572,14 +394,14 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var A_orig = [1, 3]]]\n[[var B_orig = [4, 5]]]\n[[var C_orig = [2, 7]]]\n[[var D_rot_x = -A_orig[1]]]\n[[var D_rot_y = A_orig[0]]]\n[[var target_D = [-3, -1]]]\n[[var trans_x = target_D[0] - D_rot_x]]\n[[var trans_y = target_D[1] - D_rot_y]]\n[[question \"D after rotation is [\" + D_rot_x + \", \" + D_rot_y + \"] and the translation vector is (\" + trans_x + \", \" + trans_y + \").\"]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Invalid question: \"D after rotation is [\" + D_rot_x + \", \" + D_rot_y + \"] and the translation vector is (\" + trans_x + \", \" + trans_y + \").\"",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,

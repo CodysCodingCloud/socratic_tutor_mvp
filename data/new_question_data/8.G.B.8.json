@@ -2,12 +2,11 @@
   [
     {
       "statement": "In a coordinate plane, Point A is located at (1, 2) and Point B is located at (5, 6). If these two points form the endpoints of the hypotenuse of a right triangle with legs parallel to the x and y axes, what is the length of the hypotenuse? Round your answer to two decimal places.",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 6]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var hypotenuse = sqrt(dx*dx + dy*dy)]]\n[[question hypotenuse = ['x1', 'y1', 'x2', 'y2']]]",
-      "answer": "5.39",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (4**2 + 4**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "5.66",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "expression containing sqrt"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -15,17 +14,18 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-300-0"
+      "id": "8.G.B.8-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "In a coordinate plane, point A is located at (-3, 4) and point B is located at (2, -1). Find the distance between point A and point B. Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]\n[[question result = ['distance']]]",
-      "answer": "7.3",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (5**2 + 5**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "7.1",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -35,18 +35,18 @@
       "tag": "socratic original problem",
       "id": "8.G.B.8-301-0",
       "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 2]]\n[[var y2 = -1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]",
-      "repair_note": "answer variable set to 'distance' (source format: directive)"
+      "repair_note": "answer variable set to 'distance' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Two points are plotted on a coordinate grid: Point A is at (1, 4) and Point B is at (5, 8). Using the Pythagorean Theorem, calculate the straight-line distance between Point A and Point B.",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 8]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_sq = dx * dx + dy * dy]]\n[[var distance = sqrt(distance_sq)]]\n[[question distance = ['dx', 'dy']]]",
-      "answer": "5.39",
-      "answer_type": "number",
+      "statement": "Two points are plotted on a coordinate grid: Point A is at (1, 4) and Point B is at (4, 8). Using the Pythagorean Theorem, calculate the straight-line distance between Point A and Point B.",
+      "new_symbolic_struct": "[[var d = (3**2 + 4**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "5",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number",
-        "decimal"
+        "integer"
       ],
       "grade": "8",
       "domain": "G",
@@ -54,14 +54,15 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-302-0"
+      "id": "8.G.B.8-302-0",
+      "review_note": "duplicate of 300; wrong answer"
     }
   ],
   [
     {
       "statement": "Point A is located at coordinates (1, 2) and Point B is located at coordinates (5, 7). If these two points represent opposite corners of a rectangle on a grid, what is the length of the diagonal connecting them? Use the Pythagorean Theorem to calculate the distance between the points.",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 7]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]\n[[question distance = ['dx', 'dy']]]",
-      "answer": "5.39",
+      "new_symbolic_struct": "[[var d = (4**2 + 5**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "6.40",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -73,14 +74,15 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-303-0"
+      "id": "8.G.B.8-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "In a coordinate plane, Point A is located at (1, 2) and Point B is located at (6, 8). Use the Pythagorean Theorem to calculate the straight-line distance between Point A and Point B.",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 6]]\n[[var y2 = 8]]\n[[var dx_sq = (x2 - x1) * (x2 - x1)]]\n[[var dy_sq = (y2 - y1) * (y2 - y1)]]\n[[var sum_sq = dx_sq + dy_sq]]\n[[var distance = sqrt(sum_sq)]]",
-      "answer": "7.0710678118654755",
+      "new_symbolic_struct": "[[var d = (5**2 + 6**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "7.81",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -93,7 +95,8 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-304-0"
+      "id": "8.G.B.8-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -118,13 +121,12 @@
   ],
   [
     {
-      "statement": "In a coordinate plane, point A is located at (3, 1) and point B is located at (7, 6). Calculate the distance between point A and point B using the Pythagorean Theorem.",
-      "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 1]]\n[[var x2 = 7]]\n[[var y2 = 6]]\n[[var delta_x = x2 - x1]]\n[[var delta_y = y2 - y1]]\n[[var squared_sum = delta_x*delta_x + delta_y*delta_y]]\n[[var distance = sqrt(squared_sum)]]\n[[question distance = ['x1', 'y1', 'x2', 'y2']]]",
-      "answer": "5.39",
-      "answer_type": "float",
+      "statement": "In a coordinate plane, point A is located at (3, 1) and point B is located at (11, 16). Calculate the distance between point A and point B using the Pythagorean Theorem.",
+      "new_symbolic_struct": "[[var d = (8**2 + 15**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "17",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "float",
-        "decimal"
+        "integer"
       ],
       "grade": "8",
       "domain": "G",
@@ -132,35 +134,15 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-306-0"
+      "id": "8.G.B.8-306-0",
+      "review_note": "duplicate of 305; wrong answer"
     }
   ],
   [
     {
       "statement": "In a coordinate plane, Point A is located at (-3, 4) and Point B is located at (5, 1). Use the Pythagorean Theorem to find the distance between Point A and Point B. Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]\n[[question result = ['distance']]]",
-      "answer": "8.6",
-      "answer_type": "number",
-      "accepted_answer_types": [
-        "number",
-        "8.6"
-      ],
-      "grade": "8",
-      "domain": "G",
-      "cluster": "B",
-      "standard_num": "8",
-      "standard": "8.G.B.8",
-      "tag": "socratic original problem",
-      "id": "8.G.B.8-307-0",
-      "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]",
-      "repair_note": "answer variable set to 'distance' (source format: directive)"
-    }
-  ],
-  [
-    {
-      "statement": "Point A is located at coordinates (1, 2) and Point B is located at coordinates (5, 6). Use the Pythagorean Theorem to find the distance between Point A and Point B.",
-      "new_symbolic_struct": "[[var x1 = 1]]\n[[var y1 = 2]]\n[[var x2 = 5]]\n[[var y2 = 6]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var d_squared = dx * dx + dy * dy]]\n[[var distance = sqrt(d_squared)]]\n[[question distance = ['dx', 'dy']]]",
-      "answer": "5.385",
+      "new_symbolic_struct": "[[var d = (8**2 + 3**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "8.5",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal"
@@ -171,18 +153,20 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-308-0"
+      "id": "8.G.B.8-307-0",
+      "original_new_symbolic_struct": "[[var x1 = -3]]\n[[var y1 = 4]]\n[[var x2 = 5]]\n[[var y2 = 1]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var squared_dx = dx * dx]]\n[[var squared_dy = dy * dy]]\n[[var sum_squares = squared_dx + squared_dy]]\n[[var distance = sqrt(sum_squares)]]",
+      "repair_note": "answer variable set to 'distance' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "In a coordinate plane, points A and B are located at coordinates (-1, 2) and (4, -3) respectively. Apply the Pythagorean Theorem to find the distance between point A and point B.",
-      "new_symbolic_struct": "[[var x1 = -1]]\n[[var y1 = 2]]\n[[var x2 = 4]]\n[[var y2 = -3]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var dist_sq = dx*dx + dy*dy]]\n[[var distance = sqrt(dist_sq)]]",
-      "answer": "sqrt(42)",
-      "answer_type": "exact",
+      "statement": "Point A is located at coordinates (1, 2) and Point B is located at coordinates (6, 14). Use the Pythagorean Theorem to find the distance between Point A and Point B.",
+      "new_symbolic_struct": "[[var d = (5**2 + 12**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "13",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "sqrt(42)",
-        "exact"
+        "integer"
       ],
       "grade": "8",
       "domain": "G",
@@ -190,17 +174,37 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-309-0"
+      "id": "8.G.B.8-308-0",
+      "review_note": "duplicate of 300; wrong answer"
+    }
+  ],
+  [
+    {
+      "statement": "In a coordinate plane, points A and B are located at coordinates (-1, 2) and (5, -6) respectively. Apply the Pythagorean Theorem to find the distance between point A and point B.",
+      "new_symbolic_struct": "[[var d = (6**2 + 8**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "10",
+      "answer_type": "integer",
+      "accepted_answer_types": [
+        "integer"
+      ],
+      "grade": "8",
+      "domain": "G",
+      "cluster": "B",
+      "standard_num": "8",
+      "standard": "8.G.B.8",
+      "tag": "socratic original problem",
+      "id": "8.G.B.8-309-0",
+      "review_note": "duplicate of 301; wrong answer"
     }
   ],
   [
     {
       "statement": "In a coordinate plane, point A is located at (3, 4) and point B is located at (12, 9). Use the Pythagorean Theorem to find the distance between point A and point B. Round your answer to two decimal places.",
-      "new_symbolic_struct": "[[var x1 = 3]]\n[[var y1 = 4]]\n[[var x2 = 12]]\n[[var y2 = 9]]\n[[var dx = x2 - x1]]\n[[var dy = y2 - y1]]\n[[var distance_sq = dx * dx + dy * dy]]\n[[var distance = sqrt(distance_sq)]]\n[[question round(distance, 2) = ['distance']]]",
-      "answer": "7.81",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var d = (9**2 + 5**2)**(1/2)]]\n[[question result = ['d']]]",
+      "answer": "10.30",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "8",
       "domain": "G",
@@ -208,7 +212,8 @@
       "standard_num": "8",
       "standard": "8.G.B.8",
       "tag": "socratic original problem",
-      "id": "8.G.B.8-310-0"
+      "id": "8.G.B.8-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

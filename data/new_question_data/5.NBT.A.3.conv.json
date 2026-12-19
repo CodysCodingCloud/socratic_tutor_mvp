@@ -35,7 +35,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Compare the following two decimal numbers: 0.456 and 0.46. Write <, >, or = to show their relationship.",
@@ -95,16 +96,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Write the decimal number that represents a point located at 0.7 on a number line, then write the same value using expanded notation (sum of place values).",
-    "new_symbolic_struct": "[[var base_value = 0.7]]\n[[var ones_place = 0]]\n[[var tenths_place = 7]]\n[[var hundredths_place = 0]]\n[[var thousandths_place = 0]]\n[[var expanded_notation = (ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)]]\n[[question result = ['expanded_notation']]]",
-    "answer": "0.7",
-    "answer_type": "decimal",
+    "statement": "A point is located at 0.7 on a number line. Write this value using expanded notation (as a sum of place values).",
+    "new_symbolic_struct": "",
+    "answer": "7 × (1/10)",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "decimal",
-      "fraction"
+      "string"
     ],
     "grade": "5",
     "domain": "NBT",
@@ -120,55 +121,22 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var base_value = 0.7]]\n[[var ones_place = 0]]\n[[var tenths_place = 7]]\n[[var hundredths_place = 0]]\n[[var thousandths_place = 0]]\n[[var expanded_notation = (ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)]]\n[[question result = ['expanded_notation']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "base_value",
-          "expression": "0.7"
-        },
-        {
-          "name": "ones_place",
-          "expression": "0"
-        },
-        {
-          "name": "tenths_place",
-          "expression": "7"
-        },
-        {
-          "name": "hundredths_place",
-          "expression": "0"
-        },
-        {
-          "name": "thousandths_place",
-          "expression": "0"
-        },
-        {
-          "name": "expanded_notation",
-          "expression": "(ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "expanded_notation"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"base_value\", \"expression\": \"0.7\"}, {\"name\": \"ones_place\", \"expression\": \"0\"}, {\"name\": \"tenths_place\", \"expression\": \"7\"}, {\"name\": \"hundredths_place\", \"expression\": \"0\"}, {\"name\": \"thousandths_place\", \"expression\": \"0\"}, {\"name\": \"expanded_notation\", \"expression\": \"(ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"expanded_notation\"]}}",
-    "computed_answer_sympy": "7/10",
-    "computed_answer": "0.7",
-    "computed_answer_fraction": "7/10",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var base_value = 0.7]]\n[[var ones_place = 0]]\n[[var tenths_place = 7]]\n[[var hundredths_place = 0]]\n[[var thousandths_place = 0]]\n[[var expanded_notation = (ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)]]",
-    "repair_note": "answer variable set to 'expanded_notation' (source format: directive)"
+    "repair_note": "answer variable set to 'expanded_notation' (source format: directive)",
+    "review_note": "asked for expanded notation, but the answer was the decimal"
   },
   {
     "statement": "A student has a collection of decimal tiles. They have 3 whole tiles, 4 tenths tiles, 2 hundredths tiles, and 5 thousandths tiles. Write this number in standard form and determine if it is greater than, less than, or equal to 3.402.",
@@ -207,7 +175,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A runner completed a race in 5.247 seconds. Her rival finished in 5.281 seconds. Who finished the race faster? Show your comparison by writing the two times and determining which one is smaller.",
@@ -245,10 +214,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Read the decimal number written as 0.456 in words. Which of the following correctly describes its value?",
+    "statement": "Write the decimal number 0.456 in words.",
     "new_symbolic_struct": "[[var integer_part = 0]]\n[[var tenths_digit = 4]]\n[[var hundredths_digit = 5]]\n[[var thousandths_digit = 6]]\n[[var decimal_value = 0.456]]\n[[question answer_text = ['integer_part', 'tenths_digit', 'hundredths_digit', 'thousandths_digit']]]",
     "answer": "four hundred fifty-six thousandths",
     "answer_type": "string",
@@ -316,7 +286,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "said 'which of the following' with no options"
   },
   {
     "statement": "Compare the lengths of two ribbons measured in meters. Ribbon A is 2.345 meters long, and Ribbon B is 2.401 meters long. Which ribbon is longer?",
@@ -354,11 +325,12 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Sarah has a collection of glass beads. She counts out -0.45 kilograms of red beads and then adds 0.72 kilograms of blue beads to her collection. What is the total change in the weight of Sarah's bead collection?",
-    "new_symbolic_struct": "[[var red_beeds = -0.45]]\n[[var blue_beeds = 0.72]]\n[[var total_change = red_beeds + blue_beeds]]\n[[question result = ['total_change']]]",
+    "statement": "Sarah has 0.45 kilograms of red beads and 0.72 kilograms of blue beads. How many more kilograms of blue beads than red beads does she have?",
+    "new_symbolic_struct": "[[var red = 0.45]]\n[[var blue = 0.72]]\n[[var diff = blue - red]]\n[[question result = ['diff']]]",
     "answer": "0.27",
     "answer_type": "decimal",
     "accepted_answer_types": [
@@ -379,31 +351,31 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var red_beeds = -0.45]]\n[[var blue_beeds = 0.72]]\n[[var total_change = red_beeds + blue_beeds]]\n[[question result = ['total_change']]]",
+    "symbolic_struct_source": "[[var red = 0.45]]\n[[var blue = 0.72]]\n[[var diff = blue - red]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "red_beeds",
-          "expression": "-0.45"
+          "name": "red",
+          "expression": "0.45"
         },
         {
-          "name": "blue_beeds",
+          "name": "blue",
           "expression": "0.72"
         },
         {
-          "name": "total_change",
-          "expression": "red_beeds + blue_beeds"
+          "name": "diff",
+          "expression": "blue - red"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_change"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red_beeds\", \"expression\": \"-0.45\"}, {\"name\": \"blue_beeds\", \"expression\": \"0.72\"}, {\"name\": \"total_change\", \"expression\": \"red_beeds + blue_beeds\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_change\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"red\", \"expression\": \"0.45\"}, {\"name\": \"blue\", \"expression\": \"0.72\"}, {\"name\": \"diff\", \"expression\": \"blue - red\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
     "computed_answer_sympy": "27/100",
     "computed_answer": "0.27",
     "computed_answer_fraction": "27/100",
@@ -415,10 +387,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var red_beeds = -0.45]]\n[[var blue_beeds = 0.72]]\n[[var total_change = red_beeds + blue_beeds]]\n[[question total_change = ['red_beeds', 'blue_beeds']]]",
-    "repair_note": "answer variable set to 'total_change' (source format: directive)"
+    "repair_note": "answer variable set to 'total_change' (source format: directive)",
+    "review_note": "negative weight has no meaning"
   },
   {
-    "statement": "Compare the decimal values $0.345$ and $0.35$. Write the correct inequality symbol ($<$, $>$, or $=$) to complete the statement: $0.345$ ___ $0.35$. Explain your reasoning by comparing the digits in the hundredths place.",
+    "statement": "Compare the decimal values 0.345 and 0.35. Write the correct symbol (<, >, or =) to complete the statement: 0.345 ___ 0.35. Explain your reasoning by comparing the digits in the hundredths place.",
     "new_symbolic_struct": "[[var val1 = 0.345]][[var val2 = 0.35]][[var comparison = \"<\"]]",
     "answer": "<",
     "answer_type": "string",
@@ -453,12 +426,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "LaTeX code in the statement"
   },
   {
     "statement": "Compare the two decimal numbers: 0.849 and 0.852. Use the symbols <, >, or = to show which number is larger.",
     "new_symbolic_struct": "[[var num1 = 0.849]]\n[[var num2 = 0.852]]\n[[question result = ['num1', 'num2']]]",
-    "answer": "num2 > num1",
+    "answer": "0.849 < 0.852",
     "answer_type": "string",
     "accepted_answer_types": [
       "num2 > num1",
@@ -512,7 +486,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer used code names"
   },
   {
     "statement": "Compare the decimal numbers 0.345 and 0.352. Write the correct comparison symbol (<, >, or =) to show their relationship.",
@@ -571,6 +546,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   }
 ]

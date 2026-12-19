@@ -62,10 +62,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Count by ones starting from 3 until you reach 14. If you skip one number in the count sequence, what number did you skip?",
+    "statement": "Count by ones: 3, 4, 5, 6, 7, __, 9, 10. What number is missing?",
     "new_symbolic_struct": "[[var start = 3]]\n[[var end = 14]]\n[[var total_count = end - start + 1]]\n[[var missing_number = 8]]\n[[question target_missing = ['missing_number']]]",
     "answer": "8",
     "answer_type": "integer",
@@ -126,7 +127,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "unanswerable: skipped number not given"
   },
   {
     "statement": "Count by tens starting from zero: 0, 10, 20, ___, 40, ___, 60, ___. What is the number that comes after 30 in this sequence?",
@@ -164,7 +166,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by tens starting from 0 up to 100. What is the number that comes immediately after 60?",
@@ -202,7 +205,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A student is counting by tens starting at 0. If they count four times, what number do they land on?",
@@ -266,7 +270,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by ones starting from 1 until you reach 10. How many numbers did you count to get to 10?",
@@ -326,7 +331,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count from 0 to 100 by tens. What number comes after 40 in this sequence?",
@@ -364,7 +370,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A student counts by tens starting at zero: 0, 10, 20, 30, ..., until reaching 100. How many numbers are in this counting sequence including 0 and 100?",
@@ -430,7 +437,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by tens starting at zero. What number comes after 50?",
@@ -470,12 +478,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count by tens starting from 0 to reach 80. If you count '10, 20, 30, ...', what is the 5th number in this sequence?",
-    "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
-    "answer": "40",
+    "new_symbolic_struct": "[[var step = 10]]\n[[var n = 5]]\n[[var v = step*n]]\n[[question result = ['v']]]",
+    "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -496,45 +505,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
+    "symbolic_struct_source": "[[var step = 10]]\n[[var n = 5]]\n[[var v = step*n]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
-        {
-          "name": "start",
-          "expression": "0"
-        },
         {
           "name": "step",
           "expression": "10"
         },
         {
-          "name": "target_index",
+          "name": "n",
           "expression": "5"
         },
         {
-          "name": "nth_term",
-          "expression": "(target_index - 1) * step"
+          "name": "v",
+          "expression": "step*n"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "nth_term"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"0\"}, {\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"target_index\", \"expression\": \"5\"}, {\"name\": \"nth_term\", \"expression\": \"(target_index - 1) * step\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"nth_term\"]}}",
-    "computed_answer_sympy": "40",
-    "computed_answer": "40",
-    "computed_answer_fraction": "40",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"step\", \"expression\": \"10\"}, {\"name\": \"n\", \"expression\": \"5\"}, {\"name\": \"v\", \"expression\": \"step*n\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer: 5th number counting by tens is 50"
   },
   {
     "statement": "Count by tens starting at zero: What number comes after 40?",
@@ -598,7 +604,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Count forward by tens starting from zero: 0, 10, ___, 30, ___. What are the two missing numbers in the sequence?",
@@ -675,6 +682,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

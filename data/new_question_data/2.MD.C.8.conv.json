@@ -90,7 +90,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Sarah has 3 quarters. She finds 2 dimes in her pocket. How much money does she have in total? Use $ to represent dollars and c to represent cents.",
@@ -163,12 +164,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Liam has 2 dimes and 3 pennies in his pocket. His sister gives him 1 dime and 4 pennies. How much money does Liam have now? Show your answer using the $ sign for dollars and the c symbol for cents.",
     "new_symbolic_struct": "[[var initial_dimes = 2]][[var initial_pennies = 3]][[var given_dimes = 1]][[var given_pennies = 4]][[var total_dimes = initial_dimes + given_dimes]][[var total_pennies = initial_pennies + given_pennies]][[question total_cents = (total_dimes * 10) + total_pennies]]",
-    "answer": "35",
+    "answer": "37¢",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -202,12 +204,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Sarah has a collection of coins. She has 2 quarters, 3 dimes, and 1 nickel. How much money does she have in total? Express your answer using the dollar sign ($).",
     "new_symbolic_struct": "[[var q_count = 2]][[var d_count = 3]][[var n_count = 1]][[var q_value = 0.25]][[var d_value = 0.10]][[var n_value = 0.05]][[var total_quarters = q_count * q_value]][[var total_dimes = d_count * d_value]][[var total_nickels = n_count * n_value]][[var total_money = total_quarters + total_dimes + total_nickels]]",
-    "answer": "$0.95",
+    "answer": "$0.85",
     "answer_type": "string",
     "accepted_answer_types": [
       "$0.95",
@@ -242,7 +245,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Liam has a jar of coins containing 3 dimes and 2 nickels. His sister gives him another 4 dimes and 1 nickel. How much money does Liam have now in total? Give your answer in dollars.",
@@ -326,12 +330,13 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Tom has 3 quarters in his pocket. He wants to buy a toy that costs $1.25. How much more money does Tom need to have exactly $1.25?",
-    "new_symbolic_struct": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question result = ['needed_amount']]]",
-    "answer": "0.00",
+    "statement": "Tom has 3 quarters in his pocket. He wants to buy a toy that costs $1.25. How much more money does Tom need? Give your answer in dollars.",
+    "new_symbolic_struct": "[[var cost = 1.25]]\n[[var have = 3 * 0.25]]\n[[var need = cost - have]]\n[[question result = ['need']]]",
+    "answer": "0.50",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "decimal",
@@ -353,55 +358,48 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var q_value = 0.25]]\n[[var num_quarters = 3]]\n[[var current_money = q_value * num_quarters]]\n[[var target_amount = 1.25]]\n[[var needed_amount = target_amount - current_money]]\n[[question result = ['needed_amount']]]",
+    "symbolic_struct_source": "[[var cost = 1.25]]\n[[var have = 3 * 0.25]]\n[[var need = cost - have]]\n[[question result = ['need']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "q_value",
-          "expression": "0.25"
-        },
-        {
-          "name": "num_quarters",
-          "expression": "3"
-        },
-        {
-          "name": "current_money",
-          "expression": "q_value * num_quarters"
-        },
-        {
-          "name": "target_amount",
+          "name": "cost",
           "expression": "1.25"
         },
         {
-          "name": "needed_amount",
-          "expression": "target_amount - current_money"
+          "name": "have",
+          "expression": "3 * 0.25"
+        },
+        {
+          "name": "need",
+          "expression": "cost - have"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "needed_amount"
+          "need"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"q_value\", \"expression\": \"0.25\"}, {\"name\": \"num_quarters\", \"expression\": \"3\"}, {\"name\": \"current_money\", \"expression\": \"q_value * num_quarters\"}, {\"name\": \"target_amount\", \"expression\": \"1.25\"}, {\"name\": \"needed_amount\", \"expression\": \"target_amount - current_money\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed_amount\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost\", \"expression\": \"1.25\"}, {\"name\": \"have\", \"expression\": \"3 * 0.25\"}, {\"name\": \"need\", \"expression\": \"cost - have\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"need\"]}}",
     "computed_answer_sympy": "1/2",
     "computed_answer": "0.5",
     "computed_answer_fraction": "1/2",
     "answer_verification_status": "pass",
-    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference 1/2",
-    "answer_verification_method": "decimal_precision",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
-    "statement": "Liam has a nickel and a penny in his pocket. He goes to a store and buys a sticker that costs 6 cents. How much more money does Liam need to pay for the sticker?",
-    "new_symbolic_struct": "[[var nickel = 5]]\n[[var penny = 1]]\n[[var total_current = nickel + penny]]\n[[var sticker_cost = 6]]\n[[var needed_money = sticker_cost - total_current]]\n[[question needed_money = ['sticker_cost', 'total_current']]]",
-    "answer": "-0.05",
-    "answer_type": "decimal",
+    "statement": "Liam has a nickel and a penny in his pocket. He goes to a store to buy a sticker that costs 10 cents. How many more cents does Liam need to pay for the sticker?",
+    "new_symbolic_struct": "[[var have = 5 + 1]]\n[[var cost = 10]]\n[[var need = cost - have]]\n[[question result = ['need']]]",
+    "answer": "4",
+    "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
       "rational_number"
@@ -419,58 +417,50 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var nickel = 5]]\n[[var penny = 1]]\n[[var total_current = nickel + penny]]\n[[var sticker_cost = 6]]\n[[var needed_money = sticker_cost - total_current]]\n[[question needed_money = ['sticker_cost', 'total_current']]]",
+    "symbolic_struct_source": "[[var have = 5 + 1]]\n[[var cost = 10]]\n[[var need = cost - have]]\n[[question result = ['need']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "nickel",
-          "expression": "5"
+          "name": "have",
+          "expression": "5 + 1"
         },
         {
-          "name": "penny",
-          "expression": "1"
+          "name": "cost",
+          "expression": "10"
         },
         {
-          "name": "total_current",
-          "expression": "nickel + penny"
-        },
-        {
-          "name": "sticker_cost",
-          "expression": "6"
-        },
-        {
-          "name": "needed_money",
-          "expression": "sticker_cost - total_current"
+          "name": "need",
+          "expression": "cost - have"
         }
       ],
       "equations": [],
       "question": {
-        "target": "needed_money",
+        "target": "result",
         "depends_on": [
-          "sticker_cost",
-          "total_current"
+          "need"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"nickel\", \"expression\": \"5\"}, {\"name\": \"penny\", \"expression\": \"1\"}, {\"name\": \"total_current\", \"expression\": \"nickel + penny\"}, {\"name\": \"sticker_cost\", \"expression\": \"6\"}, {\"name\": \"needed_money\", \"expression\": \"sticker_cost - total_current\"}], \"equations\": [], \"question\": {\"target\": \"needed_money\", \"depends_on\": [\"sticker_cost\", \"total_current\"]}}",
-    "computed_answer_sympy": "{'sticker_cost': 6, 'total_current': 6}",
-    "computed_answer": "{'sticker_cost': '6', 'total_current': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"have\", \"expression\": \"5 + 1\"}, {\"name\": \"cost\", \"expression\": \"10\"}, {\"name\": \"need\", \"expression\": \"cost - have\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"need\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "negative answer"
   },
   {
     "statement": "Liam has 3 dimes and 2 nickels. How much money does he have in total? Use the symbol $ for dollars and c for cents in your answer.",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"dimes\",\n      \"value_expr\": \"3\"\n    },\n    {\n      \"name\": \"nickels\",\n      \"value_expr\": \"2\"\n    },\n    {\n      \"name\": \"value_dime\",\n      \"expr\": \"10\"\n    },\n    {\n      \"name\": \"value_nickel\",\n      \"expr\": \"5\"\n    },\n    {\n      \"name\": \"total_cents\",\n      \"expr\": \"dimes * value_dime + nickels * value_nickel\"\n    }\n  ],\n  \"question\": \"total_cents = ['dimes', 'nickels', 'value_dime', 'value_nickel']\"\n}",
-    "answer": "50",
+    "answer": "40¢",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -504,12 +494,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Sarah has 2 quarters and 1 nickel in her piggy bank. Her brother gives her 3 more dimes. How much money does she have now? Write your answer using the $ symbol (e.g., $0.55).",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"quarters\", \"value\": 2},\n    {\"name\": \"nickel\", \"value\": 1},\n    {\"name\": \"dimes\", \"value\": 3},\n    {\"name\": \"total_cents\", \"expression\": \"(quarters * 25) + (nickel * 5) + (dimes * 10)\"}\n  ],\n  \"question\": {\n    \"target\": \"total_cents\",\n    \"dependencies\": [\"quarters\", \"nickel\", \"dimes\"]\n  }\n}",
-    "answer": "$0.70",
+    "answer": "$0.85",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -542,18 +533,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
-    "statement": "Sam has $1.25 in his pocket. He wants to buy a toy that costs 95 cents. How much more money does Sam need to pay for the toy?",
-    "new_symbolic_struct": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question result = ['needed']]]",
-    "answer": "-0.30",
-    "answer_type": "decimal",
+    "statement": "Sam has $1.25 in his pocket. He buys a toy that costs 95 cents. How many cents does Sam have left?",
+    "new_symbolic_struct": "[[var have = 125]]\n[[var cost = 95]]\n[[var left = have - cost]]\n[[question result = ['left']]]",
+    "answer": "30",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "-0.30",
-      "-30/100",
-      "-3/10",
-      "decimal"
+      "integer"
     ],
     "grade": "2",
     "domain": "MD",
@@ -571,41 +560,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_money = 1.25]]\n[[var cost = 0.95]]\n[[var needed = cost - initial_money]]\n[[question result = ['needed']]]",
+    "symbolic_struct_source": "[[var have = 125]]\n[[var cost = 95]]\n[[var left = have - cost]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_money",
-          "expression": "1.25"
+          "name": "have",
+          "expression": "125"
         },
         {
           "name": "cost",
-          "expression": "0.95"
+          "expression": "95"
         },
         {
-          "name": "needed",
-          "expression": "cost - initial_money"
+          "name": "left",
+          "expression": "have - cost"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "needed"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_money\", \"expression\": \"1.25\"}, {\"name\": \"cost\", \"expression\": \"0.95\"}, {\"name\": \"needed\", \"expression\": \"cost - initial_money\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"needed\"]}}",
-    "computed_answer_sympy": "-3/10",
-    "computed_answer": "-0.3",
-    "computed_answer_fraction": "-3/10",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"have\", \"expression\": \"125\"}, {\"name\": \"cost\", \"expression\": \"95\"}, {\"name\": \"left\", \"expression\": \"have - cost\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "negative answer"
   },
   {
     "statement": "Liam has 3 quarters in his pocket. Each quarter is worth $0.25. How much money, in dollars, does Liam have in total?",
@@ -665,6 +655,7 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

@@ -83,7 +83,7 @@
   ],
   [
     {
-      "statement": "Mia has a two-digit number that ends in 3. If she mentally finds 10 more than her number, what is the new number? Explain your reasoning by describing how the digits change.",
+      "statement": "Mia has the number 13. If she mentally finds 10 more than her number, what is the new number? Explain your reasoning by describing how the digits change.",
       "new_symbolic_struct": "{\n    \"vars\": [\n        {\"name\": \"original_tens\", \"value\": \"2\"},\n        {\"name\": \"original_ones\", \"value\": \"3\"},\n        {\"name\": \"original_number\", \"expression\": \"original_tens * 10 + original_ones\"},\n        {\"name\": \"new_ones\", \"value\": \"original_ones\"},\n        {\"name\": \"new_tens\", \"value\": \"original_tens + 1\"},\n        {\"name\": \"new_number\", \"expression\": \"new_tens * 10 + new_ones\"}\n    ],\n    \"question\": \"new_number\"\n}",
       "answer": "23",
       "answer_type": "integer",
@@ -96,12 +96,13 @@
       "standard_num": "5",
       "standard": "1.NBT.C.5",
       "tag": "socratic original problem",
-      "id": "1.NBT.C.5-304-0"
+      "id": "1.NBT.C.5-304-0",
+      "review_note": "number not given"
     }
   ],
   [
     {
-      "statement": "Mia has 47 stickers. She wants to give 10 more stickers to her friend. How many stickers will Mia have after giving them away? Explain how you found your answer without counting.",
+      "statement": "Mia has 47 stickers. She gives 10 stickers to her friend. How many stickers will Mia have after giving them away? Explain how you found your answer without counting.",
       "new_symbolic_struct": "[[var initial = 47]]\n[[var change = 10]]\n[[var final = initial - change]]\n[[question result = ['final']]]",
       "answer": "37",
       "answer_type": "integer",
@@ -117,7 +118,8 @@
       "tag": "socratic original problem",
       "id": "1.NBT.C.5-305-0",
       "original_new_symbolic_struct": "[[var initial = 47]][[var change = 10]][[var final = initial - change]][[question final = ['initial', 'change']]]",
-      "repair_note": "answer variable set to 'final' (source format: directive)"
+      "repair_note": "answer variable set to 'final' (source format: directive)",
+      "review_note": "unclear wording"
     }
   ],
   [
@@ -203,9 +205,9 @@
   ],
   [
     {
-      "statement": "Mia has a two-digit number where the tens digit is 4 and the ones digit is 7. She wants to find the number that is 10 less than her number without counting. If her original number is represented as T + O (where T is the value of the tens digit and O is the value of the ones digit), what is the result? A) T - 10 + O, B) T + O - 10, C) (T - 1) * 10 + O, D) (T - 1) * 10 + O - 9. Select the expression that correctly represents finding 10 less.",
+      "statement": "Mia has a two-digit number where the tens digit is 4 and the ones digit is 7. Without counting, which number is 10 less than her number? A) 46 B) 37 C) 57 D) 36",
       "new_symbolic_struct": "[[var tens_digit = 4]]\n[[var ones_digit = 7]]\n[[var original_number = 10 * tens_digit + ones_digit]]\n[[var target_number = original_number - 10]]\n[[var expression_a = (tens_digit - 1) * 10 + ones_digit]]\n[[var expression_b = tens_digit + ones_digit - 10]]\n[[var expression_c = (tens_digit - 1) * 10 + ones_digit - 9]]",
-      "answer": "C",
+      "answer": "B",
       "answer_type": "string",
       "accepted_answer_types": [
         "string",
@@ -217,7 +219,8 @@
       "standard_num": "5",
       "standard": "1.NBT.C.5",
       "tag": "socratic original problem",
-      "id": "1.NBT.C.5-310-0"
+      "id": "1.NBT.C.5-310-0",
+      "review_note": "two options were correct"
     }
   ]
 ]

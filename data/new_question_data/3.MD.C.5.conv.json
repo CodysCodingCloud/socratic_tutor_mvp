@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Find the area of a rectangle that is 5 units long and 3 units wide.",
@@ -118,12 +119,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A square has a side length of 5 units. A rectangle has a length of 6 units and a width of 4 units. Find the difference in area between the rectangle and the square.",
-    "new_symbolic_struct": "[[var s_side = 5]]\n[[var r_length = 6]]\n[[var r_width = 4]]\n[[var s_area = s_side * s_side]]\n[[var r_area = r_length * r_width]]\n[[var diff = r_area - s_area]]\n[[question diff = ['s_area', 'r_area']]]",
-    "answer": "10",
+    "new_symbolic_struct": "[[var square = 5 * 5]]\n[[var rect = 6 * 4]]\n[[var diff = square - rect]]\n[[question result = ['diff']]]",
+    "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -144,59 +146,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s_side = 5]]\n[[var r_length = 6]]\n[[var r_width = 4]]\n[[var s_area = s_side * s_side]]\n[[var r_area = r_length * r_width]]\n[[var diff = r_area - s_area]]\n[[question diff = ['s_area', 'r_area']]]",
+    "symbolic_struct_source": "[[var square = 5 * 5]]\n[[var rect = 6 * 4]]\n[[var diff = square - rect]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "s_side",
-          "expression": "5"
+          "name": "square",
+          "expression": "5 * 5"
         },
         {
-          "name": "r_length",
-          "expression": "6"
-        },
-        {
-          "name": "r_width",
-          "expression": "4"
-        },
-        {
-          "name": "s_area",
-          "expression": "s_side * s_side"
-        },
-        {
-          "name": "r_area",
-          "expression": "r_length * r_width"
+          "name": "rect",
+          "expression": "6 * 4"
         },
         {
           "name": "diff",
-          "expression": "r_area - s_area"
+          "expression": "square - rect"
         }
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "s_area",
-          "r_area"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"s_side\", \"expression\": \"5\"}, {\"name\": \"r_length\", \"expression\": \"6\"}, {\"name\": \"r_width\", \"expression\": \"4\"}, {\"name\": \"s_area\", \"expression\": \"s_side * s_side\"}, {\"name\": \"r_area\", \"expression\": \"r_length * r_width\"}, {\"name\": \"diff\", \"expression\": \"r_area - s_area\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"s_area\", \"r_area\"]}}",
-    "computed_answer_sympy": "{'s_area': 25, 'r_area': 24}",
-    "computed_answer": "{'s_area': '25', 'r_area': '24'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"square\", \"expression\": \"5 * 5\"}, {\"name\": \"rect\", \"expression\": \"6 * 4\"}, {\"name\": \"diff\", \"expression\": \"square - rect\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Rectangle A has a length of 5 units and a width of 4 units. Rectangle B has a length of 3 units and a width of 6 units. Calculate the area of each rectangle by multiplying its length by its width. Which rectangle has the greater area?",
     "new_symbolic_struct": "[[var rectA_len = 5]]\n[[var rectA_width = 4]]\n[[var rectB_len = 3]]\n[[var rectB_width = 6]]\n[[var area_A = rectA_len * rectA_width]]\n[[var area_B = rectB_len * rectB_width]]\n[[question max_area = ['area_A', 'area_B']]]",
-    "answer": "area_A",
+    "answer": "Rectangle A",
     "answer_type": "string",
     "accepted_answer_types": [
       "area_A",
@@ -266,7 +256,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "answer was a code"
   },
   {
     "statement": "A rectangle has a length of 6 units and a width of 4 units. If you cover the entire rectangle with square tiles that are each 1 unit by 1 unit, how many tiles will fit inside the rectangle?",
@@ -327,7 +318,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A square has a side length of 5 units. What is the area of this square?",
@@ -387,7 +379,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangular garden has a length of 5 meters and a width of 3 meters. If you tile the entire garden with square tiles that are each 1 meter by 1 meter, how many tiles will you need to cover the whole area?",
@@ -448,7 +441,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle has a length of 5 units and a width of 3 units. If you tile this rectangle completely with unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
@@ -508,7 +502,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A square tile has a side length of 3 centimeters. What is the area of this square tile in square centimeters?",
@@ -564,7 +559,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle has a length of 4 units and a width of 3 units. If you divide the rectangle into unit squares, how many unit squares are needed to cover the entire area of the rectangle?",
@@ -625,7 +621,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A rectangle has a width of 4 units and a length of 5 units. What is the area of the rectangle?",
@@ -686,6 +683,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

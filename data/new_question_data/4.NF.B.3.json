@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "Sarah has a collection of ½ cup measurements. She wants to show that this amount is equal to the sum of two parts, where each part is a unit fraction with a denominator of 2. If she writes the equation as ¼ + ½ = ? and then adds another unit fraction of size ½ to make a total of 1 whole cup, what is the total sum of the two fractions ½ and ½? Write your answer as a mixed number if it is greater than 1.",
+      "statement": "Sarah has 1/2 cup of milk. She adds another 1/2 cup of milk. Write the total amount as a sum of unit fractions, and find the total.",
       "new_symbolic_struct": "[[var unit = \"1/2\"]]",
-      "answer": "1",
+      "answer": "1/2 + 1/2 = 1 cup",
       "answer_type": "mixed_number",
       "accepted_answer_types": [
         "improper_fraction",
@@ -16,14 +16,15 @@
       "standard_num": "3",
       "standard": "4.NF.B.3",
       "tag": "socratic original problem",
-      "id": "4.NF.B.3-300-0"
+      "id": "4.NF.B.3-300-0",
+      "review_note": "confusing statement"
     }
   ],
   [
     {
       "statement": "Sarah has a pizza cut into 6 equal slices. She wants to show that 3 slices represent the fraction 3/6 by adding unit fractions. Write 3/6 as a sum of three 1/6s using addition symbols between them.",
       "new_symbolic_struct": "[[var unit = \"1/6\"]][[var count = 3]][[var total = \"3/6\"]]",
-      "answer": "\"1/6 + 1/6 + 1/6\"",
+      "answer": "1/6 + 1/6 + 1/6",
       "answer_type": "string",
       "accepted_answer_types": [
         "\"1/6 + 1/6 + 1/6\"",
@@ -35,7 +36,8 @@
       "standard_num": "3",
       "standard": "4.NF.B.3",
       "tag": "socratic original problem",
-      "id": "4.NF.B.3-301-0"
+      "id": "4.NF.B.3-301-0",
+      "review_note": "quotation marks in the answer"
     }
   ],
   [
@@ -63,7 +65,7 @@
     {
       "statement": "Consider a fraction bar divided into 8 equal parts. If you color 5 of these parts, what is the total value of the colored parts? Express this sum as an addition of unit fractions with denominator 8.",
       "new_symbolic_struct": "[[var b = 8]]\n[[var n = 5]]\n[[var result = \"\\frac{\" + n + \">}{\" + b + \"}\" + \" = \\frac{1}{\" + b + \"} + \\frac{1}{\" + b + \"} + \\frac{1}{\" + b + \"} + \\frac{1}{\" + b + \"} + \\frac{1}{\" + b + \"}\" ]]",
-      "answer": "5/8",
+      "answer": "1/8 + 1/8 + 1/8 + 1/8 + 1/8 = 5/8",
       "answer_type": "string",
       "accepted_answer_types": [
         "string",
@@ -75,7 +77,8 @@
       "standard_num": "3",
       "standard": "4.NF.B.3",
       "tag": "socratic original problem",
-      "id": "4.NF.B.3-303-0"
+      "id": "4.NF.B.3-303-0",
+      "review_note": "answer did not show the sum"
     }
   ],
   [
@@ -100,7 +103,7 @@
     {
       "statement": "Find the value of the sum: 2/5 + 3/5. First, express 2/5 as a sum of unit fractions (1/5). Then add this result to 3/5 to find the total.",
       "new_symbolic_struct": "[[var u = 1/5]]\n[[var term1 = 2 * u]]\n[[var term2 = 3/5]]\n[[var sum_part1 = term1 + term2]]\n[[question result = ['sum_part1']]]",
-      "answer": "1.0",
+      "answer": "1",
       "answer_type": "number",
       "accepted_answer_types": [
         "number"
@@ -113,7 +116,8 @@
       "tag": "socratic original problem",
       "id": "4.NF.B.3-305-0",
       "original_new_symbolic_struct": "[[var u = 1/5]]\n[[var term1 = 2 * u]]\n[[var term2 = 3/5]]\n[[var sum_part1 = term1 + term2]]",
-      "repair_note": "answer variable set to 'sum_part1' (source format: directive)"
+      "repair_note": "answer variable set to 'sum_part1' (source format: directive)",
+      "review_note": "answer 1.0 changed to 1"
     }
   ],
   [
@@ -138,7 +142,7 @@
     {
       "statement": "Explain why the fraction 5/6 can be written as a sum of fractions with a denominator of 6. Show your work by writing 5/6 as an addition problem using unit fractions (fractions with a numerator of 1).",
       "new_symbolic_struct": "[[var num = 5]][[var den = 6]][[var fraction_a = 1/6]][[var fraction_b = 1/6]][[var fraction_c = 1/6]][[var fraction_d = 1/6]][[var fraction_e = 1/6]][[question sum = [fraction_a, fraction_b, fraction_c, fraction_d, fraction_e]]]",
-      "answer": "5/6",
+      "answer": "1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 5/6",
       "answer_type": "rational_number",
       "accepted_answer_types": [
         "rational_number"
@@ -149,14 +153,15 @@
       "standard_num": "3",
       "standard": "4.NF.B.3",
       "tag": "socratic original problem",
-      "id": "4.NF.B.3-307-0"
+      "id": "4.NF.B.3-307-0",
+      "review_note": "answer did not show the sum"
     }
   ],
   [
     {
       "statement": "Emma has a fraction of a pizza left. She eats 1/8 of the pizza today, then another 1/8 tomorrow, and finally 3/8 on the day after that. How much of the pizza did she eat in total? Write your answer as a sum of unit fractions with a common denominator.",
       "new_symbolic_struct": "[[var n = 1]]\n[[var d = 8]]\n[[var part1 = n / d]]\n[[var part2 = n / d]]\n[[var part3 = 3 * (n / d)]]\n[[var total = part1 + part2 + part3]]\n[[question result = ['total']]]",
-      "answer": "5/8",
+      "answer": "1/8 + 1/8 + 3/8 = 5/8",
       "answer_type": "Rational Number",
       "accepted_answer_types": [
         "5/8",
@@ -171,14 +176,15 @@
       "tag": "socratic original problem",
       "id": "4.NF.B.3-308-0",
       "original_new_symbolic_struct": "[[var n = 1]]\n[[var d = 8]]\n[[var part1 = n / d]]\n[[var part2 = n / d]]\n[[var part3 = 3 * (n / d)]]\n[[var total = part1 + part2 + part3]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "answer did not show the sum"
     }
   ],
   [
     {
       "statement": "A student has a collection of fraction tiles where each tile represents 1/6 of a whole pizza. If the student puts 3 tiles together, what is the total amount of pizza they have? Express your answer as a sum of unit fractions and then as a single fraction.",
       "new_symbolic_struct": "[[var unit_fractions = [1, 6]]]\n[[var count = 3]]\n[[var numerator = count]]\n[[var denominator = unit_fractions[0]]]\n[[var result_fraction = numerator / denominator]]\n[[question result_fraction = ['numerator', 'denominator']]]",
-      "answer": "3/6",
+      "answer": "1/6 + 1/6 + 1/6 = 3/6",
       "answer_type": "proper_fraction",
       "accepted_answer_types": [
         "improper_fraction",
@@ -191,12 +197,13 @@
       "standard_num": "3",
       "standard": "4.NF.B.3",
       "tag": "socratic original problem",
-      "id": "4.NF.B.3-309-0"
+      "id": "4.NF.B.3-309-0",
+      "review_note": "answer did not show the sum"
     }
   ],
   [
     {
-      "statement": "Sarah has a ribbon cut into pieces of length \\(\\frac{1}{6}\\) of a foot. She wants to make a long ribbon that is exactly \\(\\frac{5}{6}\\) of a foot long by joining these pieces together. How many pieces of the \\(\\frac{1}{6}\\)-foot ribbon does she need to join?",
+      "statement": "Sarah has a ribbon cut into pieces of length 1/6 of a foot. She wants to make a long ribbon that is exactly 5/6 of a foot long by joining these pieces together. How many pieces of the 1/6-foot ribbon does she need to join?",
       "new_symbolic_struct": "[[var unit = 1/6]]\n[[var target = 5/6]]\n[[var count = target / unit]]\n[[question result = ['count']]]",
       "answer": "5",
       "answer_type": "integer",
@@ -213,7 +220,8 @@
       "tag": "socratic original problem",
       "id": "4.NF.B.3-310-0",
       "original_new_symbolic_struct": "[[var unit = 1/6]]\n[[var target = 5/6]]\n[[var count = target / unit]]\n[[question count = ['target', 'unit']]]",
-      "repair_note": "answer variable set to 'count' (source format: directive)"
+      "repair_note": "answer variable set to 'count' (source format: directive)",
+      "review_note": "LaTeX code in the statement"
     }
   ]
 ]

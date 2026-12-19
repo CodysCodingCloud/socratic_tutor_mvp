@@ -22,7 +22,7 @@
   ],
   [
     {
-      "statement": "Count by ones starting from 3 until you reach 14. If you skip one number in the count sequence, what number did you skip?",
+      "statement": "Count by ones: 3, 4, 5, 6, 7, __, 9, 10. What number is missing?",
       "new_symbolic_struct": "[[var start = 3]]\n[[var end = 14]]\n[[var total_count = end - start + 1]]\n[[var missing_number = 8]]\n[[question target_missing = ['missing_number']]]",
       "answer": "8",
       "answer_type": "integer",
@@ -35,7 +35,8 @@
       "standard_num": "1",
       "standard": "K.CC.A.1",
       "tag": "socratic original problem",
-      "id": "K.CC.A.1-301-0"
+      "id": "K.CC.A.1-301-0",
+      "review_note": "unanswerable: skipped number not given"
     }
   ],
   [
@@ -177,8 +178,8 @@
   [
     {
       "statement": "Count by tens starting from 0 to reach 80. If you count '10, 20, 30, ...', what is the 5th number in this sequence?",
-      "new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question result = ['nth_term']]]",
-      "answer": "40",
+      "new_symbolic_struct": "[[var step = 10]]\n[[var n = 5]]\n[[var v = step*n]]\n[[question result = ['v']]]",
+      "answer": "50",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -191,7 +192,8 @@
       "tag": "socratic original problem",
       "id": "K.CC.A.1-309-0",
       "original_new_symbolic_struct": "[[var start = 0]]\n[[var step = 10]]\n[[var target_index = 5]]\n[[var nth_term = (target_index - 1) * step]]\n[[question nth_term = ['start', 'step', 'target_index']]]",
-      "repair_note": "answer variable set to 'nth_term' (source format: directive)"
+      "repair_note": "answer variable set to 'nth_term' (source format: directive)",
+      "review_note": "wrong answer: 5th number counting by tens is 50"
     }
   ],
   [

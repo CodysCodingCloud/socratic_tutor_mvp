@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Which of the following pairs of expressions are equivalent? Choose exactly one option.\n\nOption A: $3(x + 2)$ and $3x + 6$\nOption B: $4y - 1$ and $4(y - 1)$\nOption C: $5(z + 10)$ and $5z + 5$",
+    "statement": "Which of the following pairs of expressions are equivalent? Choose exactly one option.\n\nOption A: 3(x + 2) and 3x + 6\nOption B: 4y - 1 and 4(y - 1)\nOption C: 5(z + 10) and 5z + 5",
     "new_symbolic_struct": "[[var expr_A1 = \"3 * (x + 2)\"]]\n[[var expr_A2 = \"3 * x + 6\"]]\n[[var is_A_equivalent = true]]\n[[var expr_B1 = \"4 * y - 1\"]]\n[[var expr_B2 = \"4 * (y - 1)\"]]\n[[var is_B_equivalent = false]]\n[[var expr_C1 = \"5 * (z + 10)\"]]\n[[var expr_C2 = \"5 * z + 5\"]]\n[[var is_C_equivalent = false]]\n[[question target = ['expr_A1', 'expr_A2']]]",
     "answer": "Option A",
     "answer_type": "string",
@@ -80,10 +80,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Which expression is equivalent to $3(x + 2) - 4$? Explain your reasoning by showing how you simplify the expression.",
+    "statement": "Which expression is equivalent to 3(x + 2) - 4? Explain your reasoning by showing how you simplify the expression.",
     "new_symbolic_struct": "[[var x = 10]]\n[[var expr_original = 3 * (x + 2) - 4]]\n[[var expr_candidate_1 = 3*x + 6 - 4]]\n[[var expr_candidate_2 = 3*x + 2]]\n[[var expr_target = 3*x + 2]]\n[[question is_equivalent = ['expr_original', 'expr_candidate_1']]]",
     "answer": "3x + 2",
     "answer_type": "string",
@@ -148,10 +149,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Select all expressions that are equivalent to $5(3x + 4)$. Note: Two expressions are equivalent if they produce the same number for any value of $x$.\n\nA. $15x + 20$\nB. $5(3x) + 5(4)$\nC. $5x + 20$\nD. $15(x + 4)$\n\nWhich options represent expressions equivalent to the original?",
+    "statement": "Select all expressions that are equivalent to 5(3x + 4). Note: Two expressions are equivalent if they produce the same number for any value of x.\n\nA. 15x + 20\nB. 5(3x) + 5(4)\nC. 5x + 20\nD. 15(x + 4)\n\nWhich options represent expressions equivalent to the original?",
     "new_symbolic_struct": "[[var x = 'variable_x']]\n[[var expr_original = 5 * (3 * x + 4)]]\n[[var opt_a = 15 * x + 20]]\n[[var opt_b = 5 * (3 * x) + 5 * 4]]\n[[var opt_c = 5 * x + 20]]\n[[var opt_d = 15 * (x + 4)]]",
     "answer": "A, B",
     "answer_type": "string",
@@ -184,10 +186,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Which of the following expressions is equivalent to $3(x + 2)$? \nA) $3x + 2$\nB) $3x + 5$\nC) $3x + 6$\nD) $x + 6$",
+    "statement": "Which of the following expressions is equivalent to 3(x + 2)? \nA) 3x + 2\nB) 3x + 5\nC) 3x + 6\nD) x + 6",
     "new_symbolic_struct": "\n[[var x = \"variable\"]]\n[[var expr_original = \"3*(x+2)\"]\n[[var choice_a = \"3*x+2\"]\n[[var choice_b = \"3*x+5\"]\n[[var choice_c = \"3*x+6\"]\n[[var choice_d = \"x+6\"]\n[[correct_choice = \"C\"]\n[[question target = [\"choice_a\", \"choice_b\", \"choice_c\", \"choice_d\"]]",
     "answer": "C",
     "answer_type": "string",
@@ -222,12 +225,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Find the value of $x$ that makes the following two expressions equivalent: $3x + 5$ and $14 - x$. Show that when you substitute this value into both expressions, they result in the same number.",
+    "statement": "Are the expressions 3(x + 3) and 3x + 9 equivalent? Substitute x = 2 into both expressions, and then explain your answer using the distributive property.",
     "new_symbolic_struct": "[[var expr1 = '3*x + 5']][[var expr2 = '14 - x']][[var target_x = 4.5]][[var val1 = 3*4.5 + 5]][[var val2 = 14 - 4.5]][[question is_equivalent = (val1 == val2)]]",
-    "answer": "true",
+    "answer": "Yes. Both expressions equal 15 when x = 2, and 3(x + 3) = 3x + 9 by the distributive property.",
     "answer_type": "string",
     "accepted_answer_types": [
       "true",
@@ -261,12 +265,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "answer was true; the question was about solving, not equivalence"
   },
   {
-    "statement": "Which value of x makes the two expressions equivalent? \nExpression A: 2x + 4\nExpression B: 6 + 2x\nNote: Equivalent means both expressions result in the same number for any value of x. If they are already equivalent, explain why no specific value is needed to make them match.",
+    "statement": "Are the expressions 2x + 4 and 6 + 2x equivalent? Explain your answer.",
     "new_symbolic_struct": "",
-    "answer": "All real numbers",
+    "answer": "No. For every value of x, 2x + 4 is 2 less than 6 + 2x, so the expressions are never equal.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -297,10 +302,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer (the expressions are never equal)"
   },
   {
-    "statement": "Which of the following expressions is equivalent to $3(x + 4) + 2$? \nA) $3x + 10$\nB) $3x + 12 + 2$\nC) $3x + 14$\nD) $3x + 8$",
+    "statement": "Which of the following expressions is equivalent to 3(x + 4) + 2? A) 3x + 10 B) 3x + 4 + 2 C) 3x + 14 D) 3x + 8",
     "new_symbolic_struct": "[[var x = 'variable']] [[var expr_original = 3 * (x + 4) + 2]] [[var option_b_part1 = 3 * x]] [[var option_b_part2 = 3 * 4]] [[var option_b_total = option_b_part1 + option_b_part2]] [[var option_c = option_b_total]]",
     "answer": "C",
     "answer_type": "string",
@@ -333,10 +339,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "option B was also equivalent"
   },
   {
-    "statement": "Which of the following pairs of expressions are equivalent? (Two expressions are equivalent if they name the same number regardless of which value is substituted for x.)\n\nA) $3x + 2$ and $3(x + 1)$\nB) $4x - 5$ and $4(x - 2) + 3$\nC) $2x + 6$ and $2(x + 3)$\nD) $5x - 1$ and $5(x - 1)$",
+    "statement": "Which of the following pairs of expressions are equivalent? (Two expressions are equivalent if they name the same number regardless of which value is substituted for x.) A) 3x + 2 and 3(x + 1) B) 4x - 5 and 4(x - 2) + 5 C) 2x + 6 and 2(x + 3) D) 5x - 1 and 5(x - 1)",
     "new_symbolic_struct": "",
     "answer": "C",
     "answer_type": "string",
@@ -370,10 +377,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "option B was also equivalent"
   },
   {
-    "statement": "Which of the following pairs of expressions are equivalent? (Two expressions are equivalent if they have the same value for any number substituted in place of the variable.)\n\nPair A: $3(x + 2)$ and $3x + 6$\n\nPair B: $2x - 5$ and $2(x - 5)$\n\nSelect the correct pair.",
+    "statement": "Which of the following pairs of expressions are equivalent? (Two expressions are equivalent if they have the same value for any number substituted in place of the variable.)\n\nPair A: 3(x + 2) and 3x + 6\n\nPair B: 2x - 5 and 2(x - 5)\n\nSelect the correct pair.",
     "new_symbolic_struct": "[[var expr1_A = '3*(x + 2)']] [[var expr2_A = '3*x + 6']] [[var expr1_B = '2*x - 5']] [[var expr2_B = '2*(x - 5)']] [[question target = ['expr1_A', 'expr2_A', 'expr1_B', 'expr2_B']]]",
     "answer": "Pair A",
     "answer_type": "string",
@@ -436,10 +444,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Which of the following expressions is equivalent to $3x + 2$? A) $3(x+2)$ B) $3x + 5$ C) $2x + 3$ D) $3x + 2$",
+    "statement": "Which of the following expressions is equivalent to 3x + 2? A) 3(x+2) B) 3x + 5 C) 2x + 3 D) 3x + 2",
     "new_symbolic_struct": "[[var expr1 = '3*x + 2']][[var choiceA = '3*(x+2)']][[var choiceB = '3*x + 5']][[var choiceC = '2*x + 3']][[var choiceD = '3*x + 2']][[question target = ['expr1', 'choiceA', 'choiceB', 'choiceC', 'choiceD']]]",
     "answer": "D",
     "answer_type": "string",
@@ -506,10 +515,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Which of the following expressions is equivalent to $3(4 + x)$? Express your answer as a simplified algebraic expression with integer coefficients.",
+    "statement": "Which of the following expressions is equivalent to 3(4 + x)? Express your answer as a simplified algebraic expression with integer coefficients.",
     "new_symbolic_struct": "[[var term1 = 3 * (4 + 'x')]]",
     "answer": "12 + 3x",
     "answer_type": "string",
@@ -542,6 +552,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

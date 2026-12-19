@@ -61,9 +61,9 @@
   ],
   [
     {
-      "statement": "You have 5 sticks. Each stick is a straight line segment. If you connect the ends of two sticks to form a closed shape with exactly three sides, that shape is called a triangle. If you connect the ends of three sticks to form a closed shape with exactly four sides, that shape is called a square. How many different triangles can you make using exactly 3 sticks from your set of 5?",
-      "new_symbolic_struct": "[[var total_sticks = 5]]\n[[var sticks_needed_triangle = 3]]\n[[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]\n[[question result = ['max_triangles']]]",
-      "answer": "1",
+      "statement": "You have 3 straight sticks. You connect their ends to make a closed shape. How many sides does the shape have?",
+      "new_symbolic_struct": "[[var sticks = 3]]\n[[var sides = sticks]]\n[[question result = ['sides']]]",
+      "answer": "3",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -76,12 +76,13 @@
       "tag": "socratic original problem",
       "id": "K.G.B.5-303-0",
       "original_new_symbolic_struct": "[[var total_sticks = 5]][[var sticks_needed_triangle = 3]][[var max_triangles = floor(total_sticks / sticks_needed_triangle)]]",
-      "repair_note": "answer variable set to 'max_triangles' (source format: directive)"
+      "repair_note": "answer variable set to 'max_triangles' (source format: directive)",
+      "review_note": "wrong answer and wrong statement (3 sticks do not make a square)"
     }
   ],
   [
     {
-      "statement": "Maria builds a shape by connecting two straight sticks to form an 'L' shape and then adds a third stick perpendicular to both ends of the 'L'. How many distinct straight sides does her final shape have?",
+      "statement": "Maria connects two straight sticks to make an 'L' shape. Then she adds a third straight stick to the end of the 'L'. How many straight sides does her shape have?",
       "new_symbolic_struct": "[[var sides = 3]]\n[[question result = ['sides']]]",
       "answer": "3",
       "answer_type": "integer",
@@ -95,7 +96,8 @@
       "standard_num": "5",
       "standard": "K.G.B.5",
       "tag": "socratic original problem",
-      "id": "K.G.B.5-304-0"
+      "id": "K.G.B.5-304-0",
+      "review_note": "impossible construction (a stick perpendicular to both ends)"
     }
   ],
   [
@@ -162,7 +164,7 @@
   ],
   [
     {
-      "statement": "Maria draws a shape made of two triangles joined at one side to form a larger four-sided figure (a rectangle). She labels the top side with 4 units and the bottom side with 4 units. If she wants the left and right sides to also be equal in length, forming a rectangle, what whole number should she label on the left side? Assume the right side will have the same number.",
+      "statement": "Maria draws a square. She labels the top side with 4 units and the bottom side with 4 units. All sides of a square have the same length. What number should she label on the left side?",
       "new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question result = ['target']]]",
       "answer": "4",
       "answer_type": "integer",
@@ -178,7 +180,8 @@
       "tag": "socratic original problem",
       "id": "K.G.B.5-308-0",
       "original_new_symbolic_struct": "[[var top = 4]]\n[[var bottom = 4]]\n[[var target = top]]\n[[question target = ['top', 'bottom']]]",
-      "repair_note": "answer variable set to 'target' (source format: directive)"
+      "repair_note": "answer variable set to 'target' (source format: directive)",
+      "review_note": "answer not determined: a rectangle's sides need not be 4"
     }
   ],
   [

@@ -23,8 +23,8 @@
   [
     {
       "statement": "Solve for x: If you multiply a number by 2.5 and then subtract 3.8, the result is 12.42. What is the value of x?",
-      "new_symbolic_struct": "[[var term1 = 2.5]]\n[[var term2 = 3.8]]\n[[var target_result = 12.42]]\n[[var equation_expr = (x * term1) - term2]]\n[[question x = ['equation_expr', 'target_result']]]",
-      "answer": "7.856",
+      "new_symbolic_struct": "[[var v = (12.42 + 3.8) / 2.5]]\n[[question result = ['v']]]",
+      "answer": "6.488",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -36,7 +36,8 @@
       "standard_num": "3",
       "standard": "6.NS.B.3",
       "tag": "socratic original problem",
-      "id": "6.NS.B.3-301-0"
+      "id": "6.NS.B.3-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -83,8 +84,8 @@
   [
     {
       "statement": "A student buys three notebooks at $2.45 each and one pencil sharpener for $1.75. Calculate the total amount of money spent using decimal addition.",
-      "new_symbolic_struct": "[[var notebook_price = 2.45]]\n[[var quantity_notebooks = 3]]\n[[var sharpener_price = 1.75]]\n[[var total_cost = notebook_price * quantity_notebooks + sharpener_price]]\n[[question result = ['total_cost']]]",
-      "answer": "9.60",
+      "new_symbolic_struct": "[[var v = 3 * 2.45 + 1.75]]\n[[question result = ['v']]]",
+      "answer": "9.10",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -98,7 +99,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.B.3-304-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"notebook_price\",\n      \"expression\": \"2.45\"\n    },\n    {\n      \"name\": \"quantity_notebooks\",\n      \"expression\": \"3\"\n    },\n    {\n      \"name\": \"sharpener_price\",\n      \"expression\": \"1.75\"\n    },\n    {\n      \"name\": \"total_cost\",\n      \"expression\": \"notebook_price * quantity_notebooks + sharpener_price\"\n    }\n  ],\n  \"question\": {\n    \"target\": \"total_cost\",\n    \"dependencies\": [\"notebook_price\", \"quantity_notebooks\", \"sharpener_price\"]\n  }\n}",
-      "repair_note": "answer variable set to 'total_cost' (source format: json)"
+      "repair_note": "answer variable set to 'total_cost' (source format: json)",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -147,8 +149,8 @@
   [
     {
       "statement": "Sarah buys three notebooks priced at $2.45 each and pays with a $10 bill. Using the standard algorithm for decimal subtraction, calculate the amount of change she receives.",
-      "new_symbolic_struct": "[[var price = 2.45]]\n[[var quantity = 3]]\n[[var total_cost = price * quantity]]\n[[var payment = 10]]\n[[var change = payment - total_cost]]\n[[question change = ['price', 'quantity', 'payment']]]",
-      "answer": "4.85",
+      "new_symbolic_struct": "[[var v = 10 - 3 * 2.45]]\n[[question result = ['v']]]",
+      "answer": "2.65",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -160,12 +162,13 @@
       "standard_num": "3",
       "standard": "6.NS.B.3",
       "tag": "socratic original problem",
-      "id": "6.NS.B.3-307-0"
+      "id": "6.NS.B.3-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Solve for x: If you start with 15.75 meters of ribbon and add another piece that is -4.25 meters (representing a reduction), how many meters of ribbon do you have left?",
+      "statement": "You start with 15.75 meters of ribbon and cut off a piece that is 4.25 meters long. How many meters of ribbon do you have left?",
       "new_symbolic_struct": "[[var start_val = 15.75]]\n[[var change_val = -4.25]]\n[[var x = start_val + change_val]]\n[[question result = ['x']]]",
       "answer": "11.5",
       "answer_type": "decimal",
@@ -181,7 +184,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.B.3-308-0",
       "original_new_symbolic_struct": "[[var start_val = 15.75]]\n[[var change_val = -4.25]]\n[[var x = start_val + change_val]]\n[[question x = ['start_val', 'change_val']]]",
-      "repair_note": "answer variable set to 'x' (source format: directive)"
+      "repair_note": "answer variable set to 'x' (source format: directive)",
+      "review_note": "adding a negative length was confusing"
     }
   ],
   [
@@ -206,9 +210,9 @@
   ],
   [
     {
-      "statement": "Calculate the result of multiplying 4.5 by 2.4 using the standard algorithm. What is the product?",
-      "new_symbolic_struct": "[[var factor1 = 4.5]]\n[[var factor2 = 2.4]]\n[[var product = factor1 * factor2]]\n[[question result = ['product']]]",
-      "answer": "10.8",
+      "statement": "Calculate the result of multiplying 3.6 by 1.5 using the standard algorithm. What is the product?",
+      "new_symbolic_struct": "[[var v = 3.6 * 1.5]]\n[[question result = ['v']]]",
+      "answer": "5.4",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -222,7 +226,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.B.3-310-0",
       "original_new_symbolic_struct": "[[var factor1 = 4.5]]\n[[var factor2 = 2.4]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
-      "repair_note": "answer variable set to 'product' (source format: directive)"
+      "repair_note": "answer variable set to 'product' (source format: directive)",
+      "review_note": "duplicate of 6.NS.B.3-305"
     }
   ]
 ]

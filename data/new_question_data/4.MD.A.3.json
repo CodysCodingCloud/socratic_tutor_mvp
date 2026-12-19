@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you plant seedlings along the entire outer edge of the garden, how many meters of fencing do you need to buy? Round your answer to the nearest whole number if necessary.",
+      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you put a fence along the entire outer edge of the garden, how many meters of fencing do you need to buy?",
       "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"l\", \"value\": \"8\" }, { \"name\": \"w\", \"value\": \"5\" }, { \"name\": \"P\", \"expr\": \"2 * l + 2 * w\" } ], \"question_target\": \"P\" }",
       "answer": "26",
       "answer_type": "integer",
@@ -14,7 +14,8 @@
       "standard_num": "3",
       "standard": "4.MD.A.3",
       "tag": "socratic original problem",
-      "id": "4.MD.A.3-300-0"
+      "id": "4.MD.A.3-300-0",
+      "review_note": "mixed seedlings and fencing"
     }
   ],
   [
@@ -40,9 +41,9 @@
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. If you want to put a fence around the entire perimeter of the garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"length\", \"value\": \"8\"},\n    {\"name\": \"width\", \"value\": \"5\"}\n  ],\n  \"question\": {\n    \"target\": \"perimeter\",\n    \"dependencies\": [\"length\", \"width\"]\n  }\n}",
-      "answer": "26",
+      "statement": "A rectangular garden has a length of 9 meters and a width of 6 meters. If you want to put a fence around the entire perimeter of the garden, how many meters of fencing do you need?",
+      "new_symbolic_struct": "[[var l = 9]]\n[[var w = 6]]\n[[var p = 2 * (l + w)]]\n[[question result = ['p']]]",
+      "answer": "30",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -54,7 +55,8 @@
       "standard_num": "3",
       "standard": "4.MD.A.3",
       "tag": "socratic original problem",
-      "id": "4.MD.A.3-302-0"
+      "id": "4.MD.A.3-302-0",
+      "review_note": "duplicate of 4.MD.A.3-300"
     }
   ],
   [
@@ -81,10 +83,10 @@
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. Calculate the total area of the garden in square meters.",
-      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
-      "answer": "40",
-      "answer_type": "number",
+      "statement": "A rectangular garden has a length of 9 meters and a width of 7 meters. Calculate the total area of the garden in square meters.",
+      "new_symbolic_struct": "[[var l = 9]]\n[[var w = 7]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+      "answer": "63",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "number",
         "integer"
@@ -97,12 +99,13 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.3-304-0",
       "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
-      "repair_note": "answer variable set to 'area' (source format: directive)"
+      "repair_note": "answer variable set to 'area' (source format: directive)",
+      "review_note": "duplicate of 4.MD.A.3-303"
     }
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to fence only 3 sides of the garden (leaving one side open), what is the total length of the fence needed? Round your answer to the nearest whole number if necessary, but here the result is exact.",
+      "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. You want to fence 3 sides of the garden and leave one of the 8-meter sides open. What is the total length of the fence needed?",
       "new_symbolic_struct": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]\n[[question result = ['fence_length']]]",
       "answer": "32",
       "answer_type": "integer",
@@ -117,7 +120,8 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.3-305-0",
       "original_new_symbolic_struct": "[[var l = 12]]\n[[var w = 8]]\n[[var side_to_exclude = 0]]\n[[var sides_option_1 = l + w + l]]\n[[var sides_option_2 = l + w + w]]\n[[var fence_length = sides_option_1]]",
-      "repair_note": "answer variable set to 'fence_length' (source format: directive)"
+      "repair_note": "answer variable set to 'fence_length' (source format: directive)",
+      "review_note": "answer depended on which side was open"
     }
   ],
   [
@@ -164,9 +168,9 @@
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to put a fence around all four sides of the garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-      "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
-      "answer": "40",
+      "statement": "A rectangular garden has a length of 15 meters and a width of 9 meters. If you want to put a fence around all four sides of the garden, how many meters of fencing do you need?",
+      "new_symbolic_struct": "[[var l = 15]]\n[[var w = 9]]\n[[var p = 2 * (l + w)]]\n[[question result = ['p']]]",
+      "answer": "48",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -180,14 +184,15 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.3-308-0",
       "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
-      "repair_note": "answer variable set to 'perimeter' (source format: directive)"
+      "repair_note": "answer variable set to 'perimeter' (source format: directive)",
+      "review_note": "duplicate of 4.MD.A.3-310"
     }
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 8 meters and a width of 5 meters. What is the area of the garden in square meters?",
-      "new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question result = ['area']]]",
-      "answer": "40",
+      "statement": "A rectangular garden has a length of 11 meters and a width of 4 meters. What is the area of the garden in square meters?",
+      "new_symbolic_struct": "[[var l = 11]]\n[[var w = 4]]\n[[var a = l * w]]\n[[question result = ['a']]]",
+      "answer": "44",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -201,14 +206,13 @@
       "id": "4.MD.A.3-309-0",
       "original_new_symbolic_struct": "[[var length = 8]]\n[[var width = 5]]\n[[var area = length * width]]\n[[question area = ['length', 'width']]]",
       "repair_note": "answer variable set to 'area' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of 4.MD.A.3-303-0"
+      "review_note": "duplicate rewritten"
     }
   ],
   [
     {
-      "statement": "A rectangular garden has a length of 12 meters and a width of 8 meters. If you want to put a fence around the entire garden, how many meters of fencing do you need? Round your answer to the nearest whole number if necessary.",
-      "new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question result = ['perimeter']]]",
+      "statement": "A rectangular garden has a length of 14 meters and a width of 6 meters. If you want to put a fence around the entire garden, how many meters of fencing do you need?",
+      "new_symbolic_struct": "[[var l = 14]]\n[[var w = 6]]\n[[var p = 2 * (l + w)]]\n[[question result = ['p']]]",
       "answer": "40",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -223,7 +227,8 @@
       "tag": "socratic original problem",
       "id": "4.MD.A.3-310-0",
       "original_new_symbolic_struct": "[[var length = 12]]\n[[var width = 8]]\n[[var perimeter = 2 * (length + width)]]\n[[question perimeter = ['length', 'width']]]",
-      "repair_note": "answer variable set to 'perimeter' (source format: directive)"
+      "repair_note": "answer variable set to 'perimeter' (source format: directive)",
+      "review_note": "duplicate of 4.MD.A.3-301"
     }
   ]
 ]

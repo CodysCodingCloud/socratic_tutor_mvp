@@ -3,7 +3,7 @@
     {
       "statement": "A school collected data on the number of hours spent playing video games by students in a math club. The recorded values are: 2, 3, 3, 4, 5, 6, 7, 8, 9, 10. First, calculate the mean (center) of this data set. Next, find the range (spread). Finally, describe the overall shape of the distribution based on how the values are spread out relative to the center.",
       "new_symbolic_struct": "[[var data = [2,3,3,4,5,6,7,8,9,10]]]",
-      "answer": "The mean is 5.5, the range is 8, and the distribution is symmetric because the values are evenly spread around the center.",
+      "answer": "The mean is 5.7, the range is 8, and the values are spread fairly evenly from 2 to 10 with no outliers.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -14,17 +14,18 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-300-0"
+      "id": "6.SP.A.2-300-0",
+      "review_note": "wrong mean"
     }
   ],
   [
     {
       "statement": "A teacher recorded the number of minutes each student spent reading during a free-reading period. The data set is: 15, 20, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65. \n\nCalculate the mean (average) reading time for this group of students.",
-      "new_symbolic_struct": "[[var times = [15, 20, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]]]",
-      "answer": "38.75",
-      "answer_type": "decimal",
+      "new_symbolic_struct": "[[var v = (15 + 20 + 20 + 25 + 30 + 35 + 40 + 45 + 50 + 55 + 60 + 65) / 12]]\n[[question result = ['v']]]",
+      "answer": "115/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "decimal"
+        "fraction"
       ],
       "grade": "6",
       "domain": "SP",
@@ -32,14 +33,15 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-301-0"
+      "id": "6.SP.A.2-301-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A survey asked sixth-grade students how many hours of screen time they had last weekend. The results (in hours) are: 2, 3, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20.\n\nIf the student with 2 hours of screen time changes their value to 5 hours, which characteristic of the distribution is most likely to be affected the MOST?\nA) The mean\nB) The median\nC) The mode\nD) The range",
+      "statement": "A survey asked sixth-grade students how many hours of screen time they had last weekend. The results (in hours) are: 2, 3, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20. If the student with 20 hours changes their value to 40 hours, which measure changes the MOST? A) The mean B) The median C) The mode D) The range",
       "new_symbolic_struct": "{\n  \"data_points\": [2, 3, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20],\n  \"original_mean\": 7.5,\n  \"original_median\": 6,\n  \"original_mode\": 3,\n  \"original_range\": 18,\n  \"modified_data_points\": [5, 3, 3, 4, 5, 6, 8, 9, 10, 12, 15, 20],\n  \"new_mean_expression\": \"(sum of modified data points) / count\",\n  \"new_median_value\": 6,\n  \"new_mode_values\": [3, 5],\n  \"new_range\": 15,\n  \"change_in_mean\": -0.25,\n  \"change_in_median\": 0,\n  \"change_in_mode\": \"changed from {3} to {3, 5}\",\n  \"change_in_range\": -3,\n  \"most_affected_statistic\": \"mean\"\n}",
-      "answer": "A",
+      "answer": "D",
       "answer_type": "choice",
       "accepted_answer_types": [
         "choice"
@@ -50,7 +52,8 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-302-0"
+      "id": "6.SP.A.2-302-0",
+      "review_note": "the original change gave no clear answer"
     }
   ],
   [
@@ -95,7 +98,7 @@
     {
       "statement": "A student collected data on the number of minutes spent reading each day for a week: {20, 35, 40, 45, 45, 50, 60}. Calculate the mean (average) of this dataset to describe its center.",
       "new_symbolic_struct": "[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question result = ['mean_val']]]",
-      "answer": "42.1428571429",
+      "answer": "42.14",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -109,7 +112,8 @@
       "tag": "socratic original problem",
       "id": "6.SP.A.2-305-0",
       "original_new_symbolic_struct": "[[var data = [20, 35, 40, 45, 45, 50, 60]]]\n[[var n = 7]]\n[[var sum = 295]]\n[[var mean_val = sum / n]]\n[[question mean_val = ['sum', 'n']]]",
-      "repair_note": "answer variable set to 'mean_val' (question target; source format: directive)"
+      "repair_note": "answer variable set to 'mean_val' (question target; source format: directive)",
+      "review_note": "answer had too many decimal places"
     }
   ],
   [
@@ -174,8 +178,8 @@
   [
     {
       "statement": "A science club measured the heights of five students in centimeters: 145, 150, 152, 158, and 163.\n\nThe data set has a center value (mean) of 153.6 cm and a range (spread) of 18 cm.\n\nIf the student with height 145 cm is replaced by a new student who is 153 cm tall, what will be the new mean of the five heights? Round your answer to the nearest tenth.",
-      "new_symbolic_struct": "[[var original_heights = [145, 150, 152, 158, 163]]]",
-      "answer": "154.0",
+      "new_symbolic_struct": "[[var v = (150 + 152 + 158 + 163 + 153) / 5]]\n[[question result = ['v']]]",
+      "answer": "155.2",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal"
@@ -186,7 +190,8 @@
       "standard_num": "2",
       "standard": "6.SP.A.2",
       "tag": "socratic original problem",
-      "id": "6.SP.A.2-309-0"
+      "id": "6.SP.A.2-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

@@ -64,14 +64,13 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": null
   },
   {
-    "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. Calculate the volume of this tank in cubic meters.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question result = ['V']]]",
-    "answer": "502.4",
-    "answer_type": "decimal",
+    "statement": "A cylindrical water tank has a radius of 5 meters and a height of 8 meters. Calculate the volume of this tank in cubic meters. Use 3.14 for π.",
+    "new_symbolic_struct": "[[var v = 3.14*5**2*8]]\n[[question result = ['v']]]",
+    "answer": "628",
+    "answer_type": "integer",
     "accepted_answer_types": [
       "number",
       "integer",
@@ -90,54 +89,45 @@
     "question_sub_num_id": 301,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var V = (3.14 * r^2 * h)]]\n[[question result = ['V']]]",
+    "symbolic_struct_source": "[[var v = 3.14*5**2*8]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "4"
-        },
-        {
-          "name": "h",
-          "expression": "10"
-        },
-        {
-          "name": "V",
-          "expression": "(3.14 * r^2 * h)"
+          "name": "v",
+          "expression": "3.14*5**2*8"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "V"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"V\", \"expression\": \"(3.14 * r^2 * h)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
-    "computed_answer_sympy": "2512/5",
-    "computed_answer": "502.4",
-    "computed_answer_fraction": "2512/5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14*5**2*8\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "628",
+    "computed_answer": "628",
+    "computed_answer_fraction": "628",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "duplicate of 300"
   },
   {
     "statement": "A cylindrical can has a radius of 4 inches and a height of 6 inches. A cone-shaped cup has a radius of 4 inches and a height of 2 inches. Using 3.14 for pi, calculate the difference in volume between the cylinder and the cone.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"r_cyl\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"h_cyl\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"r_cone\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"h_cone\",\n      \"value\": \"2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"V_cyl\",\n      \"expression\": \"pi_val * r_cyl^2 * h_cyl\"\n    },\n    {\n      \"name\": \"V_cone\",\n      \"expression\": \"(1/3) * pi_val * r_cone^2 * h_cone\"\n    },\n    {\n      \"name\": \"diff\",\n      \"expression\": \"V_cyl - V_cone\"\n    }\n  ],\n  \"question\": \"diff = ['V_cyl', 'V_cone']\"\n}",
-    "answer": "301.44",
+    "new_symbolic_struct": "[[var v = 3.14*4**2*6 - 3.14*4**2*2/3]]\n[[question result = ['v']]]",
+    "answer": "267.95",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "8",
     "domain": "G",
@@ -152,29 +142,42 @@
     "question_sub_num_id": 302,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"r_cyl\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"h_cyl\",\n      \"value\": \"6\"\n    },\n    {\n      \"name\": \"r_cone\",\n      \"value\": \"4\"\n    },\n    {\n      \"name\": \"h_cone\",\n      \"value\": \"2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"V_cyl\",\n      \"expression\": \"pi_val * r_cyl^2 * h_cyl\"\n    },\n    {\n      \"name\": \"V_cone\",\n      \"expression\": \"(1/3) * pi_val * r_cone^2 * h_cone\"\n    },\n    {\n      \"name\": \"diff\",\n      \"expression\": \"V_cyl - V_cone\"\n    }\n  ],\n  \"question\": \"diff = ['V_cyl', 'V_cone']\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"r_cyl\",\\n      \"value\": \"4\"\\n    },\\n    {\\n      \"name\": \"h_cyl\",\\n      \"value\": \"6\"\\n    },\\n    {\\n      \"name\": \"r_cone\",\\n      \"value\": \"4\"\\n    },\\n    {\\n      \"name\": \"h_cone\",\\n      \"value\": \"2\"\\n    },\\n    {\\n      \"name\": \"pi_val\",\\n      \"value\": \"3.14\"\\n    },\\n    {\\n      \"name\": \"V_cyl\",\\n      \"expression\": \"pi_val * r_cyl^2 * h_cyl\"\\n    },\\n    {\\n      \"name\": \"V_cone\",\\n      \"expression\": \"(1/3) * pi_val * r_cone^2 * h_cone\"\\n    },\\n    {\\n      \"name\": \"diff\",\\n      \"expression\": \"V_cyl - V_cone\"\\n    }\\n  ],\\n  \"question\": \"diff = [\\'V_cyl\\', \\'V_cone\\']\"\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var v = 3.14*4**2*6 - 3.14*4**2*2/3]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "3.14*4**2*6 - 3.14*4**2*2/3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14*4**2*6 - 3.14*4**2*2/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "20096/75",
+    "computed_answer": "267.947",
+    "computed_answer_fraction": "20096/75",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 1/300",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "wrong answer"
   },
   {
-    "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. A conical filter inside the tank has a radius of 2 meters and a height of 6 meters. Both shapes have the same orientation (flat base on the ground). Calculate the difference in volume between the cylinder and the cone, rounded to the nearest whole number. Use $\\pi \\approx 3.14$.",
-    "new_symbolic_struct": "[[var r_cyl = 4]][[var h_cyl = 10]][[var V_cyl = 3.14 * (r_cyl ^ 2) * h_cyl]][[var r_cone = 2]][[var h_cone = 6]][[var V_cone = (3.14 / 3) * (r_cone ^ 2) * h_cone]][[var diff = V_cyl - V_cone]]",
-    "answer": "502",
+    "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. A conical filter inside the tank has a radius of 2 meters and a height of 6 meters. Both shapes have the same orientation (flat base on the ground). Calculate the difference in volume between the cylinder and the cone, rounded to the nearest whole number. Use π ≈ 3.14.",
+    "new_symbolic_struct": "[[var v = floor(3.14*4**2*10 - 3.14*2**2*6/3 + 1/2)]]\n[[question result = ['v']]]",
+    "answer": "477",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -196,26 +199,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r_cyl = 4]][[var h_cyl = 10]][[var V_cyl = 3.14 * (r_cyl ^ 2) * h_cyl]][[var r_cone = 2]][[var h_cone = 6]][[var V_cone = (3.14 / 3) * (r_cone ^ 2) * h_cone]][[var diff = V_cyl - V_cone]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = floor(3.14*4**2*10 - 3.14*2**2*6/3 + 1/2)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "floor(3.14*4**2*10 - 3.14*2**2*6/3 + 1/2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"floor(3.14*4**2*10 - 3.14*2**2*6/3 + 1/2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "477",
+    "computed_answer": "477",
+    "computed_answer_fraction": "477",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "wrong answer"
   },
   {
-    "statement": "A cylindrical water tank has a radius of 3 meters and a height of 4 meters. A conical filter with the same radius of 3 meters and a height of 2 meters is placed inside the tank. Using 3.14 for pi, calculate the volume of the empty space in the cylinder after the cone is removed. Round your answer to the nearest hundredth.",
-    "new_symbolic_struct": "[[var r = 3]][[var h_cyl = 4]][[var h_cone = 2]][[var pi = 3.14]][[var V_cyl = pi * r^2 * h_cyl]][[var V_cone = (1/3) * pi * r^2 * h_cone]][[var V_empty = V_cyl - V_cone]]",
-    "answer": "87.96",
+    "statement": "A cylindrical water tank has a radius of 3 meters and a height of 4 meters. A conical filter with the same radius of 3 meters and a height of 2 meters is placed inside the tank. Using 3.14 for pi, calculate the volume of the space inside the cylinder that is not filled by the cone. Round your answer to the nearest hundredth.",
+    "new_symbolic_struct": "[[var v = 3.14*3**2*4 - 3.14*3**2*2/3]]\n[[question result = ['v']]]",
+    "answer": "94.2",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "87.96",
@@ -237,30 +253,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 3]][[var h_cyl = 4]][[var h_cone = 2]][[var pi = 3.14]][[var V_cyl = pi * r^2 * h_cyl]][[var V_cone = (1/3) * pi * r^2 * h_cone]][[var V_empty = V_cyl - V_cone]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var v = 3.14*3**2*4 - 3.14*3**2*2/3]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "3.14*3**2*4 - 3.14*3**2*2/3"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14*3**2*4 - 3.14*3**2*2/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "471/5",
+    "computed_answer": "94.2",
+    "computed_answer_fraction": "471/5",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "wrong answer"
   },
   {
-    "statement": "A cylindrical water tank has a radius of 3 meters and a height of 10 meters. Calculate the volume of the tank using the formula for the volume of a cylinder.",
-    "new_symbolic_struct": "[[var r = 3]]\n[[var h = 10]]\n[[var V = (Math.PI * Math.pow(r, 2) * h)]]\n[[question V = ['r', 'h']]]",
-    "answer": "282.7433388230814",
+    "statement": "A cylindrical water tank has a radius of 3 meters and a height of 10 meters. Calculate the volume of the tank using the formula for the volume of a cylinder. Round your answer to the nearest hundredth.",
+    "new_symbolic_struct": "[[var v = pi*3**2*10]]\n[[question result = ['v']]]",
+    "answer": "282.74",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "string"
+      "decimal"
     ],
     "grade": "8",
     "domain": "G",
@@ -275,56 +303,45 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 3]]\n[[var h = 10]]\n[[var V = (Math.PI * Math.pow(r, 2) * h)]]\n[[question V = ['r', 'h']]]",
+    "symbolic_struct_source": "[[var v = pi*3**2*10]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "3"
-        },
-        {
-          "name": "h",
-          "expression": "10"
-        },
-        {
-          "name": "V",
-          "expression": "(Math.PI * Math.pow(r, 2) * h)"
+          "name": "v",
+          "expression": "pi*3**2*10"
         }
       ],
       "equations": [],
       "question": {
-        "target": "V",
+        "target": "result",
         "depends_on": [
-          "r",
-          "h"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"3\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"V\", \"expression\": \"(Math.PI * Math.pow(r, 2) * h)\"}], \"equations\": [], \"question\": {\"target\": \"V\", \"depends_on\": [\"r\", \"h\"]}}",
-    "computed_answer_sympy": null,
-    "computed_answer": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"pi*3**2*10\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "90*pi",
+    "computed_answer": "282.743",
     "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "AttributeError: 'Symbol' object has no attribute 'PI'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference -14137/50 + 90*pi",
+    "answer_verification_method": "decimal_precision",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "answer format"
   },
   {
-    "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. A conical filter is placed inside the tank such that the cone has a radius of 2 meters and a height of 5 meters. What is the volume of the cylinder in cubic meters? Round your answer to the nearest whole number.",
-    "new_symbolic_struct": "[[var r_cyl = 4]]\n[[var h_cyl = 10]]\n[[var pi = 3.14159]]\n[[var V_cyl = pi * (r_cyl ^ 2) * h_cyl]]\n[[question V_cyl = ['pi', 'r_cyl', 'h_cyl']]]",
-    "answer": "502",
-    "answer_type": "integer",
+    "statement": "A ball in the shape of a sphere has a radius of 3 centimeters. Calculate the volume of the ball in cubic centimeters. Use 3.14 for π.",
+    "new_symbolic_struct": "[[var v = 4/3*3.14*3**3]]\n[[question result = ['v']]]",
+    "answer": "113.04",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "integer",
-      "float"
+      "decimal"
     ],
     "grade": "8",
     "domain": "G",
@@ -342,49 +359,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r_cyl = 4]]\n[[var h_cyl = 10]]\n[[var pi = 3.14159]]\n[[var V_cyl = pi * (r_cyl ^ 2) * h_cyl]]\n[[question V_cyl = ['pi', 'r_cyl', 'h_cyl']]]",
+    "symbolic_struct_source": "[[var v = 4/3*3.14*3**3]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r_cyl",
-          "expression": "4"
-        },
-        {
-          "name": "h_cyl",
-          "expression": "10"
-        },
-        {
-          "name": "pi",
-          "expression": "3.14159"
-        },
-        {
-          "name": "V_cyl",
-          "expression": "pi * (r_cyl ^ 2) * h_cyl"
+          "name": "v",
+          "expression": "4/3*3.14*3**3"
         }
       ],
       "equations": [],
       "question": {
-        "target": "V_cyl",
+        "target": "result",
         "depends_on": [
-          "pi",
-          "r_cyl",
-          "h_cyl"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r_cyl\", \"expression\": \"4\"}, {\"name\": \"h_cyl\", \"expression\": \"10\"}, {\"name\": \"pi\", \"expression\": \"3.14159\"}, {\"name\": \"V_cyl\", \"expression\": \"pi * (r_cyl ^ 2) * h_cyl\"}], \"equations\": [], \"question\": {\"target\": \"V_cyl\", \"depends_on\": [\"pi\", \"r_cyl\", \"h_cyl\"]}}",
-    "computed_answer_sympy": "{'pi': 314159/100000, 'r_cyl': 4, 'h_cyl': 10}",
-    "computed_answer": "{'pi': '314159/100000', 'r_cyl': '4', 'h_cyl': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"4/3*3.14*3**3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "2826/25",
+    "computed_answer": "113.04",
+    "computed_answer_fraction": "2826/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "duplicate of 300; no problem used a sphere"
   },
   {
     "statement": "A right circular cylinder has a radius of 4 cm and a height of 6 cm. A cone has the same radius of 4 cm and the same height of 6 cm. If you melt the cone down completely and pour it into the cylinder, what fraction of the cylinder's total volume will be filled? Express your answer as a simplified fraction.",
@@ -455,16 +457,15 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": null
   },
   {
-    "statement": "A cylindrical water tank has a radius of 4 meters and a height of 10 meters. Calculate the volume of this tank in cubic meters.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question result = ['V']]]",
-    "answer": "502.4",
+    "statement": "A cylindrical can has a diameter of 6 inches and a height of 5 inches. Calculate the volume of the can in cubic inches. Use 3.14 for π.",
+    "new_symbolic_struct": "[[var v = 3.14*(6/2)**2*5]]\n[[question result = ['v']]]",
+    "answer": "141.3",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "8",
     "domain": "G",
@@ -479,41 +480,29 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h = 10]]\n[[var pi_approx = 3.14]]\n[[var V = pi_approx * r * r * h]]\n[[question result = ['V']]]",
+    "symbolic_struct_source": "[[var v = 3.14*(6/2)**2*5]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "4"
-        },
-        {
-          "name": "h",
-          "expression": "10"
-        },
-        {
-          "name": "pi_approx",
-          "expression": "3.14"
-        },
-        {
-          "name": "V",
-          "expression": "pi_approx * r * r * h"
+          "name": "v",
+          "expression": "3.14*(6/2)**2*5"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "V"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h\", \"expression\": \"10\"}, {\"name\": \"pi_approx\", \"expression\": \"3.14\"}, {\"name\": \"V\", \"expression\": \"pi_approx * r * r * h\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"V\"]}}",
-    "computed_answer_sympy": "2512/5",
-    "computed_answer": "502.4",
-    "computed_answer_fraction": "2512/5",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14*(6/2)**2*5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1413/10",
+    "computed_answer": "141.3",
+    "computed_answer_fraction": "1413/10",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -521,16 +510,15 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": true,
-    "excluded_reason": "duplicate of 8.G.C.9-301-0"
+    "review_note": "duplicate of 300"
   },
   {
-    "statement": "A cone has a radius of 4 centimeters and a height of 6 centimeters. A cylinder has a radius of 4 centimeters and a height of 6 centimeters. What is the difference in volume between the cylinder and the cone? Use \\pi \\approx 3.14.",
-    "new_symbolic_struct": "[[var r = 4]]\n[[var h_cyl = 6]]\n[[var h_cone = 6]]\n[[var V_cyl = 3.14 * r * r * h_cyl]]\n[[var V_cone = (1/3) * 3.14 * r * r * h_cone]]\n[[var diff = V_cyl - V_cone]]\n[[question diff = ['V_cyl', 'V_cone']]]",
-    "answer": "100.48",
+    "statement": "A cone has a radius of 4 centimeters and a height of 6 centimeters. A cylinder has a radius of 4 centimeters and a height of 6 centimeters. What is the difference in volume between the cylinder and the cone? Use π ≈ 3.14.",
+    "new_symbolic_struct": "[[var v = 3.14*4**2*6 - 3.14*4**2*6/3]]\n[[question result = ['v']]]",
+    "answer": "200.96",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "8",
     "domain": "G",
@@ -545,59 +533,37 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 4]]\n[[var h_cyl = 6]]\n[[var h_cone = 6]]\n[[var V_cyl = 3.14 * r * r * h_cyl]]\n[[var V_cone = (1/3) * 3.14 * r * r * h_cone]]\n[[var diff = V_cyl - V_cone]]\n[[question diff = ['V_cyl', 'V_cone']]]",
+    "symbolic_struct_source": "[[var v = 3.14*4**2*6 - 3.14*4**2*6/3]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "4"
-        },
-        {
-          "name": "h_cyl",
-          "expression": "6"
-        },
-        {
-          "name": "h_cone",
-          "expression": "6"
-        },
-        {
-          "name": "V_cyl",
-          "expression": "3.14 * r * r * h_cyl"
-        },
-        {
-          "name": "V_cone",
-          "expression": "(1/3) * 3.14 * r * r * h_cone"
-        },
-        {
-          "name": "diff",
-          "expression": "V_cyl - V_cone"
+          "name": "v",
+          "expression": "3.14*4**2*6 - 3.14*4**2*6/3"
         }
       ],
       "equations": [],
       "question": {
-        "target": "diff",
+        "target": "result",
         "depends_on": [
-          "V_cyl",
-          "V_cone"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"4\"}, {\"name\": \"h_cyl\", \"expression\": \"6\"}, {\"name\": \"h_cone\", \"expression\": \"6\"}, {\"name\": \"V_cyl\", \"expression\": \"3.14 * r * r * h_cyl\"}, {\"name\": \"V_cone\", \"expression\": \"(1/3) * 3.14 * r * r * h_cone\"}, {\"name\": \"diff\", \"expression\": \"V_cyl - V_cone\"}], \"equations\": [], \"question\": {\"target\": \"diff\", \"depends_on\": [\"V_cyl\", \"V_cone\"]}}",
-    "computed_answer_sympy": "{'V_cyl': 7536/25, 'V_cone': 2512/25}",
-    "computed_answer": "{'V_cyl': '7536/25', 'V_cone': '2512/25'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14*4**2*6 - 3.14*4**2*6/3\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "5024/25",
+    "computed_answer": "200.96",
+    "computed_answer_fraction": "5024/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": "wrong answer"
   },
   {
     "statement": "A cylindrical storage tank has a height of 12 meters and a base radius of 4 meters. Calculate the volume of this cylinder in cubic meters using the formula V = πr²h. Round your answer to two decimal places.",
@@ -662,7 +628,6 @@
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
-    "excluded": null,
-    "excluded_reason": null
+    "review_note": null
   }
 ]

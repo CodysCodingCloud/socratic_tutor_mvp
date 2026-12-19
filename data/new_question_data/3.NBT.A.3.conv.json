@@ -35,7 +35,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Find the product of 8 and 40 by first writing 40 as 4 times 10, then multiplying 8 by 4, and finally attaching a zero to the result.",
@@ -74,7 +75,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Multiply 6 by 40. What is the product?",
@@ -134,7 +136,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 6]][[var b = 40]][[var c = a * b]][[question c]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 4 and 60 by thinking about place value.",
@@ -195,7 +198,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor = 60]]\n[[var result = multiplier * factor]]\n[[question result]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 8 and 60. Show your thinking by using a multiplication strategy based on place value.",
@@ -255,7 +259,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 8]]\n[[var factor2 = 60]]\n[[var product = factor1 * factor2]]\n[[question product = ['factor1', 'factor2']]]",
-    "repair_note": "answer variable set to 'product' (source format: directive)"
+    "repair_note": "answer variable set to 'product' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Find the product of 4 and 50 using place value strategies.",
@@ -315,7 +320,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 4]]\n[[var b = 50]]\n[[var result = a * b]]\n[[question result = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 7 and 80. Show your work by breaking 80 into groups of ten.",
@@ -380,7 +386,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 7]]\n[[var factor2 = 80]]\n[[var tens_count = 8]]\n[[var product = factor1 * tens_count * 10]]",
-    "repair_note": "answer variable set to 'product' (source format: directive)"
+    "repair_note": "answer variable set to 'product' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Calculate the product of 4 and 30. Show that you understand place value by thinking about 30 as 3 tens.",
@@ -440,12 +447,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var factor1 = 4]]\n[[var factor2 = 30]]\n[[var result = factor1 * factor2]]\n[[question result = ['factor1', 'factor2']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "A baker has a bag of flour that weighs 50 grams. She needs to make 8 batches of cookies, and each batch requires exactly one amount equal to the weight of the single bag. How many total grams of flour does she need for all 8 batches?",
-    "new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question result = ['total_flour_needed']]]",
-    "answer": "400",
+    "statement": "Each batch of cookies needs 50 grams of flour. A baker makes 9 batches. How many grams of flour does she need in total?",
+    "new_symbolic_struct": "[[var groups = 9]]\n[[var per_group = 50]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "450",
     "answer_type": "integer",
     "accepted_answer_types": [
       "400",
@@ -465,34 +473,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question result = ['total_flour_needed']]]",
+    "symbolic_struct_source": "[[var groups = 9]]\n[[var per_group = 50]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "single_bag_weight",
+          "name": "groups",
+          "expression": "9"
+        },
+        {
+          "name": "per_group",
           "expression": "50"
         },
         {
-          "name": "number_of_batches",
-          "expression": "8"
-        },
-        {
-          "name": "total_flour_needed",
-          "expression": "single_bag_weight * number_of_batches"
+          "name": "total",
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_flour_needed"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"single_bag_weight\", \"expression\": \"50\"}, {\"name\": \"number_of_batches\", \"expression\": \"8\"}, {\"name\": \"total_flour_needed\", \"expression\": \"single_bag_weight * number_of_batches\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_flour_needed\"]}}",
-    "computed_answer_sympy": "400",
-    "computed_answer": "400",
-    "computed_answer_fraction": "400",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"9\"}, {\"name\": \"per_group\", \"expression\": \"50\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "450",
+    "computed_answer": "450",
+    "computed_answer_fraction": "450",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -501,12 +509,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var single_bag_weight = 50]]\n[[var number_of_batches = 8]]\n[[var total_flour_needed = single_bag_weight * number_of_batches]]\n[[question total_flour_needed = ['single_bag_weight', 'number_of_batches']]]",
-    "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)"
+    "repair_note": "answer variable set to 'total_flour_needed' (source format: directive)",
+    "review_note": "confusing statement; duplicate of 3.NBT.A.3-300"
   },
   {
-    "statement": "Multiply 4 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens and consider that 4 times 3 equals 12.)",
-    "new_symbolic_struct": "[[var multiplier = 4]]\n[[var factor_tens_digit = 3]]\n[[var factor_value = 30]]\n[[var product = 120]]\n[[question product = ['multiplier', 'factor_value']]]",
-    "answer": "120",
+    "statement": "Multiply 9 by 30 using place value strategies. What is the product? (Hint: Think of 30 as 3 tens, and 9 times 3 equals 27.)",
+    "new_symbolic_struct": "[[var groups = 9]]\n[[var per_group = 30]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
+    "answer": "270",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -524,51 +533,47 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var multiplier = 4]]\n[[var factor_tens_digit = 3]]\n[[var factor_value = 30]]\n[[var product = 120]]\n[[question product = ['multiplier', 'factor_value']]]",
+    "symbolic_struct_source": "[[var groups = 9]]\n[[var per_group = 30]]\n[[var total = groups * per_group]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "multiplier",
-          "expression": "4"
+          "name": "groups",
+          "expression": "9"
         },
         {
-          "name": "factor_tens_digit",
-          "expression": "3"
-        },
-        {
-          "name": "factor_value",
+          "name": "per_group",
           "expression": "30"
         },
         {
-          "name": "product",
-          "expression": "120"
+          "name": "total",
+          "expression": "groups * per_group"
         }
       ],
       "equations": [],
       "question": {
-        "target": "product",
+        "target": "result",
         "depends_on": [
-          "multiplier",
-          "factor_value"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"multiplier\", \"expression\": \"4\"}, {\"name\": \"factor_tens_digit\", \"expression\": \"3\"}, {\"name\": \"factor_value\", \"expression\": \"30\"}, {\"name\": \"product\", \"expression\": \"120\"}], \"equations\": [], \"question\": {\"target\": \"product\", \"depends_on\": [\"multiplier\", \"factor_value\"]}}",
-    "computed_answer_sympy": "{'multiplier': 4, 'factor_value': 30}",
-    "computed_answer": "{'multiplier': '4', 'factor_value': '30'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"groups\", \"expression\": \"9\"}, {\"name\": \"per_group\", \"expression\": \"30\"}, {\"name\": \"total\", \"expression\": \"groups * per_group\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "270",
+    "computed_answer": "270",
+    "computed_answer_fraction": "270",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "duplicate of 3.NBT.A.3-307"
   },
   {
     "statement": "A baker has 4 boxes of cookies. Each box contains 30 cookies. How many cookies does the baker have in total? Show your multiplication strategy using place value (e.g., thinking about 3 tens times 4).",
@@ -629,6 +634,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var multiplier = 4]]\n[[var multiple_of_10 = 30]]\n[[var total_cookies = multiplier * multiple_of_10]]\n[[question total_cookies = ['multiplier', 'multiple_of_10']]]",
-    "repair_note": "answer variable set to 'total_cookies' (source format: directive)"
+    "repair_note": "answer variable set to 'total_cookies' (source format: directive)",
+    "review_note": null
   }
 ]

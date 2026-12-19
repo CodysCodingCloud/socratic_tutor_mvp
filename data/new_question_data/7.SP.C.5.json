@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "A bag contains 15 red marbles and 45 blue marbles. If you randomly select one marble from the bag, what is the probability that it is red? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red_marbles = 15]]\n[[var blue_marbles = 45]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var prob_red = red_marbles / total_marbles]]\n[[question result = ['prob_red']]]",
-      "answer": "1/4",
+      "statement": "A box contains 14 green cubes and 21 yellow cubes. If you randomly select one cube from the box, what is the probability that it is green? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var p = 14/35]]\n[[question result = ['p']]]",
+      "answer": "2/5",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction"
@@ -16,7 +16,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.C.5-300-0",
       "original_new_symbolic_struct": "[[var red_marbles = 15]]\n[[var blue_marbles = 45]]\n[[var total_marbles = red_marbles + blue_marbles]]\n[[var prob_red = red_marbles / total_marbles]]",
-      "repair_note": "answer variable set to 'prob_red' (source format: directive)"
+      "repair_note": "answer variable set to 'prob_red' (source format: directive)",
+      "review_note": "duplicate of 7.SP.C.6-300"
     }
   ],
   [
@@ -85,7 +86,7 @@
   ],
   [
     {
-      "statement": "A spinner has four equal sections labeled A, B, C, and D. The probability of landing on section A is 0.25, the probability of landing on section B is 0.35, the probability of landing on section C is 0.15, and the probability of landing on section D is 0.25. Calculate the sum of the probabilities for landing on section B and section C.",
+      "statement": "A spinner has four sections labeled A, B, C, and D. The probability of landing on section A is 0.25, the probability of landing on section B is 0.35, the probability of landing on section C is 0.15, and the probability of landing on section D is 0.25. Calculate the sum of the probabilities for landing on section B and section C.",
       "new_symbolic_struct": "[[var p_A = 0.25]]\n[[var p_B = 0.35]]\n[[var p_C = 0.15]]\n[[var p_D = 0.25]]\n[[var sum_BC = p_B + p_C]]\n[[question result = ['sum_BC']]]",
       "answer": "0.5",
       "answer_type": "decimal",
@@ -101,14 +102,15 @@
       "tag": "socratic original problem",
       "id": "7.SP.C.5-304-0",
       "original_new_symbolic_struct": "[[var p_A = 0.25]]\n[[var p_B = 0.35]]\n[[var p_C = 0.15]]\n[[var p_D = 0.25]]\n[[var sum_BC = p_B + p_C]]\n[[question sum_BC = ['p_B', 'p_C']]]",
-      "repair_note": "answer variable set to 'sum_BC' (source format: directive)"
+      "repair_note": "answer variable set to 'sum_BC' (source format: directive)",
+      "review_note": "sections called equal but probabilities differ"
     }
   ],
   [
     {
       "statement": "A bag contains 10 red marbles, 5 blue marbles, and 5 yellow marbles. If a marble is selected at random, what is the probability that it is blue? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red_marbles = 10]]\n[[var blue_marbles = 5]]\n[[var yellow_marbles = 5]]\n[[var total_marbles = red_marbles + blue_marbles + yellow_marbles]]\n[[var prob_blue = blue_marbles / total_marbles]]\n[[question prob_blue = ['blue_marbles', 'total_marbles']]]",
-      "answer": "1/6",
+      "new_symbolic_struct": "[[var p = 5/20]]\n[[question result = ['p']]]",
+      "answer": "1/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "1/6",
@@ -122,14 +124,15 @@
       "standard_num": "5",
       "standard": "7.SP.C.5",
       "tag": "socratic original problem",
-      "id": "7.SP.C.5-305-0"
+      "id": "7.SP.C.5-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A bag contains 12 red marbles and 8 blue marbles. If you randomly select one marble from the bag, what is the probability that it will be red? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var total_marbles = 12 + 8]]\n[[var favorable_outcomes = 12]]\n[[var prob_red = favorable_outcomes / total_marbles]]\n[[question result = ['prob_red']]]",
-      "answer": "3/5",
+      "statement": "A bag contains 9 red marbles and 3 blue marbles. If you randomly select one marble from the bag, what is the probability that it will be red? Express your answer as a simplified fraction.",
+      "new_symbolic_struct": "[[var p = 9/12]]\n[[question result = ['p']]]",
+      "answer": "3/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "3/5",
@@ -145,7 +148,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.C.5-306-0",
       "original_new_symbolic_struct": "[[var total_marbles = 12 + 8]]\n[[var favorable_outcomes = 12]]\n[[var prob_red = favorable_outcomes / total_marbles]]\n[[question prob_red = ['favorable_outcomes', 'total_marbles']]]",
-      "repair_note": "answer variable set to 'prob_red' (source format: directive)"
+      "repair_note": "answer variable set to 'prob_red' (source format: directive)",
+      "review_note": "duplicate of 303"
     }
   ],
   [
@@ -172,8 +176,8 @@
   [
     {
       "statement": "A bag contains 1 red marble, 3 blue marbles, and 6 green marbles. If you select one marble at random from the bag, what is the probability that the marble is blue? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "[[var red = 1]]\n[[var blue = 3]]\n[[var green = 6]]\n[[var total = red + blue + green]]\n[[var prob_blue = blue / total]]\n[[question prob_blue = ['blue', 'total']]]",
-      "answer": "1/3",
+      "new_symbolic_struct": "[[var p = 3/10]]\n[[question result = ['p']]]",
+      "answer": "3/10",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "1/3",
@@ -187,14 +191,15 @@
       "standard_num": "5",
       "standard": "7.SP.C.5",
       "tag": "socratic original problem",
-      "id": "7.SP.C.5-308-0"
+      "id": "7.SP.C.5-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "A bag contains 12 red marbles, 8 blue marbles, and 4 green marbles. If you randomly select one marble from the bag, what is the probability that it will be green? Express your answer as a simplified fraction.",
-      "new_symbolic_struct": "var total_marbles = 12 + 8 + 4\nvar green_marbles = 4\nvar prob_green = green_marbles / total_marbles\n[[question prob_green = ['green_marbles', 'total_marbles']]]",
-      "answer": "1/5",
+      "new_symbolic_struct": "[[var p = 4/24]]\n[[question result = ['p']]]",
+      "answer": "1/6",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "1/5",
@@ -207,7 +212,8 @@
       "standard_num": "5",
       "standard": "7.SP.C.5",
       "tag": "socratic original problem",
-      "id": "7.SP.C.5-309-0"
+      "id": "7.SP.C.5-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

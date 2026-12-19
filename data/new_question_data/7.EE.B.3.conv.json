@@ -37,7 +37,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A scuba diver starts at an elevation of -42 feet relative to sea level. The diver then ascends to an elevation of 18 feet above sea level. How many feet did the diver travel in total?",
@@ -98,7 +99,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = -42]]\n[[var end = 18]]\n[[var distance = end - start]]\n[[question distance]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A diver starts at an elevation of -12 meters below sea level. The diver then ascends to a position that is 8 meters higher than the starting point. What is the diver's final elevation in meters?",
@@ -158,7 +160,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "\n[[var start_elevation = -12]]\n[[var ascent_amount = 8]]\n[[var final_elevation = start_elevation + ascent_amount]]\n[[question final_elevation = ['start_elevation', 'ascent_amount']]]",
-    "repair_note": "answer variable set to 'final_elevation' (source format: directive)"
+    "repair_note": "answer variable set to 'final_elevation' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A submarine is at an elevation of -120 meters below sea level. It descends another 45 meters and then ascends 65 meters. What is the submarine's final elevation in meters?",
@@ -224,7 +227,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A scuba diver is at a depth of -18 meters relative to sea level. She descends another 5.5 meters and then ascends 12.25 meters. What is her final depth relative to sea level?",
@@ -291,10 +295,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start_depth = -18]]\n[[var descent = -5.5]]\n[[var ascent = 12.25]]\n[[var final_depth = start_depth + descent + ascent]]\n[[question final_depth = ['start_depth', 'descent', 'ascent']]]",
-    "repair_note": "answer variable set to 'final_depth' (source format: directive)"
+    "repair_note": "answer variable set to 'final_depth' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Elena bought a video game for $-15.50$ (representing a debt or credit card charge) and then received a refund of $8.25$. She also spent $4.75$ on extra accessories. What is the total change in her account balance? Express your answer as a decimal.",
+    "statement": "Elena's account balance changed by -$15.50 when she bought a video game. She then received a refund of $8.25 and spent $4.75 on accessories. What is the total change in her account balance? Express your answer as a decimal.",
     "new_symbolic_struct": "[[var cost_game = -15.50]]\n[[var refund = 8.25]]\n[[var accessories = 4.75]]\n[[var total_change = cost_game + refund - accessories]]\n[[question result = ['total_change']]]",
     "answer": "-12.0",
     "answer_type": "decimal",
@@ -356,7 +361,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var cost_game = -15.50]][[var refund = 8.25]][[var accessories = 4.75]][[var total_change = cost_game + refund - accessories]][[question total_change = ['cost_game', 'refund', 'accessories']]]",
-    "repair_note": "answer variable set to 'total_change' (source format: directive)"
+    "repair_note": "answer variable set to 'total_change' (source format: directive)",
+    "review_note": "'bought a game for -$15.50' was confusing"
   },
   {
     "statement": "A scuba diver starts at a depth of -12 meters relative to sea level. She then descends another 5 meters and ascends 3 meters. Finally, she dives down an additional 8 meters. What is her final position in meters relative to sea level?",
@@ -429,7 +435,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = -12]]\n[[var step1 = -5]]\n[[var step2 = 3]]\n[[var step3 = -8]]\n[[var total_change = step1 + step2 + step3]]\n[[var final_position = start + total_change]]\n[[question final_position = ['start', 'step1', 'step2', 'step3']]]",
-    "repair_note": "answer variable set to 'final_position' (source format: directive)"
+    "repair_note": "answer variable set to 'final_position' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A scuba diver starts at a depth of -12 feet below sea level. The diver then descends 4.5 feet and subsequently ascends 3.75 feet. What is the diver's final position relative to sea level?",
@@ -470,12 +477,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 20 more meters to reach the surface. What is her final position relative to sea level?",
+    "statement": "A diver starts at a position of -15 meters below sea level. She descends another 8 meters, then ascends to a depth of -4 meters, and finally ascends 4 more meters to reach the surface. What is her final position relative to sea level?",
     "new_symbolic_struct": "[[var start = -15]]\n[[var step1 = -8]]\n[[var intermediate1 = start + step1]]\n[[var step2 = -4]]\n[[var intermediate2 = intermediate1 - step2]]\n[[var step3 = 20]]\n[[var final_pos = intermediate2 + step3]]\n[[question final_pos = ['start', 'step1', 'step2', 'step3']]]",
-    "answer": "7",
+    "answer": "0",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -550,7 +558,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "the final position contradicted 'reach the surface'"
   },
   {
     "statement": "A scuba diver is at an elevation of -120 feet relative to sea level. The diver then ascends 45 feet and descends 67.5 feet. What is the diver's final elevation in feet?",
@@ -614,7 +623,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var start = -120]]\n[[var up = 45]]\n[[var down = 67.5]]\n[[var end = start + up - down]]\n[[question end = ['start', 'up', 'down']]]",
-    "repair_note": "answer variable set to 'end' (source format: directive)"
+    "repair_note": "answer variable set to 'end' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A scuba diver is currently at an elevation of -180 feet relative to sea level. The diver then descends another 25 feet and subsequently ascends 42 feet. What is the diver's final elevation relative to sea level?",
@@ -653,6 +663,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   }
 ]

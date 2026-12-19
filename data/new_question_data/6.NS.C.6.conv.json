@@ -38,7 +38,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "On a number line, point A is at -3 and point B is at 2. If you move from point A to point B in one straight step, what is the value of that step? Express your answer as an integer.",
@@ -99,7 +100,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = -3]]\n[[var b = 2]]\n[[var step = b - a]]\n[[question step = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'step' (source format: directive)"
+    "repair_note": "answer variable set to 'step' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Plot two points on a number line: one at -3.5 and another at 2.75. What is the distance between these two points?",
@@ -160,7 +162,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var distance = p2 - p1]]\n[[question distance = ['p1', 'p2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A number line shows a point located at -3.5. Another point is located 4.2 units to the right of the first point. What is the coordinate of the second point?",
@@ -222,7 +225,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var p1 = -3.5]]\n[[var distance = 4.2]]\n[[var p2 = p1 + distance]]\n[[question p2 = ['p1', 'distance']]]",
-    "repair_note": "answer variable set to 'p2' (source format: directive)"
+    "repair_note": "answer variable set to 'p2' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Point A is located at -3.5 on a number line. Point B is located at 2.8 on the same number line. What is the distance between point A and point B?",
@@ -284,7 +288,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = -3.5]][[var b = 2.8]][[var distance = b - a]][[question distance = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A number line has arrows pointing to specific coordinates. An arrow labeled A points to -3.5, and an arrow labeled B points to 2.1. What is the distance between point A and point B on this number line?",
@@ -344,16 +349,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 2.1]]\n[[var distance = b - a]]\n[[question distance = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Points A and B are plotted on a number line. Point A represents the coordinate -3.5, and Point B represents the coordinate 2.75. What is the distance between Point A and Point B?",
-    "new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var dist = p2 - p1]]\n[[question result = ['dist']]]",
-    "answer": "6.25",
+    "statement": "Points A and B are plotted on a number line. Point A represents the coordinate -4.25, and Point B represents the coordinate 1.5. What is the distance between Point A and Point B?",
+    "new_symbolic_struct": "[[var v = 1.5 - (-4.25)]]\n[[question result = ['v']]]",
+    "answer": "5.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "integer"
+      "decimal"
     ],
     "grade": "6",
     "domain": "NS",
@@ -366,37 +371,29 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var dist = p2 - p1]]\n[[question result = ['dist']]]",
+    "symbolic_struct_source": "[[var v = 1.5 - (-4.25)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "p1",
-          "expression": "-3.5"
-        },
-        {
-          "name": "p2",
-          "expression": "2.75"
-        },
-        {
-          "name": "dist",
-          "expression": "p2 - p1"
+          "name": "v",
+          "expression": "1.5 - (-4.25)"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "dist"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"p1\", \"expression\": \"-3.5\"}, {\"name\": \"p2\", \"expression\": \"2.75\"}, {\"name\": \"dist\", \"expression\": \"p2 - p1\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"dist\"]}}",
-    "computed_answer_sympy": "25/4",
-    "computed_answer": "6.25",
-    "computed_answer_fraction": "25/4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"1.5 - (-4.25)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "23/4",
+    "computed_answer": "5.75",
+    "computed_answer_fraction": "23/4",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -405,12 +402,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var dist = p2 - p1]]\n[[question dist = ['p1', 'p2']]]",
-    "repair_note": "answer variable set to 'dist' (source format: directive)"
+    "repair_note": "answer variable set to 'dist' (source format: directive)",
+    "review_note": "duplicate of 6.NS.C.6-302"
   },
   {
     "statement": "A number line shows two points, A and B. Point A is located at -3.5 and point B is located at 2.75. What is the coordinate of the midpoint between point A and point B?",
-    "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 2.75]]\n[[var diff = b - a]]\n[[var half_diff = diff / 2]]\n[[var midpoint = a + half_diff]]\n[[question midpoint = ['a', 'b']]]",
-    "answer": "0.625",
+    "new_symbolic_struct": "[[var v = (-3.5 + 2.75) / 2]]\n[[question result = ['v']]]",
+    "answer": "-0.375",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "decimal",
@@ -430,52 +428,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -3.5]]\n[[var b = 2.75]]\n[[var diff = b - a]]\n[[var half_diff = diff / 2]]\n[[var midpoint = a + half_diff]]\n[[question midpoint = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var v = (-3.5 + 2.75) / 2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "-3.5"
-        },
-        {
-          "name": "b",
-          "expression": "2.75"
-        },
-        {
-          "name": "diff",
-          "expression": "b - a"
-        },
-        {
-          "name": "half_diff",
-          "expression": "diff / 2"
-        },
-        {
-          "name": "midpoint",
-          "expression": "a + half_diff"
+          "name": "v",
+          "expression": "(-3.5 + 2.75) / 2"
         }
       ],
       "equations": [],
       "question": {
-        "target": "midpoint",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-3.5\"}, {\"name\": \"b\", \"expression\": \"2.75\"}, {\"name\": \"diff\", \"expression\": \"b - a\"}, {\"name\": \"half_diff\", \"expression\": \"diff / 2\"}, {\"name\": \"midpoint\", \"expression\": \"a + half_diff\"}], \"equations\": [], \"question\": {\"target\": \"midpoint\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': -7/2, 'b': 11/4}",
-    "computed_answer": "{'a': '-7/2', 'b': '11/4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(-3.5 + 2.75) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-3/8",
+    "computed_answer": "-0.375",
+    "computed_answer_fraction": "-3/8",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer"
   },
   {
     "statement": "On a number line, point A is located at -3 and point B is located at 5. What is the coordinate of the midpoint between point A and point B?",
@@ -545,7 +527,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = -3]]\n[[var b = 5]]\n[[var distance = b - a]]\n[[var half_distance = distance / 2]]\n[[var midpoint = a + half_distance]]\n[[question midpoint = ['a', 'b']]]",
-    "repair_note": "answer variable set to 'midpoint' (source format: directive)"
+    "repair_note": "answer variable set to 'midpoint' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Draw a number line from -10 to 10. On this number line, locate the point representing the rational number -3.5 and the point representing the rational number 4.75. What is the distance between these two points on the number line?",
@@ -606,12 +589,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 4.75]]\n[[var distance = p2 - p1]]\n[[question distance = ['p1', 'p2']]]",
-    "repair_note": "answer variable set to 'distance' (source format: directive)"
+    "repair_note": "answer variable set to 'distance' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "On a number line, point A is located at -3 and point B is located at 5. If point C is located exactly halfway between point A and point B, what is the coordinate of point C?",
-    "new_symbolic_struct": "[[var coord_A = -3]]\n[[var coord_B = 5]]\n[[var coord_C = (coord_A + coord_B) / 2]]\n[[question result = ['coord_C']]]",
-    "answer": "1",
+    "statement": "On a number line, point A is located at -7 and point B is located at 3. If point C is located exactly halfway between point A and point B, what is the coordinate of point C?",
+    "new_symbolic_struct": "[[var v = (-7 + 3) / 2]]\n[[question result = ['v']]]",
+    "answer": "-2",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -630,34 +614,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var coord_A = -3]]\n[[var coord_B = 5]]\n[[var coord_C = (coord_A + coord_B) / 2]]\n[[question result = ['coord_C']]]",
+    "symbolic_struct_source": "[[var v = (-7 + 3) / 2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "coord_A",
-          "expression": "-3"
-        },
-        {
-          "name": "coord_B",
-          "expression": "5"
-        },
-        {
-          "name": "coord_C",
-          "expression": "(coord_A + coord_B) / 2"
+          "name": "v",
+          "expression": "(-7 + 3) / 2"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "coord_C"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"coord_A\", \"expression\": \"-3\"}, {\"name\": \"coord_B\", \"expression\": \"5\"}, {\"name\": \"coord_C\", \"expression\": \"(coord_A + coord_B) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"coord_C\"]}}",
-    "computed_answer_sympy": "1",
-    "computed_answer": "1",
-    "computed_answer_fraction": "1",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(-7 + 3) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-2",
+    "computed_answer": "-2",
+    "computed_answer_fraction": "-2",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -666,6 +642,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"coord_A\",\n      \"expression\": \"-3\"\n    },\n    {\n      \"name\": \"coord_B\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"coord_C\",\n      \"expression\": \"(coord_A + coord_B) / 2\"\n    }\n  ],\n  \"question\": \"coord_C = ['coord_A', 'coord_B']\"\n}",
-    "repair_note": "answer variable set to 'coord_C' (source format: json)"
+    "repair_note": "answer variable set to 'coord_C' (source format: json)",
+    "review_note": "duplicate of 6.NS.C.6-308"
   }
 ]

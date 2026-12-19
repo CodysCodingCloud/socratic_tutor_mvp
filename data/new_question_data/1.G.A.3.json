@@ -99,7 +99,7 @@
     {
       "statement": "A circle is divided into two equal parts. Each part is called a half. If you add one more line to divide each of those halves in half again, how many equal parts does the circle have now? What do you call each of these smaller parts?",
       "new_symbolic_struct": "",
-      "answer": "fourths",
+      "answer": "4, fourths",
       "answer_type": "string",
       "accepted_answer_types": [
         "fourths",
@@ -111,12 +111,13 @@
       "standard_num": "3",
       "standard": "1.G.A.3",
       "tag": "socratic original problem",
-      "id": "1.G.A.3-305-0"
+      "id": "1.G.A.3-305-0",
+      "review_note": "answer did not give the number"
     }
   ],
   [
     {
-      "statement": "Sarah has a circle divided into two equal parts. If she cuts one of those halves in half again, how many equal pieces does she have now? Use the word 'fourths' or 'quarters' to describe these new pieces.",
+      "statement": "Sarah has a circle divided into two equal parts. If she cuts each of those halves in half again, how many equal pieces does she have now? Use the word 'fourths' or 'quarters' to describe these new pieces.",
       "new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question result = ['total_fourths']]]",
       "answer": "4",
       "answer_type": "integer",
@@ -132,12 +133,13 @@
       "tag": "socratic original problem",
       "id": "1.G.A.3-306-0",
       "original_new_symbolic_struct": "[[var original_pieces = 2]]\n[[var cut_half = 1]]\n[[var total_fourths = original_pieces * cut_half * 2]]\n[[question total_fourths = ['original_pieces', 'cut_half']]]",
-      "repair_note": "answer variable set to 'total_fourths' (source format: directive)"
+      "repair_note": "answer variable set to 'total_fourths' (source format: directive)",
+      "review_note": "cutting only one half gives 3 unequal pieces"
     }
   ],
   [
     {
-      "statement": "A circle is divided into two equal parts. Each part is called a half. If you divide one of those halves in half again, how many equal shares does the whole circle have now? Describe these new smaller shares using the words 'fourths' or 'quarters'.",
+      "statement": "A circle is divided into two equal parts. Each part is called a half. If you divide each of those halves in half again, how many equal shares does the whole circle have now? Describe these new smaller shares using the words 'fourths' or 'quarters'.",
       "new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question result = ['total_shares']]]",
       "answer": "4",
       "answer_type": "integer",
@@ -152,7 +154,8 @@
       "tag": "socratic original problem",
       "id": "1.G.A.3-307-0",
       "original_new_symbolic_struct": "[[var original_shares = 2]]\n[[var division_factor = 2]]\n[[var total_shares = original_shares * division_factor]]\n[[question total_shares = ['original_shares', 'division_factor']]]",
-      "repair_note": "answer variable set to 'total_shares' (source format: directive)"
+      "repair_note": "answer variable set to 'total_shares' (source format: directive)",
+      "review_note": "cutting only one half gives 3 unequal pieces"
     }
   ],
   [

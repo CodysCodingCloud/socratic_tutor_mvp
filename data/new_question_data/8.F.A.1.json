@@ -39,7 +39,7 @@
   ],
   [
     {
-      "statement": "Consider a function where the input $x$ is assigned to an output $y$. The rule for this function is given by the equation $y = x^2 - 4$. If the input value is $3$, what is the corresponding output value?",
+      "statement": "Consider a function where the input x is assigned to an output y. The rule for this function is given by the equation y = x^2 - 4. If the input value is 3, what is the corresponding output value?",
       "new_symbolic_struct": "[[var x_val = 3]]\n[[var y_val = x_val**2 - 4]]\n[[question result = ['y_val']]]",
       "answer": "5",
       "answer_type": "number",
@@ -80,8 +80,8 @@
   [
     {
       "statement": "The temperature of a cup of coffee is recorded over time. At t = 0 minutes, the temperature is 180°F. At t = 1 minute, the temperature is 175°F. At t = 2 minutes, the temperature is 170°F. If this pattern continues linearly, what is the output (temperature) when the input (time) is 5 minutes?",
-      "new_symbolic_struct": "[[var rate = -5]]\n[[var initial_temp = 180]]\n[[var t = 5]]\n[[var temp_5 = initial_temp + (rate * t)]]\n[[question temp_5 = ['initial_temp', 'rate', 't']]]",
-      "answer": "145",
+      "new_symbolic_struct": "[[var t = 180 - 5*5]]\n[[question result = ['t']]]",
+      "answer": "155",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -93,12 +93,13 @@
       "standard_num": "1",
       "standard": "8.F.A.1",
       "tag": "socratic original problem",
-      "id": "8.F.A.1-304-0"
+      "id": "8.F.A.1-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A machine takes an input number $x$ and performs the following steps to produce an output $y$: it multiplies the input by 4 and then subtracts 5. If the input is 3, what is the output? Show that this rule assigns exactly one output to the input.",
+      "statement": "A machine takes an input number x and performs the following steps to produce an output y: it multiplies the input by 4 and then subtracts 5. If the input is 3, what is the output? Show that this rule assigns exactly one output to the input.",
       "new_symbolic_struct": "[[var x = 3]]\n[[var y = 4 * x - 5]]\n[[question result = ['y']]]",
       "answer": "7",
       "answer_type": "integer",
@@ -138,7 +139,7 @@
   ],
   [
     {
-      "statement": "The temperature at a ski resort is recorded as -4°F in the morning and 7.25°F in the afternoon. If we define a function $f$ where the input represents the time of day (morning or afternoon) and the output represents the temperature, what is the value of $f(\\text{afternoon}) - f(\\text{morning})$?",
+      "statement": "The temperature at a ski resort is recorded as -4°F in the morning and 7.25°F in the afternoon. If we define a function f where the input represents the time of day (morning or afternoon) and the output represents the temperature, what is the value of f(afternoon) - f(morning)?",
       "new_symbolic_struct": "[[var morning_temp = -4]]\n[[var afternoon_temp = 7.25]]\n[[var difference = afternoon_temp - morning_temp]]\n[[question result = ['difference']]]",
       "answer": "11.25",
       "answer_type": "number",
@@ -159,7 +160,7 @@
   ],
   [
     {
-      "statement": "Consider the function $f(x) = 3x - 5$. If the input value is $x = 4$, what is the corresponding output value of the function? Show your work by first calculating $3(4)$, then subtracting 5.",
+      "statement": "Consider the function f(x) = 3x - 5. If the input value is x = 4, what is the corresponding output value of the function? Show your work by first calculating 3(4), then subtracting 5.",
       "new_symbolic_struct": "{\n  \"var\": [\n    {\"name\": \"x_val\", \"expression\": \"4\"},\n    {\"name\": \"mult_part\", \"expression\": \"3 * x_val\"},\n    {\"name\": \"final_result\", \"expression\": \"mult_part - 5\"}\n  ],\n  \"question\": [\n    {\"target\": \"final_result\", \"dependencies\": [\"x_val\"]}\n  ]\n}",
       "answer": "7",
       "answer_type": "integer",

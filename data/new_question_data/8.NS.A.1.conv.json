@@ -1,6 +1,6 @@
 [
   {
-    "statement": "Convert the repeating decimal $0.\\overline{48}$ into a fraction in simplest form. Show that this rational number has a repeating decimal expansion.",
+    "statement": "Convert the repeating decimal 0.4̅8̅ into a fraction in simplest form. Show that this rational number has a repeating decimal expansion.",
     "new_symbolic_struct": "[[var x = 0.484848...]]",
     "answer": "16/33",
     "answer_type": "fraction",
@@ -37,10 +37,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{3}$ (which represents $0.333...$) into a rational number expressed as a fraction in simplest form.",
+    "statement": "Convert the repeating decimal 0.3̅ (which represents 0.333...) into a rational number expressed as a fraction in simplest form.",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"decimal_value\",\n      \"expression\": \"1/3\"\n    }\n  ],\n  \"question\": {\n    \"target\": [\"decimal_value\"]\n  }\n}",
     "answer": "1/3",
     "answer_type": "fraction",
@@ -76,10 +77,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Consider the repeating decimal $0.6\\overline{3}$, which represents the number $0.63333...$.\n\n1. Convert this repeating decimal into a fraction in simplest form.\n2. Express your answer as a single rational number $r$.\n\nWhat is the value of $r$?",
+    "statement": "Consider the repeating decimal 0.63̅, which represents the number 0.63333....\n\n1. Convert this repeating decimal into a fraction in simplest form.\n2. Express your answer as a single rational number r.\n\nWhat is the value of r?",
     "new_symbolic_struct": "[[var recurring_part = \"3\"]]\n[[var non_recurring_decimal_part = \"0.6\"]]",
     "answer": "19/30",
     "answer_type": "fraction",
@@ -116,10 +118,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{6}$ (which represents $0.666...$) into a rational number in simplest form.",
+    "statement": "Convert the repeating decimal 0.6̅ (which represents 0.666...) into a rational number in simplest form.",
     "new_symbolic_struct": "[[var decimal_part = 6]]\n[[var fraction_numerator = decimal_part]]\n[[var fraction_denominator = 9]]\n[[var result = fraction_numerator / fraction_denominator]]\n[[question result = ['result']]]",
     "answer": "2/3",
     "answer_type": "fraction",
@@ -182,10 +185,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var decimal_part = 6]]\n[[var fraction_numerator = decimal_part]]\n[[var fraction_denominator = 9]]\n[[var result = fraction_numerator / fraction_denominator]]\n[[question result = ['fraction_numerator', 'fraction_denominator']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Consider the fraction $\\frac{5}{11}$. When written as a decimal, this number repeats eventually.\n\na) Write the decimal expansion of $\\frac{5}{11}$ by performing the division.\nb) Express the repeating decimal as an equation using ellipses (e.g., $0.4\\dots$).\nc) Convert this specific repeating decimal back into a simplified fraction to verify it equals $\\frac{5}{11}$.",
+    "statement": "Consider the fraction 5/11. When written as a decimal, this number repeats eventually.\n\na) Write the decimal expansion of 5/11 by performing the division.\nb) Express the repeating decimal as an equation using ellipses (e.g., 0.4...).\nc) Convert this specific repeating decimal back into a simplified fraction to verify it equals 5/11.",
     "new_symbolic_struct": "[[var numerator = 5]]\n[[var denominator = 11]]\n[[var decimal_part = \"0.\\overline{4}]]\n[[question target_decimal = \"0.\\overline{4}\" ]]",
     "answer": "5/11",
     "answer_type": "fraction",
@@ -221,12 +225,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "A repeating decimal is written as $0.3\\overline{5}$, which means $0.35555...$. Convert this repeating decimal into a rational number expressed as a simplified fraction.",
-    "new_symbolic_struct": "[[var integer_part = 0]]\n[[var non_repeating_decimals = 3]]\n[[var repeating_digit = 5]]\n[[var decimal_value = 0.3 + (5/9) * 0.1]]\n[[var mixed_fraction_num = integer_part * 90 + non_repeating_decimals * 9 + repeating_digit]]\n[[var mixed_fraction_den = 90]]\n[[var simplified_num = 32]]\n[[var simplified_den = 9]]\n[[question result = ['simplified_num', 'simplified_den']]]",
-    "answer": "32/9",
+    "statement": "A repeating decimal is written as 0.35̅, which means 0.35555.... Convert this repeating decimal into a rational number expressed as a simplified fraction.",
+    "new_symbolic_struct": "[[var v = 32/90]]\n[[question result = ['v']]]",
+    "answer": "16/45",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -246,67 +251,39 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var integer_part = 0]]\n[[var non_repeating_decimals = 3]]\n[[var repeating_digit = 5]]\n[[var decimal_value = 0.3 + (5/9) * 0.1]]\n[[var mixed_fraction_num = integer_part * 90 + non_repeating_decimals * 9 + repeating_digit]]\n[[var mixed_fraction_den = 90]]\n[[var simplified_num = 32]]\n[[var simplified_den = 9]]\n[[question result = ['simplified_num', 'simplified_den']]]",
+    "symbolic_struct_source": "[[var v = 32/90]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "integer_part",
-          "expression": "0"
-        },
-        {
-          "name": "non_repeating_decimals",
-          "expression": "3"
-        },
-        {
-          "name": "repeating_digit",
-          "expression": "5"
-        },
-        {
-          "name": "decimal_value",
-          "expression": "0.3 + (5/9) * 0.1"
-        },
-        {
-          "name": "mixed_fraction_num",
-          "expression": "integer_part * 90 + non_repeating_decimals * 9 + repeating_digit"
-        },
-        {
-          "name": "mixed_fraction_den",
-          "expression": "90"
-        },
-        {
-          "name": "simplified_num",
-          "expression": "32"
-        },
-        {
-          "name": "simplified_den",
-          "expression": "9"
+          "name": "v",
+          "expression": "32/90"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "simplified_num",
-          "simplified_den"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"integer_part\", \"expression\": \"0\"}, {\"name\": \"non_repeating_decimals\", \"expression\": \"3\"}, {\"name\": \"repeating_digit\", \"expression\": \"5\"}, {\"name\": \"decimal_value\", \"expression\": \"0.3 + (5/9) * 0.1\"}, {\"name\": \"mixed_fraction_num\", \"expression\": \"integer_part * 90 + non_repeating_decimals * 9 + repeating_digit\"}, {\"name\": \"mixed_fraction_den\", \"expression\": \"90\"}, {\"name\": \"simplified_num\", \"expression\": \"32\"}, {\"name\": \"simplified_den\", \"expression\": \"9\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"simplified_num\", \"simplified_den\"]}}",
-    "computed_answer_sympy": "{'simplified_num': 32, 'simplified_den': 9}",
-    "computed_answer": "{'simplified_num': '32', 'simplified_den': '9'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"32/90\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "16/45",
+    "computed_answer": "16/45",
+    "computed_answer_fraction": "16/45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer"
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{2}$ (which equals $0.2222...$) into a simplified fraction in the form $\\frac{a}{b}$. Find the value of $a + b$.",
+    "statement": "Convert the repeating decimal 0.2̅ (which equals 0.2222...) into a simplified fraction in the form a/b. Find the value of a + b.",
     "new_symbolic_struct": "[[var fraction_numerator = 2]]\n[[var fraction_denominator = 9]]\n[[var sum_ab = fraction_numerator + fraction_denominator]]\n[[question result = ['sum_ab']]]",
     "answer": "11",
     "answer_type": "integer",
@@ -364,10 +341,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var decimal_part = 2]]\n[[var repeating_decimal = \"0.\" + decimal_part + \"(repeating)\"]]\n[[var x = repeating_decimal]]\n[[var fraction_numerator = 2]]\n[[var fraction_denominator = 9]]\n[[var sum_ab = fraction_numerator + fraction_denominator]]\n[[question answer = ['sum_ab']]]",
-    "repair_note": "answer variable set to 'sum_ab' (question dependency; source format: directive)"
+    "repair_note": "answer variable set to 'sum_ab' (question dependency; source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{4}$ into a rational number in the form of a fraction $\\frac{p}{q}$, where $p$ and $q$ are integers. Express your final answer using the smallest possible positive integer values for $p$ and $q$.",
+    "statement": "Convert the repeating decimal 0.4̅ into a rational number in the form of a fraction p/q, where p and q are integers. Express your final answer using the smallest possible positive integer values for p and q.",
     "new_symbolic_struct": "[[var repeating_digit = 4]]\n[[var whole_number = 0]]\n[[var decimal_value = (repeating_digit / 9)]]\n[[question answer = ['decimal_value']]]",
     "answer": "4/9",
     "answer_type": "fraction",
@@ -425,12 +403,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{3}$ (which equals $0.3333...$) into a rational number expressed as a fraction in simplest form.",
-    "new_symbolic_struct": "[[var decimal = 1/3]]\n[[question answer = ['decimal']]]",
-    "answer": "1/3",
+    "statement": "Convert the repeating decimal 0.272727... (the digits 27 repeat) into a rational number expressed as a fraction in simplest form.",
+    "new_symbolic_struct": "[[var v = 27/99]]\n[[question result = ['v']]]",
+    "answer": "3/11",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -451,26 +430,26 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var decimal = 1/3]]\n[[question answer = ['decimal']]]",
+    "symbolic_struct_source": "[[var v = 27/99]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "decimal",
-          "expression": "1/3"
+          "name": "v",
+          "expression": "27/99"
         }
       ],
       "equations": [],
       "question": {
-        "target": "answer",
+        "target": "result",
         "depends_on": [
-          "decimal"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"decimal\", \"expression\": \"1/3\"}], \"equations\": [], \"question\": {\"target\": \"answer\", \"depends_on\": [\"decimal\"]}}",
-    "computed_answer_sympy": "1/3",
-    "computed_answer": "1/3",
-    "computed_answer_fraction": "1/3",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"27/99\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "3/11",
+    "computed_answer": "3/11",
+    "computed_answer_fraction": "3/11",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -479,12 +458,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "duplicate of 301"
   },
   {
-    "statement": "Convert the repeating decimal $0.3\\overline{7}$ (which represents $0.37777...$) into a fraction in simplest form. Express your final answer as a single fraction.",
-    "new_symbolic_struct": "[[var x = 0.3 + 0.07777...]]",
-    "answer": "34/90",
+    "statement": "Convert the repeating decimal 0.37̅ (which represents 0.37777...) into a fraction in simplest form. Express your final answer as a single fraction.",
+    "new_symbolic_struct": "[[var v = 34/90]]\n[[question result = ['v']]]",
+    "answer": "17/45",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "34/90",
@@ -506,26 +486,41 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var x = 0.3 + 0.07777...]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 34/90]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "34/90"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"34/90\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "17/45",
+    "computed_answer": "17/45",
+    "computed_answer_fraction": "17/45",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer not in simplest form"
   },
   {
-    "statement": "Convert the repeating decimal $0.\\overline{3}$ into a rational number expressed as a fraction in simplest form.",
-    "new_symbolic_struct": "[[var r = 1/3]]",
-    "answer": "1/3",
+    "statement": "Convert the repeating decimal 0.1666... (the digit 6 repeats) into a rational number expressed as a fraction in simplest form.",
+    "new_symbolic_struct": "[[var v = 15/90]]\n[[question result = ['v']]]",
+    "answer": "1/6",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -543,23 +538,38 @@
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 1/3]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = 15/90]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "15/90"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"15/90\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1/6",
+    "computed_answer": "1/6",
+    "computed_answer_fraction": "1/6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "duplicate of 301"
   }
 ]

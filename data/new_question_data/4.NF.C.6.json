@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Express the fraction \\(\\frac{3}{10}\\) as a decimal.",
+      "statement": "Express the fraction 3/10 as a decimal.",
       "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 10]]\n[[var answer = 0.3]]\n[[question answer = ['numerator', 'denominator']]]",
       "answer": "0.3",
       "answer_type": "decimal",
@@ -15,7 +15,8 @@
       "standard_num": "6",
       "standard": "4.NF.C.6",
       "tag": "socratic original problem",
-      "id": "4.NF.C.6-300-0"
+      "id": "4.NF.C.6-300-0",
+      "review_note": "LaTeX code in the statement"
     }
   ],
   [
@@ -41,7 +42,7 @@
   ],
   [
     {
-      "statement": "Express the fraction \\(\\frac{45}{100}\\) as a decimal. Then, express the fraction \\(\\frac{3}{10}\\) as a decimal.",
+      "statement": "Express the fraction 45/100 as a decimal. Then, express the fraction 3/10 as a decimal.",
       "new_symbolic_struct": "[[var f1_num = 45]]\n[[var f1_den = 100]]\n[[var d1 = f1_num / f1_den]]\n[[var f2_num = 3]]\n[[var f2_den = 10]]\n[[var d2 = f2_num / f2_den]]\n[[question result = ['d1', 'd2']]]",
       "answer": "0.45 and 0.3",
       "answer_type": "string",
@@ -55,14 +56,15 @@
       "standard_num": "6",
       "standard": "4.NF.C.6",
       "tag": "socratic original problem",
-      "id": "4.NF.C.6-302-0"
+      "id": "4.NF.C.6-302-0",
+      "review_note": "LaTeX code in the statement"
     }
   ],
   [
     {
       "statement": "Convert the fraction 3/10 into decimal notation. Then, convert the fraction 45/100 into decimal notation. Finally, compare the two decimals to determine which one is larger.",
       "new_symbolic_struct": "[[var d1 = 0.3]]\n[[var d2 = 0.45]]\n[[question max(d1, d2) = ['d1', 'd2']]]",
-      "answer": "0.45",
+      "answer": "0.3 and 0.45; 0.45 is larger",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -74,17 +76,18 @@
       "standard_num": "6",
       "standard": "4.NF.C.6",
       "tag": "socratic original problem",
-      "id": "4.NF.C.6-303-0"
+      "id": "4.NF.C.6-303-0",
+      "review_note": "answer did not show both decimals"
     }
   ],
   [
     {
       "statement": "A baker uses 3/10 of a cup of sugar and 2/100 of a cup of vanilla extract for a recipe. Write both amounts using decimal notation. Then, write the sum of these two amounts as a single decimal number.",
-      "new_symbolic_struct": "[[var fraction1_num = 3]][[var fraction1_denom = 10]][[var fraction2_num = 2]][[var fraction2_denom = 100]][[var decimal1 = fraction1_num / fraction1_denom]][[var decimal2 = fraction2_num / fraction2_denom]][[var sum = decimal1 + decimal2]]",
-      "answer": "3.2",
-      "answer_type": "Decimal",
+      "new_symbolic_struct": "[[var a = 3/10]]\n[[var b = 2/100]]\n[[var t = a + b]]\n[[question result = ['t']]]",
+      "answer": "0.32",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "Decimal"
+        "decimal"
       ],
       "grade": "4",
       "domain": "NF",
@@ -92,7 +95,8 @@
       "standard_num": "6",
       "standard": "4.NF.C.6",
       "tag": "socratic original problem",
-      "id": "4.NF.C.6-304-0"
+      "id": "4.NF.C.6-304-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -118,9 +122,9 @@
   ],
   [
     {
-      "statement": "Express the fraction 3/10 as a decimal.",
+      "statement": "Express the fraction 7/10 as a decimal.",
       "new_symbolic_struct": "[[var num = 3]][[var den = 10]][[var result = num / den]]",
-      "answer": "0.3",
+      "answer": "0.7",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -132,8 +136,7 @@
       "standard": "4.NF.C.6",
       "tag": "socratic original problem",
       "id": "4.NF.C.6-306-0",
-      "excluded": true,
-      "excluded_reason": "duplicate of 4.NF.C.6-305-0"
+      "review_note": "duplicate rewritten"
     }
   ],
   [
@@ -159,7 +162,7 @@
   ],
   [
     {
-      "statement": "Write the fraction \\(\\frac{35}{100}\\) as a decimal.",
+      "statement": "Write the fraction 35/100 as a decimal.",
       "new_symbolic_struct": "[[var numerator = 35]]\n[[var denominator = 100]]\n[[var fraction_value = numerator / denominator]]\n[[question result = ['fraction_value']]]",
       "answer": "0.35",
       "answer_type": "decimal",
@@ -174,14 +177,15 @@
       "tag": "socratic original problem",
       "id": "4.NF.C.6-308-0",
       "original_new_symbolic_struct": "[[var numerator = 35]]\n[[var denominator = 100]]\n[[var fraction_value = numerator / denominator]]",
-      "repair_note": "answer variable set to 'fraction_value' (source format: directive)"
+      "repair_note": "answer variable set to 'fraction_value' (source format: directive)",
+      "review_note": "LaTeX code in the statement"
     }
   ],
   [
     {
-      "statement": "Write the fraction 3/10 as a decimal.",
-      "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 10]]\n[[var result = numerator / denominator]]\n[[question result = ['result']]]",
-      "answer": "0.3",
+      "statement": "Write the fraction 6/10 as a decimal.",
+      "new_symbolic_struct": "[[var n = 6]]\n[[var d = 10]]\n[[var v = n / d]]\n[[question result = ['v']]]",
+      "answer": "0.6",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -195,14 +199,15 @@
       "tag": "socratic original problem",
       "id": "4.NF.C.6-309-0",
       "original_new_symbolic_struct": "[[var numerator = 3]][[var denominator = 10]][[var result = numerator / denominator]]",
-      "repair_note": "answer variable set to 'result' (source format: directive)"
+      "repair_note": "answer variable set to 'result' (source format: directive)",
+      "review_note": "duplicate of 4.NF.C.6-305"
     }
   ],
   [
     {
-      "statement": "Express the fraction 3/10 as a decimal.",
-      "new_symbolic_struct": "[[var num = 3]]\n[[var den = 10]]\n[[var result = num / den]]\n[[question result = ['result']]]",
-      "answer": "0.3",
+      "statement": "Express the fraction 9/100 as a decimal.",
+      "new_symbolic_struct": "[[var n = 9]]\n[[var d = 100]]\n[[var v = n / d]]\n[[question result = ['v']]]",
+      "answer": "0.09",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -217,8 +222,7 @@
       "id": "4.NF.C.6-310-0",
       "original_new_symbolic_struct": "[[var num = 3]][[var den = 10]][[var result = num / den]]",
       "repair_note": "answer variable set to 'result' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of 4.NF.C.6-305-0"
+      "review_note": "duplicate rewritten"
     }
   ]
 ]

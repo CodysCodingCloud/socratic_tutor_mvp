@@ -22,7 +22,7 @@
   ],
   [
     {
-      "statement": "Sarah has 3 boxes of pencils. Each box contains 8 pencils. She wants to share these pencils equally among her friends so that each friend gets a whole number of pencils, and she wants to give as many friends as possible without having any pencils left over. If Sarah gives one box's worth of pencils to each friend (meaning the number of pencils per friend must be a multiple of 8), how many friends can she share with?\n\nWait, let's re-read the standard. It involves multiplicative comparison. Let's create a problem about comparing quantities using multiplication.\n\nSarah has 4 times as many stickers as her brother. Her brother has 5 stickers. How many more stickers does Sarah have than her brother?",
+      "statement": "Sarah has 4 times as many stickers as her brother. Her brother has 5 stickers. How many more stickers does Sarah have than her brother?",
       "new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question result = ['difference']]]",
       "answer": "15",
       "answer_type": "integer",
@@ -38,7 +38,8 @@
       "tag": "socratic original problem",
       "id": "4.OA.A.2-301-0",
       "original_new_symbolic_struct": "[[var brother_stickers = 5]]\n[[var multiplier = 4]]\n[[var sarah_stickers = brother_stickers * multiplier]]\n[[var difference = sarah_stickers - brother_stickers]]\n[[question difference = ['brother_stickers', 'multiplier']]]",
-      "repair_note": "answer variable set to 'difference' (source format: directive)"
+      "repair_note": "answer variable set to 'difference' (source format: directive)",
+      "review_note": "statement had unfinished draft text"
     }
   ],
   [
@@ -126,9 +127,9 @@
   ],
   [
     {
-      "statement": "Sarah has 3 boxes of crayons. Each box contains 8 crayons. How many crayons does Sarah have in total? Let c represent the total number of crayons.",
-      "new_symbolic_struct": "[[var boxes = 3]]\n[[var per_box = 8]]\n[[var c = boxes * per_box]]\n[[question result = ['c']]]",
-      "answer": "24",
+      "statement": "Sarah has 7 boxes of crayons. Each box contains 9 crayons. How many crayons does Sarah have in total? Let c represent the total number of crayons.",
+      "new_symbolic_struct": "[[var boxes = 7]]\n[[var each = 9]]\n[[var c = boxes * each]]\n[[question result = ['c']]]",
+      "answer": "63",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -142,14 +143,15 @@
       "tag": "socratic original problem",
       "id": "4.OA.A.2-306-0",
       "original_new_symbolic_struct": "{\n    \"vars\": [\n      {\"name\": \"boxes\", \"value\": 3},\n      {\"name\": \"per_box\", \"value\": 8},\n      {\"name\": \"c\", \"value\": \"boxes * per_box\"}\n    ],\n    \"question\": \"c = ['boxes', 'per_box']\"\n}",
-      "repair_note": "answer variable set to 'c' (source format: json)"
+      "repair_note": "answer variable set to 'c' (source format: json)",
+      "review_note": "duplicate of 4.OA.A.2-303"
     }
   ],
   [
     {
-      "statement": "Sarah has 3 baskets of apples. Each basket contains the same number of apples, and there are a total of 42 apples. If Sarah wants to put the same number of apples into each of her 7 baskets instead, how many apples will be in each new basket? Write an equation using a letter for the unknown number to represent this problem.",
-      "new_symbolic_struct": "[[var total_apples = 42]]\n[[var original_baskets = 3]]\n[[var final_baskets = 7]]\n[[var apples_per_original = total_apples / original_baskets]]\n[[var x = apples_per_original * final_baskets]]\n[[question x = ['apples_per_original', 'final_baskets']]]",
-      "answer": "42",
+      "statement": "Sarah has 42 apples. She wants to put the same number of apples into each of 7 baskets. How many apples will be in each basket? Write an equation using a letter for the unknown number.",
+      "new_symbolic_struct": "[[var total = 42]]\n[[var baskets = 7]]\n[[var each = total / baskets]]\n[[question result = ['each']]]",
+      "answer": "6",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -160,14 +162,15 @@
       "standard_num": "2",
       "standard": "4.OA.A.2",
       "tag": "socratic original problem",
-      "id": "4.OA.A.2-307-0"
+      "id": "4.OA.A.2-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
       "statement": "Sarah has 5 bags of marbles. Each bag contains 12 marbles. If she gives away one entire bag, how many marbles does she have left? Use multiplication to find the total number of marbles first.",
-      "new_symbolic_struct": "[[var bags_initial = 5]]\n[[var marbles_per_bag = 12]]\n[[var total_marbles = bags_initial * marbles_per_bag]]\n[[var bags_given_away = 1]]\n[[var remaining_bags = bags_initial - bags_given_away]]\n[[var marbles_left = remaining_bags * marbles_per_bag]]\n[[question marbles_left = ['total_marbles', 'remaining_bags']]]",
-      "answer": "60",
+      "new_symbolic_struct": "[[var bags = 5]]\n[[var each = 12]]\n[[var left = (bags - 1) * each]]\n[[question result = ['left']]]",
+      "answer": "48",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -178,7 +181,8 @@
       "standard_num": "2",
       "standard": "4.OA.A.2",
       "tag": "socratic original problem",
-      "id": "4.OA.A.2-308-0"
+      "id": "4.OA.A.2-308-0",
+      "review_note": "wrong answer"
     }
   ],
   [

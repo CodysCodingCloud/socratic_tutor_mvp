@@ -58,7 +58,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A factory produces 12.5 widgets per hour. How many widgets are produced in 3.2 hours?",
@@ -120,7 +121,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of -1/2 and 3 1/4. Express your final answer as a simplified fraction.",
@@ -160,12 +162,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A school store sells notebooks for $\\frac{3}{4}$ of a dollar each. If the store manager wants to buy 10 notebooks, how much will it cost in total? Express your answer as a simplified mixed number.",
+    "statement": "A school store sells notebooks for 3/4 of a dollar each. If the store manager wants to buy 10 notebooks, how much will it cost in total? Express your answer as a simplified mixed number.",
     "new_symbolic_struct": "[[var price = 3/4]]",
-    "answer": "7 \\frac{1}{2}",
+    "answer": "7 1/2",
     "answer_type": "string",
     "accepted_answer_types": [
       "mixed_number",
@@ -199,12 +202,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "LaTeX code in the answer"
   },
   {
-    "statement": "A baker has a bag containing -4.5 kilograms of flour. He accidentally adds 7.25 kilograms of sugar to the mix. What is the total weight of the ingredients in the bag?",
-    "new_symbolic_struct": "[[var flour = -4.5]]\n[[var sugar = 7.25]]\n[[var total = flour + sugar]]\n[[question result = ['total']]]",
-    "answer": "2.75",
+    "statement": "The temperature drops 1.5 degrees each hour for 4.5 hours. What is the total change in temperature?",
+    "new_symbolic_struct": "[[var v = -1.5 * 4.5]]\n[[question result = ['v']]]",
+    "answer": "-6.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "2.75",
@@ -227,51 +231,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var flour = -4.5]]\n[[var sugar = 7.25]]\n[[var total = flour + sugar]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var v = -1.5 * 4.5]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "flour",
-          "expression": "-4.5"
-        },
-        {
-          "name": "sugar",
-          "expression": "7.25"
-        },
-        {
-          "name": "total",
-          "expression": "flour + sugar"
+          "name": "v",
+          "expression": "-1.5 * 4.5"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"flour\", \"expression\": \"-4.5\"}, {\"name\": \"sugar\", \"expression\": \"7.25\"}, {\"name\": \"total\", \"expression\": \"flour + sugar\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "11/4",
-    "computed_answer": "2.75",
-    "computed_answer_fraction": "11/4",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"-1.5 * 4.5\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-27/4",
+    "computed_answer": "-6.75",
+    "computed_answer_fraction": "-27/4",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "negative weight of flour has no meaning"
   },
   {
     "statement": "Evaluate the product of -4/5 and 3/10. Express your answer in simplest form.",
-    "new_symbolic_struct": "[[var a = -4]]\n[[var b = 5]]\n[[var c = 3]]\n[[var d = 10]]\n[[var e = (a * c) / (b * d)]]\n[[question e = ['a', 'b', 'c', 'd']]]",
-    "answer": "-12/25",
+    "new_symbolic_struct": "[[var v = (-4/5) * (3/10)]]\n[[question result = ['v']]]",
+    "answer": "-6/25",
     "answer_type": "fraction",
     "accepted_answer_types": [
-      "-0.48",
-      "-12/25",
-      "rational_number"
+      "fraction"
     ],
     "grade": "7",
     "domain": "NS",
@@ -286,55 +281,37 @@
     "question_sub_num_id": 305,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = -4]]\n[[var b = 5]]\n[[var c = 3]]\n[[var d = 10]]\n[[var e = (a * c) / (b * d)]]\n[[question e = ['a', 'b', 'c', 'd']]]",
+    "symbolic_struct_source": "[[var v = (-4/5) * (3/10)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "a",
-          "expression": "-4"
-        },
-        {
-          "name": "b",
-          "expression": "5"
-        },
-        {
-          "name": "c",
-          "expression": "3"
-        },
-        {
-          "name": "d",
-          "expression": "10"
-        },
-        {
-          "name": "e",
-          "expression": "(a * c) / (b * d)"
+          "name": "v",
+          "expression": "(-4/5) * (3/10)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "e",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b",
-          "c",
-          "d"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"-4\"}, {\"name\": \"b\", \"expression\": \"5\"}, {\"name\": \"c\", \"expression\": \"3\"}, {\"name\": \"d\", \"expression\": \"10\"}, {\"name\": \"e\", \"expression\": \"(a * c) / (b * d)\"}], \"equations\": [], \"question\": {\"target\": \"e\", \"depends_on\": [\"a\", \"b\", \"c\", \"d\"]}}",
-    "computed_answer_sympy": "{'a': -4, 'b': 5, 'c': 3, 'd': 10}",
-    "computed_answer": "{'a': '-4', 'b': '5', 'c': '3', 'd': '10'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(-4/5) * (3/10)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "-6/25",
+    "computed_answer": "-6/25",
+    "computed_answer_fraction": "-6/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "wrong answer"
   },
   {
     "statement": "A deep-sea diver is at an elevation of -120 feet relative to sea level. The diver then descends another 45 feet. What is the diver's new elevation?",
@@ -395,10 +372,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Evaluate the product of $-\\frac{3}{4}$ and $\\frac{2}{5}$. Express your answer as a simplified fraction.",
+    "statement": "Evaluate the product of -3/4 and 2/5. Express your answer as a simplified fraction.",
     "new_symbolic_struct": "[[var num1 = -3]]\n[[var den1 = 4]]\n[[var num2 = 2]]\n[[var den2 = 5]]\n[[var product_num = num1 * num2]]\n[[var product_den = den1 * den2]]\n[[var result = product_num / product_den]]\n[[question result = ['result']]]",
     "answer": "-3/10",
     "answer_type": "fraction",
@@ -474,12 +452,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Calculate the product of $-\\frac{3}{4}$ and $1.2$. Express your final answer as a simplified fraction.",
+    "statement": "Calculate the product of -3/4 and 1.2. Express your final answer as a simplified fraction.",
     "new_symbolic_struct": "[[var frac = -3/4]]\n[[var dec = 1.2]]\n[[var mixed_dec = dec * frac]]\n[[question result = ['mixed_dec']]]",
-    "answer": "-0.9",
+    "answer": "-9/10",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "-0.9",
@@ -536,7 +515,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "asked for a fraction"
   },
   {
     "statement": "A submarine is initially located at an elevation of -450 feet relative to sea level. The submarine descends further by 180 feet, and then ascends by 220 feet. Write a numerical expression that represents the submarine's final position relative to sea level, and then evaluate the expression to find the final depth.",
@@ -607,7 +587,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Evaluate the product of -3.5 and 4.",
@@ -669,7 +650,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A submarine is at a depth of 45 meters below sea level, which can be represented as -45. It then descends another 12.5 meters. What is the submarine's new depth relative to sea level?",
@@ -733,7 +715,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Calculate the product of -3/4 and 8/9. What is the result in simplest form?",
@@ -816,6 +799,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

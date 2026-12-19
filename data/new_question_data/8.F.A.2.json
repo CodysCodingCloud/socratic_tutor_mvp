@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "Function A is defined by the algebraic rule f(x) = 2x + 1. Function B is represented by the following table of values:\nx | y\n--|--\n0 | 3\n1 | 5\n2 | 7\nWhich function has a greater rate of change?",
+      "statement": "Function A is defined by the algebraic rule f(x) = 2x + 1. Function B is represented by the following table of values: x | y --|-- 0 | 3 1 | 6 2 | 9 Which function has a greater rate of change?",
       "new_symbolic_struct": "[[var funcA_rule = '2x + 1']]\n[[var funcA_m = 2]]\n[[var funcB_table_x0 = 0]]\n[[var funcB_table_y0 = 3]]\n[[var funcB_table_x1 = 1]]\n[[var funcB_table_y1 = 5]]\n[[var funcB_rate = (funcB_table_y1 - funcB_table_y0) / (funcB_table_x1 - funcB_table_x0)]]\n[[question compare = funcA_m < funcB_rate]]",
       "answer": "Function B",
       "answer_type": "string",
@@ -14,12 +14,13 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-300-0"
+      "id": "8.F.A.2-300-0",
+      "review_note": "both functions had the same rate of change"
     }
   ],
   [
     {
-      "statement": "Function A is defined by the equation y = 2x + 1. Function B is represented by the following table of values:\nx | y\n--|-\n1 | 3\n2 | 5\n3 | 7\n\nCompare the two functions. Which statement is true?\nA) Both functions have the same rate of change, but Function A starts higher.\nB) Both functions have the same rate of change, but Function B starts higher.\nC) Function A has a greater rate of change than Function B.\nD) Function B has a greater rate of change than Function A.",
+      "statement": "Function A is defined by the equation y = 2x + 1. Function B is represented by the following table of values: x | y --|- 1 | 4 2 | 6 3 | 8 Compare the two functions. Which statement is true? A) Both functions have the same rate of change, but Function A starts higher. B) Both functions have the same rate of change, but Function B starts higher. C) Function A has a greater rate of change than Function B. D) Function B has a greater rate of change than Function A.",
       "new_symbolic_struct": "[[var fA_intercept = 1]]\n[[var fA_slope = 2]]\n[[var x_table_1 = 1]]\n[[var y_table_1 = 3]]\n[[var x_table_2 = 2]]\n[[var y_table_2 = 5]]\n[[var slope_B = (y_table_2 - y_table_1) / (x_table_2 - x_table_1)]]\n[[var b_intercept_B = y_table_1 - slope_B * x_table_1]]\n[[question select_option = ['A', 'B', 'C', 'D']]]",
       "answer": "B",
       "answer_type": "string",
@@ -33,7 +34,8 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-301-0"
+      "id": "8.F.A.2-301-0",
+      "review_note": "the table was the same function as A; no option was correct"
     }
   ],
   [
@@ -59,9 +61,9 @@
   ],
   [
     {
-      "statement": "Function A is defined by the algebraic rule $y = 3x + 1$. Function B is represented by the table below:\n\n| x | y |\n|---|---|\n| 0 | 2 |\n| 1 | 4 |\n| 2 | 6 |\n\nCompare the two functions. Which statement correctly describes the relationship between the slope of Function A and the rate of change (slope) of Function B?",
+      "statement": "Function A is defined by the algebraic rule y = 3x + 1. Function B is represented by the table below: | x | y | |---|---| | 0 | 2 | | 1 | 4 | | 2 | 6 | Compare the two functions. Describe the relationship between the slope of Function A and the rate of change (slope) of Function B?",
       "new_symbolic_struct": "",
-      "answer": "The slope of Function A is 3, and the slope of Function B is also 2. They are not equal.",
+      "answer": "The slope of Function A is 3 and the rate of change of Function B is 2. Function A has the greater rate of change.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -72,13 +74,33 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-303-0"
+      "id": "8.F.A.2-303-0",
+      "review_note": "wrong answer; asked for a statement but gave no options"
     }
   ],
   [
     {
-      "statement": "Function A is defined by the rule f(x) = -2x + 10. Function B is shown in the table below.\n\n| x | y |\n|---|---|\n| 0 | 8 |\n| 1 | 6 |\n| 2 | 4 |\n\nCompare the slopes of Function A and Function B to determine which function decreases faster as x increases.",
+      "statement": "Function A is defined by the rule f(x) = -2x + 10. Function B is shown in the table below. | x | y | |---|---| | 0 | 8 | | 1 | 5 | | 2 | 2 | Compare the slopes of Function A and Function B to determine which function decreases faster as x increases.",
       "new_symbolic_struct": "[[var m_A = -2]]\n[[var m_B = (6-8)/(1-0)]]\n[[question target = \"Which function has the steeper negative slope?\"]]",
+      "answer": "Function B",
+      "answer_type": "string",
+      "accepted_answer_types": [
+        "string"
+      ],
+      "grade": "8",
+      "domain": "F",
+      "cluster": "A",
+      "standard_num": "2",
+      "standard": "8.F.A.2",
+      "tag": "socratic original problem",
+      "id": "8.F.A.2-304-0",
+      "review_note": "both functions had the same slope"
+    }
+  ],
+  [
+    {
+      "statement": "Function A is defined by the rule y = 3x + 1. Function B is defined by the table below:\n\nx | y\n--|--\n0 | 5\n1 | 7\n2 | 9\n\nCompare the slopes of Function A and Function B. Which function has a greater rate of change?",
+      "new_symbolic_struct": "",
       "answer": "Function A",
       "answer_type": "string",
       "accepted_answer_types": [
@@ -90,33 +112,15 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-304-0"
+      "id": "8.F.A.2-305-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Function A is defined by the rule $y = 3x + 1$. Function B is defined by the table below:\n\nx | y\n--|--\n0 | 5\n1 | 7\n2 | 9\n\nCompare the slopes of Function A and Function B. Which function has a greater rate of change?",
-      "new_symbolic_struct": "[[var m_A = 3]]\n[[var b_A = 1]]\n[[var x_vals = [0, 1, 2]]]\n[[var y_vals_B = [5, 7, 9]]]\n[[var slope_B = (y_vals_B[1] - y_vals_B[0]) / (x_vals[1] - x_vals[0])]]\n[[question target = 'm_A', 'slope_B']]]",
-      "answer": "Function B",
-      "answer_type": "string",
-      "accepted_answer_types": [
-        "string",
-        "text"
-      ],
-      "grade": "8",
-      "domain": "F",
-      "cluster": "A",
-      "standard_num": "2",
-      "standard": "8.F.A.2",
-      "tag": "socratic original problem",
-      "id": "8.F.A.2-305-0"
-    }
-  ],
-  [
-    {
-      "statement": "Function A is defined by the rule f(x) = 2x + 3. Function B is a linear function whose graph passes through the points (0, 5) and (2, 9). Which of the following statements correctly compares the properties of these two functions?\nA. Function A has a greater rate of change than Function B.\nB. Function B has a greater initial value than Function A.\nC. Both functions have the same rate of change but different initial values.\nD. Both functions have the same initial value but different rates of change.",
+      "statement": "Function A is defined by the rule f(x) = 2x + 3. Function B is a linear function whose graph passes through the points (0, 5) and (2, 9). Which of the following statements correctly compares the properties of these two functions? A. Function A has a greater rate of change than Function B. B. Function B has a smaller initial value than Function A. C. Both functions have the same rate of change but different initial values. D. Both functions have the same initial value but different rates of change.",
       "new_symbolic_struct": "{ \"vars\": [ { \"name\": \"funcA\", \"type\": \"function\", \"definition\": \"2*x + 3\" }, { \"name\": \"funcB\", \"type\": \"function\", \"points\": [[0, 5], [2, 9]] } ], \"question_target\": \"compare_properties\" }",
-      "answer": "B",
+      "answer": "C",
       "answer_type": "option",
       "accepted_answer_types": [
         "option"
@@ -127,7 +131,8 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-306-0"
+      "id": "8.F.A.2-306-0",
+      "review_note": "two options were correct"
     }
   ],
   [
@@ -153,7 +158,7 @@
   ],
   [
     {
-      "statement": "Function A is defined by the equation $y = -2x + 5$. Function B is represented by the table below:\n\n| x | y |\n|---|---|\n| -1 | 7 |\n| 0 | 5 |\n| 1 | 3 |\n| 2 | 1 |\n\nCompare the rates of change and initial values of Function A and Function B. Which statement is true?",
+      "statement": "Function A is defined by the equation y = -2x + 5. Function B is represented by the table below: | x | y | |---|---| | -1 | 7 | | 0 | 5 | | 1 | 3 | | 2 | 1 | Compare the rates of change and initial values of Function A and Function B. Describe what you find.",
       "new_symbolic_struct": "[[var funcA_slope = -2]]\n[[var funcA_intercept = 5]]\n[[var funcB_slope = -2]]\n[[var funcB_intercept = 5]]\n[[var comparison = \"same_rate_same_initial\"]]",
       "answer": "They have the same rate of change and the same initial value.",
       "answer_type": "string",
@@ -166,14 +171,15 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-308-0"
+      "id": "8.F.A.2-308-0",
+      "review_note": "asked for a statement but gave no options"
     }
   ],
   [
     {
       "statement": "Function A is defined by the equation y = 3x + 1. Function B is represented by a table of values where the input x=2 gives an output y=7 and the input x=4 gives an output y=11. Compare the rates of change for these two functions. What is the difference between the rate of change of Function A and the rate of change of Function B? (Subtract the smaller rate from the larger rate.)",
-      "new_symbolic_struct": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question result = ['diff']]]",
-      "answer": "-1",
+      "new_symbolic_struct": "[[var d = 3 - (11 - 7)/(4 - 2)]]\n[[question result = ['d']]]",
+      "answer": "1",
       "answer_type": "integer",
       "accepted_answer_types": [
         "-1",
@@ -187,13 +193,14 @@
       "tag": "socratic original problem",
       "id": "8.F.A.2-309-0",
       "original_new_symbolic_struct": "[[var func_A_slope = 3]]\n[[var func_B_slope = 4]]\n[[var diff = func_A_slope - func_B_slope]]\n[[question answer = ['func_A_slope', 'func_B_slope']]]",
-      "repair_note": "answer variable set to 'diff' (source format: directive)"
+      "repair_note": "answer variable set to 'diff' (source format: directive)",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "Function f(x) represents the cost of a monthly gym membership where the cost is $10 per month plus a one-time sign-up fee of $50. Function g(x) represents the total cost of renting equipment for x months, where the cost is $80 for the first month and then $20 for each additional month. Compare the two functions by determining the value of x (where x > 1) at which the total costs for both methods are equal.",
-      "new_symbolic_struct": "[[var f_base = 50]]\n[[var f_rate = 10]]\n[[var g_first = 80]]\n[[var g_additional = 20]]\n[[var x_eq = (g_first - f_base) / (f_rate - g_additional)]]",
+      "statement": "Function f(x) represents the cost of a gym membership for x months: $10 per month plus a one-time sign-up fee of $50. Function g(x) represents the total cost of renting equipment for x months: $105 for the first month and then $5 for each additional month. Compare the two functions by finding the value of x (where x > 1) at which the total costs are equal.",
+      "new_symbolic_struct": "[[var x = (105 - 5 - 50)/(10 - 5)]]\n[[question result = ['x']]]",
       "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -205,7 +212,8 @@
       "standard_num": "2",
       "standard": "8.F.A.2",
       "tag": "socratic original problem",
-      "id": "8.F.A.2-310-0"
+      "id": "8.F.A.2-310-0",
+      "review_note": "old numbers had no solution with x > 1"
     }
   ]
 ]

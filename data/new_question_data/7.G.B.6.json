@@ -2,8 +2,8 @@
   [
     {
       "statement": "A right rectangular prism has a length of 10 units, a width of 6 units, and a height of 4 units. Calculate the total surface area of this prism.",
-      "new_symbolic_struct": "[[var l = 10]]\n[[var w = 6]]\n[[var h = 4]]\n[[var bottom_area = l * w]]\n[[var top_area = l * w]]\n[[var front_area = l * h]]\n[[var back_area = l * h]]\n[[var side_area = w * h]]\n[[var other_side_area = w * h]]\n[[var total_surface_area = bottom_area + top_area + front_area + back_area + side_area + other_side_area]]\n[[question total_surface_area = ['l', 'w', 'h']]]",
-      "answer": "200",
+      "new_symbolic_struct": "[[var v = 2 * (10 * 6 + 10 * 4 + 6 * 4)]]\n[[question result = ['v']]]",
+      "answer": "248",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -14,7 +14,8 @@
       "standard_num": "6",
       "standard": "7.G.B.6",
       "tag": "socratic original problem",
-      "id": "7.G.B.6-300-0"
+      "id": "7.G.B.6-300-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -41,8 +42,8 @@
   [
     {
       "statement": "A right prism has a square base with side length 4 cm and a height of 10 cm. If the material used for the top, bottom, and four sides costs $2 per square centimeter, what is the total cost to cover the entire surface of the prism?",
-      "new_symbolic_struct": "[[var side = 4]][[var height = 10]][[var area_base = side * side]][[var perimeter_base = side * 4]][[var area_sides = perimeter_base * height]][[var total_area = 2 * area_base + area_sides]][[var cost_per_unit = 2]][[var total_cost = total_area * cost_per_unit]][[question total_cost = ['side', 'height', 'cost_per_unit']]]",
-      "answer": "144",
+      "new_symbolic_struct": "[[var v = 2 * (2 * 4 * 4 + 4 * 4 * 10)]]\n[[question result = ['v']]]",
+      "answer": "384",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -54,7 +55,8 @@
       "standard_num": "6",
       "standard": "7.G.B.6",
       "tag": "socratic original problem",
-      "id": "7.G.B.6-302-0"
+      "id": "7.G.B.6-302-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -121,8 +123,8 @@
   [
     {
       "statement": "A storage container is designed as a right prism with a square base. The length of each side of the square base is 4 meters, and the height of the prism is 3 meters. To paint the outside of the container (excluding the bottom), a worker needs to cover the area of the four vertical sides and the top face. What is the total surface area that needs to be painted in square meters?",
-      "new_symbolic_struct": "[[var side_length = 4]]\n[[var height = 3]]\n[[var base_area_top = side_length * side_length]]\n[[var lateral_side_area = side_length * height]]\n[[var total_lateral_area = lateral_side_area * 4]]\n[[var total_paintable_area = base_area_top + total_lateral_area]]\n[[question total_paintable_area = ['base_area_top', 'total_lateral_area']]]",
-      "answer": "40",
+      "new_symbolic_struct": "[[var v = 4 * (4 * 3) + 4 * 4]]\n[[question result = ['v']]]",
+      "answer": "64",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -133,7 +135,8 @@
       "standard_num": "6",
       "standard": "7.G.B.6",
       "tag": "socratic original problem",
-      "id": "7.G.B.6-306-0"
+      "id": "7.G.B.6-306-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -181,11 +184,11 @@
   [
     {
       "statement": "A storage container has a square base with side length 4 feet and a height of 6 feet. The sides are right angles to the base. Calculate the total surface area of this rectangular prism, including the top, bottom, and four vertical sides.",
-      "new_symbolic_struct": "[[var s = 4]]\n[[var h = 6]]\n[[var base_area = s * s]]\n[[var side_area = s * h]]\n[[var total_lateral_area = 4 * side_area]]\n[[var total_surface_area = total_lateral_area + 2 * base_area]]\n[[question total_surface_area = ['s', 'h']]]",
-      "answer": "104",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var v = 2 * (4 * 4) + 4 * (4 * 6)]]\n[[question result = ['v']]]",
+      "answer": "128",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "number"
+        "integer"
       ],
       "grade": "7",
       "domain": "G",
@@ -193,7 +196,8 @@
       "standard_num": "6",
       "standard": "7.G.B.6",
       "tag": "socratic original problem",
-      "id": "7.G.B.6-309-0"
+      "id": "7.G.B.6-309-0",
+      "review_note": "wrong answer"
     }
   ],
   [

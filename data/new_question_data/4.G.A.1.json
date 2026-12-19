@@ -39,7 +39,7 @@
   ],
   [
     {
-      "statement": "Draw a line segment that starts at point A and ends at point B. Then, draw another line segment starting at point C and ending at point D such that it never intersects the first line segment, no matter how far you extend them. Label the second line as 'parallel'. What is the relationship between the two drawn line segments?",
+      "statement": "Two line segments, AB and CD, never meet, no matter how far you extend them. What is the relationship between the two line segments?",
       "new_symbolic_struct": "[[var shape1 = \"line_segment_AB\"]]",
       "answer": "parallel",
       "answer_type": "string",
@@ -53,7 +53,8 @@
       "standard_num": "1",
       "standard": "4.G.A.1",
       "tag": "socratic original problem",
-      "id": "4.G.A.1-302-0"
+      "id": "4.G.A.1-302-0",
+      "review_note": "asked for a drawing"
     }
   ],
   [
@@ -76,9 +77,9 @@
   ],
   [
     {
-      "statement": "Look at the figure below. Point A is connected to point B, and point B is connected to point C. There is a third line passing through points X and Y that intersects the segment AB extended. Based on standard geometric definitions, count how many distinct rays are formed by the three collinear points X, Y, and Z (where Z is another point on the line), assuming no other points lie on this specific infinite line.",
-      "new_symbolic_struct": "[[var num_points = 3]]\n[[var num_rays = 2 * num_points]]\n[[question result = ['num_rays']]]",
-      "answer": "6",
+      "statement": "Three points X, Y, and Z lie on one straight line, in that order. A ray starts at one of these points and passes through another of them. How many different rays are there? (Hint: ray XY and ray XZ are the same ray.)",
+      "new_symbolic_struct": "",
+      "answer": "4",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -92,8 +93,7 @@
       "id": "4.G.A.1-304-0",
       "original_new_symbolic_struct": "[[var num_points = 3]][[var num_rays = 2 * num_points]][[question answer = ['num_points']]]",
       "repair_note": "answer variable set to 'num_rays' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "refers to a point that is not defined"
+      "review_note": "point Z was never defined and a figure was needed"
     }
   ],
   [
@@ -117,7 +117,7 @@
   ],
   [
     {
-      "statement": "Draw a point on paper. From that point, draw two rays that form an angle where one side goes straight up and the other side goes slightly to the right and down. Based on the shape of this angle (which is less than a right angle), identify it as either acute, right, or obtuse.",
+      "statement": "Draw a point on paper. From that point, draw two rays: one goes straight up, and the other goes up and slightly to the right. Based on the shape of this angle (which is less than a right angle), identify it as acute, right, or obtuse.",
       "new_symbolic_struct": "",
       "answer": "acute",
       "answer_type": "string",
@@ -131,7 +131,8 @@
       "standard_num": "1",
       "standard": "4.G.A.1",
       "tag": "socratic original problem",
-      "id": "4.G.A.1-306-0"
+      "id": "4.G.A.1-306-0",
+      "review_note": "the described rays made an obtuse angle"
     }
   ],
   [
@@ -156,9 +157,9 @@
   ],
   [
     {
-      "statement": "Look at the figure below. Which pair of lines in the figure are parallel? (A) Line segment AB and Line segment CD (B) Line segment EF and Line segment GH (C) Line segment IJ and Line segment KL",
+      "statement": "Rectangle ABCD has the vertices A, B, C, and D in order. Which side is parallel to side AB? (A) Side BC (B) Side CD (C) Side DA",
       "new_symbolic_struct": "",
-      "answer": "A",
+      "answer": "B",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -170,13 +171,12 @@
       "standard": "4.G.A.1",
       "tag": "socratic original problem",
       "id": "4.G.A.1-308-0",
-      "excluded": true,
-      "excluded_reason": "needs a figure that does not exist"
+      "review_note": "needed a figure; now described in words"
     }
   ],
   [
     {
-      "statement": "Look at the figure below. Which of the following pairs of lines are parallel? (A) Line segment AB and Line segment CD, (B) Line segment EF and Line segment GH, or (C) Line segment IJ and Line segment KL.",
+      "statement": "Line AB is horizontal. Line CD is vertical. Line EF is horizontal and does not touch line AB. Which pair of lines is parallel? (A) AB and CD (B) AB and EF (C) CD and EF",
       "new_symbolic_struct": "{\n    \"vars\": [],\n    \"question\": {\n        \"target\": [\"parallel_lines\"]\n    }\n}\n",
       "answer": "B",
       "answer_type": "string",
@@ -190,15 +190,14 @@
       "standard": "4.G.A.1",
       "tag": "socratic original problem",
       "id": "4.G.A.1-309-0",
-      "excluded": true,
-      "excluded_reason": "needs a figure that does not exist"
+      "review_note": "needed a figure; now described in words"
     }
   ],
   [
     {
-      "statement": "Look at the diagram below showing two lines intersecting at point P. Line AB is vertical, and Line CD is horizontal. Another line, Line EF, passes through point P but is not vertical or horizontal.\n1. Identify which pair of lines in the figure are perpendicular to each other.\n2. Identify which angle formed by the intersection of Line AB and Line CD is a right angle.",
+      "statement": "Two lines intersect at point P. Line AB is vertical, and Line CD is horizontal. Another line, Line EF, passes through point P but is not vertical or horizontal. 1. Identify which pair of lines are perpendicular to each other. 2. How many right angles do Line AB and Line CD form?",
       "new_symbolic_struct": "[[var line_AB = \"vertical\"]]",
-      "answer": "Line AB and Line CD",
+      "answer": "1. Line AB and Line CD. 2. Four right angles.",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -209,7 +208,8 @@
       "standard_num": "1",
       "standard": "4.G.A.1",
       "tag": "socratic original problem",
-      "id": "4.G.A.1-310-0"
+      "id": "4.G.A.1-310-0",
+      "review_note": "answer did not answer part 2"
     }
   ]
 ]

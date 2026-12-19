@@ -1,8 +1,8 @@
 [
   {
-    "statement": "Look at the clock shown below. The short hand (hour hand) is pointing exactly halfway between 2 and 3, and the long hand (minute hand) is pointing at the number 4. What time does the clock show? Write the time using the a.m. or p.m. format.",
+    "statement": "Look at the clock. The short hand (hour hand) is just past the 2, and the long hand (minute hand) is pointing at the number 4. It is the afternoon. What time does the clock show? Write the time using a.m. or p.m.",
     "new_symbolic_struct": "[[var hour_start = 2]]\n[[var hour_end = 3]]\n[[var minute_hand_position = 4]]\n[[var minutes_per_number = 5]]\n[[var total_minutes = minute_hand_position * minutes_per_number]]\n[[var time_hours = hour_start + (total_minutes / 60)]]\n[[var is_half_hour = (total_minutes == 30)]]\n[[question time_string = ['time_hours', 'total_minutes']]]",
-    "answer": "2:30 p.m.",
+    "answer": "2:20 p.m.",
     "answer_type": "string",
     "accepted_answer_types": [
       "2:30 p.m.",
@@ -16,6 +16,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-300-0",
+    "review_note": "wrong answer and a.m./p.m. not given",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -79,9 +80,9 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the clock below. The hour hand is pointing just past 3, and the minute hand is pointing at the number 6. This time is in the afternoon (p.m.). What time does the clock show to the nearest five minutes?",
+    "statement": "Look at the clock. The hour hand is halfway between the 3 and the 4, and the minute hand is pointing at the number 6. This time is in the afternoon. What time does the clock show?",
     "new_symbolic_struct": "{\n  \"time_hour\": 3,\n  \"time_minute\": 5\n}",
-    "answer": "3:05",
+    "answer": "3:30 p.m.",
     "answer_type": "string",
     "accepted_answer_types": [
       "3:05",
@@ -94,6 +95,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-301-0",
+    "review_note": "wrong answer",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -118,7 +120,7 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the clock. The short hand is pointing exactly at the number 4, and the long hand is pointing directly at the number 9. Write the time using a.m. or p.m.",
+    "statement": "Look at the clock. The short hand is between the 4 and the 5, close to the 5, and the long hand is pointing at the number 9. It is the afternoon. Write the time using a.m. or p.m.",
     "new_symbolic_struct": "[[var hour = 4]]\n[[var minute_hand_pos = 9]]\n[[var minutes = minute_hand_pos * 5]]\n[[var time_value = hour + (minutes / 60)]]",
     "answer": "4:45 p.m.",
     "answer_type": "string",
@@ -132,6 +134,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-302-0",
+    "review_note": "hour hand position did not match the time",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -171,6 +174,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-303-0",
+    "review_note": null,
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -217,7 +221,7 @@
     "repair_note": "answer variable set to 'minutes_passed' (source format: directive)"
   },
   {
-    "statement": "Look at an analog clock. The minute hand points to the 6, and the hour hand is halfway between the 3 and the 4. Write the time shown on the clock using a.m. or p.m.",
+    "statement": "Look at an analog clock. The minute hand points to the 6, and the hour hand is halfway between the 3 and the 4. It is the afternoon. Write the time shown on the clock using a.m. or p.m.",
     "new_symbolic_struct": "[[var hour_start = 3]]\n[[var hour_end = 4]]\n[[var minute_hand_pos = 6]]\n[[var minutes = minute_hand_pos * 5]]\n[[var half_hour_offset = (hour_end - hour_start) / 2]]\n[[var current_hour = hour_start + half_hour_offset]]\n[[var time_value = current_hour + (minutes/60)]]",
     "answer": "3:30 p.m.",
     "answer_type": "string",
@@ -231,6 +235,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-304-0",
+    "review_note": "a.m./p.m. not given",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -257,7 +262,7 @@
   {
     "statement": "A clock shows the time as 3:40 p.m. If you add 15 minutes to this time, what is the new time shown on the clock?",
     "new_symbolic_struct": "[[var start_hour = 3]]\n[[var start_minute = 40]]\n[[var added_minutes = 15]]\n[[var total_added_minutes = added_minutes]]\n[[var final_minute = start_minute + total_added_minutes]]\n[[var new_hour = start_hour]]\n[[var new_time_string = \"4:00 p.m.\"]]",
-    "answer": "4:00 p.m.",
+    "answer": "3:55 p.m.",
     "answer_type": "string",
     "accepted_answer_types": [
       "4:00 p.m.",
@@ -271,6 +276,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-305-0",
+    "review_note": "wrong answer",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -295,7 +301,7 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the clock. The hour hand is pointing just past 2, and the minute hand is pointing exactly at the number 10. What time is it? Write the time using a.m. or p.m.",
+    "statement": "Look at the clock. The hour hand is almost at the 3, and the minute hand is pointing at the number 10. It is the afternoon. What time is it? Write the time using a.m. or p.m.",
     "new_symbolic_struct": "[[var start_hour = 2]]\n[[var start_minute = 50]]\n[[var display_time = \"2:50 p.m.\"]]\n[[question answer = ['display_time']]]",
     "answer": "2:50 p.m.",
     "answer_type": "string",
@@ -310,6 +316,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-306-0",
+    "review_note": "hour hand position did not match the time",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -356,7 +363,7 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the analog clock. The short hand is pointing halfway between 2 and 3, and the long hand is pointing exactly at the number 4. What time does this clock show? Write your answer using a.m. or p.m.",
+    "statement": "Look at the analog clock. The short hand is just past the 2, and the long hand is pointing at the number 4. It is the afternoon. What time does this clock show? Write your answer using a.m. or p.m.",
     "new_symbolic_struct": "[[var hour = 2]]\n[[var half = 0.5]]\n[[var minute_hand_position = 4]]\n[[var minutes = minute_hand_position * 5]]\n[[var time_value = (hour + half) + ' hours and ' + minutes + ' minutes' ]]\n[[question target = 'time_value', deps = ['hour', 'half', 'minute_hand_position', 'minutes']]]",
     "answer": "2:20 p.m.",
     "answer_type": "string",
@@ -372,6 +379,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-307-0",
+    "review_note": "hour hand position did not match the time",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -434,9 +442,9 @@
     "repair_note": null
   },
   {
-    "statement": "A digital clock shows 3:05. Another event happens at 3:10. Which of these times is closer to the first time shown on the clock, and by how many minutes? The choices are:\n\n- 3:00 (0 minutes away)\n- 3:05 (0 minutes away)\n- 3:10 (5 minutes away)",
+    "statement": "A digital clock shows 3:05. Which time is 5 minutes later? A) 3:00 B) 3:10 C) 3:15",
     "new_symbolic_struct": "[[var t1 = 3 * 60 + 5]]\n[[var t2 = 3 * 60 + 10]]\n[[var t_option1 = 3 * 60 + 0]]\n[[var t_option2 = 3 * 60 + 5]]\n[[var t_option3 = 3 * 60 + 10]]\n[[var diff1 = abs(t1 - t_option1)]]\n[[var diff2 = abs(t1 - t_option2)]]\n[[var diff3 = abs(t1 - t_option3)]]\n[[question target = min(diff1, diff2, diff3)]]",
-    "answer": "0 minutes away from 3:05",
+    "answer": "B",
     "answer_type": "string",
     "accepted_answer_types": [
       "0 minutes",
@@ -451,6 +459,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-308-0",
+    "review_note": "confusing options and answer",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -475,9 +484,9 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the clock below. It shows 3:10. What time is it if we add 20 minutes? Write your answer in digital format using a.m. or p.m.",
+    "statement": "A clock shows 3:10 in the afternoon. What time is it 20 minutes later? Write your answer in digital format using a.m. or p.m.",
     "new_symbolic_struct": "{ \"var\": [\"t_1\", \"minutes_added\", \"t_final\", \"hour\", \"minute\"], \"question\": [\"t_final\"] }",
-    "answer": "3:30",
+    "answer": "3:30 p.m.",
     "answer_type": "string",
     "accepted_answer_types": [
       "time",
@@ -492,6 +501,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-309-0",
+    "review_note": "a.m./p.m. not given",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -516,9 +526,9 @@
     "repair_note": null
   },
   {
-    "statement": "Look at the clock below. It shows a time where the hour hand is past 9 and the minute hand is on the 6. If this time is in the afternoon, write it on digital clocks using a.m. or p.m.",
+    "statement": "Look at the clock. The hour hand is halfway between the 9 and the 10, and the minute hand is on the 6. It is the evening. Write the time in digital format using a.m. or p.m.",
     "new_symbolic_struct": "null",
-    "answer": "3:30 p.m.",
+    "answer": "9:30 p.m.",
     "answer_type": "string",
     "accepted_answer_types": [
       "string"
@@ -530,6 +540,7 @@
     "standard": "2.MD.C.7",
     "tag": "socratic original problem",
     "id": "2.MD.C.7-310-0",
+    "review_note": "wrong answer",
     "standard_full": "2.MD.C.7",
     "question_sub_num_id": 310,
     "question_order": 0,

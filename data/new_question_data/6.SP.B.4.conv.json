@@ -34,17 +34,17 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
     "statement": "A class measured the heights of their students in centimeters. The data collected is: 145, 148, 150, 150, 152, 155, 155, 158, 160, 162.\n\nCalculate the median height of these students.",
-    "new_symbolic_struct": "[[var data = [145, 148, 150, 150, 152, 155, 155, 158, 160, 162]]]",
-    "answer": "153",
-    "answer_type": "integer",
+    "new_symbolic_struct": "[[var v = (152 + 155) / 2]]\n[[question result = ['v']]]",
+    "answer": "153.5",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "integer",
-      "float"
+      "decimal"
     ],
     "grade": "6",
     "domain": "SP",
@@ -60,19 +60,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var data = [145, 148, 150, 150, 152, 155, 155, 158, 160, 162]]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "symbolic_struct_source": "[[var v = (152 + 155) / 2]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(152 + 155) / 2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(152 + 155) / 2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "307/2",
+    "computed_answer": "153.5",
+    "computed_answer_fraction": "307/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "wrong answer",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -150,13 +165,14 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
   {
-    "statement": "A class surveyed 10 students about how many minutes they spend reading each day. The results are: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. Construct a dot plot for these data points. If you were to add one more student who reads for 42 minutes, which specific value on the number line of your dot plot would now have two dots stacked directly on top of each other?",
+    "statement": "A class surveyed 10 students about how many minutes they spend reading each day. The results are: 15, 20, 25, 30, 35, 40, 45, 50, 55, 60. You make a dot plot of these data. If you add one more student who reads for 45 minutes, which value on the number line will have two dots stacked on top of each other?",
     "new_symbolic_struct": "[[var data = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60]]]\n[[var new_value = 42]]\n[[var target_value = 40]]\n[[question target_value = ['data', 'new_value']]]",
-    "answer": "40",
+    "answer": "45",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -211,6 +227,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": "42 is not a data value, so no two dots would stack",
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -271,6 +288,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -309,6 +327,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -369,6 +388,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": "[[var min_val = 15]]\n[[var max_val = 60]]\n[[var diff = max_val - min_val]]\n[[question diff = ['min_val', 'max_val']]]",
     "repair_note": "answer variable set to 'diff' (source format: directive)"
   },
@@ -407,6 +427,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -467,6 +488,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -528,6 +550,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   },
@@ -567,6 +590,7 @@
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
+    "review_note": null,
     "original_new_symbolic_struct": null,
     "repair_note": null
   }

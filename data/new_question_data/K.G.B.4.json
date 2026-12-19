@@ -128,9 +128,9 @@
   ],
   [
     {
-      "statement": "Look at two cubes shown in the diagram. Cube A has 6 faces, and Cube B also has 6 faces. How many more faces does a rectangular prism with 8 faces have compared to a cube?",
-      "new_symbolic_struct": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question result = ['difference']]]",
-      "answer": "2",
+      "statement": "A cube has 6 faces. A rectangular prism also has 6 faces. How many more faces does the rectangular prism have than the cube?",
+      "new_symbolic_struct": "[[var cube = 6]]\n[[var prism = 6]]\n[[var d = prism - cube]]\n[[question result = ['d']]]",
+      "answer": "0",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -144,8 +144,7 @@
       "id": "K.G.B.4-307-0",
       "original_new_symbolic_struct": "[[var cube_faces = 6]]\n[[var prism_faces = 8]]\n[[var difference = prism_faces - cube_faces]]\n[[question difference = ['cube_faces', 'prism_faces']]]",
       "repair_note": "answer variable set to 'difference' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "wrong premise: a rectangular prism has 6 faces"
+      "review_note": "wrong premise: a rectangular prism has 6 faces"
     }
   ],
   [

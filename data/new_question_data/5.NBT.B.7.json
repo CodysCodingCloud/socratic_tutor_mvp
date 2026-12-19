@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "Sarah bought a notebook for $1.25 and a pencil for $0.75. She paid with a $5.00 bill. How much change will she receive? Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var cost_notebook = 1.25]][[var cost_pencil = 0.75]][[var total_cost = cost_notebook + cost_pencil]][[var payment = 5.00]][[var change = payment - total_cost]][[question change = ['cost_notebook', 'cost_pencil', 'payment']]]",
-      "answer": "2.00",
+      "statement": "Sarah bought a notebook for $2.35 and a pencil for $0.90. She paid with a $5.00 bill. How much change will she receive?",
+      "new_symbolic_struct": "[[var paid = 5.00]]\n[[var cost = 2.35 + 0.90]]\n[[var change = paid - cost]]\n[[question result = ['change']]]",
+      "answer": "1.75",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -15,7 +15,8 @@
       "standard_num": "7",
       "standard": "5.NBT.B.7",
       "tag": "socratic original problem",
-      "id": "5.NBT.B.7-300-0"
+      "id": "5.NBT.B.7-300-0",
+      "review_note": "wrong answer; duplicate of 5.NBT.B.7-308"
     }
   ],
   [
@@ -145,7 +146,7 @@
   ],
   [
     {
-      "statement": "A baker uses 0.25 kilograms of flour for a small cake and 0.15 kilograms of flour for a small muffin. If the baker has exactly 1.0 kilogram of flour available, how much more flour does the baker need to buy to make both cakes?",
+      "statement": "A baker uses 0.25 kilograms of flour for a small cake and 0.15 kilograms of flour for a small muffin. The baker has exactly 1.0 kilogram of flour. How much flour will be left after making one cake and one muffin?",
       "new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question result = ['more_needed']]]",
       "answer": "0.6",
       "answer_type": "decimal",
@@ -161,7 +162,8 @@
       "tag": "socratic original problem",
       "id": "5.NBT.B.7-307-0",
       "original_new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question more_needed = ['flour_small_cake', 'flour_small_muffin', 'available_flour']]]",
-      "repair_note": "answer variable set to 'more_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'more_needed' (source format: directive)",
+      "review_note": "the question asked how much more to buy, but the answer was the flour left"
     }
   ],
   [
@@ -187,7 +189,7 @@
     {
       "statement": "A runner ran 4.25 miles on Monday and 3.75 miles on Tuesday. How many total miles did the runner cover over these two days?",
       "new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question result = ['total_miles']]]",
-      "answer": "8.0",
+      "answer": "8",
       "answer_type": "number",
       "accepted_answer_types": [
         "number"
@@ -200,7 +202,8 @@
       "tag": "socratic original problem",
       "id": "5.NBT.B.7-309-0",
       "original_new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question total_miles = ['monday_miles', 'tuesday_miles']]]",
-      "repair_note": "answer variable set to 'total_miles' (source format: directive)"
+      "repair_note": "answer variable set to 'total_miles' (source format: directive)",
+      "review_note": "answer 8.0 changed to 8"
     }
   ],
   [

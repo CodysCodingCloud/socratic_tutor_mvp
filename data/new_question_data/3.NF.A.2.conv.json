@@ -2,7 +2,7 @@
   {
     "statement": "Point A represents the fraction 1/4 on a number line. Point B represents the fraction 3/4 on the same number line. What is the total distance between Point A and Point B on the number line?",
     "new_symbolic_struct": "[[var num1 = 1]]\n[[var den = 4]]\n[[var val_a = num1 / den]]\n[[var num2 = 3]]\n[[var val_b = num2 / den]]\n[[var distance = val_b - val_a]]\n[[question target = ['distance']]]",
-    "answer": "0.5",
+    "answer": "1/2",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "fraction",
@@ -16,6 +16,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-300-0",
+    "review_note": "answer was a decimal",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -74,10 +75,10 @@
     "repair_note": null
   },
   {
-    "statement": "Draw a number line from 0 to 1 divided into fourths. Then, mark and label the point that represents the fraction one-half.",
+    "statement": "A number line from 0 to 1 is divided into fourths. Which fraction in fourths is at the same point as one-half?",
     "new_symbolic_struct": "",
-    "answer": "The point at 2/4 (or 0.5)",
-    "answer_type": "string",
+    "answer": "2/4",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "text"
     ],
@@ -88,6 +89,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-301-0",
+    "review_note": "answer was a drawing",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -127,6 +129,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-302-0",
+    "review_note": null,
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -173,10 +176,10 @@
     "repair_note": null
   },
   {
-    "statement": "Plot the fraction one-half on a number line. First, draw a number line from 0 to 1. Then, divide the space between 0 and 1 into two equal parts. Mark the point that represents the fraction.",
+    "statement": "A number line from 0 to 1 is divided into two equal parts. What fraction is at the tick mark between 0 and 1?",
     "new_symbolic_struct": "",
-    "answer": "The fraction 1/2 is located at the midpoint between 0 and 1 on a number line divided into two equal segments.",
-    "answer_type": "string",
+    "answer": "1/2",
+    "answer_type": "fraction",
     "accepted_answer_types": [
       "instruction"
     ],
@@ -187,6 +190,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-303-0",
+    "review_note": "answer was a drawing",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -226,6 +230,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-304-0",
+    "review_note": null,
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -276,9 +281,9 @@
     "repair_note": "answer variable set to 'distance' (source format: directive)"
   },
   {
-    "statement": "Point F is located at -1/2 on a number line. Point G is located at 3/8 on the same number line. What is the distance between point F and point G?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"f\", \"value\": \"-1/2\"},\n    {\"name\": \"g\", \"value\": \"3/8\"}\n  ],\n  \"question\": {\n    \"target\": \"distance\",\n    \"dependencies\": [\"f\", \"g\"]\n  }\n}",
-    "answer": "7/8",
+    "statement": "Point F is located at 1/8 on a number line. Point G is located at 7/8 on the same number line. How many eighths apart are point F and point G?",
+    "new_symbolic_struct": "[[var f = 1/8]]\n[[var g = 7/8]]\n[[var dist = g - f]]\n[[question result = ['dist']]]",
+    "answer": "6/8",
     "answer_type": "fraction",
     "accepted_answer_types": [
       "fraction",
@@ -291,6 +296,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-305-0",
+    "review_note": "negative fractions are not grade 3",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -298,15 +304,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"f\", \"value\": \"-1/2\"},\n    {\"name\": \"g\", \"value\": \"3/8\"}\n  ],\n  \"question\": {\n    \"target\": \"distance\",\n    \"dependencies\": [\"f\", \"g\"]\n  }\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"f\", \"value\": \"-1/2\"},\\n    {\"name\": \"g\", \"value\": \"3/8\"}\\n  ],\\n  \"question\": {\\n    \"target\": \"distance\",\\n    \"dependencies\": [\"f\", \"g\"]\\n  }\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var f = 1/8]]\n[[var g = 7/8]]\n[[var dist = g - f]]\n[[question result = ['dist']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "f",
+          "expression": "1/8"
+        },
+        {
+          "name": "g",
+          "expression": "7/8"
+        },
+        {
+          "name": "dist",
+          "expression": "g - f"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "dist"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"f\", \"expression\": \"1/8\"}, {\"name\": \"g\", \"expression\": \"7/8\"}, {\"name\": \"dist\", \"expression\": \"g - f\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"dist\"]}}",
+    "computed_answer_sympy": "3/4",
+    "computed_answer": "3/4",
+    "computed_answer_fraction": "3/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -317,7 +345,7 @@
   {
     "statement": "On a number line from 0 to 1, the fraction 3/4 is represented by a point. If you divide the interval from 0 to 1 into 4 equal parts, where is the point for 3/4 located? Specifically, what is the value of the point that represents adding three jumps of size 1/4 starting from 0?",
     "new_symbolic_struct": "[[var unit_interval = 1]]\n[[var denominator = 4]]\n[[var numerator = 3]]\n[[var fraction_value = numerator / denominator]]\n[[question result = ['fraction_value']]]",
-    "answer": "0.75",
+    "answer": "3/4",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "fraction",
@@ -330,6 +358,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-306-0",
+    "review_note": "answer was a decimal",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -380,13 +409,12 @@
     "repair_note": "answer variable set to 'fraction_value' (source format: directive)"
   },
   {
-    "statement": "Draw a number line from 0 to 1 divided into four equal parts. Mark the position of the fraction $\\frac{3}{4}$ on this number line and explain why that location represents $\\frac{3}{4}$.",
-    "new_symbolic_struct": "[[var numerator = 3]]\n[[var denominator = 4]]\n[[var target_fraction = numerator / denominator]]\n[[question result = ['target_fraction']]]",
-    "answer": "0.75",
-    "answer_type": "decimal",
+    "statement": "A number line from 0 to 1 is divided into four equal parts. At which tick mark after 0 is the point for 3/4? Explain why that location represents 3/4.",
+    "new_symbolic_struct": "",
+    "answer": "The third tick mark after 0, because it is 3 jumps of 1/4 from 0.",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "fraction",
-      "decimal"
+      "string"
     ],
     "grade": "3",
     "domain": "NF",
@@ -395,6 +423,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-307-0",
+    "review_note": "LaTeX and answer was a decimal",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -402,46 +431,24 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var numerator = 3]]\n[[var denominator = 4]]\n[[var target_fraction = numerator / denominator]]\n[[question result = ['target_fraction']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "numerator",
-          "expression": "3"
-        },
-        {
-          "name": "denominator",
-          "expression": "4"
-        },
-        {
-          "name": "target_fraction",
-          "expression": "numerator / denominator"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "target_fraction"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"numerator\", \"expression\": \"3\"}, {\"name\": \"denominator\", \"expression\": \"4\"}, {\"name\": \"target_fraction\", \"expression\": \"numerator / denominator\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"target_fraction\"]}}",
-    "computed_answer_sympy": "3/4",
-    "computed_answer": "0.75",
-    "computed_answer_fraction": "3/4",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var numerator = 3]][[var denominator = 4]][[var target_fraction = numerator / denominator]]",
     "repair_note": "answer variable set to 'target_fraction' (source format: directive)"
   },
   {
-    "statement": "On a number line from 0 to 1, point A is at the first tick mark after 0 (representing 1/2) and point B is at the third tick mark after 0 (representing 3/4). If each tick mark represents an interval of 1/4, what is the distance between point A and point B?",
+    "statement": "On a number line from 0 to 1, each tick mark represents an interval of 1/4. Point A is at the second tick mark after 0 (representing 2/4) and point B is at the third tick mark after 0 (representing 3/4). What is the distance between point A and point B?",
     "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"point_A_value\",\n      \"expression\": \"1/2\"\n    },\n    {\n      \"name\": \"point_B_value\",\n      \"expression\": \"3/4\"\n    }\n  ],\n  \"question_target\": [\n    \"point_A_value\",\n    \"point_B_value\"\n  ]\n}",
     "answer": "1/4",
     "answer_type": "fraction",
@@ -456,6 +463,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-308-0",
+    "review_note": "the first tick mark cannot represent 1/2",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -480,7 +488,7 @@
     "repair_note": null
   },
   {
-    "statement": "Plot the fraction 3/4 on a number line diagram. First, divide the space between 0 and 1 into 4 equal parts so each part represents 1/4. Then, mark the point that is 3 of those parts away from 0.",
+    "statement": "Divide the space between 0 and 1 on a number line into 4 equal parts so each part represents 1/4. Then, find the point that is 3 of those parts away from 0. What fraction is at that point?",
     "new_symbolic_struct": "null",
     "answer": "3/4",
     "answer_type": "fraction",
@@ -495,6 +503,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-309-0",
+    "review_note": "answer was a drawing",
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -534,6 +543,7 @@
     "standard": "3.NF.A.2",
     "tag": "socratic original problem",
     "id": "3.NF.A.2-310-0",
+    "review_note": null,
     "standard_full": "3.NF.A.2",
     "question_sub_num_id": 310,
     "question_order": 0,

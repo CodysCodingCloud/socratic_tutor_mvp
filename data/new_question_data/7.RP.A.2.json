@@ -107,10 +107,10 @@
   ],
   [
     {
-      "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using 5 cups of lemon juice, how many cups of water do you need?",
-      "new_symbolic_struct": "[[var lemon_juice_unit = 1]]\n[[var water_unit = 3]]\n[[var lemon_juice_target = 5]]\n[[var water_needed = (water_unit / lemon_juice_unit) * lemon_juice_target]]\n[[question result = ['water_needed']]]",
-      "answer": "15",
-      "answer_type": "number",
+      "statement": "A recipe for lemonade calls for 4 cups of water for every 1 cup of lemon juice. If you use 6 cups of lemon juice, how many cups of water do you need?",
+      "new_symbolic_struct": "[[var w = 4*6]]\n[[question result = ['w']]]",
+      "answer": "24",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "decimal",
@@ -125,14 +125,15 @@
       "tag": "socratic original problem",
       "id": "7.RP.A.2-305-0",
       "original_new_symbolic_struct": "[[var lemon_juice_unit = 1]]\n[[var water_unit = 3]]\n[[var lemon_juice_target = 5]]\n[[var water_needed = (water_unit / lemon_juice_unit) * lemon_juice_target]]\n[[question water_needed = ['lemon_juice_unit', 'water_unit', 'lemon_juice_target']]]",
-      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)",
+      "review_note": "duplicate"
     }
   ],
   [
     {
-      "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using exactly 5 cups of lemon juice, how many cups of water are needed?",
-      "new_symbolic_struct": "[[var lemon_juice_base = 1]]\n[[var water_base = 3]]\n[[var target_lemon_juice = 5]]\n[[var water_needed = (water_base / lemon_juice_base) * target_lemon_juice]]\n[[question result = ['water_needed']]]",
-      "answer": "15",
+      "statement": "A punch recipe uses 5 cups of soda water for every 2 cups of juice. If you use 8 cups of juice, how many cups of soda water do you need?",
+      "new_symbolic_struct": "[[var w = 5/2*8]]\n[[question result = ['w']]]",
+      "answer": "20",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -146,19 +147,18 @@
       "tag": "socratic original problem",
       "id": "7.RP.A.2-306-0",
       "original_new_symbolic_struct": "[[var lemon_juice_base = 1]]\n[[var water_base = 3]]\n[[var target_lemon_juice = 5]]\n[[var water_needed = (water_base / lemon_juice_base) * target_lemon_juice]]\n[[question water_needed = ['target_lemon_juice']]]",
-      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)",
+      "review_note": "duplicate"
     }
   ],
   [
     {
-      "statement": "A recipe calls for 3 cups of flour to make 12 cookies. If you want to make 20 cookies using the same recipe, how many cups of flour do you need? Round your answer to the nearest hundredth if necessary.",
-      "new_symbolic_struct": "[[var original_cookies = 12]]\n[[var original_flour = 3]]\n[[var target_cookies = 20]]\n[[var flour_per_cookie = original_flour / original_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question result = ['required_flour']]]",
-      "answer": "5.00",
-      "answer_type": "number",
+      "statement": "A recipe uses 2 cups of sugar to make 16 muffins. How many cups of sugar do you need to make 40 muffins with the same recipe?",
+      "new_symbolic_struct": "[[var s = 2/16*40]]\n[[question result = ['s']]]",
+      "answer": "5",
+      "answer_type": "integer",
       "accepted_answer_types": [
-        "5",
-        "5.0",
-        "number"
+        "integer"
       ],
       "grade": "7",
       "domain": "RP",
@@ -168,14 +168,15 @@
       "tag": "socratic original problem",
       "id": "7.RP.A.2-307-0",
       "original_new_symbolic_struct": "[[var original_cookies = 12]]\n[[var original_flour = 3]]\n[[var target_cookies = 20]]\n[[var flour_per_cookie = original_flour / original_cookies]]\n[[var required_flour = flour_per_cookie * target_cookies]]\n[[question required_flour = ['original_cookies', 'original_flour', 'target_cookies']]]",
-      "repair_note": "answer variable set to 'required_flour' (source format: directive)"
+      "repair_note": "answer variable set to 'required_flour' (source format: directive)",
+      "review_note": "duplicate of 301"
     }
   ],
   [
     {
-      "statement": "A recipe for chocolate chip cookies requires 3 cups of flour to make 24 cookies. If you want to make 16 cookies using the same ratio, how many cups of flour do you need?",
-      "new_symbolic_struct": "[[var cookies_base = 24]]\n[[var flour_base = 3]]\n[[var target_cookies = 16]]\n[[var flour_needed = (flour_base / cookies_base) * target_cookies]]\n[[question result = ['flour_needed']]]",
-      "answer": "2",
+      "statement": "A printer prints 45 pages in 3 minutes. At the same rate, how many pages does it print in 8 minutes?",
+      "new_symbolic_struct": "[[var p = 45/3*8]]\n[[question result = ['p']]]",
+      "answer": "120",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -189,13 +190,14 @@
       "tag": "socratic original problem",
       "id": "7.RP.A.2-308-0",
       "original_new_symbolic_struct": "[[var cookies_base = 24]]\n[[var flour_base = 3]]\n[[var target_cookies = 16]]\n[[var flour_needed = (flour_base / cookies_base) * target_cookies]]\n[[question flour_needed = ['flour_base', 'cookies_base', 'target_cookies']]]",
-      "repair_note": "answer variable set to 'flour_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'flour_needed' (source format: directive)",
+      "review_note": "duplicate of 302"
     }
   ],
   [
     {
-      "statement": "A recipe for lemonade calls for 3 cups of water for every 1 cup of lemon juice. If you want to make a batch using 5 cups of lemon juice, how many cups of water are needed?\n\nLet w represent the number of cups of water.\nLet j represent the number of cups of lemon juice.\nThe ratio is w/j = 3/1.",
-      "new_symbolic_struct": "[[var lemon_juice_per_batch = 5]]\n[[var water_ratio = 3]]\n[[var lemon_juice_base = 1]]\n[[var water_needed = (lemon_juice_per_batch / lemon_juice_base) * water_ratio]]\n[[question result = ['water_needed']]]",
+      "statement": "A paint mix uses 3 cans of white paint for every 2 cans of blue paint. If you use 10 cans of blue paint, how many cans of white paint do you need? Let w represent the number of cans of white paint. Let b represent the number of cans of blue paint. The ratio is w/b = 3/2.",
+      "new_symbolic_struct": "[[var w = 3/2*10]]\n[[question result = ['w']]]",
       "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -210,7 +212,8 @@
       "tag": "socratic original problem",
       "id": "7.RP.A.2-309-0",
       "original_new_symbolic_struct": "[[var lemon_juice_per_batch = 5]]\n[[var water_ratio = 3]]\n[[var lemon_juice_base = 1]]\n[[var water_needed = (lemon_juice_per_batch / lemon_juice_base) * water_ratio]]\n[[question water_needed = ['lemon_juice_per_batch', 'water_ratio', 'lemon_juice_base']]]",
-      "repair_note": "answer variable set to 'water_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'water_needed' (source format: directive)",
+      "review_note": "duplicate"
     }
   ],
   [

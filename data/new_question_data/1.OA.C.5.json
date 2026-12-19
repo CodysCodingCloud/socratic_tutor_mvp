@@ -57,9 +57,9 @@
   ],
   [
     {
-      "statement": "Start with the number 8. Count up by ones until you reach 15, then count back down by ones until you reach 7. How many numbers did you count in total? (Include both the starting number and the ending number in your count.)",
-      "new_symbolic_struct": "{\n    \"vars\": [\n      {\n        \"name\": \"start\",\n        \"expression\": \"8\"\n      },\n      {\n        \"name\": \"peak\",\n        \"expression\": \"15\"\n      },\n      {\n        \"name\": \"end\",\n        \"expression\": \"7\"\n      }\n    ],\n    \"question\": \"total_count = ['start', 'peak', 'end']\"\n  }",
-      "answer": "21",
+      "statement": "Start with the number 8. Count up by ones until you reach 15. How many numbers did you say? (Include both 8 and 15.)",
+      "new_symbolic_struct": "[[var start = 8]]\n[[var end = 15]]\n[[var count = end - start + 1]]\n[[question result = ['count']]]",
+      "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -70,7 +70,8 @@
       "standard_num": "5",
       "standard": "1.OA.C.5",
       "tag": "socratic original problem",
-      "id": "1.OA.C.5-303-0"
+      "id": "1.OA.C.5-303-0",
+      "review_note": "wrong answer (21)"
     }
   ],
   [

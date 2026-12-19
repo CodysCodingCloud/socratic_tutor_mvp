@@ -1,14 +1,11 @@
 [
   {
-    "statement": "A floor plan of a rectangular room is drawn on graph paper where each square represents 1 foot. The length of the room in the drawing is 8 squares and the width is 5 squares. If the scale of the drawing is such that 2 squares represent 3 feet, what is the actual area of the room in square feet?",
-    "new_symbolic_struct": "[[var drawing_length_squares = 8]]\n[[var drawing_width_squares = 5]]\n[[var scale_factor_linear = 3 / 2]]\n[[var actual_length = drawing_length_squares * scale_factor_linear]]\n[[var actual_width = drawing_width_squares * scale_factor_linear]]\n[[var actual_area = actual_length * actual_width]]",
-    "answer": "60.75",
-    "answer_type": "decimal",
+    "statement": "A floor plan of a rectangular room is drawn on graph paper. The length of the room in the drawing is 8 squares and the width is 5 squares. The scale of the drawing is 2 squares represent 3 feet. What is the actual area of the room in square feet?",
+    "new_symbolic_struct": "[[var v = (8 * 3 / 2) * (5 * 3 / 2)]]\n[[question result = ['v']]]",
+    "answer": "90",
+    "answer_type": "integer",
     "accepted_answer_types": [
-      "60.75",
-      "60\\frac{3}{4}",
-      "\\frac{243}{4}",
-      "decimal"
+      "integer"
     ],
     "grade": "7",
     "domain": "G",
@@ -17,6 +14,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-300-0",
+    "review_note": "wrong answer; conflicting scale",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -24,24 +22,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var drawing_length_squares = 8]]\n[[var drawing_width_squares = 5]]\n[[var scale_factor_linear = 3 / 2]]\n[[var actual_length = drawing_length_squares * scale_factor_linear]]\n[[var actual_width = drawing_width_squares * scale_factor_linear]]\n[[var actual_area = actual_length * actual_width]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = (8 * 3 / 2) * (5 * 3 / 2)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(8 * 3 / 2) * (5 * 3 / 2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(8 * 3 / 2) * (5 * 3 / 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "90",
+    "computed_answer": "90",
+    "computed_answer_fraction": "90",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A scale drawing of a rectangular garden shows the length as 4 cm and the width as 3 cm. The scale is 1 cm on the drawing represents 2 meters in actual distance. Find the area of the actual garden in square meters.",
-    "new_symbolic_struct": "[[var draw_length = 4]]\n[[var draw_width = 3]]\n[[var scale_factor = 2]]\n[[var actual_length = draw_length * scale_factor]]\n[[var actual_width = draw_width * scale_factor]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['draw_length', 'draw_width', 'scale_factor']]]",
-    "answer": "24",
+    "new_symbolic_struct": "[[var v = (4 * 2) * (3 * 2)]]\n[[question result = ['v']]]",
+    "answer": "48",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -55,6 +67,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-301-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -62,51 +75,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var draw_length = 4]]\n[[var draw_width = 3]]\n[[var scale_factor = 2]]\n[[var actual_length = draw_length * scale_factor]]\n[[var actual_width = draw_width * scale_factor]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['draw_length', 'draw_width', 'scale_factor']]]",
+    "symbolic_struct_source": "[[var v = (4 * 2) * (3 * 2)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "draw_length",
-          "expression": "4"
-        },
-        {
-          "name": "draw_width",
-          "expression": "3"
-        },
-        {
-          "name": "scale_factor",
-          "expression": "2"
-        },
-        {
-          "name": "actual_length",
-          "expression": "draw_length * scale_factor"
-        },
-        {
-          "name": "actual_width",
-          "expression": "draw_width * scale_factor"
-        },
-        {
-          "name": "actual_area",
-          "expression": "actual_length * actual_width"
+          "name": "v",
+          "expression": "(4 * 2) * (3 * 2)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "actual_area",
+        "target": "result",
         "depends_on": [
-          "draw_length",
-          "draw_width",
-          "scale_factor"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"draw_length\", \"expression\": \"4\"}, {\"name\": \"draw_width\", \"expression\": \"3\"}, {\"name\": \"scale_factor\", \"expression\": \"2\"}, {\"name\": \"actual_length\", \"expression\": \"draw_length * scale_factor\"}, {\"name\": \"actual_width\", \"expression\": \"draw_width * scale_factor\"}, {\"name\": \"actual_area\", \"expression\": \"actual_length * actual_width\"}], \"equations\": [], \"question\": {\"target\": \"actual_area\", \"depends_on\": [\"draw_length\", \"draw_width\", \"scale_factor\"]}}",
-    "computed_answer_sympy": "{'draw_length': 4, 'draw_width': 3, 'scale_factor': 2}",
-    "computed_answer": "{'draw_length': '4', 'draw_width': '3', 'scale_factor': '2'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(4 * 2) * (3 * 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "48",
+    "computed_answer": "48",
+    "computed_answer_fraction": "48",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -115,7 +106,7 @@
   {
     "statement": "A scale drawing of a rectangular park shows the length as 8 cm and the width as 5 cm. The scale is 1 cm = 20 meters.\na) Calculate the actual length of the park in meters.\nb) Calculate the actual area of the park in square meters.",
     "new_symbolic_struct": "[[var drawing_length_cm = 8]]\n[[var drawing_width_cm = 5]]\n[[var scale_meters_per_cm = 20]]\n[[var actual_length_m = drawing_length_cm * scale_meters_per_cm]]\n[[var actual_area_m2 = actual_length_m * (drawing_width_cm * scale_meters_per_cm)]]",
-    "answer": "160",
+    "answer": "a) 160 meters; b) 16,000 square meters",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -128,6 +119,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-302-0",
+    "review_note": "answer was wrong for part b",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -151,12 +143,11 @@
   },
   {
     "statement": "A scale drawing of a rectangular garden shows a length of 4 cm and a width of 2.5 cm. The scale is 1 cm = 0.5 meters. Find the actual area of the garden in square meters.",
-    "new_symbolic_struct": "[[var l_drawing = 4]][[var w_drawing = 2.5]][[var scale_factor = 0.5]][[var l_actual = l_drawing * scale_factor]][[var w_actual = w_drawing * scale_factor]][[var area_actual = l_actual * w_actual]]",
-    "answer": "5",
-    "answer_type": "integer",
+    "new_symbolic_struct": "[[var v = (4 * 0.5) * (2.5 * 0.5)]]\n[[question result = ['v']]]",
+    "answer": "2.5",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "integer"
+      "decimal"
     ],
     "grade": "7",
     "domain": "G",
@@ -165,31 +156,46 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-303-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var l_drawing = 4]][[var w_drawing = 2.5]][[var scale_factor = 0.5]][[var l_actual = l_drawing * scale_factor]][[var w_actual = w_drawing * scale_factor]][[var area_actual = l_actual * w_actual]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "symbolic_struct_source": "[[var v = (4 * 0.5) * (2.5 * 0.5)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(4 * 0.5) * (2.5 * 0.5)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(4 * 0.5) * (2.5 * 0.5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "5/2",
+    "computed_answer": "2.5",
+    "computed_answer_fraction": "5/2",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
     "statement": "A scale drawing of a rectangular garden uses a scale where 1 inch represents 5 feet. In the drawing, the length is 4 inches and the width is 3 inches. Calculate the actual area of the garden in square feet.",
-    "new_symbolic_struct": "[[var scale_factor = 5]]\n[[var drawing_length = 4]]\n[[var drawing_width = 3]]\n[[var actual_length = drawing_length * scale_factor]]\n[[var actual_width = drawing_width * scale_factor]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['actual_length', 'actual_width']]]",
-    "answer": "60",
+    "new_symbolic_struct": "[[var v = (4 * 5) * (3 * 5)]]\n[[question result = ['v']]]",
+    "answer": "300",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -202,6 +208,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-304-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -209,57 +216,36 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var scale_factor = 5]]\n[[var drawing_length = 4]]\n[[var drawing_width = 3]]\n[[var actual_length = drawing_length * scale_factor]]\n[[var actual_width = drawing_width * scale_factor]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['actual_length', 'actual_width']]]",
+    "symbolic_struct_source": "[[var v = (4 * 5) * (3 * 5)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "scale_factor",
-          "expression": "5"
-        },
-        {
-          "name": "drawing_length",
-          "expression": "4"
-        },
-        {
-          "name": "drawing_width",
-          "expression": "3"
-        },
-        {
-          "name": "actual_length",
-          "expression": "drawing_length * scale_factor"
-        },
-        {
-          "name": "actual_width",
-          "expression": "drawing_width * scale_factor"
-        },
-        {
-          "name": "actual_area",
-          "expression": "actual_length * actual_width"
+          "name": "v",
+          "expression": "(4 * 5) * (3 * 5)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "actual_area",
+        "target": "result",
         "depends_on": [
-          "actual_length",
-          "actual_width"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"scale_factor\", \"expression\": \"5\"}, {\"name\": \"drawing_length\", \"expression\": \"4\"}, {\"name\": \"drawing_width\", \"expression\": \"3\"}, {\"name\": \"actual_length\", \"expression\": \"drawing_length * scale_factor\"}, {\"name\": \"actual_width\", \"expression\": \"drawing_width * scale_factor\"}, {\"name\": \"actual_area\", \"expression\": \"actual_length * actual_width\"}], \"equations\": [], \"question\": {\"target\": \"actual_area\", \"depends_on\": [\"actual_length\", \"actual_width\"]}}",
-    "computed_answer_sympy": "{'actual_length': 20, 'actual_width': 15}",
-    "computed_answer": "{'actual_length': '20', 'actual_width': '15'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(4 * 5) * (3 * 5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "300",
+    "computed_answer": "300",
+    "computed_answer_fraction": "300",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0
   },
   {
-    "statement": "A blueprint of a rectangular garden is drawn on a grid where each square represents 1 foot by 1 foot in real life. On this drawing, the length of the garden measures 5 squares and the width measures 3 squares. If the scale factor is 1:10 (meaning 1 unit on the drawing equals 10 units in real life), what is the actual area of the garden in square feet?",
+    "statement": "A blueprint of a rectangular garden is drawn on a grid. On the drawing, the length of the garden is 5 units and the width is 3 units. The scale is 1:10 (1 unit on the drawing equals 10 feet in real life). What is the actual area of the garden in square feet?",
     "new_symbolic_struct": "[[var drawing_length = 5]]\n[[var drawing_width = 3]]\n[[var scale_factor = 10]]\n[[var actual_length = drawing_length * scale_factor]]\n[[var actual_width = drawing_width * scale_factor]]\n[[var actual_area = actual_length * actual_width]]\n[[question target = ['actual_area']]]",
     "answer": "1500",
     "answer_type": "integer",
@@ -276,6 +262,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-305-0",
+    "review_note": "conflicting scale",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -346,6 +333,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-306-0",
+    "review_note": null,
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -395,8 +383,8 @@
   },
   {
     "statement": "A scale drawing of a rectangular garden uses a scale where 1 centimeter represents 2 meters. In the drawing, the length is 5 cm and the width is 3 cm. What is the actual area of the garden in square meters?",
-    "new_symbolic_struct": "[[var scale_cm_per_m = 0.5]]\n[[var scale_m_per_cm = 1 / scale_cm_per_m]]\n[[var drawing_length_cm = 5]]\n[[var drawing_width_cm = 3]]\n[[var actual_length_m = drawing_length_cm * scale_m_per_cm]]\n[[var actual_width_m = drawing_width_cm * scale_m_per_cm]]\n[[var area_sq_m = actual_length_m * actual_width_m]]\n[[question area_sq_m = ['scale_m_per_cm', 'drawing_length_cm', 'drawing_width_cm']]]",
-    "answer": "30",
+    "new_symbolic_struct": "[[var v = (5 * 2) * (3 * 2)]]\n[[question result = ['v']]]",
+    "answer": "60",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -409,6 +397,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-307-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -416,55 +405,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var scale_cm_per_m = 0.5]]\n[[var scale_m_per_cm = 1 / scale_cm_per_m]]\n[[var drawing_length_cm = 5]]\n[[var drawing_width_cm = 3]]\n[[var actual_length_m = drawing_length_cm * scale_m_per_cm]]\n[[var actual_width_m = drawing_width_cm * scale_m_per_cm]]\n[[var area_sq_m = actual_length_m * actual_width_m]]\n[[question area_sq_m = ['scale_m_per_cm', 'drawing_length_cm', 'drawing_width_cm']]]",
+    "symbolic_struct_source": "[[var v = (5 * 2) * (3 * 2)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "scale_cm_per_m",
-          "expression": "0.5"
-        },
-        {
-          "name": "scale_m_per_cm",
-          "expression": "1 / scale_cm_per_m"
-        },
-        {
-          "name": "drawing_length_cm",
-          "expression": "5"
-        },
-        {
-          "name": "drawing_width_cm",
-          "expression": "3"
-        },
-        {
-          "name": "actual_length_m",
-          "expression": "drawing_length_cm * scale_m_per_cm"
-        },
-        {
-          "name": "actual_width_m",
-          "expression": "drawing_width_cm * scale_m_per_cm"
-        },
-        {
-          "name": "area_sq_m",
-          "expression": "actual_length_m * actual_width_m"
+          "name": "v",
+          "expression": "(5 * 2) * (3 * 2)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "area_sq_m",
+        "target": "result",
         "depends_on": [
-          "scale_m_per_cm",
-          "drawing_length_cm",
-          "drawing_width_cm"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"scale_cm_per_m\", \"expression\": \"0.5\"}, {\"name\": \"scale_m_per_cm\", \"expression\": \"1 / scale_cm_per_m\"}, {\"name\": \"drawing_length_cm\", \"expression\": \"5\"}, {\"name\": \"drawing_width_cm\", \"expression\": \"3\"}, {\"name\": \"actual_length_m\", \"expression\": \"drawing_length_cm * scale_m_per_cm\"}, {\"name\": \"actual_width_m\", \"expression\": \"drawing_width_cm * scale_m_per_cm\"}, {\"name\": \"area_sq_m\", \"expression\": \"actual_length_m * actual_width_m\"}], \"equations\": [], \"question\": {\"target\": \"area_sq_m\", \"depends_on\": [\"scale_m_per_cm\", \"drawing_length_cm\", \"drawing_width_cm\"]}}",
-    "computed_answer_sympy": "{'scale_m_per_cm': 2, 'drawing_length_cm': 5, 'drawing_width_cm': 3}",
-    "computed_answer": "{'scale_m_per_cm': '2', 'drawing_length_cm': '5', 'drawing_width_cm': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(5 * 2) * (3 * 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "60",
+    "computed_answer": "60",
+    "computed_answer_fraction": "60",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -472,8 +435,8 @@
   },
   {
     "statement": "A scale drawing of a rectangular garden shows a length of 6 cm and a width of 4 cm. The scale is 2 cm = 1 meter. What is the actual area of the garden in square meters?",
-    "new_symbolic_struct": "[[var scale_ratio = 0.5]]\n[[var drawing_length = 6]]\n[[var drawing_width = 4]]\n[[var actual_length = drawing_length / scale_ratio]]\n[[var actual_width = drawing_width / scale_ratio]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['scale_ratio', 'drawing_length', 'drawing_width']]]",
-    "answer": "18",
+    "new_symbolic_struct": "[[var v = (6 / 2) * (4 / 2)]]\n[[question result = ['v']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -486,6 +449,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-308-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -493,51 +457,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var scale_ratio = 0.5]]\n[[var drawing_length = 6]]\n[[var drawing_width = 4]]\n[[var actual_length = drawing_length / scale_ratio]]\n[[var actual_width = drawing_width / scale_ratio]]\n[[var actual_area = actual_length * actual_width]]\n[[question actual_area = ['scale_ratio', 'drawing_length', 'drawing_width']]]",
+    "symbolic_struct_source": "[[var v = (6 / 2) * (4 / 2)]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "scale_ratio",
-          "expression": "0.5"
-        },
-        {
-          "name": "drawing_length",
-          "expression": "6"
-        },
-        {
-          "name": "drawing_width",
-          "expression": "4"
-        },
-        {
-          "name": "actual_length",
-          "expression": "drawing_length / scale_ratio"
-        },
-        {
-          "name": "actual_width",
-          "expression": "drawing_width / scale_ratio"
-        },
-        {
-          "name": "actual_area",
-          "expression": "actual_length * actual_width"
+          "name": "v",
+          "expression": "(6 / 2) * (4 / 2)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "actual_area",
+        "target": "result",
         "depends_on": [
-          "scale_ratio",
-          "drawing_length",
-          "drawing_width"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"scale_ratio\", \"expression\": \"0.5\"}, {\"name\": \"drawing_length\", \"expression\": \"6\"}, {\"name\": \"drawing_width\", \"expression\": \"4\"}, {\"name\": \"actual_length\", \"expression\": \"drawing_length / scale_ratio\"}, {\"name\": \"actual_width\", \"expression\": \"drawing_width / scale_ratio\"}, {\"name\": \"actual_area\", \"expression\": \"actual_length * actual_width\"}], \"equations\": [], \"question\": {\"target\": \"actual_area\", \"depends_on\": [\"scale_ratio\", \"drawing_length\", \"drawing_width\"]}}",
-    "computed_answer_sympy": "{'scale_ratio': 1/2, 'drawing_length': 6, 'drawing_width': 4}",
-    "computed_answer": "{'scale_ratio': '1/2', 'drawing_length': '6', 'drawing_width': '4'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(6 / 2) * (4 / 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -545,8 +487,8 @@
   },
   {
     "statement": "A blueprint for a garden uses a scale where 1 centimeter represents 2 meters. On the drawing, the rectangular garden is 8 cm long and 5 cm wide. What is the actual area of the garden in square meters?",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"scale_length_cm\", \"value\": 2},\n    {\n      \"name\": \"length_cm\",\n      \"value\": 8\n    },\n    {\n      \"name\": \"width_cm\",\n      \"value\": 5\n    }\n  ],\n  \"question_target\": \"area_actual\"\n}",
-    "answer": "80",
+    "new_symbolic_struct": "[[var v = (8 * 2) * (5 * 2)]]\n[[question result = ['v']]]",
+    "answer": "160",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -559,6 +501,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-309-0",
+    "review_note": "wrong answer",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -566,15 +509,29 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\"name\": \"scale_length_cm\", \"value\": 2},\n    {\n      \"name\": \"length_cm\",\n      \"value\": 8\n    },\n    {\n      \"name\": \"width_cm\",\n      \"value\": 5\n    }\n  ],\n  \"question_target\": \"area_actual\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\"name\": \"scale_length_cm\", \"value\": 2},\\n    {\\n      \"name\": \"length_cm\",\\n      \"value\": 8\\n    },\\n    {\\n      \"name\": \"width_cm\",\\n      \"value\": 5\\n    }\\n  ],\\n  \"question_target\": \"area_actual\"\\n}'",
-    "answer_verification_method": null,
+    "symbolic_struct_source": "[[var v = (8 * 2) * (5 * 2)]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "(8 * 2) * (5 * 2)"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"(8 * 2) * (5 * 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "160",
+    "computed_answer": "160",
+    "computed_answer_fraction": "160",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -583,7 +540,7 @@
   {
     "statement": "A scale drawing of a rectangular garden shows a length of 6 inches and a width of 4 inches. The scale is 1 inch = 3 feet.\na) Calculate the actual length of the garden in feet.\nb) Calculate the actual area of the garden in square feet.",
     "new_symbolic_struct": "[[var drawing_length = 6]][[var drawing_width = 4]][[var scale_factor = 3]][[var actual_length = drawing_length * scale_factor]][[var actual_area = actual_length * (drawing_width * scale_factor)]]",
-    "answer": "54",
+    "answer": "a) 18 feet; b) 216 square feet",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -596,6 +553,7 @@
     "standard": "7.G.A.1",
     "tag": "socratic original problem",
     "id": "7.G.A.1-310-0",
+    "review_note": "answer was wrong for part b",
     "standard_full": "7.G.A.1",
     "question_sub_num_id": 310,
     "question_order": 0,

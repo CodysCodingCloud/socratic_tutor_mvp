@@ -35,7 +35,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Sarah has 42 stickers in her album. She buys 38 more stickers from a store. How many stickers does Sarah have in total now?",
@@ -95,7 +96,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var first_number = 42]][[var second_number = 38]][[var total = first_number + second_number]][[question total = ['first_number', 'second_number']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)"
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Maria has 45 stickers. Her friend gives her 28 more stickers. How many stickers does Maria have in total?",
@@ -155,12 +157,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 45]][[var b = 28]][[var c = a + b]][[question c]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Sarah has 45 apples in one basket and 28 apples in another basket. How many apples does Sarah have in total? Show your work using a place value strategy.",
-    "new_symbolic_struct": "[[var first_num = 45]]\n[[var second_num = 28]]\n[[var total = first_num + second_num]]\n[[question result = ['total']]]",
-    "answer": "73",
+    "statement": "Sarah has 39 apples in one basket and 26 apples in another basket. How many apples does Sarah have in total? Show your work using a place value strategy.",
+    "new_symbolic_struct": "[[var a = 39]]\n[[var b = 26]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+    "answer": "65",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -180,20 +183,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var first_num = 45]]\n[[var second_num = 28]]\n[[var total = first_num + second_num]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var a = 39]]\n[[var b = 26]]\n[[var total = a + b]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "first_num",
-          "expression": "45"
+          "name": "a",
+          "expression": "39"
         },
         {
-          "name": "second_num",
-          "expression": "28"
+          "name": "b",
+          "expression": "26"
         },
         {
           "name": "total",
-          "expression": "first_num + second_num"
+          "expression": "a + b"
         }
       ],
       "equations": [],
@@ -204,10 +207,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"first_num\", \"expression\": \"45\"}, {\"name\": \"second_num\", \"expression\": \"28\"}, {\"name\": \"total\", \"expression\": \"first_num + second_num\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "73",
-    "computed_answer": "73",
-    "computed_answer_fraction": "73",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"39\"}, {\"name\": \"b\", \"expression\": \"26\"}, {\"name\": \"total\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "65",
+    "computed_answer": "65",
+    "computed_answer_fraction": "65",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -216,7 +219,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var first_num = 45]][[var second_num = 28]][[var total = first_num + second_num]][[question total = ['first_num', 'second_num']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)"
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "Sarah has 42 stickers. Her brother gives her another 35 stickers. How many stickers does Sarah have now?",
@@ -276,12 +280,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var s = 42]]\n[[var b = 35]]\n[[var t = s + b]]\n[[question t = ['s', 'b']]]",
-    "repair_note": "answer variable set to 't' (source format: directive)"
+    "repair_note": "answer variable set to 't' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Use place value understanding to solve: If you have 45 apples and your friend gives you 28 more, how many apples do you have in total?",
-    "new_symbolic_struct": "[[var initial_apples = 45]]\n[[var added_apples = 28]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
-    "answer": "73",
+    "statement": "Use place value understanding to solve: If you have 57 apples and your friend gives you 34 more, how many apples do you have in total?",
+    "new_symbolic_struct": "[[var a = 57]]\n[[var b = 34]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+    "answer": "91",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -300,34 +305,34 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_apples = 45]]\n[[var added_apples = 28]]\n[[var total_apples = initial_apples + added_apples]]\n[[question result = ['total_apples']]]",
+    "symbolic_struct_source": "[[var a = 57]]\n[[var b = 34]]\n[[var total = a + b]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_apples",
-          "expression": "45"
+          "name": "a",
+          "expression": "57"
         },
         {
-          "name": "added_apples",
-          "expression": "28"
+          "name": "b",
+          "expression": "34"
         },
         {
-          "name": "total_apples",
-          "expression": "initial_apples + added_apples"
+          "name": "total",
+          "expression": "a + b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "total_apples"
+          "total"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_apples\", \"expression\": \"45\"}, {\"name\": \"added_apples\", \"expression\": \"28\"}, {\"name\": \"total_apples\", \"expression\": \"initial_apples + added_apples\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total_apples\"]}}",
-    "computed_answer_sympy": "73",
-    "computed_answer": "73",
-    "computed_answer_fraction": "73",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"57\"}, {\"name\": \"b\", \"expression\": \"34\"}, {\"name\": \"total\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "91",
+    "computed_answer": "91",
+    "computed_answer_fraction": "91",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -336,7 +341,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var initial_apples = 45]]\n[[var added_apples = 28]]\n[[var total_apples = initial_apples + added_apples]]\n[[question total_apples = ['initial_apples', 'added_apples']]]",
-    "repair_note": "answer variable set to 'total_apples' (source format: directive)"
+    "repair_note": "answer variable set to 'total_apples' (source format: directive)",
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "Use a place value chart or your knowledge of hundreds, tens, and ones to find the sum: Add 456 and 238.",
@@ -396,7 +402,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var num1 = 456]]\n[[var num2 = 238]]\n[[var sum = num1 + num2]]\n[[question sum = ['num1', 'num2']]]",
-    "repair_note": "answer variable set to 'sum' (source format: directive)"
+    "repair_note": "answer variable set to 'sum' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Sarah has 45 stickers in one box and 38 stickers in another box. She combines both boxes to find the total number of stickers. How many stickers does Sarah have in total?",
@@ -457,12 +464,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var s = 45]]\n[[var t = 38]]\n[[var total = s + t]]\n[[question total = ['s', 't']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)"
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "review_note": null
   },
   {
-    "statement": "Sara has 45 apples in one basket and 28 apples in another basket. How many apples does she have in total?",
-    "new_symbolic_struct": "[[var basket1 = 45]]\n[[var basket2 = 28]]\n[[var total = basket1 + basket2]]\n[[question result = ['total']]]",
-    "answer": "73",
+    "statement": "Sara has 63 apples in one basket and 29 apples in another basket. How many apples does she have in total?",
+    "new_symbolic_struct": "[[var a = 63]]\n[[var b = 29]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+    "answer": "92",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -482,20 +490,20 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var basket1 = 45]]\n[[var basket2 = 28]]\n[[var total = basket1 + basket2]]\n[[question result = ['total']]]",
+    "symbolic_struct_source": "[[var a = 63]]\n[[var b = 29]]\n[[var total = a + b]]\n[[question result = ['total']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "basket1",
-          "expression": "45"
+          "name": "a",
+          "expression": "63"
         },
         {
-          "name": "basket2",
-          "expression": "28"
+          "name": "b",
+          "expression": "29"
         },
         {
           "name": "total",
-          "expression": "basket1 + basket2"
+          "expression": "a + b"
         }
       ],
       "equations": [],
@@ -506,10 +514,10 @@
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"basket1\", \"expression\": \"45\"}, {\"name\": \"basket2\", \"expression\": \"28\"}, {\"name\": \"total\", \"expression\": \"basket1 + basket2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
-    "computed_answer_sympy": "73",
-    "computed_answer": "73",
-    "computed_answer_fraction": "73",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"63\"}, {\"name\": \"b\", \"expression\": \"29\"}, {\"name\": \"total\", \"expression\": \"a + b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"total\"]}}",
+    "computed_answer_sympy": "92",
+    "computed_answer": "92",
+    "computed_answer_fraction": "92",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
@@ -518,7 +526,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var basket1 = 45]]\n[[var basket2 = 28]]\n[[var total = basket1 + basket2]]\n[[question total = ['basket1', 'basket2']]]",
-    "repair_note": "answer variable set to 'total' (source format: directive)"
+    "repair_note": "answer variable set to 'total' (source format: directive)",
+    "review_note": "duplicate numbers"
   },
   {
     "statement": "Sarah has 45 stickers. Her friend gives her a pack of 30 more stickers. How many stickers does Sarah have in total?",
@@ -579,7 +588,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var initial_stickers = 45]]\n[[var added_stickers = 30]]\n[[var total_stickers = initial_stickers + added_stickers]]\n[[question total_stickers = ['initial_stickers', 'added_stickers']]]",
-    "repair_note": "answer variable set to 'total_stickers' (source format: directive)"
+    "repair_note": "answer variable set to 'total_stickers' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Calculate the sum of 45 and 32. Show your work by breaking each number into tens and ones, then adding the parts together.",
@@ -639,6 +649,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var a = 45]][[var b = 32]][[var c = a + b]]",
-    "repair_note": "answer variable set to 'c' (source format: directive)"
+    "repair_note": "answer variable set to 'c' (source format: directive)",
+    "review_note": null
   }
 ]

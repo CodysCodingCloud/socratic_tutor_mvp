@@ -128,13 +128,12 @@
   ],
   [
     {
-      "statement": "Points A and B are plotted on a number line. Point A represents the coordinate -3.5, and Point B represents the coordinate 2.75. What is the distance between Point A and Point B?",
-      "new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var dist = p2 - p1]]\n[[question result = ['dist']]]",
-      "answer": "6.25",
-      "answer_type": "number",
+      "statement": "Points A and B are plotted on a number line. Point A represents the coordinate -4.25, and Point B represents the coordinate 1.5. What is the distance between Point A and Point B?",
+      "new_symbolic_struct": "[[var v = 1.5 - (-4.25)]]\n[[question result = ['v']]]",
+      "answer": "5.75",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number",
-        "integer"
+        "decimal"
       ],
       "grade": "6",
       "domain": "NS",
@@ -144,14 +143,15 @@
       "tag": "socratic original problem",
       "id": "6.NS.C.6-306-0",
       "original_new_symbolic_struct": "[[var p1 = -3.5]]\n[[var p2 = 2.75]]\n[[var dist = p2 - p1]]\n[[question dist = ['p1', 'p2']]]",
-      "repair_note": "answer variable set to 'dist' (source format: directive)"
+      "repair_note": "answer variable set to 'dist' (source format: directive)",
+      "review_note": "duplicate of 6.NS.C.6-302"
     }
   ],
   [
     {
       "statement": "A number line shows two points, A and B. Point A is located at -3.5 and point B is located at 2.75. What is the coordinate of the midpoint between point A and point B?",
-      "new_symbolic_struct": "[[var a = -3.5]]\n[[var b = 2.75]]\n[[var diff = b - a]]\n[[var half_diff = diff / 2]]\n[[var midpoint = a + half_diff]]\n[[question midpoint = ['a', 'b']]]",
-      "answer": "0.625",
+      "new_symbolic_struct": "[[var v = (-3.5 + 2.75) / 2]]\n[[question result = ['v']]]",
+      "answer": "-0.375",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "decimal",
@@ -163,7 +163,8 @@
       "standard_num": "6",
       "standard": "6.NS.C.6",
       "tag": "socratic original problem",
-      "id": "6.NS.C.6-307-0"
+      "id": "6.NS.C.6-307-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -211,9 +212,9 @@
   ],
   [
     {
-      "statement": "On a number line, point A is located at -3 and point B is located at 5. If point C is located exactly halfway between point A and point B, what is the coordinate of point C?",
-      "new_symbolic_struct": "[[var coord_A = -3]]\n[[var coord_B = 5]]\n[[var coord_C = (coord_A + coord_B) / 2]]\n[[question result = ['coord_C']]]",
-      "answer": "1",
+      "statement": "On a number line, point A is located at -7 and point B is located at 3. If point C is located exactly halfway between point A and point B, what is the coordinate of point C?",
+      "new_symbolic_struct": "[[var v = (-7 + 3) / 2]]\n[[question result = ['v']]]",
+      "answer": "-2",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -226,7 +227,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.C.6-310-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"coord_A\",\n      \"expression\": \"-3\"\n    },\n    {\n      \"name\": \"coord_B\",\n      \"expression\": \"5\"\n    },\n    {\n      \"name\": \"coord_C\",\n      \"expression\": \"(coord_A + coord_B) / 2\"\n    }\n  ],\n  \"question\": \"coord_C = ['coord_A', 'coord_B']\"\n}",
-      "repair_note": "answer variable set to 'coord_C' (source format: json)"
+      "repair_note": "answer variable set to 'coord_C' (source format: json)",
+      "review_note": "duplicate of 6.NS.C.6-308"
     }
   ]
 ]

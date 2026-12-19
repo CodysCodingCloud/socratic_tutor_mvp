@@ -35,7 +35,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A school wants to estimate the average number of hours students spend on homework per week. They randomly sample 20 students and find their average is 6.5 hours. To understand how much this estimate might vary, they generate a second random sample of 20 students from the same population, finding an average of 7.1 hours. If they generated many such samples, what would be a reasonable prediction for the true population average based on these two samples?",
@@ -97,15 +98,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var sample1 = 6.5]]\n[[var sample2 = 7.1]]\n[[var mid = (sample1 + sample2) / 2]]\n[[question mid = ['sample1', 'sample2']]]",
-    "repair_note": "answer variable set to 'mid' (source format: directive)"
+    "repair_note": "answer variable set to 'mid' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A school wants to estimate the average number of minutes per day that students spend on homework. They take a random sample of 20 students and find their daily homework times are: 30, 45, 25, 60, 40, 35, 50, 20, 55, 45, 30, 40, 25, 55, 35, 45, 50, 20, 40, 30 minutes. To gauge the variation in estimates, they generate a second simulated sample of 20 students with times: 35, 40, 30, 50, 45, 25, 55, 40, 30, 45, 20, 60, 35, 40, 25, 50, 30, 45, 55, 25 minutes.\nCalculate the average (mean) homework time for the first sample. Then calculate the average homework time for the second simulated sample. Finally, find the absolute difference between these two averages.",
-    "new_symbolic_struct": "[[var s1 = 30]][[var s2 = 45]][[var s3 = 25]][[var s4 = 60]][[var s5 = 40]]\n[[var s6 = 35]][[var s7 = 50]][[var s8 = 20]][[var s9 = 55]][[var s10 = 45]]\n[[var s11 = 30]][[var s12 = 40]][[var s13 = 25]][[var s14 = 55]][[var s15 = 35]]\n[[var s16 = 45]][[var s17 = 50]][[var s18 = 20]][[var s19 = 40]][[var s20 = 30]]\n[[var sum1 = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10 + s11 + s12 + s13 + s14 + s15 + s16 + s17 + s18 + s19 + s20]]\n[[var mean1 = sum1 / 20]]\n\n[[var t1 = 35]][[var t2 = 40]][[var t3 = 30]][[var t4 = 50]][[var t5 = 45]]\n[[var t6 = 25]][[var t7 = 55]][[var t8 = 40]][[var t9 = 30]][[var t10 = 45]]\n[[var t11 = 20]][[var t12 = 60]][[var t13 = 35]][[var t14 = 40]][[var t15 = 25]]\n[[var t16 = 50]][[var t17 = 30]][[var t18 = 45]][[var t19 = 55]][[var t20 = 25]]\n[[var sum2 = t1 + t2 + t3 + t4 + t5 + t6 + t7 + t8 + t9 + t10 + t11 + t12 + t13 + t14 + t15 + t16 + t17 + t18 + t19 + t20]]\n[[var mean2 = sum2 / 20]]\n\n[[var diff = mean1 - mean2]]",
-    "answer": "2.5",
+    "new_symbolic_struct": "[[var a = 775/20]]\n[[var b = 780/20]]\n[[var d = b - a]]\n[[question result = ['d']]]",
+    "answer": "0.25",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "7",
     "domain": "SP",
@@ -118,24 +120,47 @@
     "question_sub_num_id": 302,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var s1 = 30]][[var s2 = 45]][[var s3 = 25]][[var s4 = 60]][[var s5 = 40]]\n[[var s6 = 35]][[var s7 = 50]][[var s8 = 20]][[var s9 = 55]][[var s10 = 45]]\n[[var s11 = 30]][[var s12 = 40]][[var s13 = 25]][[var s14 = 55]][[var s15 = 35]]\n[[var s16 = 45]][[var s17 = 50]][[var s18 = 20]][[var s19 = 40]][[var s20 = 30]]\n[[var sum1 = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10 + s11 + s12 + s13 + s14 + s15 + s16 + s17 + s18 + s19 + s20]]\n[[var mean1 = sum1 / 20]]\n\n[[var t1 = 35]][[var t2 = 40]][[var t3 = 30]][[var t4 = 50]][[var t5 = 45]]\n[[var t6 = 25]][[var t7 = 55]][[var t8 = 40]][[var t9 = 30]][[var t10 = 45]]\n[[var t11 = 20]][[var t12 = 60]][[var t13 = 35]][[var t14 = 40]][[var t15 = 25]]\n[[var t16 = 50]][[var t17 = 30]][[var t18 = 45]][[var t19 = 55]][[var t20 = 25]]\n[[var sum2 = t1 + t2 + t3 + t4 + t5 + t6 + t7 + t8 + t9 + t10 + t11 + t12 + t13 + t14 + t15 + t16 + t17 + t18 + t19 + t20]]\n[[var mean2 = sum2 / 20]]\n\n[[var diff = mean1 - mean2]]",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var a = 775/20]]\n[[var b = 780/20]]\n[[var d = b - a]]\n[[question result = ['d']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "a",
+          "expression": "775/20"
+        },
+        {
+          "name": "b",
+          "expression": "780/20"
+        },
+        {
+          "name": "d",
+          "expression": "b - a"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "d"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"775/20\"}, {\"name\": \"b\", \"expression\": \"780/20\"}, {\"name\": \"d\", \"expression\": \"b - a\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
+    "computed_answer_sympy": "1/4",
+    "computed_answer": "0.25",
+    "computed_answer_fraction": "1/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer (means 38.75 and 39)"
   },
   {
     "statement": "A school counselor wants to estimate the average number of hours per week that students in the entire school sleep. She randomly selects 20 students and records their weekly sleep hours: 8, 9, 7, 8, 10, 6, 9, 7, 8, 9, 8, 7, 9, 8, 10, 7, 8, 9, 7, 8. Calculate the average number of hours slept by this sample. Then, describe one possible range for the average sleep time of the entire student population based on the variation in this single sample.",
@@ -173,15 +198,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A school principal wants to estimate the average height of all students in a middle school. She randomly selects 20 students and measures their heights in inches: {54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75}. Calculate the sum of these heights. Next, she generates a second random sample of 20 students with heights: {55, 57, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76}. Calculate the sum of this second sample. If the average height of the entire student population is 65 inches, which sample's sum is closer to the expected total sum for a sample of 20 students?",
-    "new_symbolic_struct": "[[var sample1_heights = [54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75]]]",
-    "answer": "1320",
-    "answer_type": "integer",
+    "new_symbolic_struct": "",
+    "answer": "1307 and 1326. The expected total is 65 × 20 = 1300, so the first sample (1307) is closer.",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "integer"
+      "string"
     ],
     "grade": "7",
     "domain": "SP",
@@ -197,21 +223,22 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var sample1_heights = [54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75]]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong sums"
   },
   {
     "statement": "A school wants to estimate the average number of hours students spend on homework each week. They randomly selected 30 students and found that their sample mean was 5.2 hours. To gauge the variation in this estimate, they generated a second random sample of 30 students and found a sample mean of 6.1 hours.\n\nIf the school generates a third random sample of 30 students, which of the following is the most reasonable prediction for the sample mean of that third group?\nA) Exactly 5.2 hours\nB) Exactly 6.1 hours\nC) Somewhere between 5.2 and 6.1 hours (approximately 5.65 hours)\nD) A value much larger than 6.1 hours",
@@ -272,7 +299,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "A school wants to estimate the average number of hours its students spend on homework each week. They randomly selected 20 students and found their average was 4.5 hours. To understand how much this sample average might vary, they plan to simulate this process multiple times. If they take another random sample of 20 students and find an average of 5.2 hours, what is the difference between these two sample averages? Round your answer to the nearest tenth if necessary.",
@@ -332,16 +360,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var sample1 = 4.5]]\n[[var sample2 = 5.2]]\n[[var diff = abs(sample1 - sample2)]]\n[[question diff = ['sample1', 'sample2']]]",
-    "repair_note": "answer variable set to 'diff' (source format: directive)"
+    "repair_note": "answer variable set to 'diff' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A school wants to estimate the average height of all 7th-grade students. They take a random sample of 5 students with heights: 140 cm, 142 cm, 138 cm, 145 cm, and 143 cm. Calculate the average height of this sample. Then, generate a second simulated sample of 5 students with heights: 141 cm, 144 cm, 139 cm, 146 cm, and 142 cm. Calculate the average height of this second sample. What is the difference between the average height of the first sample and the average height of the second sample?",
-    "new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]\n[[question result = ['diff']]]",
-    "answer": "-1.0",
+    "new_symbolic_struct": "[[var a = (140 + 142 + 138 + 145 + 143)/5]]\n[[var b = (141 + 144 + 139 + 146 + 142)/5]]\n[[var d = a - b]]\n[[question result = ['d']]]",
+    "answer": "-0.8",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "-1",
-      "number"
+      "decimal"
     ],
     "grade": "7",
     "domain": "SP",
@@ -354,94 +382,47 @@
     "question_sub_num_id": 307,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]\n[[question result = ['diff']]]",
+    "symbolic_struct_source": "[[var a = (140 + 142 + 138 + 145 + 143)/5]]\n[[var b = (141 + 144 + 139 + 146 + 142)/5]]\n[[var d = a - b]]\n[[question result = ['d']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "h1",
-          "expression": "140"
+          "name": "a",
+          "expression": "(140 + 142 + 138 + 145 + 143)/5"
         },
         {
-          "name": "h2",
-          "expression": "142"
+          "name": "b",
+          "expression": "(141 + 144 + 139 + 146 + 142)/5"
         },
         {
-          "name": "h3",
-          "expression": "138"
-        },
-        {
-          "name": "h4",
-          "expression": "145"
-        },
-        {
-          "name": "h5",
-          "expression": "143"
-        },
-        {
-          "name": "sample1_sum",
-          "expression": "h1 + h2 + h3 + h4 + h5"
-        },
-        {
-          "name": "avg1",
-          "expression": "sample1_sum / 5"
-        },
-        {
-          "name": "s1",
-          "expression": "141"
-        },
-        {
-          "name": "s2",
-          "expression": "144"
-        },
-        {
-          "name": "s3",
-          "expression": "139"
-        },
-        {
-          "name": "s4",
-          "expression": "146"
-        },
-        {
-          "name": "s5",
-          "expression": "142"
-        },
-        {
-          "name": "sample2_sum",
-          "expression": "s1 + s2 + s3 + s4 + s5"
-        },
-        {
-          "name": "avg2",
-          "expression": "sample2_sum / 5"
-        },
-        {
-          "name": "diff",
-          "expression": "avg1 - avg2"
+          "name": "d",
+          "expression": "a - b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "diff"
+          "d"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"h1\", \"expression\": \"140\"}, {\"name\": \"h2\", \"expression\": \"142\"}, {\"name\": \"h3\", \"expression\": \"138\"}, {\"name\": \"h4\", \"expression\": \"145\"}, {\"name\": \"h5\", \"expression\": \"143\"}, {\"name\": \"sample1_sum\", \"expression\": \"h1 + h2 + h3 + h4 + h5\"}, {\"name\": \"avg1\", \"expression\": \"sample1_sum / 5\"}, {\"name\": \"s1\", \"expression\": \"141\"}, {\"name\": \"s2\", \"expression\": \"144\"}, {\"name\": \"s3\", \"expression\": \"139\"}, {\"name\": \"s4\", \"expression\": \"146\"}, {\"name\": \"s5\", \"expression\": \"142\"}, {\"name\": \"sample2_sum\", \"expression\": \"s1 + s2 + s3 + s4 + s5\"}, {\"name\": \"avg2\", \"expression\": \"sample2_sum / 5\"}, {\"name\": \"diff\", \"expression\": \"avg1 - avg2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"(140 + 142 + 138 + 145 + 143)/5\"}, {\"name\": \"b\", \"expression\": \"(141 + 144 + 139 + 146 + 142)/5\"}, {\"name\": \"d\", \"expression\": \"a - b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"d\"]}}",
     "computed_answer_sympy": "-4/5",
     "computed_answer": "-0.8",
     "computed_answer_fraction": "-4/5",
     "answer_verification_status": "pass",
-    "answer_verification_detail": "Decimal agrees within 1 significant digits; absolute difference 1/5",
-    "answer_verification_method": "decimal_precision",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]",
-    "repair_note": "answer variable set to 'diff' (source format: directive)"
+    "repair_note": "answer variable set to 'diff' (source format: directive)",
+    "review_note": "wrong answer (141.6 - 142.4)"
   },
   {
     "statement": "A school wants to estimate the average number of hours per week its 7th-grade students spend playing video games. They randomly select 10 students and find that the total number of hours played by these 10 students is 45 hours. Calculate the estimated average number of hours per week a single 7th-grade student spends playing video games based on this sample.",
@@ -502,12 +483,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var total_hours = 45]]\n[[var sample_size = 10]]\n[[var avg_hours = total_hours / sample_size]]\n[[question avg_hours = ['total_hours', 'sample_size']]]",
-    "repair_note": "answer variable set to 'avg_hours' (source format: directive)"
+    "repair_note": "answer variable set to 'avg_hours' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "A school has 1,000 students. To estimate how many prefer pizza for lunch, a random sample of 50 students is taken, and 32 of them say they prefer pizza. Another random sample of 50 students is taken, and 28 of them say they prefer pizza. A third sample of 50 students yields 29 who prefer pizza.\n\nIf the proportion of students in a random sample who prefer pizza is used to estimate the total number of students in the population who prefer pizza, what are the three different estimates obtained from these samples? Round each estimate to the nearest whole number.",
     "new_symbolic_struct": "[[var pop_size = 1000]]\n[[var sample_size = 50]]\n[[var sample1_count = 32]]\n[[var sample2_count = 28]]\n[[var sample3_count = 29]]\n[[var prop1 = sample1_count / sample_size]]\n[[var est1 = pop_size * prop1]]\n[[var prop2 = sample2_count / sample_size]]\n[[var est2 = pop_size * prop2]]\n[[var prop3 = sample3_count / sample_size]]\n[[var est3 = pop_size * prop3]]\n[[question answer = [round(est1), round(est2), round(est3)]]]",
-    "answer": "[640, 560, 580]",
+    "answer": "640, 560, 580",
     "answer_type": "string",
     "accepted_answer_types": [
       "[640, 560, 580]",
@@ -543,7 +525,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer format"
   },
   {
     "statement": "A school wants to estimate the average height of all 7th-grade students in the district. A random sample of 20 students was selected, and their heights (in inches) were recorded: 62, 64, 65, 63, 66, 68, 61, 65, 67, 64, 66, 65, 69, 63, 62, 68, 64, 65, 66, 67. Calculate the mean height of this sample to estimate the population parameter.",
@@ -582,6 +565,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   }
 ]

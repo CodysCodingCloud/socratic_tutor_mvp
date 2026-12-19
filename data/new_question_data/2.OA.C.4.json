@@ -58,9 +58,9 @@
   ],
   [
     {
-      "statement": "There are 4 rows of apples in a basket. Each row has 3 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question result = ['total']]]",
-      "answer": "12",
+      "statement": "There are 3 rows of apples in a basket. Each row has 3 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var rows = 3]]\n[[var per_row = 3]]\n[[var total = rows * per_row]]\n[[question result = ['total']]]",
+      "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -74,14 +74,15 @@
       "tag": "socratic original problem",
       "id": "2.OA.C.4-303-0",
       "original_new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total = rows * columns]]\n[[question total = ['rows', 'columns']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "There are 3 rows of apples on a table. Each row has 4 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
-      "answer": "12",
+      "statement": "There are 2 rows of apples on a table. Each row has 4 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var rows = 2]]\n[[var per_row = 4]]\n[[var total = rows * per_row]]\n[[question result = ['total']]]",
+      "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -94,14 +95,15 @@
       "tag": "socratic original problem",
       "id": "2.OA.C.4-304-0",
       "original_new_symbolic_struct": "\n[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "There are 3 rows of apples on a table. Each row has 4 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
-      "answer": "12",
+      "statement": "There are 5 rows of apples on a table. Each row has 2 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var rows = 5]]\n[[var per_row = 2]]\n[[var total = rows * per_row]]\n[[question result = ['total']]]",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -115,8 +117,7 @@
       "id": "2.OA.C.4-305-0",
       "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
       "repair_note": "answer variable set to 'total' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of 2.OA.C.4-304-0"
+      "review_note": "duplicate rewritten"
     }
   ],
   [
@@ -163,8 +164,8 @@
   [
     {
       "statement": "There are 4 rows of apples on a table. Each row has 3 apples. How many apples are there in total? Use addition to find the answer.",
-      "new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question result = ['total']]]",
-      "answer": "7",
+      "new_symbolic_struct": "[[var rows = 4]]\n[[var per_row = 3]]\n[[var total = per_row + per_row + per_row + per_row]]\n[[question result = ['total']]]",
+      "answer": "12",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -177,14 +178,15 @@
       "tag": "socratic original problem",
       "id": "2.OA.C.4-308-0",
       "original_new_symbolic_struct": "[[var rows = 4]]\n[[var cols = 3]]\n[[var total = rows + cols]]\n[[question total = ['rows', 'cols']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "wrong answer (7)"
     }
   ],
   [
     {
-      "statement": "There are 4 rows of chairs in a classroom, and each row has 3 chairs. How many chairs are there in total?",
-      "new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question result = ['total_chairs']]]",
-      "answer": "12",
+      "statement": "There are 3 rows of chairs in a classroom, and each row has 5 chairs. How many chairs are there in total?",
+      "new_symbolic_struct": "[[var rows = 3]]\n[[var per_row = 5]]\n[[var total = rows * per_row]]\n[[question result = ['total']]]",
+      "answer": "15",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -199,15 +201,14 @@
       "id": "2.OA.C.4-309-0",
       "original_new_symbolic_struct": "[[var rows = 4]]\n[[var columns = 3]]\n[[var total_chairs = rows * columns]]\n[[question total_chairs = ['rows', 'columns']]]",
       "repair_note": "answer variable set to 'total_chairs' (source format: directive)",
-      "excluded": true,
-      "excluded_reason": "duplicate of 2.OA.C.4-307-0"
+      "review_note": "duplicate rewritten"
     }
   ],
   [
     {
-      "statement": "There are 3 rows of apples in a basket. Each row has 4 apples. How many apples are there in total?",
-      "new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question result = ['total']]]",
-      "answer": "12",
+      "statement": "There are 4 rows of apples in a basket. Each row has 4 apples. How many apples are there in total?",
+      "new_symbolic_struct": "[[var rows = 4]]\n[[var per_row = 4]]\n[[var total = rows * per_row]]\n[[question result = ['total']]]",
+      "answer": "16",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -220,7 +221,8 @@
       "tag": "socratic original problem",
       "id": "2.OA.C.4-310-0",
       "original_new_symbolic_struct": "[[var rows = 3]]\n[[var cols = 4]]\n[[var total = rows * cols]]\n[[question total = ['rows', 'cols']]]",
-      "repair_note": "answer variable set to 'total' (source format: directive)"
+      "repair_note": "answer variable set to 'total' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ]
 ]

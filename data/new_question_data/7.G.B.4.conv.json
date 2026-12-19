@@ -61,7 +61,8 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A circular garden has a radius of 7 meters. Using the approximation pi ≈ 22/7, calculate the area of the garden in square meters.",
@@ -122,7 +123,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A circular garden has a radius of 5 meters. If you use the formula A = pi * r^2 to find the area, what is the area of the garden in terms of pi? Use 3.14 for pi if a decimal answer is required, but express the exact answer as a multiple of pi.",
@@ -189,7 +191,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A circular garden has a radius of 5 meters. Calculate the area of this garden in square meters using the formula for the area of a circle.",
@@ -227,10 +230,11 @@
     "decimal_precision_applied": false,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "A circular garden has a radius of 10 meters. Calculate the area of the garden in square meters.",
+    "statement": "A circular garden has a radius of 10 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
     "new_symbolic_struct": "[[var r = 10]]\n[[var pi_val = 3.14]]\n[[var A = pi_val * r * r]]\n[[question result = ['A']]]",
     "answer": "314",
     "answer_type": "integer",
@@ -288,16 +292,16 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "did not say which value of pi to use"
   },
   {
-    "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters, rounded to two decimal places.",
-    "new_symbolic_struct": "{\n  \"var\": [\n    {\n      \"name\": \"r\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"A\",\n      \"value\": \"3.14 * r^2\"\n    }\n  ],\n  \"question\": [\n    \"A\"\n  ]\n}",
-    "answer": "78.50",
-    "answer_type": "string",
+    "statement": "A circular garden has a radius of 3 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+    "new_symbolic_struct": "[[var v = 3.14 * 3**2]]\n[[question result = ['v']]]",
+    "answer": "28.26",
+    "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "string"
+      "decimal"
     ],
     "grade": "7",
     "domain": "G",
@@ -315,27 +319,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"var\": [\n    {\n      \"name\": \"r\",\n      \"value\": \"5\"\n    },\n    {\n      \"name\": \"A\",\n      \"value\": \"3.14 * r^2\"\n    }\n  ],\n  \"question\": [\n    \"A\"\n  ]\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"var\": [\\n    {\\n      \"name\": \"r\",\\n      \"value\": \"5\"\\n    },\\n    {\\n      \"name\": \"A\",\\n      \"value\": \"3.14 * r^2\"\\n    }\\n  ],\\n  \"question\": [\\n    \"A\"\\n  ]\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
-    "max_significant_digits": null,
+    "symbolic_struct_source": "[[var v = 3.14 * 3**2]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "3.14 * 3**2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14 * 3**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1413/50",
+    "computed_answer": "28.26",
+    "computed_answer_fraction": "1413/50",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
+    "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "5 problems used a radius of 5"
   },
   {
-    "statement": "A circular garden has a diameter of 14 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
-    "new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"d\",\n      \"value\": \"14\"\n    },\n    {\n      \"name\": \"r\",\n      \"expression\": \"var d = 14; var r = d / 2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"var pi_val = 3.14; var r = d / 2; var area = pi_val * r * r\"\n    }\n  ],\n  \"question\": \"area\"\n}",
-    "answer": "153.86",
+    "statement": "A circular garden has a diameter of 12 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+    "new_symbolic_struct": "[[var v = 3.14 * 6**2]]\n[[question result = ['v']]]",
+    "answer": "113.04",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number"
+      "decimal"
     ],
     "grade": "7",
     "domain": "G",
@@ -350,27 +369,42 @@
     "question_sub_num_id": 306,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "{\n  \"vars\": [\n    {\n      \"name\": \"d\",\n      \"value\": \"14\"\n    },\n    {\n      \"name\": \"r\",\n      \"expression\": \"var d = 14; var r = d / 2\"\n    },\n    {\n      \"name\": \"pi_val\",\n      \"value\": \"3.14\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"var pi_val = 3.14; var r = d / 2; var area = pi_val * r * r\"\n    }\n  ],\n  \"question\": \"area\"\n}",
-    "parsed_symbolic_struct": null,
-    "parsed_symbolic_struct_json": null,
-    "computed_answer_sympy": null,
-    "computed_answer": null,
-    "computed_answer_fraction": null,
-    "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Unexpected trailing text: '{\\n  \"vars\": [\\n    {\\n      \"name\": \"d\",\\n      \"value\": \"14\"\\n    },\\n    {\\n      \"name\": \"r\",\\n      \"expression\": \"var d = 14; var r = d / 2\"\\n    },\\n    {\\n      \"name\": \"pi_val\",\\n      \"value\": \"3.14\"\\n    },\\n    {\\n      \"name\": \"area\",\\n      \"expression\": \"var pi_val = 3.14; var r = d / 2; var area = pi_val * r * r\"\\n    }\\n  ],\\n  \"question\": \"area\"\\n}'",
-    "answer_verification_method": null,
-    "decimal_precision_applied": false,
+    "symbolic_struct_source": "[[var v = 3.14 * 6**2]]\n[[question result = ['v']]]",
+    "parsed_symbolic_struct": {
+      "variables": [
+        {
+          "name": "v",
+          "expression": "3.14 * 6**2"
+        }
+      ],
+      "equations": [],
+      "question": {
+        "target": "result",
+        "depends_on": [
+          "v"
+        ]
+      }
+    },
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14 * 6**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "2826/25",
+    "computed_answer": "113.04",
+    "computed_answer_fraction": "2826/25",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate of 7.G.B.4-300"
   },
   {
-    "statement": "A circular garden has a radius of 5 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
-    "answer": "78.50",
+    "statement": "A circular garden has a radius of 4 meters. Calculate the area of the garden in square meters. Use 3.14 for pi.",
+    "new_symbolic_struct": "[[var v = 3.14 * 4**2]]\n[[question result = ['v']]]",
+    "answer": "50.24",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "decimal",
@@ -392,44 +426,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
+    "symbolic_struct_source": "[[var v = 3.14 * 4**2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "5"
-        },
-        {
-          "name": "pi",
-          "expression": "3.14"
-        },
-        {
-          "name": "A",
-          "expression": "pi * (r ** 2)"
+          "name": "v",
+          "expression": "3.14 * 4**2"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "A"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"pi\", \"expression\": \"3.14\"}, {\"name\": \"A\", \"expression\": \"pi * (r ** 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
-    "computed_answer_sympy": "157/2",
-    "computed_answer": "78.5",
-    "computed_answer_fraction": "157/2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14 * 4**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "1256/25",
+    "computed_answer": "50.24",
+    "computed_answer_fraction": "1256/25",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   },
   {
-    "statement": "A circular garden has a radius of 6 meters. Calculate the circumference of the garden.",
+    "statement": "A circular garden has a radius of 6 meters. Calculate the circumference of the garden. Use 3.14 for pi.",
     "new_symbolic_struct": "[[var r = 6]]\n[[var pi_val = 3.14]]\n[[var c = 2 * pi_val * r]]\n[[question result = ['c']]]",
     "answer": "37.68",
     "answer_type": "decimal",
@@ -486,16 +513,16 @@
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "did not say which value of pi to use"
   },
   {
-    "statement": "A circular garden has a radius of 5 meters. Calculate the area of this garden in square meters. Round your answer to two decimal places if necessary.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var pi_val = 3.1415926535]]\n[[var A = pi_val * (r ** 2)]]\n[[question result = ['A']]]",
-    "answer": "78.54",
+    "statement": "A circular garden has a radius of 8 meters. Calculate the area of this garden in square meters. Round your answer to two decimal places.",
+    "new_symbolic_struct": "[[var v = pi * 8**2]]\n[[question result = ['v']]]",
+    "answer": "201.06",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "integer"
+      "decimal"
     ],
     "grade": "7",
     "domain": "G",
@@ -510,53 +537,45 @@
     "question_sub_num_id": 309,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var pi_val = 3.1415926535]]\n[[var A = pi_val * (r ** 2)]]\n[[question result = ['A']]]",
+    "symbolic_struct_source": "[[var v = pi * 8**2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "5"
-        },
-        {
-          "name": "pi_val",
-          "expression": "3.1415926535"
-        },
-        {
-          "name": "A",
-          "expression": "pi_val * (r ** 2)"
+          "name": "v",
+          "expression": "pi * 8**2"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "A"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"pi_val\", \"expression\": \"3.1415926535\"}, {\"name\": \"A\", \"expression\": \"pi_val * (r ** 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
-    "computed_answer_sympy": "6283185307/80000000",
-    "computed_answer": "78.5398",
-    "computed_answer_fraction": "6283185307/80000000",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"pi * 8**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "64*pi",
+    "computed_answer": "201.062",
+    "computed_answer_fraction": null,
     "answer_verification_status": "pass",
-    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference 14693/80000000",
+    "answer_verification_detail": "Decimal agrees within 2 significant digits; absolute difference -10053/50 + 64*pi",
     "answer_verification_method": "decimal_precision",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   },
   {
-    "statement": "A circular garden has a radius of 5 meters. Using the formula for the area of a circle (A = πr²), calculate the approximate area of the garden if you use 3.14 for π. Round your answer to two decimal places.",
-    "new_symbolic_struct": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
-    "answer": "78.50",
+    "statement": "A circular garden has a radius of 9 meters. Using the formula for the area of a circle (A = πr²), calculate the approximate area of the garden if you use 3.14 for π. Round your answer to two decimal places.",
+    "new_symbolic_struct": "[[var v = 3.14 * 9**2]]\n[[question result = ['v']]]",
+    "answer": "254.34",
     "answer_type": "decimal",
     "accepted_answer_types": [
-      "number",
-      "integer"
+      "decimal"
     ],
     "grade": "7",
     "domain": "G",
@@ -571,43 +590,36 @@
     "question_sub_num_id": 310,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var r = 5]]\n[[var pi = 3.14]]\n[[var A = pi * (r ** 2)]]\n[[question result = ['A']]]",
+    "symbolic_struct_source": "[[var v = 3.14 * 9**2]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "r",
-          "expression": "5"
-        },
-        {
-          "name": "pi",
-          "expression": "3.14"
-        },
-        {
-          "name": "A",
-          "expression": "pi * (r ** 2)"
+          "name": "v",
+          "expression": "3.14 * 9**2"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "A"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"r\", \"expression\": \"5\"}, {\"name\": \"pi\", \"expression\": \"3.14\"}, {\"name\": \"A\", \"expression\": \"pi * (r ** 2)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"A\"]}}",
-    "computed_answer_sympy": "157/2",
-    "computed_answer": "78.5",
-    "computed_answer_fraction": "157/2",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"v\", \"expression\": \"3.14 * 9**2\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "12717/50",
+    "computed_answer": "254.34",
+    "computed_answer_fraction": "12717/50",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "duplicate numbers"
   }
 ]

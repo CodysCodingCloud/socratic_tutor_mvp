@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "In the number 5,400, how many times greater is the value of the digit 5 than the value of the digit 4?",
+      "statement": "In the number 5,500, how many times greater is the value of the 5 in the thousands place than the value of the 5 in the hundreds place?",
       "new_symbolic_struct": "[[var d1 = 5]]\n[[var d2 = 4]]\n[[var n1 = 5000]]\n[[var n2 = 400]]\n[[var answer = n1 / n2]]\n[[question answer = ['d1', 'd2']]]",
       "answer": "10",
       "answer_type": "integer",
@@ -14,7 +14,8 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-300-0"
+      "id": "4.NBT.A.1-300-0",
+      "review_note": "wrong answer (5,000 is 12.5 times 400)"
     }
   ],
   [
@@ -95,9 +96,9 @@
   ],
   [
     {
-      "statement": "In the number 4,520, the digit 5 is in the hundreds place. In which place value is the digit 5 ten times greater than its value in the number 452? A) Tens place B) Ones place C) Thousands place",
+      "statement": "In the number 452, the digit 5 is in the tens place, so its value is 50. In which place would the digit 5 have a value ten times greater (500)? A) Ones place B) Hundreds place C) Thousands place",
       "new_symbolic_struct": "[[var base_number = 4520]]\n[[var target_digit_val = 500]]\n[[var right_place_val = 50]]\n[[var left_place_val = 5000]]\n[[question target = ['base_number', 'right_place_val', 'left_place_val']]]",
-      "answer": "Tens place",
+      "answer": "B",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -108,14 +109,15 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-305-0"
+      "id": "4.NBT.A.1-305-0",
+      "review_note": "no option was correct"
     }
   ],
   [
     {
-      "statement": "In the number 4,500, what is the value of the digit 5? A student claims that the digit 5 represents 50 because it is in the 'tens' place if you ignore the zero. Explain why this is incorrect by comparing the value of the digit 5 in 4,500 to the value of a digit 5 written in the tens place of a number like 405.",
+      "statement": "In the number 4,500, what is the value of the digit 5? A student claims that the digit 5 represents 50. Explain why this is incorrect by comparing the value of the digit 5 in 4,500 to the value of the digit 5 in the tens place of the number 450.",
       "new_symbolic_struct": "",
-      "answer": "In 4,500, the 5 is in the hundreds place, so its value is 500. In 405, the 5 is in the ones place. The student's claim that it represents 50 (tens) would require the number to be 4,50 (impossible for whole numbers without a decimal) or they are confusing the place name. Specifically, the digit 5 in 4,500 represents 5 hundreds (500). The digit 5 in 405 represents 5 ones (5). The digit to the right of 5 in 4,500 is 0 (ones place). The digit to the right of 5 in 405 is also 0 (ones place)? No, in 405, the digits are 4 (hundreds), 0 (tens), 5 (ones). So the 5 is in the ones place. The student claims it is 50 because they think it's in the tens place? Or they think the number is 450? Let's re-read the prompt constraint: 'A student claims that the digit 5 represents 50 because it is in the ",
+      "answer": "In 4,500 the 5 is in the hundreds place, so it represents 500. In 450 the 5 is in the tens place, so it represents 50. 500 is ten times 50, so the student is wrong.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -126,14 +128,15 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-306-0"
+      "id": "4.NBT.A.1-306-0",
+      "review_note": "answer was an unfinished draft; 405 has no 5 in the tens place"
     }
   ],
   [
     {
-      "statement": "In the number 540, the digit 5 is in the hundreds place and the digit 4 is in the tens place. The value of the 5 is 10 times the value of which digit? A) 5 B) 4 C) 0",
+      "statement": "In the number 550, the first 5 is in the hundreds place and the second 5 is in the tens place. The value of the first 5 is how many times the value of the second 5?",
       "new_symbolic_struct": "[[var hundred_digit = 5]][[var tens_digit = 4]][[var hundreds_value = 500]][[var tens_value = 40]]",
-      "answer": "B",
+      "answer": "10",
       "answer_type": "choice",
       "accepted_answer_types": [
         "choice",
@@ -145,7 +148,8 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-307-0"
+      "id": "4.NBT.A.1-307-0",
+      "review_note": "wrong answer (500 is not 10 times 40)"
     }
   ],
   [
@@ -169,9 +173,9 @@
   ],
   [
     {
-      "statement": "In the number 345, the digit in the hundreds place is 3. In the number 34.5, the digit in the tenths place is also 5. How many times greater is the value of the 3 in 345 than the value of the 3 in 34.5? Round your answer to the nearest whole number.",
+      "statement": "In the number 345, the digit 3 is in the hundreds place. In the number 34, the digit 3 is in the tens place. How many times greater is the value of the 3 in 345 than the value of the 3 in 34?",
       "new_symbolic_struct": "[[var digit1 = 3]]\n[[var place_value_1 = digit1 * 100]]\n[[var digit2 = 3]]\n[[var place_value_2 = digit2 * 0.1]]\n[[var ratio = place_value_1 / place_value_2]]\n[[question round(ratio) = ['digit1', 'place_value_1', 'digit2', 'place_value_2']]]",
-      "answer": "100",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -183,12 +187,13 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-309-0"
+      "id": "4.NBT.A.1-309-0",
+      "review_note": "wrong answer and wrong statement about the tenths digit"
     }
   ],
   [
     {
-      "statement": "In the number 4,500, the digit 4 is in the thousands place and the digit 5 is in the hundreds place. The value of the digit 4 represents how many times the value of the digit 5?",
+      "statement": "In the number 4,400, the value of the 4 in the thousands place is how many times the value of the 4 in the hundreds place?",
       "new_symbolic_struct": "var thousands = 4; var hundreds = 5; var ratio = thousands / (hundreds / 10);",
       "answer": "10",
       "answer_type": "integer",
@@ -202,7 +207,8 @@
       "standard_num": "1",
       "standard": "4.NBT.A.1",
       "tag": "socratic original problem",
-      "id": "4.NBT.A.1-310-0"
+      "id": "4.NBT.A.1-310-0",
+      "review_note": "wrong answer (4,000 is 8 times 500)"
     }
   ]
 ]

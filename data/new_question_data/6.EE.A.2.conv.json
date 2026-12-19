@@ -62,7 +62,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Evaluate the expression by substituting x = 4 into the algebraic expression 2x + 5.",
@@ -120,7 +121,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = 4]]\n[[var expression = 2 * x + 5]]",
-    "repair_note": "answer variable set to 'expression' (source format: directive)"
+    "repair_note": "answer variable set to 'expression' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Write an algebraic expression to represent the phrase 'five times a number x, plus twenty' and evaluate it when x is equal to 4.",
@@ -182,12 +184,13 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = 4]]\n[[var term1 = 5 * x]]\n[[var expression = term1 + 20]]\n[[question result = ['expression', 'x']]]",
-    "repair_note": "answer variable set to 'expression' (source format: directive)"
+    "repair_note": "answer variable set to 'expression' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "Evaluate the expression where a represents the number of apples in one basket and b represents the number of oranges in another basket. If a = 12 and b = 8, calculate the total value of 3a + 2b.",
-    "new_symbolic_struct": "[[var a = 12]]\n[[var b = 8]]\n[[var term1 = 3 * a]]\n[[var term2 = 2 * b]]\n[[var total = term1 + term2]]\n[[question total = ['a', 'b']]]",
-    "answer": "56",
+    "new_symbolic_struct": "[[var a = 12]]\n[[var b = 8]]\n[[var v = 3 * a + 2 * b]]\n[[question result = ['v']]]",
+    "answer": "52",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -207,7 +210,7 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var a = 12]]\n[[var b = 8]]\n[[var term1 = 3 * a]]\n[[var term2 = 2 * b]]\n[[var total = term1 + term2]]\n[[question total = ['a', 'b']]]",
+    "symbolic_struct_source": "[[var a = 12]]\n[[var b = 8]]\n[[var v = 3 * a + 2 * b]]\n[[question result = ['v']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
@@ -219,43 +222,35 @@
           "expression": "8"
         },
         {
-          "name": "term1",
-          "expression": "3 * a"
-        },
-        {
-          "name": "term2",
-          "expression": "2 * b"
-        },
-        {
-          "name": "total",
-          "expression": "term1 + term2"
+          "name": "v",
+          "expression": "3 * a + 2 * b"
         }
       ],
       "equations": [],
       "question": {
-        "target": "total",
+        "target": "result",
         "depends_on": [
-          "a",
-          "b"
+          "v"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"12\"}, {\"name\": \"b\", \"expression\": \"8\"}, {\"name\": \"term1\", \"expression\": \"3 * a\"}, {\"name\": \"term2\", \"expression\": \"2 * b\"}, {\"name\": \"total\", \"expression\": \"term1 + term2\"}], \"equations\": [], \"question\": {\"target\": \"total\", \"depends_on\": [\"a\", \"b\"]}}",
-    "computed_answer_sympy": "{'a': 12, 'b': 8}",
-    "computed_answer": "{'a': '12', 'b': '8'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"12\"}, {\"name\": \"b\", \"expression\": \"8\"}, {\"name\": \"v\", \"expression\": \"3 * a + 2 * b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"v\"]}}",
+    "computed_answer_sympy": "52",
+    "computed_answer": "52",
+    "computed_answer_fraction": "52",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer"
   },
   {
-    "statement": "A store sells apples for $3 each and oranges for $4 each. Write an expression to represent the total cost of buying $a$ apples and $o$ oranges. Then, if a customer buys 5 apples and 2 oranges, evaluate your expression to find the total cost.",
+    "statement": "A store sells apples for $3 each and oranges for $4 each. Write an expression to represent the total cost of buying a apples and o oranges. Then, if a customer buys 5 apples and 2 oranges, evaluate your expression to find the total cost.",
     "new_symbolic_struct": "[[var price_apple = 3]][[var price_orange = 4]][[var count_apples = 5]][[var count_oranges = 2]][[var expression = price_apple * a + price_orange * o]][[var total_cost = expression.replace('a', count_apples).replace('o', count_oranges)]]",
     "answer": "23",
     "answer_type": "integer",
@@ -291,10 +286,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
-    "statement": "Write a numerical expression for: subtract -5 from the sum of 12 and -8.",
+    "statement": "Write and evaluate a numerical expression for: subtract -5 from the sum of 12 and -8.",
     "new_symbolic_struct": "[[var part1 = 12 + (-8)]]\n[[var final_expr = part1 - (-5)]]\n[[question result = ['final_expr']]]",
     "answer": "9",
     "answer_type": "integer",
@@ -349,10 +345,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var part1 = 12 + (-8)]]\n[[var final_expr = part1 - (-5)]]\n[[question final_expr = ['part1']]]",
-    "repair_note": "answer variable set to 'final_expr' (source format: directive)"
+    "repair_note": "answer variable set to 'final_expr' (source format: directive)",
+    "review_note": "asked only for an expression, but the answer was the value"
   },
   {
-    "statement": "Evaluate the expression: 3 \\times (y + 4) - 5, when y = 2.",
+    "statement": "Evaluate the expression: 3 × (y + 4) - 5, when y = 2.",
     "new_symbolic_struct": "[[var y = 2]]\n[[var final_result = 3 * (y + 4) - 5]]\n[[question result = ['final_result']]]",
     "answer": "13",
     "answer_type": "integer",
@@ -405,7 +402,8 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": null
   },
   {
     "statement": "Find the value of the expression when x = 4: 3x + 5.",
@@ -470,17 +468,16 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x = 4]]\n[[var term1 = 3 * x]]\n[[var term2 = 5]]\n[[var result = term1 + term2]]\n[[question result = ['x']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   },
   {
     "statement": "The cost of a movie ticket is $12.50, and the cost of a popcorn bucket is $4.75. Write an expression using variables to represent the total cost for buying x movie tickets and y popcorn buckets. Then, evaluate this expression when x = 3 and y = 2.",
-    "new_symbolic_struct": "[[var ticket_cost = 12.50]]\n[[var popcorn_cost = 4.75]]\n[[var x_val = 3]]\n[[var y_val = 2]]\n[[var expression_var_t = 't*x']] \n[[var expression_var_p = 'p*y']] \n[[var total_expression = ticket_cost + popcorn_cost]]",
-    "answer": "44.05",
-    "answer_type": "decimal",
+    "new_symbolic_struct": "",
+    "answer": "12.50x + 4.75y; 47.00",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "number",
-      "integer",
-      "decimal"
+      "string"
     ],
     "grade": "6",
     "domain": "EE",
@@ -493,29 +490,30 @@
     "question_sub_num_id": 308,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var ticket_cost = 12.50]]\n[[var popcorn_cost = 4.75]]\n[[var x_val = 3]]\n[[var y_val = 2]]\n[[var expression_var_t = 't*x']] \n[[var expression_var_p = 'p*y']] \n[[var total_expression = ticket_cost + popcorn_cost]]",
+    "symbolic_struct_source": null,
     "parsed_symbolic_struct": null,
     "parsed_symbolic_struct_json": null,
     "computed_answer_sympy": null,
     "computed_answer": null,
     "computed_answer_fraction": null,
     "answer_verification_status": "error",
-    "answer_verification_detail": "ValueError: Missing question directive",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
     "answer_verification_method": null,
     "decimal_precision_applied": false,
-    "max_significant_digits": 6.0,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "wrong answer"
   },
   {
     "statement": "Write an expression for the value of a gift card that starts with $20 and loses $3 each week after it is given. Use 'w' to represent the number of weeks.",
     "new_symbolic_struct": "[[var start_value = 20]]\n[[var loss_per_week = 3]]\n[[var w = 'weeks']]\n[[question TARGET = ['start_value', 'loss_per_week', 'w']]]",
-    "answer": "-3w+20",
+    "answer": "20 - 3w",
     "answer_type": "string",
     "accepted_answer_types": [
       "-3w+20",
@@ -576,10 +574,11 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": null,
-    "repair_note": null
+    "repair_note": null,
+    "review_note": "answer format"
   },
   {
-    "statement": "Evaluate the expression $3x + 5$ when $x = -2$. Write your answer as an integer, a decimal, or a fraction.",
+    "statement": "Evaluate the expression 3x + 5 when x = -2. Write your answer as an integer, a decimal, or a fraction.",
     "new_symbolic_struct": "[[var x_val = -2]]\n[[var constant = 5]]\n[[var coefficient = 3]]\n[[var term1 = coefficient * x_val]]\n[[var result = term1 + constant]]\n[[question result = ['result']]]",
     "answer": "-1",
     "answer_type": "integer",
@@ -648,6 +647,7 @@
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var x_val = -2]]\n[[var constant = 5]]\n[[var coefficient = 3]]\n[[var term1 = coefficient * x_val]]\n[[var result = term1 + constant]]\n[[question result = ['x_val', 'constant', 'coefficient']]]",
-    "repair_note": "answer variable set to 'result' (source format: directive)"
+    "repair_note": "answer variable set to 'result' (source format: directive)",
+    "review_note": null
   }
 ]

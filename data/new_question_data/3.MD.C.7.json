@@ -1,9 +1,9 @@
 [
   [
     {
-      "statement": "A rectangular garden has a length of 5 meters and a width of 4 meters. Another section of the garden is a rectangle with a length of 6 meters and a width of 3 meters. If these two sections are combined to form one large rectangle, what is the total area of the new larger rectangle in square meters? (Hint: The total area is equal to the sum of the areas of the two original sections).",
-      "new_symbolic_struct": "[[var len1 = 5]]\n[[var wid1 = 4]]\n[[var len2 = 6]]\n[[var wid2 = 3]]\n[[var area1 = len1 * wid1]]\n[[var area2 = len2 * wid2]]\n[[var total_area = area1 + area2]]\n[[question total_area = ['area1', 'area2']]]",
-      "answer": "47",
+      "statement": "A rectangular garden section has a length of 5 meters and a width of 4 meters. Another section is a rectangle with a length of 6 meters and a width of 3 meters. What is the total area of the two sections together, in square meters?",
+      "new_symbolic_struct": "[[var a = 5 * 4]]\n[[var b = 6 * 3]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+      "answer": "38",
       "answer_type": "integer",
       "accepted_answer_types": [
         "fraction",
@@ -16,7 +16,8 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-300-0"
+      "id": "3.MD.C.7-300-0",
+      "review_note": "wrong answer; the two sections cannot form one rectangle"
     }
   ],
   [
@@ -63,9 +64,9 @@
   [
     {
       "statement": "A rectangular garden has a length of 5 meters and a width of 4 meters. Another rectangular patch next to it has a length of 3 meters and a width of 4 meters. Both patches share the same width. What is the total area, in square meters, of both rectangular patches combined?",
-      "new_symbolic_struct": "[[var len1 = 5]]\n[[var wid1 = 4]]\n[[var len2 = 3]]\n[[var wid2 = 4]]\n[[var area1 = len1 * wid1]]\n[[var area2 = len2 * wid2]]\n[[var totalArea = area1 + area2]]\n[[question totalArea = ['area1', 'area2']]]",
-      "answer": "36",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var a = 5 * 4]]\n[[var b = 3 * 4]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+      "answer": "32",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
         "whole number",
@@ -77,14 +78,15 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-303-0"
+      "id": "3.MD.C.7-303-0",
+      "review_note": "wrong answer"
     }
   ],
   [
     {
-      "statement": "A rectangle is made up of two smaller rectangles joined together. The first part has a length of 4 units and a width of 3 units. The second part has a length of 5 units and a width of 2 units. What is the total area of the large rectangle in square units?",
-      "new_symbolic_struct": "[[var w1 = 3]]\n[[var l1 = 4]]\n[[var w2 = 2]]\n[[var l2 = 5]]\n[[var a1 = l1 * w1]]\n[[var a2 = l2 * w2]]\n[[var total_area = a1 + a2]]",
-      "answer": "26",
+      "statement": "A shape is made of two rectangles joined together. The first rectangle has a length of 4 units and a width of 3 units. The second rectangle has a length of 5 units and a width of 2 units. What is the total area of the shape in square units?",
+      "new_symbolic_struct": "[[var a = 4 * 3]]\n[[var b = 5 * 2]]\n[[var total = a + b]]\n[[question result = ['total']]]",
+      "answer": "22",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -95,7 +97,8 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-304-0"
+      "id": "3.MD.C.7-304-0",
+      "review_note": "wrong answer; the two parts cannot form one rectangle"
     }
   ],
   [
@@ -141,7 +144,7 @@
   ],
   [
     {
-      "statement": "A rectangle has a length of 5 units and a width of 3 units. If you add a 2-unit wide strip to the side of this rectangle, what is the total area of the new larger shape? Assume the original rectangle and the added strip form one combined rectangle.",
+      "statement": "A rectangle has a length of 5 units and a width of 3 units. You add a strip that is 2 units long and 3 units wide to the end of the rectangle, so the new rectangle is 7 units long and 3 units wide. What is the total area of the new rectangle?",
       "new_symbolic_struct": "[[var length = 5]]\n[[var width = 3]]\n[[var strip_width = 2]]\n[[var total_length = length + strip_width]]\n[[var area = total_length * width]]\n[[var question_target = area]]\n[[question result = ['question_target']]]",
       "answer": "21",
       "answer_type": "integer",
@@ -157,7 +160,8 @@
       "tag": "socratic original problem",
       "id": "3.MD.C.7-307-0",
       "original_new_symbolic_struct": "{\n  \"vars\": [\n    {\n      \"name\": \"length\",\n      \"value\": 5\n    },\n    {\n      \"name\": \"width\",\n      \"value\": 3\n    },\n    {\n      \"name\": \"strip_width\",\n      \"value\": 2\n    },\n    {\n      \"name\": \"total_length\",\n      \"expression\": \"length + strip_width\"\n    },\n    {\n      \"name\": \"area\",\n      \"expression\": \"total_length * width\"\n    }\n  ],\n  \"question_target\": \"area\",\n  \"dependencies\": [\"length\", \"width\", \"strip_width\"]\n}",
-      "repair_note": "answer variable set to 'question_target' (source format: json)"
+      "repair_note": "answer variable set to 'question_target' (source format: json)",
+      "review_note": "the strip size was not given"
     }
   ],
   [
@@ -206,8 +210,8 @@
   [
     {
       "statement": "A rectangle has a length of 6 units and a width of 4 units. A square has a side length of 5 units. If you combine these two shapes to find their total area, first calculate the area of each shape separately by multiplying its dimensions, then add the results together. What is the total area of both shapes?",
-      "new_symbolic_struct": "[[var rect_length = 6]]\n[[var rect_width = 4]]\n[[var square_side = 5]]\n[[var rect_area = rect_length * rect_width]]\n[[var square_area = square_side * square_side]]\n[[var total_area = rect_area + square_area]]\n[[question total_area = ['rect_length', 'rect_width', 'square_side']]]",
-      "answer": "50",
+      "new_symbolic_struct": "[[var rect = 6 * 4]]\n[[var square = 5 * 5]]\n[[var total = rect + square]]\n[[question result = ['total']]]",
+      "answer": "49",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -218,7 +222,8 @@
       "standard_num": "7",
       "standard": "3.MD.C.7",
       "tag": "socratic original problem",
-      "id": "3.MD.C.7-310-0"
+      "id": "3.MD.C.7-310-0",
+      "review_note": "wrong answer"
     }
   ]
 ]

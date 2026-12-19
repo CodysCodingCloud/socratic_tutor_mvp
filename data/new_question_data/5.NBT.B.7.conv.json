@@ -1,8 +1,8 @@
 [
   {
-    "statement": "Sarah bought a notebook for $1.25 and a pencil for $0.75. She paid with a $5.00 bill. How much change will she receive? Round your answer to the nearest hundredth if necessary.",
-    "new_symbolic_struct": "[[var cost_notebook = 1.25]][[var cost_pencil = 0.75]][[var total_cost = cost_notebook + cost_pencil]][[var payment = 5.00]][[var change = payment - total_cost]][[question change = ['cost_notebook', 'cost_pencil', 'payment']]]",
-    "answer": "2.00",
+    "statement": "Sarah bought a notebook for $2.35 and a pencil for $0.90. She paid with a $5.00 bill. How much change will she receive?",
+    "new_symbolic_struct": "[[var paid = 5.00]]\n[[var cost = 2.35 + 0.90]]\n[[var change = paid - cost]]\n[[question result = ['change']]]",
+    "answer": "1.75",
     "answer_type": "decimal",
     "accepted_answer_types": [
       "decimal",
@@ -15,6 +15,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-300-0",
+    "review_note": "wrong answer; duplicate of 5.NBT.B.7-308",
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -22,48 +23,38 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var cost_notebook = 1.25]][[var cost_pencil = 0.75]][[var total_cost = cost_notebook + cost_pencil]][[var payment = 5.00]][[var change = payment - total_cost]][[question change = ['cost_notebook', 'cost_pencil', 'payment']]]",
+    "symbolic_struct_source": "[[var paid = 5.00]]\n[[var cost = 2.35 + 0.90]]\n[[var change = paid - cost]]\n[[question result = ['change']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "cost_notebook",
-          "expression": "1.25"
-        },
-        {
-          "name": "cost_pencil",
-          "expression": "0.75"
-        },
-        {
-          "name": "total_cost",
-          "expression": "cost_notebook + cost_pencil"
-        },
-        {
-          "name": "payment",
+          "name": "paid",
           "expression": "5.00"
         },
         {
+          "name": "cost",
+          "expression": "2.35 + 0.90"
+        },
+        {
           "name": "change",
-          "expression": "payment - total_cost"
+          "expression": "paid - cost"
         }
       ],
       "equations": [],
       "question": {
-        "target": "change",
+        "target": "result",
         "depends_on": [
-          "cost_notebook",
-          "cost_pencil",
-          "payment"
+          "change"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"cost_notebook\", \"expression\": \"1.25\"}, {\"name\": \"cost_pencil\", \"expression\": \"0.75\"}, {\"name\": \"total_cost\", \"expression\": \"cost_notebook + cost_pencil\"}, {\"name\": \"payment\", \"expression\": \"5.00\"}, {\"name\": \"change\", \"expression\": \"payment - total_cost\"}], \"equations\": [], \"question\": {\"target\": \"change\", \"depends_on\": [\"cost_notebook\", \"cost_pencil\", \"payment\"]}}",
-    "computed_answer_sympy": "{'cost_notebook': 5/4, 'cost_pencil': 3/4, 'payment': 5}",
-    "computed_answer": "{'cost_notebook': '5/4', 'cost_pencil': '3/4', 'payment': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
-    "decimal_precision_applied": false,
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"paid\", \"expression\": \"5.00\"}, {\"name\": \"cost\", \"expression\": \"2.35 + 0.90\"}, {\"name\": \"change\", \"expression\": \"paid - cost\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"change\"]}}",
+    "computed_answer_sympy": "7/4",
+    "computed_answer": "1.75",
+    "computed_answer_fraction": "7/4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
+    "decimal_precision_applied": true,
     "max_significant_digits": 6.0,
     "normalized_decimal_literals": [],
     "equation_count": 0,
@@ -85,6 +76,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-301-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -146,6 +138,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-302-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -215,6 +208,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-303-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -276,6 +270,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-304-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -337,6 +332,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-305-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -398,6 +394,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-306-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -444,7 +441,7 @@
     "repair_note": "answer variable set to 'total' (source format: directive)"
   },
   {
-    "statement": "A baker uses 0.25 kilograms of flour for a small cake and 0.15 kilograms of flour for a small muffin. If the baker has exactly 1.0 kilogram of flour available, how much more flour does the baker need to buy to make both cakes?",
+    "statement": "A baker uses 0.25 kilograms of flour for a small cake and 0.15 kilograms of flour for a small muffin. The baker has exactly 1.0 kilogram of flour. How much flour will be left after making one cake and one muffin?",
     "new_symbolic_struct": "[[var flour_small_cake = 0.25]]\n[[var flour_small_muffin = 0.15]]\n[[var total_needed = flour_small_cake + flour_small_muffin]]\n[[var available_flour = 1.0]]\n[[var more_needed = available_flour - total_needed]]\n[[question result = ['more_needed']]]",
     "answer": "0.6",
     "answer_type": "decimal",
@@ -459,6 +456,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-307-0",
+    "review_note": "the question asked how much more to buy, but the answer was the flour left",
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -528,6 +526,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-308-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -554,8 +553,8 @@
   {
     "statement": "A runner ran 4.25 miles on Monday and 3.75 miles on Tuesday. How many total miles did the runner cover over these two days?",
     "new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question result = ['total_miles']]]",
-    "answer": "8.0",
-    "answer_type": "decimal",
+    "answer": "8",
+    "answer_type": "integer",
     "accepted_answer_types": [
       "number"
     ],
@@ -566,6 +565,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-309-0",
+    "review_note": "answer 8.0 changed to 8",
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -604,8 +604,8 @@
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
-    "decimal_precision_applied": true,
-    "max_significant_digits": 6.0,
+    "decimal_precision_applied": false,
+    "max_significant_digits": null,
     "normalized_decimal_literals": [],
     "equation_count": 0,
     "original_new_symbolic_struct": "[[var monday_miles = 4.25]]\n[[var tuesday_miles = 3.75]]\n[[var total_miles = monday_miles + tuesday_miles]]\n[[question total_miles = ['monday_miles', 'tuesday_miles']]]",
@@ -626,6 +626,7 @@
     "standard": "5.NBT.B.7",
     "tag": "socratic original problem",
     "id": "5.NBT.B.7-310-0",
+    "review_note": null,
     "standard_full": "5.NBT.B.7",
     "question_sub_num_id": 310,
     "question_order": 0,

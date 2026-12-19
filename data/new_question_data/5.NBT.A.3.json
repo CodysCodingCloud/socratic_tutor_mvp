@@ -40,13 +40,12 @@
   ],
   [
     {
-      "statement": "Write the decimal number that represents a point located at 0.7 on a number line, then write the same value using expanded notation (sum of place values).",
-      "new_symbolic_struct": "[[var base_value = 0.7]]\n[[var ones_place = 0]]\n[[var tenths_place = 7]]\n[[var hundredths_place = 0]]\n[[var thousandths_place = 0]]\n[[var expanded_notation = (ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)]]\n[[question result = ['expanded_notation']]]",
-      "answer": "0.7",
-      "answer_type": "decimal",
+      "statement": "A point is located at 0.7 on a number line. Write this value using expanded notation (as a sum of place values).",
+      "new_symbolic_struct": "",
+      "answer": "7 × (1/10)",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "decimal",
-        "fraction"
+        "string"
       ],
       "grade": "5",
       "domain": "NBT",
@@ -56,7 +55,8 @@
       "tag": "socratic original problem",
       "id": "5.NBT.A.3-302-0",
       "original_new_symbolic_struct": "[[var base_value = 0.7]]\n[[var ones_place = 0]]\n[[var tenths_place = 7]]\n[[var hundredths_place = 0]]\n[[var thousandths_place = 0]]\n[[var expanded_notation = (ones_place * 1) + (tenths_place * 0.1) + (hundredths_place * 0.01) + (thousandths_place * 0.001)]]",
-      "repair_note": "answer variable set to 'expanded_notation' (source format: directive)"
+      "repair_note": "answer variable set to 'expanded_notation' (source format: directive)",
+      "review_note": "asked for expanded notation, but the answer was the decimal"
     }
   ],
   [
@@ -98,7 +98,7 @@
   ],
   [
     {
-      "statement": "Read the decimal number written as 0.456 in words. Which of the following correctly describes its value?",
+      "statement": "Write the decimal number 0.456 in words.",
       "new_symbolic_struct": "[[var integer_part = 0]]\n[[var tenths_digit = 4]]\n[[var hundredths_digit = 5]]\n[[var thousandths_digit = 6]]\n[[var decimal_value = 0.456]]\n[[question answer_text = ['integer_part', 'tenths_digit', 'hundredths_digit', 'thousandths_digit']]]",
       "answer": "four hundred fifty-six thousandths",
       "answer_type": "string",
@@ -111,7 +111,8 @@
       "standard_num": "3",
       "standard": "5.NBT.A.3",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.3-305-0"
+      "id": "5.NBT.A.3-305-0",
+      "review_note": "said 'which of the following' with no options"
     }
   ],
   [
@@ -134,8 +135,8 @@
   ],
   [
     {
-      "statement": "Sarah has a collection of glass beads. She counts out -0.45 kilograms of red beads and then adds 0.72 kilograms of blue beads to her collection. What is the total change in the weight of Sarah's bead collection?",
-      "new_symbolic_struct": "[[var red_beeds = -0.45]]\n[[var blue_beeds = 0.72]]\n[[var total_change = red_beeds + blue_beeds]]\n[[question result = ['total_change']]]",
+      "statement": "Sarah has 0.45 kilograms of red beads and 0.72 kilograms of blue beads. How many more kilograms of blue beads than red beads does she have?",
+      "new_symbolic_struct": "[[var red = 0.45]]\n[[var blue = 0.72]]\n[[var diff = blue - red]]\n[[question result = ['diff']]]",
       "answer": "0.27",
       "answer_type": "decimal",
       "accepted_answer_types": [
@@ -150,12 +151,13 @@
       "tag": "socratic original problem",
       "id": "5.NBT.A.3-307-0",
       "original_new_symbolic_struct": "[[var red_beeds = -0.45]]\n[[var blue_beeds = 0.72]]\n[[var total_change = red_beeds + blue_beeds]]\n[[question total_change = ['red_beeds', 'blue_beeds']]]",
-      "repair_note": "answer variable set to 'total_change' (source format: directive)"
+      "repair_note": "answer variable set to 'total_change' (source format: directive)",
+      "review_note": "negative weight has no meaning"
     }
   ],
   [
     {
-      "statement": "Compare the decimal values $0.345$ and $0.35$. Write the correct inequality symbol ($<$, $>$, or $=$) to complete the statement: $0.345$ ___ $0.35$. Explain your reasoning by comparing the digits in the hundredths place.",
+      "statement": "Compare the decimal values 0.345 and 0.35. Write the correct symbol (<, >, or =) to complete the statement: 0.345 ___ 0.35. Explain your reasoning by comparing the digits in the hundredths place.",
       "new_symbolic_struct": "[[var val1 = 0.345]][[var val2 = 0.35]][[var comparison = \"<\"]]",
       "answer": "<",
       "answer_type": "string",
@@ -168,14 +170,15 @@
       "standard_num": "3",
       "standard": "5.NBT.A.3",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.3-308-0"
+      "id": "5.NBT.A.3-308-0",
+      "review_note": "LaTeX code in the statement"
     }
   ],
   [
     {
       "statement": "Compare the two decimal numbers: 0.849 and 0.852. Use the symbols <, >, or = to show which number is larger.",
       "new_symbolic_struct": "[[var num1 = 0.849]]\n[[var num2 = 0.852]]\n[[question result = ['num1', 'num2']]]",
-      "answer": "num2 > num1",
+      "answer": "0.849 < 0.852",
       "answer_type": "string",
       "accepted_answer_types": [
         "num2 > num1",
@@ -188,7 +191,8 @@
       "standard_num": "3",
       "standard": "5.NBT.A.3",
       "tag": "socratic original problem",
-      "id": "5.NBT.A.3-309-0"
+      "id": "5.NBT.A.3-309-0",
+      "review_note": "answer used code names"
     }
   ],
   [

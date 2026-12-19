@@ -42,11 +42,11 @@
   [
     {
       "statement": "A school wants to estimate the average number of minutes per day that students spend on homework. They take a random sample of 20 students and find their daily homework times are: 30, 45, 25, 60, 40, 35, 50, 20, 55, 45, 30, 40, 25, 55, 35, 45, 50, 20, 40, 30 minutes. To gauge the variation in estimates, they generate a second simulated sample of 20 students with times: 35, 40, 30, 50, 45, 25, 55, 40, 30, 45, 20, 60, 35, 40, 25, 50, 30, 45, 55, 25 minutes.\nCalculate the average (mean) homework time for the first sample. Then calculate the average homework time for the second simulated sample. Finally, find the absolute difference between these two averages.",
-      "new_symbolic_struct": "[[var s1 = 30]][[var s2 = 45]][[var s3 = 25]][[var s4 = 60]][[var s5 = 40]]\n[[var s6 = 35]][[var s7 = 50]][[var s8 = 20]][[var s9 = 55]][[var s10 = 45]]\n[[var s11 = 30]][[var s12 = 40]][[var s13 = 25]][[var s14 = 55]][[var s15 = 35]]\n[[var s16 = 45]][[var s17 = 50]][[var s18 = 20]][[var s19 = 40]][[var s20 = 30]]\n[[var sum1 = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10 + s11 + s12 + s13 + s14 + s15 + s16 + s17 + s18 + s19 + s20]]\n[[var mean1 = sum1 / 20]]\n\n[[var t1 = 35]][[var t2 = 40]][[var t3 = 30]][[var t4 = 50]][[var t5 = 45]]\n[[var t6 = 25]][[var t7 = 55]][[var t8 = 40]][[var t9 = 30]][[var t10 = 45]]\n[[var t11 = 20]][[var t12 = 60]][[var t13 = 35]][[var t14 = 40]][[var t15 = 25]]\n[[var t16 = 50]][[var t17 = 30]][[var t18 = 45]][[var t19 = 55]][[var t20 = 25]]\n[[var sum2 = t1 + t2 + t3 + t4 + t5 + t6 + t7 + t8 + t9 + t10 + t11 + t12 + t13 + t14 + t15 + t16 + t17 + t18 + t19 + t20]]\n[[var mean2 = sum2 / 20]]\n\n[[var diff = mean1 - mean2]]",
-      "answer": "2.5",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var a = 775/20]]\n[[var b = 780/20]]\n[[var d = b - a]]\n[[question result = ['d']]]",
+      "answer": "0.25",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "7",
       "domain": "SP",
@@ -54,7 +54,8 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-302-0"
+      "id": "7.SP.A.2-302-0",
+      "review_note": "wrong answer (means 38.75 and 39)"
     }
   ],
   [
@@ -78,11 +79,11 @@
   [
     {
       "statement": "A school principal wants to estimate the average height of all students in a middle school. She randomly selects 20 students and measures their heights in inches: {54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75}. Calculate the sum of these heights. Next, she generates a second random sample of 20 students with heights: {55, 57, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76}. Calculate the sum of this second sample. If the average height of the entire student population is 65 inches, which sample's sum is closer to the expected total sum for a sample of 20 students?",
-      "new_symbolic_struct": "[[var sample1_heights = [54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75]]]",
-      "answer": "1320",
-      "answer_type": "integer",
+      "new_symbolic_struct": "",
+      "answer": "1307 and 1326. The expected total is 65 × 20 = 1300, so the first sample (1307) is closer.",
+      "answer_type": "string",
       "accepted_answer_types": [
-        "integer"
+        "string"
       ],
       "grade": "7",
       "domain": "SP",
@@ -90,7 +91,8 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-304-0"
+      "id": "7.SP.A.2-304-0",
+      "review_note": "wrong sums"
     }
   ],
   [
@@ -135,12 +137,11 @@
   [
     {
       "statement": "A school wants to estimate the average height of all 7th-grade students. They take a random sample of 5 students with heights: 140 cm, 142 cm, 138 cm, 145 cm, and 143 cm. Calculate the average height of this sample. Then, generate a second simulated sample of 5 students with heights: 141 cm, 144 cm, 139 cm, 146 cm, and 142 cm. Calculate the average height of this second sample. What is the difference between the average height of the first sample and the average height of the second sample?",
-      "new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]\n[[question result = ['diff']]]",
-      "answer": "-1.0",
-      "answer_type": "number",
+      "new_symbolic_struct": "[[var a = (140 + 142 + 138 + 145 + 143)/5]]\n[[var b = (141 + 144 + 139 + 146 + 142)/5]]\n[[var d = a - b]]\n[[question result = ['d']]]",
+      "answer": "-0.8",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "-1",
-        "number"
+        "decimal"
       ],
       "grade": "7",
       "domain": "SP",
@@ -150,7 +151,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.A.2-307-0",
       "original_new_symbolic_struct": "[[var h1 = 140]]\n[[var h2 = 142]]\n[[var h3 = 138]]\n[[var h4 = 145]]\n[[var h5 = 143]]\n[[var sample1_sum = h1 + h2 + h3 + h4 + h5]]\n[[var avg1 = sample1_sum / 5]]\n[[var s1 = 141]]\n[[var s2 = 144]]\n[[var s3 = 139]]\n[[var s4 = 146]]\n[[var s5 = 142]]\n[[var sample2_sum = s1 + s2 + s3 + s4 + s5]]\n[[var avg2 = sample2_sum / 5]]\n[[var diff = avg1 - avg2]]",
-      "repair_note": "answer variable set to 'diff' (source format: directive)"
+      "repair_note": "answer variable set to 'diff' (source format: directive)",
+      "review_note": "wrong answer (141.6 - 142.4)"
     }
   ],
   [
@@ -178,7 +180,7 @@
     {
       "statement": "A school has 1,000 students. To estimate how many prefer pizza for lunch, a random sample of 50 students is taken, and 32 of them say they prefer pizza. Another random sample of 50 students is taken, and 28 of them say they prefer pizza. A third sample of 50 students yields 29 who prefer pizza.\n\nIf the proportion of students in a random sample who prefer pizza is used to estimate the total number of students in the population who prefer pizza, what are the three different estimates obtained from these samples? Round each estimate to the nearest whole number.",
       "new_symbolic_struct": "[[var pop_size = 1000]]\n[[var sample_size = 50]]\n[[var sample1_count = 32]]\n[[var sample2_count = 28]]\n[[var sample3_count = 29]]\n[[var prop1 = sample1_count / sample_size]]\n[[var est1 = pop_size * prop1]]\n[[var prop2 = sample2_count / sample_size]]\n[[var est2 = pop_size * prop2]]\n[[var prop3 = sample3_count / sample_size]]\n[[var est3 = pop_size * prop3]]\n[[question answer = [round(est1), round(est2), round(est3)]]]",
-      "answer": "[640, 560, 580]",
+      "answer": "640, 560, 580",
       "answer_type": "list of integers",
       "accepted_answer_types": [
         "[640, 560, 580]",
@@ -192,7 +194,8 @@
       "standard_num": "2",
       "standard": "7.SP.A.2",
       "tag": "socratic original problem",
-      "id": "7.SP.A.2-309-0"
+      "id": "7.SP.A.2-309-0",
+      "review_note": "answer format"
     }
   ],
   [

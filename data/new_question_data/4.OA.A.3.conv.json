@@ -1,7 +1,7 @@
 [
   {
-    "statement": "A baker made 84 cookies. He wants to put them into boxes that hold 6 cookies each. If he packs as many full boxes as possible, how many individual cookies will be left over?",
-    "new_symbolic_struct": "[[var total_cookies = 84]]\n[[var box_size = 6]]\n[[var full_boxes = total_cookies / box_size]]\n[[var remainder = total_cookies - (full_boxes * box_size)]]\n[[question remainder = ['total_cookies', 'box_size']]]",
+    "statement": "A baker made 88 cookies. He wants to put them into boxes that hold 6 cookies each. If he packs as many full boxes as possible, how many cookies will be left over?",
+    "new_symbolic_struct": "[[var total = 88]]\n[[var size = 6]]\n[[var left = total - 6 * floor(total / size)]]\n[[question result = ['left']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -14,6 +14,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-300-0",
+    "review_note": "wrong answer (84 / 6 has no remainder)",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 300,
     "question_order": 0,
@@ -21,42 +22,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cookies = 84]]\n[[var box_size = 6]]\n[[var full_boxes = total_cookies / box_size]]\n[[var remainder = total_cookies - (full_boxes * box_size)]]\n[[question remainder = ['total_cookies', 'box_size']]]",
+    "symbolic_struct_source": "[[var total = 88]]\n[[var size = 6]]\n[[var left = total - 6 * floor(total / size)]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_cookies",
-          "expression": "84"
+          "name": "total",
+          "expression": "88"
         },
         {
-          "name": "box_size",
+          "name": "size",
           "expression": "6"
         },
         {
-          "name": "full_boxes",
-          "expression": "total_cookies / box_size"
-        },
-        {
-          "name": "remainder",
-          "expression": "total_cookies - (full_boxes * box_size)"
+          "name": "left",
+          "expression": "total - 6 * floor(total / size)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "remainder",
+        "target": "result",
         "depends_on": [
-          "total_cookies",
-          "box_size"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"84\"}, {\"name\": \"box_size\", \"expression\": \"6\"}, {\"name\": \"full_boxes\", \"expression\": \"total_cookies / box_size\"}, {\"name\": \"remainder\", \"expression\": \"total_cookies - (full_boxes * box_size)\"}], \"equations\": [], \"question\": {\"target\": \"remainder\", \"depends_on\": [\"total_cookies\", \"box_size\"]}}",
-    "computed_answer_sympy": "{'total_cookies': 84, 'box_size': 6}",
-    "computed_answer": "{'total_cookies': '84', 'box_size': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"88\"}, {\"name\": \"size\", \"expression\": \"6\"}, {\"name\": \"left\", \"expression\": \"total - 6 * floor(total / size)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -65,9 +61,9 @@
     "repair_note": null
   },
   {
-    "statement": "A baker made 144 cupcakes for a party. She put exactly 6 cupcakes in each box. After filling all the boxes, she had 2 leftover cupcakes. How many full boxes of cupcakes did she make?",
-    "new_symbolic_struct": "[[var total_cupcakes = 144]]\n[[var cupcakes_per_box = 6]]\n[[var leftovers = 2]]\n[[var division_result = total_cupcakes - leftovers]]\n[[var boxes = division_result / cupcakes_per_box]]\n[[question boxes = ['division_result', 'cupcakes_per_box']]]",
-    "answer": "23",
+    "statement": "A baker made 146 cupcakes for a party. She put exactly 6 cupcakes in each box. After filling all the boxes, she had 2 leftover cupcakes. How many full boxes of cupcakes did she make?",
+    "new_symbolic_struct": "[[var total = 146]]\n[[var left = 2]]\n[[var boxes = (total - left) / 6]]\n[[question result = ['boxes']]]",
+    "answer": "24",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -80,6 +76,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-301-0",
+    "review_note": "wrong answer; 144 cannot leave 2",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 301,
     "question_order": 0,
@@ -87,46 +84,37 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cupcakes = 144]]\n[[var cupcakes_per_box = 6]]\n[[var leftovers = 2]]\n[[var division_result = total_cupcakes - leftovers]]\n[[var boxes = division_result / cupcakes_per_box]]\n[[question boxes = ['division_result', 'cupcakes_per_box']]]",
+    "symbolic_struct_source": "[[var total = 146]]\n[[var left = 2]]\n[[var boxes = (total - left) / 6]]\n[[question result = ['boxes']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_cupcakes",
-          "expression": "144"
+          "name": "total",
+          "expression": "146"
         },
         {
-          "name": "cupcakes_per_box",
-          "expression": "6"
-        },
-        {
-          "name": "leftovers",
+          "name": "left",
           "expression": "2"
         },
         {
-          "name": "division_result",
-          "expression": "total_cupcakes - leftovers"
-        },
-        {
           "name": "boxes",
-          "expression": "division_result / cupcakes_per_box"
+          "expression": "(total - left) / 6"
         }
       ],
       "equations": [],
       "question": {
-        "target": "boxes",
+        "target": "result",
         "depends_on": [
-          "division_result",
-          "cupcakes_per_box"
+          "boxes"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cupcakes\", \"expression\": \"144\"}, {\"name\": \"cupcakes_per_box\", \"expression\": \"6\"}, {\"name\": \"leftovers\", \"expression\": \"2\"}, {\"name\": \"division_result\", \"expression\": \"total_cupcakes - leftovers\"}, {\"name\": \"boxes\", \"expression\": \"division_result / cupcakes_per_box\"}], \"equations\": [], \"question\": {\"target\": \"boxes\", \"depends_on\": [\"division_result\", \"cupcakes_per_box\"]}}",
-    "computed_answer_sympy": "{'division_result': 142, 'cupcakes_per_box': 6}",
-    "computed_answer": "{'division_result': '142', 'cupcakes_per_box': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"146\"}, {\"name\": \"left\", \"expression\": \"2\"}, {\"name\": \"boxes\", \"expression\": \"(total - left) / 6\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"boxes\"]}}",
+    "computed_answer_sympy": "24",
+    "computed_answer": "24",
+    "computed_answer_fraction": "24",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -135,9 +123,9 @@
     "repair_note": null
   },
   {
-    "statement": "A baker baked 145 cookies. She gave away 30 cookies to her family. Then, she decided to put 6 of the remaining cookies into each of several small jars. If she had enough cookies to fill exactly 20 jars, how many cookies were left after filling the jars?",
-    "new_symbolic_struct": "[[var initial_cookies = 145]]\n[[var given_away = 30]]\n[[var remaining_before_jars = initial_cookies - given_away]]\n[[var cookies_per_jar = 6]]\n[[var number_of_jars = 20]]\n[[var total_in_jars = cookies_per_jar * number_of_jars]]\n[[var final_left = remaining_before_jars - total_in_jars]]\n[[question final_left = ['initial_cookies', 'given_away', 'cookies_per_jar', 'number_of_jars']]]",
-    "answer": "35",
+    "statement": "A baker baked 145 cookies. She gave away 30 cookies to her family. Then, she put 6 of the remaining cookies into each jar and filled as many jars as possible. How many cookies were left after filling the jars?",
+    "new_symbolic_struct": "[[var rest = 145 - 30]]\n[[var left = rest - 6 * floor(rest / 6)]]\n[[question result = ['left']]]",
+    "answer": "1",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -150,6 +138,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-302-0",
+    "review_note": "impossible premise (20 jars need 120 cookies)",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 302,
     "question_order": 0,
@@ -157,56 +146,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_cookies = 145]]\n[[var given_away = 30]]\n[[var remaining_before_jars = initial_cookies - given_away]]\n[[var cookies_per_jar = 6]]\n[[var number_of_jars = 20]]\n[[var total_in_jars = cookies_per_jar * number_of_jars]]\n[[var final_left = remaining_before_jars - total_in_jars]]\n[[question final_left = ['initial_cookies', 'given_away', 'cookies_per_jar', 'number_of_jars']]]",
+    "symbolic_struct_source": "[[var rest = 145 - 30]]\n[[var left = rest - 6 * floor(rest / 6)]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_cookies",
-          "expression": "145"
+          "name": "rest",
+          "expression": "145 - 30"
         },
         {
-          "name": "given_away",
-          "expression": "30"
-        },
-        {
-          "name": "remaining_before_jars",
-          "expression": "initial_cookies - given_away"
-        },
-        {
-          "name": "cookies_per_jar",
-          "expression": "6"
-        },
-        {
-          "name": "number_of_jars",
-          "expression": "20"
-        },
-        {
-          "name": "total_in_jars",
-          "expression": "cookies_per_jar * number_of_jars"
-        },
-        {
-          "name": "final_left",
-          "expression": "remaining_before_jars - total_in_jars"
+          "name": "left",
+          "expression": "rest - 6 * floor(rest / 6)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "final_left",
+        "target": "result",
         "depends_on": [
-          "initial_cookies",
-          "given_away",
-          "cookies_per_jar",
-          "number_of_jars"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_cookies\", \"expression\": \"145\"}, {\"name\": \"given_away\", \"expression\": \"30\"}, {\"name\": \"remaining_before_jars\", \"expression\": \"initial_cookies - given_away\"}, {\"name\": \"cookies_per_jar\", \"expression\": \"6\"}, {\"name\": \"number_of_jars\", \"expression\": \"20\"}, {\"name\": \"total_in_jars\", \"expression\": \"cookies_per_jar * number_of_jars\"}, {\"name\": \"final_left\", \"expression\": \"remaining_before_jars - total_in_jars\"}], \"equations\": [], \"question\": {\"target\": \"final_left\", \"depends_on\": [\"initial_cookies\", \"given_away\", \"cookies_per_jar\", \"number_of_jars\"]}}",
-    "computed_answer_sympy": "{'initial_cookies': 145, 'given_away': 30, 'cookies_per_jar': 6, 'number_of_jars': 20}",
-    "computed_answer": "{'initial_cookies': '145', 'given_away': '30', 'cookies_per_jar': '6', 'number_of_jars': '20'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rest\", \"expression\": \"145 - 30\"}, {\"name\": \"left\", \"expression\": \"rest - 6 * floor(rest / 6)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "1",
+    "computed_answer": "1",
+    "computed_answer_fraction": "1",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -216,8 +182,8 @@
   },
   {
     "statement": "A baker baked 124 cupcakes. She sold 56 of them at a bake sale. Then, she packaged the remaining cupcakes in boxes of 5. How many cupcakes were left over after she filled as many boxes as possible?",
-    "new_symbolic_struct": "[[var total = 124]]\n[[var sold = 56]]\n[[var remaining = total - sold]]\n[[var box_size = 5]]\n[[var full_boxes = floor_div(remaining, box_size)]]\n[[var left_over = remaining % box_size]]\n[[question left_over = ['total', 'sold', 'box_size']]]",
-    "answer": "4",
+    "new_symbolic_struct": "[[var rest = 124 - 56]]\n[[var left = rest - 5 * floor(rest / 5)]]\n[[question result = ['left']]]",
+    "answer": "3",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -229,6 +195,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-303-0",
+    "review_note": "wrong answer",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 303,
     "question_order": 0,
@@ -236,51 +203,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total = 124]]\n[[var sold = 56]]\n[[var remaining = total - sold]]\n[[var box_size = 5]]\n[[var full_boxes = floor_div(remaining, box_size)]]\n[[var left_over = remaining % box_size]]\n[[question left_over = ['total', 'sold', 'box_size']]]",
+    "symbolic_struct_source": "[[var rest = 124 - 56]]\n[[var left = rest - 5 * floor(rest / 5)]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total",
-          "expression": "124"
+          "name": "rest",
+          "expression": "124 - 56"
         },
         {
-          "name": "sold",
-          "expression": "56"
-        },
-        {
-          "name": "remaining",
-          "expression": "total - sold"
-        },
-        {
-          "name": "box_size",
-          "expression": "5"
-        },
-        {
-          "name": "full_boxes",
-          "expression": "floor_div(remaining, box_size)"
-        },
-        {
-          "name": "left_over",
-          "expression": "remaining % box_size"
+          "name": "left",
+          "expression": "rest - 5 * floor(rest / 5)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "left_over",
+        "target": "result",
         "depends_on": [
-          "total",
-          "sold",
-          "box_size"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"124\"}, {\"name\": \"sold\", \"expression\": \"56\"}, {\"name\": \"remaining\", \"expression\": \"total - sold\"}, {\"name\": \"box_size\", \"expression\": \"5\"}, {\"name\": \"full_boxes\", \"expression\": \"floor_div(remaining, box_size)\"}, {\"name\": \"left_over\", \"expression\": \"remaining % box_size\"}], \"equations\": [], \"question\": {\"target\": \"left_over\", \"depends_on\": [\"total\", \"sold\", \"box_size\"]}}",
-    "computed_answer_sympy": "{'total': 124, 'sold': 56, 'box_size': 5}",
-    "computed_answer": "{'total': '124', 'sold': '56', 'box_size': '5'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"rest\", \"expression\": \"124 - 56\"}, {\"name\": \"left\", \"expression\": \"rest - 5 * floor(rest / 5)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "3",
+    "computed_answer": "3",
+    "computed_answer_fraction": "3",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -290,8 +239,8 @@
   },
   {
     "statement": "Sarah has $24 to spend on stickers. Each pack of stickers costs $3, and she wants to save at least $5 for lunch next week. How many packs of stickers can she buy?",
-    "new_symbolic_struct": "[[var money = 24]]\n[[var cost = 3]]\n[[var savings = 5]]\n[[var remaining = money - savings]]\n[[var max_packs = remaining / cost]]\n[[question max_packs = ['remaining', 'cost']]]",
-    "answer": "7",
+    "new_symbolic_struct": "[[var spend = 24 - 5]]\n[[var packs = floor(spend / 3)]]\n[[question result = ['packs']]]",
+    "answer": "6",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -304,6 +253,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-304-0",
+    "review_note": "wrong answer",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 304,
     "question_order": 0,
@@ -311,46 +261,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var money = 24]]\n[[var cost = 3]]\n[[var savings = 5]]\n[[var remaining = money - savings]]\n[[var max_packs = remaining / cost]]\n[[question max_packs = ['remaining', 'cost']]]",
+    "symbolic_struct_source": "[[var spend = 24 - 5]]\n[[var packs = floor(spend / 3)]]\n[[question result = ['packs']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "money",
-          "expression": "24"
+          "name": "spend",
+          "expression": "24 - 5"
         },
         {
-          "name": "cost",
-          "expression": "3"
-        },
-        {
-          "name": "savings",
-          "expression": "5"
-        },
-        {
-          "name": "remaining",
-          "expression": "money - savings"
-        },
-        {
-          "name": "max_packs",
-          "expression": "remaining / cost"
+          "name": "packs",
+          "expression": "floor(spend / 3)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "max_packs",
+        "target": "result",
         "depends_on": [
-          "remaining",
-          "cost"
+          "packs"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"money\", \"expression\": \"24\"}, {\"name\": \"cost\", \"expression\": \"3\"}, {\"name\": \"savings\", \"expression\": \"5\"}, {\"name\": \"remaining\", \"expression\": \"money - savings\"}, {\"name\": \"max_packs\", \"expression\": \"remaining / cost\"}], \"equations\": [], \"question\": {\"target\": \"max_packs\", \"depends_on\": [\"remaining\", \"cost\"]}}",
-    "computed_answer_sympy": "{'remaining': 19, 'cost': 3}",
-    "computed_answer": "{'remaining': '19', 'cost': '3'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"spend\", \"expression\": \"24 - 5\"}, {\"name\": \"packs\", \"expression\": \"floor(spend / 3)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"packs\"]}}",
+    "computed_answer_sympy": "6",
+    "computed_answer": "6",
+    "computed_answer_fraction": "6",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -373,6 +310,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-305-0",
+    "review_note": null,
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 305,
     "question_order": 0,
@@ -442,6 +380,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-306-0",
+    "review_note": null,
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 306,
     "question_order": 0,
@@ -503,6 +442,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-307-0",
+    "review_note": null,
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 307,
     "question_order": 0,
@@ -553,8 +493,8 @@
     "repair_note": "answer variable set to 'remainder' (source format: directive)"
   },
   {
-    "statement": "A baker made 84 cupcakes for a party. She wants to put them into boxes that hold 6 cupcakes each. After filling as many boxes as possible, how many cupcakes will be left over?",
-    "new_symbolic_struct": "[[var total_cupcakes = 84]]\n[[var cupcakes_per_box = 6]]\n[[var quotient = total_cupcakes / cupcakes_per_box]]\n[[var remainder = total_cupcakes % cupcakes_per_box]]\n[[question remainder = ['total_cupcakes', 'cupcakes_per_box']]]",
+    "statement": "A baker made 100 cupcakes for a party. She wants to put them into boxes that hold 6 cupcakes each. After filling as many boxes as possible, how many cupcakes will be left over?",
+    "new_symbolic_struct": "[[var total = 100]]\n[[var left = total - 6 * floor(total / 6)]]\n[[question result = ['left']]]",
     "answer": "4",
     "answer_type": "integer",
     "accepted_answer_types": [
@@ -567,6 +507,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-308-0",
+    "review_note": "wrong answer (84 / 6 has no remainder)",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 308,
     "question_order": 0,
@@ -574,42 +515,33 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cupcakes = 84]]\n[[var cupcakes_per_box = 6]]\n[[var quotient = total_cupcakes / cupcakes_per_box]]\n[[var remainder = total_cupcakes % cupcakes_per_box]]\n[[question remainder = ['total_cupcakes', 'cupcakes_per_box']]]",
+    "symbolic_struct_source": "[[var total = 100]]\n[[var left = total - 6 * floor(total / 6)]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "total_cupcakes",
-          "expression": "84"
+          "name": "total",
+          "expression": "100"
         },
         {
-          "name": "cupcakes_per_box",
-          "expression": "6"
-        },
-        {
-          "name": "quotient",
-          "expression": "total_cupcakes / cupcakes_per_box"
-        },
-        {
-          "name": "remainder",
-          "expression": "total_cupcakes % cupcakes_per_box"
+          "name": "left",
+          "expression": "total - 6 * floor(total / 6)"
         }
       ],
       "equations": [],
       "question": {
-        "target": "remainder",
+        "target": "result",
         "depends_on": [
-          "total_cupcakes",
-          "cupcakes_per_box"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cupcakes\", \"expression\": \"84\"}, {\"name\": \"cupcakes_per_box\", \"expression\": \"6\"}, {\"name\": \"quotient\", \"expression\": \"total_cupcakes / cupcakes_per_box\"}, {\"name\": \"remainder\", \"expression\": \"total_cupcakes % cupcakes_per_box\"}], \"equations\": [], \"question\": {\"target\": \"remainder\", \"depends_on\": [\"total_cupcakes\", \"cupcakes_per_box\"]}}",
-    "computed_answer_sympy": "{'total_cupcakes': 84, 'cupcakes_per_box': 6}",
-    "computed_answer": "{'total_cupcakes': '84', 'cupcakes_per_box': '6'}",
-    "computed_answer_fraction": null,
-    "answer_verification_status": "not_evaluated",
-    "answer_verification_detail": "Source answer is not a readable variable-value mapping",
-    "answer_verification_method": "unparsed_mapping",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"100\"}, {\"name\": \"left\", \"expression\": \"total - 6 * floor(total / 6)\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "4",
+    "computed_answer": "4",
+    "computed_answer_fraction": "4",
+    "answer_verification_status": "pass",
+    "answer_verification_detail": "Exact mathematical equality",
+    "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -618,12 +550,12 @@
     "repair_note": null
   },
   {
-    "statement": "A baker makes 144 cookies. She puts them in boxes that hold 12 cookies each. After filling as many boxes as possible, she has some cookies left over. If she decides to give one cookie from each remaining partial box to her neighbor, how many whole boxes did she fill completely? (Note: The problem implies the 'remainder' scenario of dividing 144 by 12, but asks for the quotient representing full boxes. Wait, let's re-read the standard: 'including problems in which remainders must be interpreted'. Let's create a scenario where the remainder dictates an action.)",
-    "new_symbolic_struct": "[[var total_cookies = 144]]\n[[var cookies_per_box = 12]]\n[[var full_boxes = total_cookies / cookies_per_box]]\n[[question result = ['full_boxes']]]",
-    "answer": "12",
-    "answer_type": "integer",
+    "statement": "A baker makes 150 cookies. She puts them in boxes that hold 12 cookies each and fills as many boxes as possible. She gives the leftover cookies to her neighbor. How many full boxes did she fill, and how many cookies did the neighbor get?",
+    "new_symbolic_struct": "",
+    "answer": "12 boxes; 6 cookies",
+    "answer_type": "string",
     "accepted_answer_types": [
-      "integer"
+      "string"
     ],
     "grade": "4",
     "domain": "OA",
@@ -632,6 +564,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-309-0",
+    "review_note": "statement had unfinished draft text",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 309,
     "question_order": 0,
@@ -639,37 +572,15 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var total_cookies = 144]]\n[[var cookies_per_box = 12]]\n[[var full_boxes = total_cookies / cookies_per_box]]\n[[question result = ['full_boxes']]]",
-    "parsed_symbolic_struct": {
-      "variables": [
-        {
-          "name": "total_cookies",
-          "expression": "144"
-        },
-        {
-          "name": "cookies_per_box",
-          "expression": "12"
-        },
-        {
-          "name": "full_boxes",
-          "expression": "total_cookies / cookies_per_box"
-        }
-      ],
-      "equations": [],
-      "question": {
-        "target": "result",
-        "depends_on": [
-          "full_boxes"
-        ]
-      }
-    },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total_cookies\", \"expression\": \"144\"}, {\"name\": \"cookies_per_box\", \"expression\": \"12\"}, {\"name\": \"full_boxes\", \"expression\": \"total_cookies / cookies_per_box\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"full_boxes\"]}}",
-    "computed_answer_sympy": "12",
-    "computed_answer": "12",
-    "computed_answer_fraction": "12",
-    "answer_verification_status": "pass",
-    "answer_verification_detail": "Exact mathematical equality",
-    "answer_verification_method": "exact",
+    "symbolic_struct_source": null,
+    "parsed_symbolic_struct": null,
+    "parsed_symbolic_struct_json": null,
+    "computed_answer_sympy": null,
+    "computed_answer": null,
+    "computed_answer_fraction": null,
+    "answer_verification_status": "error",
+    "answer_verification_detail": "ValueError: Empty symbolic structure",
+    "answer_verification_method": null,
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
@@ -678,7 +589,7 @@
     "repair_note": "answer variable set to 'full_boxes' (source format: directive)"
   },
   {
-    "statement": "A baker used 120 eggs to make cakes. She used 38 eggs for chocolate cake, 45 eggs for vanilla cake, and 29 eggs for lemon cake. How many eggs did she use for her red velvet cake?",
+    "statement": "A baker used 120 eggs to make cakes. She used 38 eggs for chocolate cake, 45 eggs for vanilla cake, and 29 eggs for lemon cake. She used the rest of the eggs for red velvet cake. How many eggs did she use for her red velvet cake?",
     "new_symbolic_struct": "[[var total_eggs = 120]]\n[[var choc_eggs = 38]]\n[[var van_eggs = 45]]\n[[var lem_eggs = 29]]\n[[var used_together = choc_eggs + van_eggs + lem_eggs]]\n[[var red_velvet_eggs = total_eggs - used_together]]\n[[question result = ['red_velvet_eggs']]]",
     "answer": "8",
     "answer_type": "integer",
@@ -693,6 +604,7 @@
     "standard": "4.OA.A.3",
     "tag": "socratic original problem",
     "id": "4.OA.A.3-310-0",
+    "review_note": "did not say the rest went to red velvet cake",
     "standard_full": "4.OA.A.3",
     "question_sub_num_id": 310,
     "question_order": 0,

@@ -57,7 +57,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "A school has 80 pencils in a box. The teacher takes out 30 pencils for the class. How many pencils are left in the box?",
@@ -118,12 +119,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "You have 70 apples in a basket. You give away 45 apples to your friends. How many apples are left in the basket?",
-    "new_symbolic_struct": "[[var start = 70]]\n[[var subtract = 45]]\n[[var result = start - subtract]]\n[[question result = ['result']]]",
-    "answer": "25",
+    "statement": "You have 70 apples in a basket. You give away 40 apples to your friends. How many apples are left in the basket?",
+    "new_symbolic_struct": "[[var total = 70]]\n[[var given = 40]]\n[[var left = total - given]]\n[[question result = ['left']]]",
+    "answer": "30",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -144,49 +146,50 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var start = 70]]\n[[var subtract = 45]]\n[[var result = start - subtract]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var total = 70]]\n[[var given = 40]]\n[[var left = total - given]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "start",
+          "name": "total",
           "expression": "70"
         },
         {
-          "name": "subtract",
-          "expression": "45"
+          "name": "given",
+          "expression": "40"
         },
         {
-          "name": "result",
-          "expression": "start - subtract"
+          "name": "left",
+          "expression": "total - given"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"start\", \"expression\": \"70\"}, {\"name\": \"subtract\", \"expression\": \"45\"}, {\"name\": \"result\", \"expression\": \"start - subtract\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "25",
-    "computed_answer": "25",
-    "computed_answer_fraction": "25",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"70\"}, {\"name\": \"given\", \"expression\": \"40\"}, {\"name\": \"left\", \"expression\": \"total - given\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "30",
+    "computed_answer": "30",
+    "computed_answer_fraction": "30",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses multiples of 10 only"
   },
   {
-    "statement": "Find the difference between 70 and 25 by subtracting 25 from 70.",
-    "new_symbolic_struct": "[[var minuend = 70]]\n[[var subtrahend = 25]]\n[[var result = minuend - subtrahend]]\n[[question result = ['result']]]",
-    "answer": "45",
+    "statement": "Find the difference between 70 and 20 by subtracting 20 from 70.",
+    "new_symbolic_struct": "[[var a = 70]]\n[[var b = 20]]\n[[var diff = a - b]]\n[[question result = ['diff']]]",
+    "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
-      "number"
+      "integer"
     ],
     "grade": "1",
     "domain": "NBT",
@@ -201,44 +204,45 @@
     "question_sub_num_id": 303,
     "question_order": 0,
     "answer_type_hint": null,
-    "answer_type_source": "inferred",
+    "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var minuend = 70]]\n[[var subtrahend = 25]]\n[[var result = minuend - subtrahend]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var a = 70]]\n[[var b = 20]]\n[[var diff = a - b]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "minuend",
+          "name": "a",
           "expression": "70"
         },
         {
-          "name": "subtrahend",
-          "expression": "25"
+          "name": "b",
+          "expression": "20"
         },
         {
-          "name": "result",
-          "expression": "minuend - subtrahend"
+          "name": "diff",
+          "expression": "a - b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"minuend\", \"expression\": \"70\"}, {\"name\": \"subtrahend\", \"expression\": \"25\"}, {\"name\": \"result\", \"expression\": \"minuend - subtrahend\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "45",
-    "computed_answer": "45",
-    "computed_answer_fraction": "45",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"70\"}, {\"name\": \"b\", \"expression\": \"20\"}, {\"name\": \"diff\", \"expression\": \"a - b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses multiples of 10 only"
   },
   {
     "statement": "Find the difference between 80 and 30.",
@@ -299,7 +303,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Use place value understanding to subtract 40 from 80. What is the difference?",
@@ -359,12 +364,13 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
-    "statement": "Calculate the difference between 70 and 25. What is 70 minus 25?",
-    "new_symbolic_struct": "[[var minuend = 70]]\n[[var subtrahend = 25]]\n[[var result = minuend - subtrahend]]\n[[question result = ['result']]]",
-    "answer": "45",
+    "statement": "Calculate the difference between 90 and 20. What is 90 minus 20?",
+    "new_symbolic_struct": "[[var a = 90]]\n[[var b = 20]]\n[[var diff = a - b]]\n[[question result = ['diff']]]",
+    "answer": "70",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer"
@@ -385,46 +391,47 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var minuend = 70]]\n[[var subtrahend = 25]]\n[[var result = minuend - subtrahend]]\n[[question result = ['result']]]",
+    "symbolic_struct_source": "[[var a = 90]]\n[[var b = 20]]\n[[var diff = a - b]]\n[[question result = ['diff']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "minuend",
-          "expression": "70"
+          "name": "a",
+          "expression": "90"
         },
         {
-          "name": "subtrahend",
-          "expression": "25"
+          "name": "b",
+          "expression": "20"
         },
         {
-          "name": "result",
-          "expression": "minuend - subtrahend"
+          "name": "diff",
+          "expression": "a - b"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "result"
+          "diff"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"minuend\", \"expression\": \"70\"}, {\"name\": \"subtrahend\", \"expression\": \"25\"}, {\"name\": \"result\", \"expression\": \"minuend - subtrahend\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"result\"]}}",
-    "computed_answer_sympy": "45",
-    "computed_answer": "45",
-    "computed_answer_fraction": "45",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"a\", \"expression\": \"90\"}, {\"name\": \"b\", \"expression\": \"20\"}, {\"name\": \"diff\", \"expression\": \"a - b\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"diff\"]}}",
+    "computed_answer_sympy": "70",
+    "computed_answer": "70",
+    "computed_answer_fraction": "70",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses multiples of 10 only"
   },
   {
-    "statement": "A library has 80 books on a shelf. The librarian removes 35 books to check them out. How many books are left on the shelf?",
-    "new_symbolic_struct": "[[var initial_books = 80]]\n[[var removed_books = 35]]\n[[var remaining_books = initial_books - removed_books]]\n[[question result = ['remaining_books']]]",
-    "answer": "45",
+    "statement": "A library has 80 books on a shelf. The librarian removes 30 books. How many books are left on the shelf?",
+    "new_symbolic_struct": "[[var total = 80]]\n[[var removed = 30]]\n[[var left = total - removed]]\n[[question result = ['left']]]",
+    "answer": "50",
     "answer_type": "integer",
     "accepted_answer_types": [
       "integer",
@@ -446,41 +453,42 @@
     "answer_type_source": "explicit",
     "is_followup": false,
     "parent_id": null,
-    "symbolic_struct_source": "[[var initial_books = 80]]\n[[var removed_books = 35]]\n[[var remaining_books = initial_books - removed_books]]\n[[question result = ['remaining_books']]]",
+    "symbolic_struct_source": "[[var total = 80]]\n[[var removed = 30]]\n[[var left = total - removed]]\n[[question result = ['left']]]",
     "parsed_symbolic_struct": {
       "variables": [
         {
-          "name": "initial_books",
+          "name": "total",
           "expression": "80"
         },
         {
-          "name": "removed_books",
-          "expression": "35"
+          "name": "removed",
+          "expression": "30"
         },
         {
-          "name": "remaining_books",
-          "expression": "initial_books - removed_books"
+          "name": "left",
+          "expression": "total - removed"
         }
       ],
       "equations": [],
       "question": {
         "target": "result",
         "depends_on": [
-          "remaining_books"
+          "left"
         ]
       }
     },
-    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"initial_books\", \"expression\": \"80\"}, {\"name\": \"removed_books\", \"expression\": \"35\"}, {\"name\": \"remaining_books\", \"expression\": \"initial_books - removed_books\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"remaining_books\"]}}",
-    "computed_answer_sympy": "45",
-    "computed_answer": "45",
-    "computed_answer_fraction": "45",
+    "parsed_symbolic_struct_json": "{\"variables\": [{\"name\": \"total\", \"expression\": \"80\"}, {\"name\": \"removed\", \"expression\": \"30\"}, {\"name\": \"left\", \"expression\": \"total - removed\"}], \"equations\": [], \"question\": {\"target\": \"result\", \"depends_on\": [\"left\"]}}",
+    "computed_answer_sympy": "50",
+    "computed_answer": "50",
+    "computed_answer_fraction": "50",
     "answer_verification_status": "pass",
     "answer_verification_detail": "Exact mathematical equality",
     "answer_verification_method": "exact",
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": "standard uses multiples of 10 only"
   },
   {
     "statement": "Subtract 30 from 60. What is the difference?",
@@ -541,7 +549,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Mr. Lee has 70 toy cars in his collection. He decides to give away 40 of them to his school friends. How many toy cars does Mr. Lee have left?",
@@ -602,7 +611,8 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   },
   {
     "statement": "Subtract 40 from 70. Write the difference.",
@@ -663,6 +673,7 @@
     "decimal_precision_applied": false,
     "max_significant_digits": null,
     "normalized_decimal_literals": [],
-    "equation_count": 0
+    "equation_count": 0,
+    "review_note": null
   }
 ]

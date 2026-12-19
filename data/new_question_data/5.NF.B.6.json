@@ -3,7 +3,7 @@
     {
       "statement": "A baker has a recipe that calls for 3/4 cup of sugar. If she wants to make 2 batches of this recipe, how many cups of sugar will she need in total? Solve the problem by multiplying the fraction 3/4 by the whole number 2.",
       "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question result = ['total_sugar']]]",
-      "answer": "6/4",
+      "answer": "3/2",
       "answer_type": "rational_number",
       "accepted_answer_types": [
         "rational_number",
@@ -17,7 +17,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.6-300-0",
       "original_new_symbolic_struct": "[[var fraction = 3/4]]\n[[var multiplier = 2]]\n[[var total_sugar = fraction * multiplier]]\n[[question total_sugar = ['fraction', 'multiplier']]]",
-      "repair_note": "answer variable set to 'total_sugar' (source format: directive)"
+      "repair_note": "answer variable set to 'total_sugar' (source format: directive)",
+      "review_note": "answer not simplified"
     }
   ],
   [
@@ -45,10 +46,10 @@
   ],
   [
     {
-      "statement": "Sarah has $\\frac{3}{4}$ of a gallon of juice. She wants to pour exactly $\\frac{1}{3}$ of her juice into a cup. How many gallons of juice will be in the cup?",
-      "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"total_juice\", \"expression\": \"3/4\"},\n    {\"name\": \"fraction_poured\", \"expression\": \"1/3\"}\n  ],\n  \"question_target\": {\n    \"name\": \"juice_in_cup\",\n    \"dependencies\": [\"total_juice\", \"fraction_poured\"]\n  }\n}",
-      "answer": "0.25",
-      "answer_type": "decimal",
+      "statement": "Sarah has 3/4 of a gallon of juice. She wants to pour exactly 1/3 of her juice into a cup. How many gallons of juice will be in the cup?",
+      "new_symbolic_struct": "[[var p = 1/3 * 3/4]]\n[[question result = ['p']]]",
+      "answer": "1/4",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "decimal",
         "fraction"
@@ -59,7 +60,8 @@
       "standard_num": "6",
       "standard": "5.NF.B.6",
       "tag": "socratic original problem",
-      "id": "5.NF.B.6-302-0"
+      "id": "5.NF.B.6-302-0",
+      "review_note": "LaTeX code; answer was a decimal"
     }
   ],
   [
@@ -126,10 +128,10 @@
   ],
   [
     {
-      "statement": "A recipe for chocolate chip cookies calls for $\\frac{3}{4}$ of a cup of sugar. If you want to make $2\\frac{1}{2}$ batches of the recipe, how many cups of sugar will you need in total? Use an equation to represent the problem and solve it.",
-      "new_symbolic_struct": "[[var batch_fraction = 2]]\n[[var batch_remainder = 0.5]]\n[[var full_batch_sugar = 0.75]]\n[[var total_batches = batch_fraction + batch_remainder]]\n[[var sugar_per_batch = full_batch_sugar]]\n[[var total_sugar = total_batches * sugar_per_batch]]\n[[question total_sugar = ['total_batches', 'sugar_per_batch']]]",
-      "answer": "5.25",
-      "answer_type": "decimal",
+      "statement": "A recipe for muffins calls for 2/3 of a cup of sugar. If you want to make 2 1/4 batches of the recipe, how many cups of sugar will you need in total? Use an equation to represent the problem and solve it.",
+      "new_symbolic_struct": "[[var p = 2/3 * 9/4]]\n[[question result = ['p']]]",
+      "answer": "3/2",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "decimal"
@@ -140,7 +142,8 @@
       "standard_num": "6",
       "standard": "5.NF.B.6",
       "tag": "socratic original problem",
-      "id": "5.NF.B.6-306-0"
+      "id": "5.NF.B.6-306-0",
+      "review_note": "wrong answer; LaTeX code; duplicate of 5.NF.B.6-307"
     }
   ],
   [
@@ -166,10 +169,10 @@
   ],
   [
     {
-      "statement": "A recipe for fruit salad calls for 3/4 cup of grapes. How many cups of grapes are needed to make 5 batches of this recipe?",
-      "new_symbolic_struct": "[[var fraction = 3/4]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question result = ['total_cups']]]",
-      "answer": "15/4",
-      "answer_type": "rational_number",
+      "statement": "A recipe for fruit salad calls for 2/3 cup of grapes. How many cups of grapes are needed to make 5 batches of this recipe?",
+      "new_symbolic_struct": "[[var p = 2/3 * 5]]\n[[question result = ['p']]]",
+      "answer": "10/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
         "mixed_number",
@@ -183,14 +186,15 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.6-308-0",
       "original_new_symbolic_struct": "[[var fraction = \"3/4\"]]\n[[var batches = 5]]\n[[var total_cups = fraction * batches]]\n[[question total_cups = ['fraction', 'batches']]]",
-      "repair_note": "answer variable set to 'total_cups' (question target; source format: directive)"
+      "repair_note": "answer variable set to 'total_cups' (question target; source format: directive)",
+      "review_note": "duplicate of 5.NF.B.6-301"
     }
   ],
   [
     {
-      "statement": "Liam has a recipe for a small batch of cookies that calls for 3/4 cup of chocolate chips. He wants to make 2 1/2 batches of the same recipe. How many cups of chocolate chips does he need in total? Show your work using an equation.",
-      "new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question result = ['total_needed']]]",
-      "answer": "15/8",
+      "statement": "Liam has a recipe for a small batch of cookies that calls for 1/2 cup of chocolate chips. He wants to make 3 1/2 batches of the same recipe. How many cups of chocolate chips does he need in total? Show your work using an equation.",
+      "new_symbolic_struct": "[[var p = 1/2 * 7/2]]\n[[question result = ['p']]]",
+      "answer": "7/4",
       "answer_type": "fraction",
       "accepted_answer_types": [
         "fraction",
@@ -204,7 +208,8 @@
       "tag": "socratic original problem",
       "id": "5.NF.B.6-309-0",
       "original_new_symbolic_struct": "[[var base_amount = 3/4]]\n[[var multiplier = 5/2]]\n[[var total_needed = base_amount * multiplier]]\n[[question total_needed = ['base_amount', 'multiplier']]]",
-      "repair_note": "answer variable set to 'total_needed' (source format: directive)"
+      "repair_note": "answer variable set to 'total_needed' (source format: directive)",
+      "review_note": "duplicate of 5.NF.B.6-307"
     }
   ],
   [

@@ -1,7 +1,7 @@
 [
   [
     {
-      "statement": "A rectangle has four sides of equal length. A rhombus also has four sides of equal length. Which shape is NOT necessarily a quadrilateral based on these descriptions? (Choose from: Rectangle, Rhombus, Circle)",
+      "statement": "A rectangle has four sides and four right angles. A rhombus has four sides of equal length. A circle has one curved side. Which shape is NOT a quadrilateral? (Choose from: Rectangle, Rhombus, Circle)",
       "new_symbolic_struct": "",
       "answer": "Circle",
       "answer_type": "string",
@@ -14,7 +14,8 @@
       "standard_num": "1",
       "standard": "3.G.A.1",
       "tag": "socratic original problem",
-      "id": "3.G.A.1-300-0"
+      "id": "3.G.A.1-300-0",
+      "review_note": "wrong premise (a rectangle need not have equal sides)"
     }
   ],
   [
@@ -37,9 +38,9 @@
   ],
   [
     {
-      "statement": "A shape has four sides where all four sides are equal in length. Another shape has four sides where opposite sides are equal, but adjacent sides are not equal. A third shape has four sides where all angles are right angles and adjacent sides are not equal. Which of these descriptions matches a square?",
+      "statement": "Shape 1 has four sides that are all equal in length. Shape 2 has four sides where opposite sides are equal, but adjacent sides are not equal, and it has no right angles. Shape 3 has four right angles, and its adjacent sides are not equal. A square has four equal sides and four right angles. Which description can also describe a square: Shape 1, Shape 2, or Shape 3?",
       "new_symbolic_struct": "[[var shape1_sides = 'all equal']][[var shape2_sides = 'opposite equal']][[var shape3_sides = 'adjacent not equal, all right angles']][[var correct_shape = 'shape1 and shape3']] [[question correct_shape = ['shape1', 'shape2', 'shape3']]]",
-      "answer": "square is a rhombus and a rectangle",
+      "answer": "Shape 1",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -50,14 +51,15 @@
       "standard_num": "1",
       "standard": "3.G.A.1",
       "tag": "socratic original problem",
-      "id": "3.G.A.1-302-0"
+      "id": "3.G.A.1-302-0",
+      "review_note": "answer did not match the question"
     }
   ],
   [
     {
       "statement": "A rhombus has 4 sides that are all equal in length. A rectangle has opposite sides that are equal in length, but adjacent sides can be different lengths.\n\nConsider a square. It is a shape where all 4 sides are equal in length AND all 4 corners are right angles.\n\nIs a square an example of a rhombus? Is it also an example of a rectangle? Explain your reasoning based on the attributes listed above.",
       "new_symbolic_struct": "",
-      "answer": "Yes, a square is both a rhombus and a rectangle because it possesses all the defining attributes of both shapes (equal sides for rhombus, equal opposite sides for rectangle).",
+      "answer": "Yes to both. A square has 4 equal sides, so it is a rhombus. A square has 4 right angles and opposite sides that are equal, so it is also a rectangle.",
       "answer_type": "text",
       "accepted_answer_types": [
         "text"
@@ -68,7 +70,8 @@
       "standard_num": "1",
       "standard": "3.G.A.1",
       "tag": "socratic original problem",
-      "id": "3.G.A.1-303-0"
+      "id": "3.G.A.1-303-0",
+      "review_note": "answer left out the right angles of a rectangle"
     }
   ],
   [
@@ -93,7 +96,7 @@
     {
       "statement": "Quadrilaterals are shapes with four sides. A rhombus is a quadrilateral where all four sides are equal in length. A rectangle is a quadrilateral where opposite sides are equal in length and all angles are right angles.\n\nConsider three specific shapes:\n- Shape X has side lengths of 5 cm, 5 cm, 6 cm, and 6 cm.\n- Shape Y has side lengths of 4 cm, 4 cm, 4 cm, and 4 cm.\n- Shape Z is a square with side lengths of 3 cm, 3 cm, 3 cm, and 3 cm.\n\nWhich of these shapes are definitely quadrilaterals based on the definition provided? (Select all that apply.)",
       "new_symbolic_struct": "[[var shapeX_sides = \"5, 5, 6, 6\"]][[var shapeY_sides = \"4, 4, 4, 4\"]][[var shapeZ_sides = \"3, 3, 3, 3\"]][[var all_quads = [\"shapeX\", \"shapeY\", \"shapeZ\"]]][[question is_all_quads = ['shapeX', 'shapeY', 'shapeZ']]]",
-      "answer": "all_quads",
+      "answer": "X, Y, and Z",
       "answer_type": "multiple_choice",
       "accepted_answer_types": [
         "list_of_strings",
@@ -105,14 +108,15 @@
       "standard_num": "1",
       "standard": "3.G.A.1",
       "tag": "socratic original problem",
-      "id": "3.G.A.1-305-0"
+      "id": "3.G.A.1-305-0",
+      "review_note": "answer was a code"
     }
   ],
   [
     {
       "statement": "A shape has four sides where all four sides are equal in length, and opposite sides are parallel. A second shape has four sides where opposite sides are equal but adjacent sides are not equal. A third shape has four right angles and all sides are equal. Identify which of these three shapes fits the definition of a rhombus based on its side lengths and angles.",
       "new_symbolic_struct": "[[var shape1 = \"four equal sides, parallel opposite sides\"]][[var shape2 = \"opposite sides equal, adjacent sides not equal\"]][[var shape3 = \"four right angles, four equal sides\"]][[question target_shape = ['shape1', 'shape2', 'shape3']]]",
-      "answer": "shape1 and shape3",
+      "answer": "Shape 1 and Shape 3",
       "answer_type": "string",
       "accepted_answer_types": [
         "string"
@@ -123,7 +127,8 @@
       "standard_num": "1",
       "standard": "3.G.A.1",
       "tag": "socratic original problem",
-      "id": "3.G.A.1-306-0"
+      "id": "3.G.A.1-306-0",
+      "review_note": "answer was a code"
     }
   ],
   [

@@ -44,7 +44,7 @@
   ],
   [
     {
-      "statement": "Two classes of students measured the height of their plants in centimeters. Class A had a mean height of 12 cm with a standard deviation of 2 cm. Class B had a mean height of 16 cm with a standard deviation of 2 cm.\n\nCalculate the difference between the centers (means) of the two distributions. Then, express this difference as a multiple of the measure of variability (standard deviation).",
+      "statement": "Two classes of students measured the height of their plants in centimeters. Class A had a mean height of 12 cm with a mean absolute deviation (MAD) of 2 cm. Class B had a mean height of 16 cm with a MAD of 2 cm. Calculate the difference between the centers (means) of the two distributions. Then, express this difference as a multiple of the measure of variability (mean absolute deviation, MAD).",
       "new_symbolic_struct": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]\n[[question result = ['multiplier']]]",
       "answer": "2",
       "answer_type": "number",
@@ -59,17 +59,18 @@
       "tag": "socratic original problem",
       "id": "7.SP.B.3-302-0",
       "original_new_symbolic_struct": "[[var mean_A = 12]]\n[[var std_A = 2]]\n[[var mean_B = 16]]\n[[var std_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var multiplier = diff_means / std_A]]",
-      "repair_note": "answer variable set to 'multiplier' (source format: directive)"
+      "repair_note": "answer variable set to 'multiplier' (source format: directive)",
+      "review_note": "standard deviation is not grade 7; use MAD"
     }
   ],
   [
     {
-      "statement": "Two classes, Class A and Class B, recorded the number of books read by each student in a month.\n\nClass A Data: {5, 6, 7, 8, 9, 10, 11, 12, 13, 14}\nClass B Data: {3, 4, 5, 6, 7, 8, 9, 10, 11, 12}\n\nThe mean of Class A's data is 10 and the mean of Class B's data is 7.5.\nThe standard deviation for both classes is 3.\n\nCalculate the difference between the means (Class A mean minus Class B mean) and express this difference as a multiple of the common standard deviation.",
-      "new_symbolic_struct": "[[var mean_A = 10]]\n[[var mean_B = 7.5]]\n[[var std_dev = 3]]\n[[var diff_means = mean_A - mean_B]]\n[[var multiplier = diff_means / std_dev]]\n[[question answer = ['multiplier']]]",
-      "answer": "0.8333333333333334",
-      "answer_type": "number",
+      "statement": "Two classes, Class A and Class B, recorded the number of books read by each student in a month. Class A Data: {5, 6, 7, 8, 9, 10, 11, 12, 13, 14} Class B Data: {3, 4, 5, 6, 7, 8, 9, 10, 11, 12} The mean of Class A's data is 9.5 and the mean of Class B's data is 7.5. The mean absolute deviation (MAD) for both classes is 2.5. Calculate the difference between the means (Class A mean minus Class B mean) and express this difference as a multiple of the MAD.",
+      "new_symbolic_struct": "[[var d = (9.5 - 7.5)/2.5]]\n[[question result = ['d']]]",
+      "answer": "0.8",
+      "answer_type": "decimal",
       "accepted_answer_types": [
-        "number"
+        "decimal"
       ],
       "grade": "7",
       "domain": "SP",
@@ -77,7 +78,8 @@
       "standard_num": "3",
       "standard": "7.SP.B.3",
       "tag": "socratic original problem",
-      "id": "7.SP.B.3-303-0"
+      "id": "7.SP.B.3-303-0",
+      "review_note": "given mean and spread were wrong; standard deviation is not grade 7"
     }
   ],
   [
@@ -102,7 +104,7 @@
   ],
   [
     {
-      "statement": "Two classes collected data on the number of minutes students spent studying last week. Class A has a center (mean) at 45 minutes and a variability (standard deviation) of 5 minutes. Class B has a center (mean) at 60 minutes and a variability (standard deviation) of 5 minutes.\n\nCalculate how many standard deviations the difference between the centers of the two classes represents.",
+      "statement": "Two classes collected data on the number of minutes students spent studying last week. Class A has a center (mean) at 45 minutes and a variability (mean absolute deviation, MAD) of 5 minutes. Class B has a center (mean) at 60 minutes and a variability (mean absolute deviation, MAD) of 5 minutes. Calculate how many MADs the difference between the centers of the two classes represents.",
       "new_symbolic_struct": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question result = ['ratio']]]",
       "answer": "3",
       "answer_type": "number",
@@ -118,14 +120,15 @@
       "tag": "socratic original problem",
       "id": "7.SP.B.3-305-0",
       "original_new_symbolic_struct": "[[var mean_A = 45]]\n[[var sd_A = 5]]\n[[var mean_B = 60]]\n[[var sd_B = 5]]\n[[var diff_centers = mean_B - mean_A]]\n[[var ratio = diff_centers / sd_A]]\n[[question ratio = ['diff_centers', 'sd_A']]]",
-      "repair_note": "answer variable set to 'ratio' (source format: directive)"
+      "repair_note": "answer variable set to 'ratio' (source format: directive)",
+      "review_note": "standard deviation is not grade 7; use MAD"
     }
   ],
   [
     {
       "statement": "Two classes, Class A and Class B, measured their students' heights in inches.\n\nClass A: The mean height is 54 inches and the mean absolute deviation (MAD) is 2 inches.\nClass B: The mean height is 58 inches and the mean absolute deviation (MAD) is 2 inches.\n\nIf you were to plot these two data sets on a dot plot, how many times larger is the difference between the means compared to the variability (MAD)? Express this ratio as a whole number.",
-      "new_symbolic_struct": "[[var mean_A = 54]]\n[[var mean_B = 58]]\n[[var mad_A = 2]]\n[[var mad_B = 2]]\n[[var diff_means = mean_B - mean_A]]\n[[var ratio = diff_means / mad_A]]\n[[question ratio = ['diff_means', 'mad_A']]]",
-      "answer": "4",
+      "new_symbolic_struct": "[[var r = (58 - 54)/2]]\n[[question result = ['r']]]",
+      "answer": "2",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer"
@@ -136,7 +139,8 @@
       "standard_num": "3",
       "standard": "7.SP.B.3",
       "tag": "socratic original problem",
-      "id": "7.SP.B.3-306-0"
+      "id": "7.SP.B.3-306-0",
+      "review_note": "wrong answer"
     }
   ],
   [
@@ -163,7 +167,7 @@
   ],
   [
     {
-      "statement": "Two classes measured the heights of their students in centimeters. Class A has a mean height of 150 cm and a standard deviation of 5 cm. Class B has a mean height of 162 cm and a standard deviation of 5 cm.\n\nFind the difference between the mean heights of the two classes, expressed as a multiple of their standard deviation. How many standard deviations is the difference equal to?",
+      "statement": "Two classes measured the heights of their students in centimeters. Class A has a mean height of 150 cm and a mean absolute deviation (MAD) of 5 cm. Class B has a mean height of 162 cm and a MAD of 5 cm. Find the difference between the mean heights of the two classes, expressed as a multiple of their MAD. How many MADs is the difference equal to?",
       "new_symbolic_struct": "{\n  \"vars\": [\n    {\"name\": \"mean_A\", \"value\": 150},\n    {\"name\": \"std_dev\", \"value\": 5},\n    {\"name\": \"mean_B\", \"value\": 162},\n    {\"name\": \"diff\", \"expr\": \"mean_B - mean_A\"},\n    {\"name\": \"ratio\", \"expr\": \"diff / std_dev\"}\n  ],\n  \"question_target\": \"ratio\",\n  \"accepted_types\": [\"ratio\"]\n}",
       "answer": "2.4",
       "answer_type": "decimal",
@@ -177,12 +181,13 @@
       "standard_num": "3",
       "standard": "7.SP.B.3",
       "tag": "socratic original problem",
-      "id": "7.SP.B.3-308-0"
+      "id": "7.SP.B.3-308-0",
+      "review_note": "standard deviation is not grade 7; use MAD"
     }
   ],
   [
     {
-      "statement": "Two classes measured their test scores. Class A has a mean score of 85 with a standard deviation of 4. Class B has a mean score of 79 with a standard deviation of 4. How many standard deviations is the difference between the two means?",
+      "statement": "Two classes measured their test scores. Class A has a mean score of 85 with a mean absolute deviation (MAD) of 4. Class B has a mean score of 79 with a MAD of 4. How many MADs is the difference between the two means?",
       "new_symbolic_struct": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question result = ['answer']]]",
       "answer": "1.5",
       "answer_type": "number",
@@ -199,12 +204,13 @@
       "tag": "socratic original problem",
       "id": "7.SP.B.3-309-0",
       "original_new_symbolic_struct": "[[var mean_A = 85]]\n[[var mean_B = 79]]\n[[var std_dev = 4]]\n[[var diff = mean_A - mean_B]]\n[[var answer = diff / std_dev]]\n[[question answer]]",
-      "repair_note": "answer variable set to 'answer' (source format: directive)"
+      "repair_note": "answer variable set to 'answer' (source format: directive)",
+      "review_note": "standard deviation is not grade 7; use MAD"
     }
   ],
   [
     {
-      "statement": "Two data sets, Set A and Set B, both have a mean of 50 and a standard deviation of 5. The center of Set A is located at 50, and the center of Set B is located at 60.\n\n1. Calculate the difference between the centers (means) of Set A and Set B.\n2. Express this difference as a multiple of the standard deviation.",
+      "statement": "Two data sets, Set A and Set B, both have a mean absolute deviation (MAD) of 5. The mean of Set A is 50, and the mean of Set B is 60. 1. Calculate the difference between the means of Set A and Set B. 2. Express this difference as a multiple of the MAD.",
       "new_symbolic_struct": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question result = ['multiple']]]",
       "answer": "2",
       "answer_type": "integer",
@@ -219,7 +225,8 @@
       "tag": "socratic original problem",
       "id": "7.SP.B.3-310-0",
       "original_new_symbolic_struct": "[[var setA_mean = 50]]\n[[var setB_mean = 60]]\n[[var setA_std_dev = 5]]\n[[var diff = setB_mean - setA_mean]]\n[[var multiple = diff / setA_std_dev]]\n[[question multiple = ['diff', 'setA_std_dev']]]",
-      "repair_note": "answer variable set to 'multiple' (source format: directive)"
+      "repair_note": "answer variable set to 'multiple' (source format: directive)",
+      "review_note": "statement contradicted itself; standard deviation is not grade 7"
     }
   ]
 ]

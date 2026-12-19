@@ -41,7 +41,7 @@
   ],
   [
     {
-      "statement": "A baker has 54 cookies to pack into boxes. Each box holds exactly 6 cookies. How many empty boxes does the baker need to use to hold all the cookies?",
+      "statement": "A baker has 54 cookies to pack into boxes. Each box holds exactly 6 cookies. How many boxes does the baker need to hold all the cookies?",
       "new_symbolic_struct": "Let var total_cookies = 54; Let var cookies_per_box = 6; Let var num_boxes = total_cookies / cookies_per_box; Question asks for num_boxes.",
       "answer": "9",
       "answer_type": "integer",
@@ -55,13 +55,14 @@
       "standard_num": "7",
       "standard": "3.OA.C.7",
       "tag": "socratic original problem",
-      "id": "3.OA.C.7-302-0"
+      "id": "3.OA.C.7-302-0",
+      "review_note": "'empty boxes' was confusing"
     }
   ],
   [
     {
-      "statement": "Sara has 48 stickers. She wants to put them into equal groups of 6. How many groups can she make?",
-      "new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question result = ['num_groups']]]",
+      "statement": "Sara has 56 stickers. She wants to put them into equal groups of 7. How many groups can she make?",
+      "new_symbolic_struct": "[[var total = 56]]\n[[var groups = 7]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -76,7 +77,8 @@
       "tag": "socratic original problem",
       "id": "3.OA.C.7-303-0",
       "original_new_symbolic_struct": "[[var total_stickers = 48]]\n[[var group_size = 6]]\n[[var num_groups = total_stickers / group_size]]\n[[question num_groups = ['total_stickers', 'group_size']]]",
-      "repair_note": "answer variable set to 'num_groups' (source format: directive)"
+      "repair_note": "answer variable set to 'num_groups' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
@@ -101,8 +103,8 @@
   ],
   [
     {
-      "statement": "If there are 54 apples in a crate and each box can hold exactly 6 apples, how many boxes are needed to pack all the apples?",
-      "new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question result = ['num_boxes']]]",
+      "statement": "If there are 72 apples in a crate and each box can hold exactly 8 apples, how many boxes are needed to pack all the apples?",
+      "new_symbolic_struct": "[[var total = 72]]\n[[var groups = 8]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
       "answer": "9",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -117,14 +119,15 @@
       "tag": "socratic original problem",
       "id": "3.OA.C.7-305-0",
       "original_new_symbolic_struct": "[[var total_apples = 54]]\n[[var apples_per_box = 6]]\n[[var num_boxes = total_apples / apples_per_box]]\n[[question num_boxes = ['total_apples', 'apples_per_box']]]",
-      "repair_note": "answer variable set to 'num_boxes' (source format: directive)"
+      "repair_note": "answer variable set to 'num_boxes' (source format: directive)",
+      "review_note": "duplicate of 3.OA.C.7-302"
     }
   ],
   [
     {
-      "statement": "A basket contains 48 apples. If you want to divide these apples equally among 6 friends, how many apples will each friend receive?",
-      "new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question result = ['apples_per_friend']]]",
-      "answer": "8",
+      "statement": "A basket contains 63 apples. If you want to divide these apples equally among 9 friends, how many apples will each friend receive?",
+      "new_symbolic_struct": "[[var total = 63]]\n[[var groups = 9]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
+      "answer": "7",
       "answer_type": "integer",
       "accepted_answer_types": [
         "integer",
@@ -138,13 +141,14 @@
       "tag": "socratic original problem",
       "id": "3.OA.C.7-306-0",
       "original_new_symbolic_struct": "[[var total_apples = 48]]\n[[var num_friends = 6]]\n[[var apples_per_friend = total_apples / num_friends]]\n[[question apples_per_friend = ['total_apples', 'num_friends']]]",
-      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_friend' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [
     {
-      "statement": "There are 48 apples in a crate. If you divide the apples equally into 6 bags, how many apples will be in each bag?",
-      "new_symbolic_struct": "[[var total_apples = 48]]\n[[var bags = 6]]\n[[var apples_per_bag = total_apples / bags]]\n[[question result = ['apples_per_bag']]]",
+      "statement": "There are 40 apples in a crate. If you divide the apples equally into 5 bags, how many apples will be in each bag?",
+      "new_symbolic_struct": "[[var total = 40]]\n[[var groups = 5]]\n[[var each = total / groups]]\n[[question result = ['each']]]",
       "answer": "8",
       "answer_type": "integer",
       "accepted_answer_types": [
@@ -158,7 +162,8 @@
       "tag": "socratic original problem",
       "id": "3.OA.C.7-307-0",
       "original_new_symbolic_struct": "[[var total_apples = 48]][[var bags = 6]][[var apples_per_bag = total_apples / bags]][[question apples_per_bag = ['total_apples', 'bags']]]",
-      "repair_note": "answer variable set to 'apples_per_bag' (source format: directive)"
+      "repair_note": "answer variable set to 'apples_per_bag' (source format: directive)",
+      "review_note": "duplicate numbers"
     }
   ],
   [

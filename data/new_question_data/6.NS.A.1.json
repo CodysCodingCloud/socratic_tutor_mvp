@@ -64,7 +64,7 @@
   ],
   [
     {
-      "statement": "You are baking cookies for a bake sale. The recipe for one batch of chocolate chip cookies requires 3/4 cup of flour. You have exactly 9 cups of flour available. How many batches of cookies can you make? Express your answer as a mixed number.",
+      "statement": "You are baking cookies for a bake sale. One batch of cookies requires 3/4 cup of flour. You have exactly 9 cups of flour. How many batches of cookies can you make?",
       "new_symbolic_struct": "[[var flour_per_batch = 3/4]]\n[[var total_flour = 9]]\n[[var batches = total_flour / flour_per_batch]]\n[[question result = ['batches']]]",
       "answer": "12",
       "answer_type": "integer",
@@ -80,7 +80,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.A.1-303-0",
       "original_new_symbolic_struct": "[[var flour_per_batch = \"3/4\"]][[var total_flour = 9]][[var batches = total_flour / flour_per_batch]][[question batches = ['flour_per_batch', 'total_flour']]]",
-      "repair_note": "answer variable set to 'batches' (question target; source format: directive)"
+      "repair_note": "answer variable set to 'batches' (question target; source format: directive)",
+      "review_note": "asked for a mixed number but the answer is whole"
     }
   ],
   [
@@ -128,15 +129,12 @@
   ],
   [
     {
-      "statement": "A recipe requires 3/4 cup of sugar to make one batch of cookies. How many batches can you make with 5 1/2 cups of sugar?",
-      "new_symbolic_struct": "[[var recipe_amount = 0.75]][[var total_sugar = 5.5]][[var question TARGET = ['recipe_amount', 'total_sugar']]]",
-      "answer": "7.33",
-      "answer_type": "number",
+      "statement": "A recipe requires 3/4 cup of sugar to make one batch of cookies. How many batches can you make with 5 1/2 cups of sugar? Write your answer as a fraction or a mixed number.",
+      "new_symbolic_struct": "[[var v = (11/2) / (3/4)]]\n[[question result = ['v']]]",
+      "answer": "22/3",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "7.33",
-        "22/3",
-        "7 \\frac{1}{3}",
-        "number"
+        "fraction"
       ],
       "grade": "6",
       "domain": "NS",
@@ -144,14 +142,15 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-306-0"
+      "id": "6.NS.A.1-306-0",
+      "review_note": "answer was a rounded decimal"
     }
   ],
   [
     {
-      "statement": "Rico has 3/4 of a gallon of paint. Each wall of his room requires exactly 1/8 of a gallon of paint to cover completely. If Rico uses all the paint he has, how many walls can he paint? Write your answer as a whole number.",
-      "new_symbolic_struct": "[[var total_paint = 3/4]]\n[[var paint_per_wall = 1/8]]\n[[var num_walls = total_paint / paint_per_wall]]\n[[question result = ['num_walls']]]",
-      "answer": "6",
+      "statement": "Rico has 5/6 of a gallon of paint. Each wall of his room requires exactly 1/12 of a gallon of paint. If Rico uses all the paint he has, how many walls can he paint?",
+      "new_symbolic_struct": "[[var v = (5/6) / (1/12)]]\n[[question result = ['v']]]",
+      "answer": "10",
       "answer_type": "integer",
       "accepted_answer_types": [
         "fraction",
@@ -166,14 +165,15 @@
       "tag": "socratic original problem",
       "id": "6.NS.A.1-307-0",
       "original_new_symbolic_struct": "[[var total_paint = 3/4]]\n[[var paint_per_wall = 1/8]]\n[[var num_walls = total_paint / paint_per_wall]]\n[[question num_walls = ['total_paint', 'paint_per_wall']]]",
-      "repair_note": "answer variable set to 'num_walls' (source format: directive)"
+      "repair_note": "answer variable set to 'num_walls' (source format: directive)",
+      "review_note": "duplicate of 6.NS.A.1-301"
     }
   ],
   [
     {
       "statement": "A recipe calls for 1/2 cup of sugar to make 3 batches of cookies. How many cups of sugar are needed to make exactly 1 batch? Write your answer as a fraction or decimal.",
       "new_symbolic_struct": "{ \"vars\": [\"cups_per_batch\", \"total_batches_needed\"], \"question_target\": \"cups_for_one_batch\" }",
-      "answer": "0.166666666667",
+      "answer": "1/6",
       "answer_type": "decimal",
       "accepted_answer_types": [
         "fraction",
@@ -185,17 +185,18 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-308-0"
+      "id": "6.NS.A.1-308-0",
+      "review_note": "answer was a long decimal"
     }
   ],
   [
     {
-      "statement": "A recipe requires 1/2 cup of sugar to make one batch of cookies. How many batches can you make with 3 1/4 cups of sugar? Write your answer as a whole number or simplified mixed number.",
-      "new_symbolic_struct": "[[var sugar_per_batch = \"1/2\"]]\n[[var total_sugar = \"3 1/4\"]]\n[[var decimal_total = 3.25]]\n[[var decimal_per = 0.5]]\n[[var batches = decimal_total / decimal_per]]\n[[question batches = ['decimal_total', 'decimal_per']]]",
-      "answer": "6",
-      "answer_type": "integer",
+      "statement": "A recipe requires 1/2 cup of sugar to make one batch of cookies. How many batches can you make with 3 1/4 cups of sugar? Write your answer as a fraction or a mixed number.",
+      "new_symbolic_struct": "[[var v = (13/4) / (1/2)]]\n[[question result = ['v']]]",
+      "answer": "13/2",
+      "answer_type": "fraction",
       "accepted_answer_types": [
-        "integer"
+        "fraction"
       ],
       "grade": "6",
       "domain": "NS",
@@ -203,15 +204,16 @@
       "standard_num": "1",
       "standard": "6.NS.A.1",
       "tag": "socratic original problem",
-      "id": "6.NS.A.1-309-0"
+      "id": "6.NS.A.1-309-0",
+      "review_note": "wrong answer (6 1/2 batches)"
     }
   ],
   [
     {
-      "statement": "Sarah has a 3/4 cup of chocolate sauce. She wants to make small servings for her friends, with each serving being exactly 1/8 cup. How many servings can she make? Write your answer as a whole number or simplified fraction.",
-      "new_symbolic_struct": "[[var total_sauce = 3/4]]\n[[var serving_size = 1/8]]\n[[var num_servings = total_sauce / serving_size]]\n[[question result = ['num_servings']]]",
-      "answer": "6",
-      "answer_type": "fraction",
+      "statement": "Sarah has 2/3 cup of chocolate sauce. She wants to make small servings for her friends, with each serving being exactly 1/6 cup. How many servings can she make?",
+      "new_symbolic_struct": "[[var v = (2/3) / (1/6)]]\n[[question result = ['v']]]",
+      "answer": "4",
+      "answer_type": "integer",
       "accepted_answer_types": [
         "fraction",
         "integer"
@@ -224,7 +226,8 @@
       "tag": "socratic original problem",
       "id": "6.NS.A.1-310-0",
       "original_new_symbolic_struct": "[[var total_sauce = 3/4]]\n[[var serving_size = 1/8]]\n[[var num_servings = total_sauce / serving_size]]\n[[question num_servings = ['total_sauce', 'serving_size']]]",
-      "repair_note": "answer variable set to 'num_servings' (source format: directive)"
+      "repair_note": "answer variable set to 'num_servings' (source format: directive)",
+      "review_note": "duplicate of 6.NS.A.1-301"
     }
   ]
 ]
